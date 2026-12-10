@@ -9,3 +9,5 @@ Raw inputs for `scripts/generate-seed.ts`, kept so the seed is reproducible.
 | `raw/` | Raw MRK pages as fetched | **No** (gitignored; MRK terms not yet reviewed) |
 
 Refresh OSM with `node scripts/fetch-osm.ts`; it overwrites `osm/` and records the fetch time.
+Refresh MRK facts with `node scripts/fetch-mrk.ts` (fare chart + Line timetable pages on the MRK site; codes and
+line order from the fare matrices, names from the code legends).

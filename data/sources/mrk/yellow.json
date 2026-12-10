@@ -1,0 +1,71 @@
+{
+ "line": "yellow",
+ "lineNameEn": "Yellow Line",
+ "source": {
+  "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+  "fetchedAt": "2026-12-10",
+  "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+ },
+ "stations": [
+  {
+   "seq": 1,
+   "code": "KNAP",
+   "nameEn": "NOAPARA",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,671",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d523ab9b37e3fca6d840bf69cf9427652340f1d5cb477293bc95c4718907f92a"
+   }
+  },
+  {
+   "seq": 2,
+   "code": "KDCM",
+   "nameEn": "DUMDUM CANTONMENT",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,671",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d523ab9b37e3fca6d840bf69cf9427652340f1d5cb477293bc95c4718907f92a"
+   }
+  },
+  {
+   "seq": 3,
+   "code": "KJRO",
+   "nameEn": "JESSORE ROAD",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,671",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d523ab9b37e3fca6d840bf69cf9427652340f1d5cb477293bc95c4718907f92a"
+   }
+  },
+  {
+   "seq": 4,
+   "code": "KJHD",
+   "nameEn": "JAI HIND BIMANBANDAR",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,671",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d523ab9b37e3fca6d840bf69cf9427652340f1d5cb477293bc95c4718907f92a"
+   }
+  }
+ ]
+}

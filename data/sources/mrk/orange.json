@@ -1,0 +1,135 @@
+{
+ "line": "orange",
+ "lineNameEn": "Orange Line",
+ "source": {
+  "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+  "fetchedAt": "2026-12-10",
+  "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+ },
+ "stations": [
+  {
+   "seq": 1,
+   "code": "KKSO",
+   "rowCode": "KKVS",
+   "nameEn": "KAVI SUBHASH",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,663",
+    "fetchedAt": "2026-12-10",
+    "sha256": "f0ecb1e39aec71648af7200fa8b776cb40f85d1155c2c9df330615a62ae443f9"
+   }
+  },
+  {
+   "seq": 2,
+   "code": "KSJR",
+   "nameEn": "SATYAJIT RAY",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,663",
+    "fetchedAt": "2026-12-10",
+    "sha256": "f0ecb1e39aec71648af7200fa8b776cb40f85d1155c2c9df330615a62ae443f9"
+   }
+  },
+  {
+   "seq": 3,
+   "code": "KJNN",
+   "nameEn": "JYOTIRINDRA NANDI",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,663",
+    "fetchedAt": "2026-12-10",
+    "sha256": "f0ecb1e39aec71648af7200fa8b776cb40f85d1155c2c9df330615a62ae443f9"
+   }
+  },
+  {
+   "seq": 4,
+   "code": "KKSK",
+   "nameEn": "KAVI SUKANTA",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,663",
+    "fetchedAt": "2026-12-10",
+    "sha256": "f0ecb1e39aec71648af7200fa8b776cb40f85d1155c2c9df330615a62ae443f9"
+   }
+  },
+  {
+   "seq": 5,
+   "code": "KHMD",
+   "nameEn": "HEMANTA MUKHOPADHYAY",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,663",
+    "fetchedAt": "2026-12-10",
+    "sha256": "f0ecb1e39aec71648af7200fa8b776cb40f85d1155c2c9df330615a62ae443f9"
+   }
+  },
+  {
+   "seq": 6,
+   "code": "KVIB",
+   "nameEn": "VIP BAZAR",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 7,
+   "code": "KRWG",
+   "nameEn": null,
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": null
+  },
+  {
+   "seq": 8,
+   "code": "KBST",
+   "nameEn": null,
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": null
+  },
+  {
+   "seq": 9,
+   "code": "KBGA",
+   "nameEn": null,
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": null
+  }
+ ]
+}

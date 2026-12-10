@@ -1,0 +1,401 @@
+{
+ "line": "blue",
+ "lineNameEn": "Blue Line",
+ "source": {
+  "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+  "fetchedAt": "2026-12-10",
+  "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+ },
+ "stations": [
+  {
+   "seq": 1,
+   "code": "KDSW",
+   "nameEn": "Dakshineshwar",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 2,
+   "code": "KBAR",
+   "nameEn": "Baranagar",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 3,
+   "code": "KNAP",
+   "nameEn": "NOAPARA",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 4,
+   "code": "KDMI",
+   "nameEn": "Dum Dum",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 5,
+   "code": "KBEL",
+   "nameEn": "Belgachia",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 6,
+   "code": "KSHY",
+   "nameEn": "Shyambazar",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 7,
+   "code": "KSHO",
+   "nameEn": "Shobhabazar",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 8,
+   "code": "KGPK",
+   "nameEn": "Girish Park",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 9,
+   "code": "KMHR",
+   "nameEn": "Mahatma Gandhi Road",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 10,
+   "code": "KCEN",
+   "nameEn": "Central",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 11,
+   "code": "KCWC",
+   "nameEn": "Chandni Chowk",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 12,
+   "code": "KESP",
+   "nameEn": "Esplanade",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 13,
+   "code": "KPSK",
+   "nameEn": "Park Street",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 14,
+   "code": "KMDI",
+   "nameEn": "Maidan",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 15,
+   "code": "KRSD",
+   "nameEn": "Rabindra Sadan",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 16,
+   "code": "KNBN",
+   "nameEn": "Netaji Bhavan",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 17,
+   "code": "KJPK",
+   "nameEn": "Jatin Das Park",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 18,
+   "code": "KKHG",
+   "nameEn": "Kali Ghat",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 19,
+   "code": "KRSB",
+   "nameEn": "Rabindra Sarobar",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 20,
+   "code": "KMUK",
+   "nameEn": "Mahanayak Uttam Kumar",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 21,
+   "code": "KNTJ",
+   "nameEn": "Netaji",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 22,
+   "code": "KMSN",
+   "nameEn": "Masterda Surya Sen",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 23,
+   "code": "KGTN",
+   "nameEn": "Gitanjali",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 24,
+   "code": "KKNZ",
+   "nameEn": "Kavi Nazrul",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 25,
+   "code": "KSKD",
+   "nameEn": "Shahid Khudiram",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 26,
+   "code": "KKVS",
+   "nameEn": "Kavi Subhash",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  }
+ ]
+}

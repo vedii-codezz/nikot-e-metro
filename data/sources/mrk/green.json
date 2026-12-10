@@ -1,0 +1,191 @@
+{
+ "line": "green",
+ "lineNameEn": "Green Line",
+ "source": {
+  "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+  "fetchedAt": "2026-12-10",
+  "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+ },
+ "stations": [
+  {
+   "seq": 1,
+   "code": "SVSA",
+   "nameEn": "SALT LAKE SECTOR-V",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,658",
+    "fetchedAt": "2026-12-10",
+    "sha256": "6c41ac1f4cbb913755cddb96e9fb247dcbab7d9eda76ff1051470d3be350b196"
+   }
+  },
+  {
+   "seq": 2,
+   "code": "KESA",
+   "nameEn": "Karunamoyee",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 3,
+   "code": "CPSA",
+   "nameEn": "Central Park",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 4,
+   "code": "CCSC",
+   "nameEn": "CITY CENTRE",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,658",
+    "fetchedAt": "2026-12-10",
+    "sha256": "6c41ac1f4cbb913755cddb96e9fb247dcbab7d9eda76ff1051470d3be350b196"
+   }
+  },
+  {
+   "seq": 5,
+   "code": "BCSD",
+   "nameEn": "Bengal Chemical",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 6,
+   "code": "SSSA",
+   "nameEn": "Salt Lake Stadium",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 7,
+   "code": "PBGB",
+   "nameEn": "Phoolbagan",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 8,
+   "code": "SDHM",
+   "nameEn": "Sealdah",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 9,
+   "code": "KESP",
+   "nameEn": "Esplanade",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 10,
+   "code": "MKNA",
+   "nameEn": "Mahakaran",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 11,
+   "code": "HWHM",
+   "nameEn": "Howrah Metro",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   }
+  },
+  {
+   "seq": 12,
+   "code": "HWMM",
+   "nameEn": "HOWRAH MAIDAN",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,658",
+    "fetchedAt": "2026-12-10",
+    "sha256": "6c41ac1f4cbb913755cddb96e9fb247dcbab7d9eda76ff1051470d3be350b196"
+   }
+  }
+ ]
+}

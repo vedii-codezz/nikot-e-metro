@@ -1,0 +1,116 @@
+{
+ "line": "purple",
+ "lineNameEn": "Purple Line",
+ "source": {
+  "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+  "fetchedAt": "2026-12-10",
+  "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+ },
+ "stations": [
+  {
+   "seq": 1,
+   "code": "KJKA",
+   "nameEn": "JOKA",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,659",
+    "fetchedAt": "2026-12-10",
+    "sha256": "113bc11a6eddc285f8640b4bbd90cf978fe1388278d7c71859f411ba7e598e0a"
+   }
+  },
+  {
+   "seq": 2,
+   "code": "KTKP",
+   "nameEn": "THAKURPUKUR",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,659",
+    "fetchedAt": "2026-12-10",
+    "sha256": "113bc11a6eddc285f8640b4bbd90cf978fe1388278d7c71859f411ba7e598e0a"
+   }
+  },
+  {
+   "seq": 3,
+   "code": "KSKB",
+   "nameEn": "SAKHER BAZAR",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,659",
+    "fetchedAt": "2026-12-10",
+    "sha256": "113bc11a6eddc285f8640b4bbd90cf978fe1388278d7c71859f411ba7e598e0a"
+   }
+  },
+  {
+   "seq": 4,
+   "code": "KBCR",
+   "nameEn": "BEHALA CHOWRASTA",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,659",
+    "fetchedAt": "2026-12-10",
+    "sha256": "113bc11a6eddc285f8640b4bbd90cf978fe1388278d7c71859f411ba7e598e0a"
+   }
+  },
+  {
+   "seq": 5,
+   "code": "KBBR",
+   "nameEn": "BEHALA BAZAR",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,659",
+    "fetchedAt": "2026-12-10",
+    "sha256": "113bc11a6eddc285f8640b4bbd90cf978fe1388278d7c71859f411ba7e598e0a"
+   }
+  },
+  {
+   "seq": 6,
+   "code": "KTRT",
+   "nameEn": "TARATALA",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,659",
+    "fetchedAt": "2026-12-10",
+    "sha256": "113bc11a6eddc285f8640b4bbd90cf978fe1388278d7c71859f411ba7e598e0a"
+   }
+  },
+  {
+   "seq": 7,
+   "code": "KMJH",
+   "nameEn": "MAJHERHAT",
+   "codeSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+    "fetchedAt": "2026-12-10",
+    "sha256": "d311361a61bcb4d9b22b88245bb5ffde07f3b411f6ff193f32c119c103e8082f"
+   },
+   "nameSource": {
+    "url": "https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,659",
+    "fetchedAt": "2026-12-10",
+    "sha256": "113bc11a6eddc285f8640b4bbd90cf978fe1388278d7c71859f411ba7e598e0a"
+   }
+  }
+ ]
+}

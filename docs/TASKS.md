@@ -43,7 +43,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 - [x] Write `data/seed/README.md` with ODbL + MRK source attribution (+ `data/sources/README.md`)
 - [x] CSV reader/writer for `data/seed` + tests
 - [x] `scripts/fetch-osm.ts`: Overpass snapshot of stations, entrances, subway route relations → `data/sources/osm/`
-- [ ] MRK facts per Line → `data/sources/mrk/` (URL, fetch date, page hash per record)
+- [x] MRK facts per Line → `data/sources/mrk/` (URL, fetch date, page hash per record)
 - [ ] `scripts/generate-seed.ts`: sources → `data/seed/*.csv` + `docs/DATA_REVIEW.md`; matching rules tested on fictional snapshots
 - [ ] Data integrity tests on the generated seed (DATA_MODEL §4) incl. `buildGraph` on real seed
 - [ ] Owner spot-check: conflict table + 10 sample stations (STOP until approved)
