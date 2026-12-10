@@ -3,6 +3,8 @@
   {
    "type": "node",
    "id": 2283710598,
+   "lat": 22.5646314,
+   "lon": 88.3515355,
    "tags": {
     "colour": "green",
     "name": "Esplanade Gate 1",
@@ -15,6 +17,8 @@
   {
    "type": "node",
    "id": 2283710600,
+   "lat": 22.5544288,
+   "lon": 88.3496621,
    "tags": {
     "colour": "green",
     "name": "Park Street Gate 2",
@@ -24,6 +28,8 @@
   {
    "type": "node",
    "id": 2283710601,
+   "lat": 22.5546773,
+   "lon": 88.3501593,
    "tags": {
     "colour": "green",
     "name": "Park Street Gate 3",
@@ -35,6 +41,8 @@
   {
    "type": "node",
    "id": 2338930538,
+   "lat": 22.5646165,
+   "lon": 88.3510283,
    "tags": {
     "colour": "green",
     "name": "Esplanade Gate 2",
@@ -46,6 +54,8 @@
   {
    "type": "node",
    "id": 2338944721,
+   "lat": 22.5413462,
+   "lon": 88.3470564,
    "tags": {
     "colour": "green",
     "name": "Rabindra Sadan Gate 2",
@@ -58,6 +68,8 @@
   {
    "type": "node",
    "id": 2338944722,
+   "lat": 22.5413443,
+   "lon": 88.3474005,
    "tags": {
     "colour": "green",
     "name": "Rabindra Sadan Gate 1",
@@ -70,6 +82,8 @@
   {
    "type": "node",
    "id": 4069785195,
+   "lat": 22.5098804,
+   "lon": 88.3359538,
    "tags": {
     "name": "New Alipore Station",
     "railway": "subway_entrance"
@@ -78,6 +92,8 @@
   {
    "type": "node",
    "id": 4069884795,
+   "lat": 22.5057547,
+   "lon": 88.3454859,
    "tags": {
     "name": "Rabindra Sarobar Metro Gate 6",
     "railway": "subway_entrance"
@@ -86,6 +102,8 @@
   {
    "type": "node",
    "id": 4069884796,
+   "lat": 22.505689,
+   "lon": 88.3451535,
    "tags": {
     "name": "Rabindra Sarobar Metro Gate 5",
     "railway": "subway_entrance"
@@ -94,6 +112,8 @@
   {
    "type": "node",
    "id": 4069884798,
+   "lat": 22.5080331,
+   "lon": 88.3456088,
    "tags": {
     "name": "Rabindra Sarobar Metro Gate 1",
     "railway": "subway_entrance"
@@ -102,6 +122,8 @@
   {
    "type": "node",
    "id": 4069884799,
+   "lat": 22.508173,
+   "lon": 88.3453539,
    "tags": {
     "name": "Rabindra Sarobar Metro Gate 3",
     "railway": "subway_entrance"
@@ -110,6 +132,8 @@
   {
    "type": "node",
    "id": 4069901879,
+   "lat": 22.4659479,
+   "lon": 88.3908875,
    "tags": {
     "name": "Shahid Khudiram Gate 2",
     "railway": "subway_entrance"
@@ -118,6 +142,8 @@
   {
    "type": "node",
    "id": 5199517206,
+   "lat": 22.5633185,
+   "lon": 88.351364,
    "tags": {
     "colour": "green",
     "name": "Esplanade Gate 4",
@@ -129,6 +155,8 @@
   {
    "type": "node",
    "id": 5298778218,
+   "lat": 22.4126523,
+   "lon": 88.4750821,
    "tags": {
     "railway": "subway_entrance"
    }
@@ -136,6 +164,8 @@
   {
    "type": "node",
    "id": 5298778488,
+   "lat": 22.4125763,
+   "lon": 88.4750174,
    "tags": {
     "railway": "subway_entrance"
    }
@@ -143,6 +173,8 @@
   {
    "type": "node",
    "id": 5576925239,
+   "lat": 22.4657957,
+   "lon": 88.390961,
    "tags": {
     "name": "Shahid Khudiram Gate 1",
     "railway": "subway_entrance"
@@ -151,6 +183,8 @@
   {
    "type": "node",
    "id": 6135363276,
+   "lat": 22.5567375,
+   "lon": 88.3504629,
    "tags": {
     "alt_name": "Museum Gate",
     "name": "Park Street Gate 1",
@@ -162,6 +196,8 @@
   {
    "type": "node",
    "id": 6143233006,
+   "lat": 22.562374,
+   "lon": 88.3511089,
    "tags": {
     "name": "Esplanade Gate 6",
     "name:bn": "এসপ্ল্যানেড গেট ৬",
@@ -173,6 +209,8 @@
   {
    "type": "node",
    "id": 7055896005,
+   "lat": 22.5498527,
+   "lon": 88.3489138,
    "tags": {
     "railway": "subway_entrance"
    }
@@ -180,6 +218,8 @@
   {
    "type": "node",
    "id": 10948911652,
+   "lat": 22.5877356,
+   "lon": 88.3629701,
    "tags": {
     "name": "Girish Park Gate 2",
     "railway": "subway_entrance",
@@ -189,6 +229,8 @@
   {
    "type": "node",
    "id": 10948911653,
+   "lat": 22.5867351,
+   "lon": 88.362667,
    "tags": {
     "name": "Girish Park Gate 1",
     "name:hi": "गिरीश पार्क",
@@ -199,6 +241,8 @@
   {
    "type": "node",
    "id": 10948911654,
+   "lat": 22.5870917,
+   "lon": 88.3629969,
    "tags": {
     "name": "Girish Park Gate 3",
     "name:hi": "गिरीश पार्क",
@@ -209,6 +253,8 @@
   {
    "type": "node",
    "id": 10948937739,
+   "lat": 22.5958792,
+   "lon": 88.3651748,
    "tags": {
     "name": "Shobhabazar Sutanuti Gate 1",
     "railway": "subway_entrance",
@@ -218,6 +264,8 @@
   {
    "type": "node",
    "id": 10948937740,
+   "lat": 22.5963918,
+   "lon": 88.3653022,
    "tags": {
     "name": "Shobhabazar Sutanuti Gate 2",
     "railway": "subway_entrance",
@@ -227,6 +275,8 @@
   {
    "type": "node",
    "id": 10948937741,
+   "lat": 22.596762,
+   "lon": 88.3651654,
    "tags": {
     "name": "Shobhabazar Sutanuti Gate 3",
     "railway": "subway_entrance",
@@ -236,6 +286,8 @@
   {
    "type": "node",
    "id": 10948950619,
+   "lat": 22.6014645,
+   "lon": 88.3721861,
    "tags": {
     "name": "Shyambazar Gate 2",
     "name:hi": "श्याम बाज़ार",
@@ -246,6 +298,8 @@
   {
    "type": "node",
    "id": 10948950620,
+   "lat": 22.6009865,
+   "lon": 88.3706117,
    "tags": {
     "name": "Shyambazar Gate 3",
     "railway": "subway_entrance",
@@ -255,6 +309,8 @@
   {
    "type": "node",
    "id": 10948950621,
+   "lat": 22.6007104,
+   "lon": 88.3706063,
    "tags": {
     "name": "Shyambazar Gate 4",
     "railway": "subway_entrance",
@@ -264,6 +320,8 @@
   {
    "type": "node",
    "id": 10948950622,
+   "lat": 22.6012948,
+   "lon": 88.372563,
    "tags": {
     "name": "Shyambazar Gate 1",
     "name:hi": "श्याम बाज़ार",
@@ -273,6 +331,8 @@
   {
    "type": "node",
    "id": 10948950623,
+   "lat": 22.606142,
+   "lon": 88.3865359,
    "tags": {
     "name": "Belgachia Gate 3",
     "railway": "subway_entrance"
@@ -281,6 +341,8 @@
   {
    "type": "node",
    "id": 10948950624,
+   "lat": 22.6057736,
+   "lon": 88.3860947,
    "tags": {
     "name": "Belgachia Gate 2",
     "railway": "subway_entrance",
@@ -290,6 +352,8 @@
   {
    "type": "node",
    "id": 10948950625,
+   "lat": 22.6058374,
+   "lon": 88.3863214,
    "tags": {
     "name": "Belgachia Gate 1",
     "railway": "subway_entrance"
@@ -298,6 +362,8 @@
   {
    "type": "node",
    "id": 10948950626,
+   "lat": 22.6214874,
+   "lon": 88.3927244,
    "tags": {
     "name": "Dum Dum Gate 1",
     "railway": "subway_entrance"
@@ -306,6 +372,8 @@
   {
    "type": "node",
    "id": 10948950627,
+   "lat": 22.6204185,
+   "lon": 88.3928183,
    "tags": {
     "name": "Dum Dum",
     "railway": "subway_entrance",
@@ -315,6 +383,8 @@
   {
    "type": "node",
    "id": 10948950628,
+   "lat": 22.64014,
+   "lon": 88.3939308,
    "tags": {
     "name": "Noapara Gate 3",
     "railway": "subway_entrance",
@@ -324,6 +394,8 @@
   {
    "type": "node",
    "id": 10948950629,
+   "lat": 22.6395855,
+   "lon": 88.3937779,
    "tags": {
     "name": "Noapara Gate 2",
     "railway": "subway_entrance",
@@ -333,6 +405,8 @@
   {
    "type": "node",
    "id": 10948950630,
+   "lat": 22.6534509,
+   "lon": 88.3796694,
    "tags": {
     "name": "Baranagar Gate 1",
     "name:bn": "বরাহনগর",
@@ -345,6 +419,8 @@
   {
    "type": "node",
    "id": 10948950631,
+   "lat": 22.6540495,
+   "lon": 88.3627114,
    "tags": {
     "name": "Dakshineshwar Main Gate",
     "name:bn": "দক্ষিণেশ্বর",
@@ -357,6 +433,8 @@
   {
    "type": "node",
    "id": 10948950632,
+   "lat": 22.6537547,
+   "lon": 88.3621761,
    "tags": {
     "name": "Dakshineshwar",
     "name:bn": "দক্ষিণেশ্বর",
@@ -369,6 +447,8 @@
   {
    "type": "node",
    "id": 10948950633,
+   "lat": 22.6542621,
+   "lon": 88.3621654,
    "tags": {
     "name": "Dakshineshwar",
     "name:bn": "দক্ষিণেশ্বর",
@@ -381,6 +461,8 @@
   {
    "type": "node",
    "id": 10949287270,
+   "lat": 22.5681184,
+   "lon": 88.3564155,
    "tags": {
     "name": "Chandni Chowk Gate 5",
     "railway": "subway_entrance",
@@ -390,6 +472,8 @@
   {
    "type": "node",
    "id": 10949287271,
+   "lat": 22.5676574,
+   "lon": 88.3562241,
    "tags": {
     "name": "Chandni Chowk Gate 3",
     "railway": "subway_entrance",
@@ -399,6 +483,8 @@
   {
    "type": "node",
    "id": 10949287272,
+   "lat": 22.5666445,
+   "lon": 88.353813,
    "tags": {
     "addr:city": "चाँदनी चौक",
     "name": "Chandni Chowk Gate 1",
@@ -409,6 +495,8 @@
   {
    "type": "node",
    "id": 10949287273,
+   "lat": 22.5669305,
+   "lon": 88.3538733,
    "tags": {
     "addr:city": "चाँदनी चौक",
     "name": "Chandni Chowk Gate 2",
@@ -419,6 +507,8 @@
   {
    "type": "node",
    "id": 10949287274,
+   "lat": 22.5708402,
+   "lon": 88.3582239,
    "tags": {
     "name": "Central Gate 3",
     "name:en": "Central",
@@ -429,6 +519,8 @@
   {
    "type": "node",
    "id": 10949287275,
+   "lat": 22.5707436,
+   "lon": 88.3579557,
    "tags": {
     "name": "Central Gate 2",
     "name:en": "Central",
@@ -439,6 +531,8 @@
   {
    "type": "node",
    "id": 10949287276,
+   "lat": 22.57019,
+   "lon": 88.3578055,
    "tags": {
     "name": "Central Gate 1",
     "name:en": "Central",
@@ -449,6 +543,8 @@
   {
    "type": "node",
    "id": 10949287277,
+   "lat": 22.5701454,
+   "lon": 88.3580428,
    "tags": {
     "name": "Central Gate 4",
     "name:en": "Central",
@@ -459,6 +555,8 @@
   {
    "type": "node",
    "id": 10949287278,
+   "lat": 22.5725045,
+   "lon": 88.3588582,
    "tags": {
     "name": "Central Gate 6",
     "name:en": "Central",
@@ -470,6 +568,8 @@
   {
    "type": "node",
    "id": 10949287279,
+   "lat": 22.5725429,
+   "lon": 88.3586101,
    "tags": {
     "name": "Central Gate 5",
     "name:en": "Central",
@@ -481,6 +581,8 @@
   {
    "type": "node",
    "id": 10949287280,
+   "lat": 22.580919,
+   "lon": 88.3611931,
    "tags": {
     "name": "Mahatma Gandhi Road Gate 2",
     "name:hi": "महात्मा गांधी रोड",
@@ -491,6 +593,8 @@
   {
    "type": "node",
    "id": 10949287281,
+   "lat": 22.5807456,
+   "lon": 88.3613822,
    "tags": {
     "name": "Mahatma Gandhi Road Gate 1",
     "name:bn": "মহাত্মা গান্ধী রোড গেট ১",
@@ -502,6 +606,8 @@
   {
    "type": "node",
    "id": 10949287282,
+   "lat": 22.5801488,
+   "lon": 88.3612387,
    "tags": {
     "name": "Mahatma Gandhi Road Gate 3",
     "railway": "subway_entrance",
@@ -511,6 +617,8 @@
   {
    "type": "node",
    "id": 13290121118,
+   "lat": 22.5830014,
+   "lon": 88.3419436,
    "tags": {
     "name": "Howrah Metro Subway",
     "name:en": "Howrah Metro Subway",
@@ -521,6 +629,8 @@
   {
    "type": "node",
    "id": 13290284992,
+   "lat": 22.572048,
+   "lon": 88.3895795,
    "tags": {
     "name": "Phoolbagan Gate C",
     "name:hi": "फूलबगान",
@@ -530,6 +640,8 @@
   {
    "type": "node",
    "id": 13291177195,
+   "lat": 22.5664138,
+   "lon": 88.3714259,
    "tags": {
     "name": "Sealdah",
     "railway": "subway_entrance",
@@ -539,6 +651,8 @@
   {
    "type": "node",
    "id": 13291207173,
+   "lat": 22.5626223,
+   "lon": 88.3505059,
    "tags": {
     "name": "Esplanade Gate 7",
     "name:bn": "এসপ্ল্যানেড গেট ৭",
@@ -551,6 +665,8 @@
   {
    "type": "node",
    "id": 13291207176,
+   "lat": 22.5627769,
+   "lon": 88.3511719,
    "tags": {
     "name": "Esplanade Gate 5",
     "name:bn": "এসপ্ল্যানেড গেট ৫",
@@ -562,6 +678,8 @@
   {
    "type": "node",
    "id": 13736953546,
+   "lat": 22.495058,
+   "lon": 88.3453223,
    "tags": {
     "name": "Mahanayak Uttam Kumar Gate 3",
     "railway": "subway_entrance",
@@ -572,6 +690,8 @@
   {
    "type": "node",
    "id": 13736953547,
+   "lat": 22.4942159,
+   "lon": 88.3452453,
    "tags": {
     "name": "Mahanayak Uttam Kumar Gate 1",
     "railway": "subway_entrance",
@@ -582,6 +702,8 @@
   {
    "type": "node",
    "id": 13736953548,
+   "lat": 22.4946515,
+   "lon": 88.3453276,
    "tags": {
     "name": "Mahanayak Uttam Kumar Gate 2",
     "railway": "subway_entrance",
@@ -592,6 +714,8 @@
   {
    "type": "node",
    "id": 13736974240,
+   "lat": 22.5079463,
+   "lon": 88.3457601,
    "tags": {
     "name": "Rabindra Sarobar Metro Gate 2",
     "railway": "subway_entrance"
@@ -600,6 +724,8 @@
   {
    "type": "node",
    "id": 13736974241,
+   "lat": 22.5082078,
+   "lon": 88.3453961,
    "tags": {
     "name": "Rabindra Sarobar Metro Gate 4",
     "railway": "subway_entrance"
@@ -608,6 +734,8 @@
   {
    "type": "node",
    "id": 13748847573,
+   "lat": 22.4693187,
+   "lon": 88.3696784,
    "tags": {
     "name": "Gitanjali Gate 1",
     "railway": "subway_entrance"
@@ -616,6 +744,8 @@
   {
    "type": "node",
    "id": 13748847574,
+   "lat": 22.4642883,
+   "lon": 88.3801023,
    "tags": {
     "name": "Kavi Nazrul Gate 2",
     "railway": "subway_entrance"
@@ -624,6 +754,8 @@
   {
    "type": "node",
    "id": 13748847576,
+   "lat": 22.4738164,
+   "lon": 88.3607021,
    "tags": {
     "name": "Masterda Surya Sen Gate 2",
     "railway": "subway_entrance"
@@ -632,6 +764,8 @@
   {
    "type": "node",
    "id": 13748847577,
+   "lat": 22.4735771,
+   "lon": 88.3605217,
    "tags": {
     "name": "Masterda Surya Sen Gate 1",
     "railway": "subway_entrance"
@@ -640,6 +774,8 @@
   {
    "type": "node",
    "id": 13748847579,
+   "lat": 22.464111,
+   "lon": 88.3803357,
    "tags": {
     "name": "Kavi Nazrul Gate 1",
     "railway": "subway_entrance"
@@ -648,6 +784,8 @@
   {
    "type": "node",
    "id": 13748847583,
+   "lat": 22.4813402,
+   "lon": 88.3457691,
    "tags": {
     "name": "Netaji Gate 2",
     "railway": "subway_entrance"
@@ -656,6 +794,8 @@
   {
    "type": "node",
    "id": 13748847584,
+   "lat": 22.4810885,
+   "lon": 88.3456114,
    "tags": {
     "name": "Netaji Gate 1",
     "railway": "subway_entrance"
@@ -664,6 +804,8 @@
   {
    "type": "node",
    "id": 13748847585,
+   "lat": 22.4696071,
+   "lon": 88.3697475,
    "tags": {
     "name": "Gitanjali Gate 2",
     "railway": "subway_entrance"
@@ -672,6 +814,8 @@
   {
    "type": "node",
    "id": 13752316435,
+   "lat": 22.5393377,
+   "lon": 88.3466449,
    "tags": {
     "name": "Rabindra Sadan Gate 4",
     "railway": "subway_entrance",
@@ -681,6 +825,8 @@
   {
    "type": "node",
    "id": 13752316436,
+   "lat": 22.5397219,
+   "lon": 88.3471327,
    "tags": {
     "name": "Rabindra Sadan Gate 3",
     "railway": "subway_entrance",
@@ -690,6 +836,8 @@
   {
    "type": "node",
    "id": 13752316437,
+   "lat": 22.5327358,
+   "lon": 88.3460797,
    "tags": {
     "name": "Netaji Bhavan Gate 3",
     "railway": "subway_entrance"
@@ -698,6 +846,8 @@
   {
    "type": "node",
    "id": 13752316438,
+   "lat": 22.5326239,
+   "lon": 88.3457325,
    "tags": {
     "name": "Netaji Bhavan Gate 1",
     "railway": "subway_entrance"
@@ -706,6 +856,8 @@
   {
    "type": "node",
    "id": 13752316439,
+   "lat": 22.5331983,
+   "lon": 88.345846,
    "tags": {
     "name": "Netaji Bhavan Gate 2",
     "railway": "subway_entrance"
@@ -714,6 +866,8 @@
   {
    "type": "node",
    "id": 13752316440,
+   "lat": 22.5244203,
+   "lon": 88.3462746,
    "tags": {
     "name": "Jatin Das Park Gate 1",
     "railway": "subway_entrance"
@@ -722,6 +876,8 @@
   {
    "type": "node",
    "id": 13752316441,
+   "lat": 22.5241994,
+   "lon": 88.3466669,
    "tags": {
     "name": "Jatin Das Park Gate 3",
     "railway": "subway_entrance"
@@ -730,6 +886,8 @@
   {
    "type": "node",
    "id": 13752316442,
+   "lat": 22.5246974,
+   "lon": 88.346638,
    "tags": {
     "name": "Jatin Das Park Gate 3A",
     "railway": "subway_entrance"
@@ -738,6 +896,8 @@
   {
    "type": "node",
    "id": 13755190857,
+   "lat": 22.5168106,
+   "lon": 88.3461856,
    "tags": {
     "name": "Kalighat Gate 4",
     "railway": "subway_entrance"
@@ -746,6 +906,8 @@
   {
    "type": "node",
    "id": 13755190858,
+   "lat": 22.5172283,
+   "lon": 88.3460553,
    "tags": {
     "name": "Kalighat Gate 6",
     "railway": "subway_entrance"
@@ -754,6 +916,8 @@
   {
    "type": "node",
    "id": 13755190860,
+   "lat": 22.5168684,
+   "lon": 88.3454548,
    "tags": {
     "name": "Kalighat Gate 8",
     "railway": "subway_entrance"
@@ -762,6 +926,8 @@
   {
    "type": "node",
    "id": 13755190861,
+   "lat": 22.5167292,
+   "lon": 88.3456218,
    "tags": {
     "name": "Kalighat Gate 7",
     "railway": "subway_entrance"
@@ -770,6 +936,8 @@
   {
    "type": "node",
    "id": 13755190862,
+   "lat": 22.5249302,
+   "lon": 88.3462694,
    "tags": {
     "name": "Jatin Das Park Gate 2",
     "railway": "subway_entrance"
@@ -778,6 +946,8 @@
   {
    "type": "node",
    "id": 13755190863,
+   "lat": 22.5223593,
+   "lon": 88.3468602,
    "tags": {
     "name": "Jatin Das Park Gate 5",
     "railway": "subway_entrance"
@@ -786,6 +956,8 @@
   {
    "type": "node",
    "id": 13755190864,
+   "lat": 22.5492689,
+   "lon": 88.3484338,
    "tags": {
     "name": "Maidan Gate 1",
     "name:bn": "ময়দান গেট ১",
@@ -795,6 +967,8 @@
   {
    "type": "node",
    "id": 13755190865,
+   "lat": 22.5193903,
+   "lon": 88.3464789,
    "tags": {
     "name": "Kalighat Gate 2",
     "railway": "subway_entrance"
@@ -803,6 +977,8 @@
   {
    "type": "node",
    "id": 13755190866,
+   "lat": 22.5221459,
+   "lon": 88.346409,
    "tags": {
     "name": "Jatin Das Park Gate 6",
     "railway": "subway_entrance"
@@ -811,6 +987,8 @@
   {
    "type": "node",
    "id": 13755190867,
+   "lat": 22.517176,
+   "lon": 88.3454533,
    "tags": {
     "name": "Kalighat Gate 10",
     "railway": "subway_entrance"
@@ -819,6 +997,8 @@
   {
    "type": "node",
    "id": 13755190868,
+   "lat": 22.5231276,
+   "lon": 88.3467299,
    "tags": {
     "name": "Jatin Das Park Gate 4",
     "railway": "subway_entrance"
@@ -827,6 +1007,8 @@
   {
    "type": "node",
    "id": 13755190869,
+   "lat": 22.5330025,
+   "lon": 88.3460474,
    "tags": {
     "name": "Netaji Bhavan Gate 4",
     "railway": "subway_entrance"
@@ -835,6 +1017,8 @@
   {
    "type": "node",
    "id": 13755190870,
+   "lat": 22.5167193,
+   "lon": 88.3460606,
    "tags": {
     "name": "Kalighat Gate 3",
     "railway": "subway_entrance"
@@ -843,6 +1027,8 @@
   {
    "type": "node",
    "id": 13755190871,
+   "lat": 22.5171386,
+   "lon": 88.3460835,
    "tags": {
     "name": "Kalighat Gate 5",
     "railway": "subway_entrance"
@@ -851,6 +1037,8 @@
   {
    "type": "node",
    "id": 13755190872,
+   "lat": 22.5494834,
+   "lon": 88.3488552,
    "tags": {
     "name": "Maidan Gate 3",
     "railway": "subway_entrance"
@@ -859,6 +1047,8 @@
   {
    "type": "node",
    "id": 13755190873,
+   "lat": 22.549411,
+   "lon": 88.3490608,
    "tags": {
     "name": "Maidan Gate 2",
     "railway": "subway_entrance"
@@ -867,6 +1057,8 @@
   {
    "type": "node",
    "id": 13755190874,
+   "lat": 22.5171705,
+   "lon": 88.3456064,
    "tags": {
     "name": "Kalighat Gate 9",
     "railway": "subway_entrance"
@@ -875,6 +1067,8 @@
   {
    "type": "node",
    "id": 13755190875,
+   "lat": 22.51894,
+   "lon": 88.3459767,
    "tags": {
     "name": "Kalighat Gate 1",
     "railway": "subway_entrance"
@@ -883,6 +1077,8 @@
   {
    "type": "node",
    "id": 13759097378,
+   "lat": 22.639631,
+   "lon": 88.39424,
    "tags": {
     "name": "Noapara Gate 1 (Officers Gate)",
     "railway": "subway_entrance"
@@ -891,6 +1087,8 @@
   {
    "type": "node",
    "id": 13759097379,
+   "lat": 22.4961634,
+   "lon": 88.3743033,
    "tags": {
     "name": "Subway Jadavpur Crossing",
     "railway": "subway_entrance"
@@ -899,6 +1097,8 @@
   {
    "type": "node",
    "id": 13759097382,
+   "lat": 22.6213405,
+   "lon": 88.392728,
    "tags": {
     "name": "Dum Dum Gate 2",
     "railway": "subway_entrance"
@@ -907,6 +1107,8 @@
   {
    "type": "node",
    "id": 13759097383,
+   "lat": 22.6208752,
+   "lon": 88.392842,
    "tags": {
     "name": "Dum Dum Gate 3",
     "railway": "subway_entrance"
@@ -915,6 +1117,8 @@
   {
    "type": "node",
    "id": 13759097386,
+   "lat": 22.6541318,
+   "lon": 88.3633292,
    "tags": {
     "name": "Dakshineshwar Gate A (Main Gate)",
     "railway": "subway_entrance"
@@ -923,6 +1127,8 @@
   {
    "type": "node",
    "id": 13759097387,
+   "lat": 22.5679885,
+   "lon": 88.3567485,
    "tags": {
     "name": "Chandni Chowk Gate 4",
     "railway": "subway_entrance"
@@ -931,6 +1137,8 @@
   {
    "type": "node",
    "id": 13759097388,
+   "lat": 22.6541489,
+   "lon": 88.3634975,
    "tags": {
     "name": "Dakshineshwar Gate C (Exit Gate)",
     "railway": "subway_entrance"
@@ -939,6 +1147,8 @@
   {
    "type": "node",
    "id": 13759097389,
+   "lat": 22.6207452,
+   "lon": 88.3927706,
    "tags": {
     "name": "Dum Dum Gate 4",
     "railway": "subway_entrance"
@@ -947,6 +1157,8 @@
   {
    "type": "node",
    "id": 13769822058,
+   "lat": 22.4845453,
+   "lon": 88.3922351,
    "tags": {
     "name": "Satyajit Ray Gate 1",
     "railway": "subway_entrance",
@@ -956,6 +1168,8 @@
   {
    "type": "node",
    "id": 13769822059,
+   "lat": 22.4852699,
+   "lon": 88.3926584,
    "tags": {
     "name": "Satyajit Ray Gate 2",
     "railway": "subway_entrance",
@@ -965,6 +1179,8 @@
   {
    "type": "node",
    "id": 13769822060,
+   "lat": 22.4850999,
+   "lon": 88.3931175,
    "tags": {
     "name": "Satyajit Ray Gate 3",
     "railway": "subway_entrance",
@@ -974,6 +1190,8 @@
   {
    "type": "node",
    "id": 13769822061,
+   "lat": 22.4843291,
+   "lon": 88.392745,
    "tags": {
     "name": "Satyajit Ray Gate 4",
     "railway": "subway_entrance",
@@ -983,6 +1201,8 @@
   {
    "type": "node",
    "id": 13769822062,
+   "lat": 22.4954152,
+   "lon": 88.3980103,
    "tags": {
     "name": "Jyotirindra Nandi Gate 1",
     "railway": "subway_entrance",
@@ -992,6 +1212,8 @@
   {
    "type": "node",
    "id": 13769822063,
+   "lat": 22.4960474,
+   "lon": 88.3983201,
    "tags": {
     "name": "Jyotirindra Nandi Gate 2",
     "railway": "subway_entrance",
@@ -1001,6 +1223,8 @@
   {
    "type": "node",
    "id": 13769822064,
+   "lat": 22.4956864,
+   "lon": 88.3986933,
    "tags": {
     "name": "Jyotirindra Nandi Gate 4",
     "railway": "subway_entrance",
@@ -1010,6 +1234,8 @@
   {
    "type": "node",
    "id": 13769822065,
+   "lat": 22.4962802,
+   "lon": 88.3989625,
    "tags": {
     "name": "Jyotirindra Nandi Gate 3",
     "railway": "subway_entrance",
@@ -1019,6 +1245,8 @@
   {
    "type": "node",
    "id": 13769822066,
+   "lat": 22.505234,
+   "lon": 88.4006623,
    "tags": {
     "name": "Kavi Sukanta Gate 1",
     "railway": "subway_entrance",
@@ -1028,6 +1256,8 @@
   {
    "type": "node",
    "id": 13769822067,
+   "lat": 22.5065759,
+   "lon": 88.4009029,
    "tags": {
     "name": "Kavi Sukanta Gate 2",
     "railway": "subway_entrance",
@@ -1037,6 +1267,8 @@
   {
    "type": "node",
    "id": 13769822068,
+   "lat": 22.5059605,
+   "lon": 88.4014337,
    "tags": {
     "name": "Kavi Sukanta Gate 3",
     "railway": "subway_entrance",
@@ -1046,6 +1278,8 @@
   {
    "type": "node",
    "id": 13769822069,
+   "lat": 22.5052221,
+   "lon": 88.401251,
    "tags": {
     "name": "Kavi Sukanta Gate 4",
     "railway": "subway_entrance",
@@ -1055,6 +1289,8 @@
   {
    "type": "node",
    "id": 13769822070,
+   "lat": 22.5142943,
+   "lon": 88.4013218,
    "tags": {
     "name": "Hemanta Mukhopadhyay Gate 1",
     "railway": "subway_entrance",
@@ -1064,6 +1300,8 @@
   {
    "type": "node",
    "id": 13769822071,
+   "lat": 22.5144559,
+   "lon": 88.4019202,
    "tags": {
     "name": "Hemanta Mukhopadhyay Gate 4",
     "railway": "subway_entrance",
@@ -1073,6 +1311,8 @@
   {
    "type": "node",
    "id": 13769822072,
+   "lat": 22.5157753,
+   "lon": 88.4008785,
    "tags": {
     "name": "Hemanta Mukhopadhyay Gate 2",
     "railway": "subway_entrance",
@@ -1082,6 +1322,8 @@
   {
    "type": "node",
    "id": 13769822073,
+   "lat": 22.5159497,
+   "lon": 88.4014929,
    "tags": {
     "name": "Hemanta Mukhopadhyay Gate 3",
     "railway": "subway_entrance",
@@ -1091,6 +1333,8 @@
   {
    "type": "node",
    "id": 13769822074,
+   "lat": 22.5244926,
+   "lon": 88.3960238,
    "tags": {
     "name": "VIP Bazar Gate 2",
     "railway": "subway_entrance",
@@ -1100,6 +1344,8 @@
   {
    "type": "node",
    "id": 13769822075,
+   "lat": 22.5239055,
+   "lon": 88.396403,
    "tags": {
     "name": "VIP Bazar Gate 1",
     "railway": "subway_entrance",
@@ -1109,6 +1355,8 @@
   {
    "type": "node",
    "id": 13769822076,
+   "lat": 22.5248708,
+   "lon": 88.3965786,
    "tags": {
     "name": "VIP Bazar Gate 4",
     "railway": "subway_entrance",
@@ -1118,6 +1366,8 @@
   {
    "type": "node",
    "id": 13769822077,
+   "lat": 22.525585,
+   "lon": 88.3961415,
    "tags": {
     "name": "VIP Bazar Gate 3",
     "railway": "subway_entrance",
@@ -1127,6 +1377,8 @@
   {
    "type": "node",
    "id": 13769822078,
+   "lat": 22.5323626,
+   "lon": 88.3957254,
    "tags": {
     "name": "Ritwick Ghatak Gate 1",
     "railway": "subway_entrance",
@@ -1136,6 +1388,8 @@
   {
    "type": "node",
    "id": 13769822079,
+   "lat": 22.5321191,
+   "lon": 88.3963231,
    "tags": {
     "name": "Ritwick Ghatak Gate 3",
     "railway": "subway_entrance",
@@ -1145,6 +1399,8 @@
   {
    "type": "node",
    "id": 13769822080,
+   "lat": 22.5335265,
+   "lon": 88.396735,
    "tags": {
     "name": "Ritwick Ghatak Gate 2",
     "railway": "subway_entrance",
@@ -1154,6 +1410,8 @@
   {
    "type": "node",
    "id": 13769822081,
+   "lat": 22.5441845,
+   "lon": 88.3993288,
    "tags": {
     "name": "Barun Sengupta Gate 2",
     "railway": "subway_entrance"
@@ -1162,6 +1420,8 @@
   {
    "type": "node",
    "id": 13769822082,
+   "lat": 22.5442056,
+   "lon": 88.3993666,
    "tags": {
     "name": "Barun Sengupta Gate 3",
     "railway": "subway_entrance"
@@ -1170,6 +1430,8 @@
   {
    "type": "node",
    "id": 13769822083,
+   "lat": 22.5438622,
+   "lon": 88.3992443,
    "tags": {
     "name": "Barun Sengupta Gate 1",
     "railway": "subway_entrance"
@@ -1178,6 +1440,8 @@
   {
    "type": "node",
    "id": 13769822084,
+   "lat": 22.5436116,
+   "lon": 88.3991747,
    "tags": {
     "name": "Barun Sengupta Gate 7",
     "railway": "subway_entrance"
@@ -1186,6 +1450,8 @@
   {
    "type": "node",
    "id": 13769822085,
+   "lat": 22.5435537,
+   "lon": 88.3991976,
    "tags": {
     "name": "Barun Sengupta Gate 6",
     "railway": "subway_entrance"
@@ -1194,6 +1460,8 @@
   {
    "type": "node",
    "id": 13769874107,
+   "lat": 22.5429745,
+   "lon": 88.3992173,
    "tags": {
     "name": "Barun Sengupta Gate 5",
     "railway": "subway_entrance"
@@ -1202,6 +1470,8 @@
   {
    "type": "node",
    "id": 13769874108,
+   "lat": 22.5445894,
+   "lon": 88.3996575,
    "tags": {
     "name": "Barun Sengupta Gate 4",
     "railway": "subway_entrance"
@@ -1210,6 +1480,8 @@
   {
    "type": "node",
    "id": 13769874140,
+   "lat": 22.5507776,
+   "lon": 88.4030163,
    "tags": {
     "name": "Beleghata Gate",
     "railway": "subway_entrance",
@@ -1219,6 +1491,8 @@
   {
    "type": "node",
    "id": 13769874141,
+   "lat": 22.5504438,
+   "lon": 88.4034448,
    "tags": {
     "name": "Beleghata Gate",
     "railway": "subway_entrance"
@@ -1227,6 +1501,8 @@
   {
    "type": "node",
    "id": 13769874142,
+   "lat": 22.5510048,
+   "lon": 88.4042728,
    "tags": {
     "name": "Beleghata Gate 3",
     "railway": "subway_entrance",
@@ -1236,6 +1512,8 @@
   {
    "type": "node",
    "id": 13769874143,
+   "lat": 22.5509861,
+   "lon": 88.4042107,
    "tags": {
     "name": "Beleghata Gate 2",
     "railway": "subway_entrance"
@@ -1244,6 +1522,8 @@
   {
    "type": "node",
    "id": 13769874144,
+   "lat": 22.5507828,
+   "lon": 88.4039716,
    "tags": {
     "name": "Beleghata Gate 1",
     "railway": "subway_entrance"
@@ -1252,6 +1532,8 @@
   {
    "type": "node",
    "id": 13769874145,
+   "lat": 22.5506314,
+   "lon": 88.4037699,
    "tags": {
     "name": "Beleghata Gate 7",
     "railway": "subway_entrance"
@@ -1260,6 +1542,8 @@
   {
    "type": "node",
    "id": 13769874146,
+   "lat": 22.55058,
+   "lon": 88.4037501,
    "tags": {
     "name": "Beleghata Gate 6",
     "railway": "subway_entrance"
@@ -1268,6 +1552,8 @@
   {
    "type": "node",
    "id": 13769874147,
+   "lat": 22.5501625,
+   "lon": 88.4035729,
    "tags": {
     "name": "Beleghat Gate",
     "railway": "subway_entrance"
@@ -1276,6 +1562,8 @@
   {
    "type": "node",
    "id": 13769874148,
+   "lat": 22.5511282,
+   "lon": 88.4047678,
    "tags": {
     "name": "Beleghat Gate",
     "railway": "subway_entrance"
@@ -1284,6 +1572,8 @@
   {
    "type": "node",
    "id": 13805961412,
+   "lat": 22.5194422,
+   "lon": 88.3231315,
    "tags": {
     "name": "Majherhat Gate C",
     "railway": "subway_entrance",
@@ -1293,6 +1583,8 @@
   {
    "type": "node",
    "id": 13805961413,
+   "lat": 22.5195136,
+   "lon": 88.3236392,
    "tags": {
     "name": "Majherhat Gate D",
     "railway": "subway_entrance",
@@ -1302,6 +1594,8 @@
   {
    "type": "node",
    "id": 13805961414,
+   "lat": 22.517897,
+   "lon": 88.3231749,
    "tags": {
     "name": "Majherhat Gate B",
     "railway": "subway_entrance"
@@ -1310,6 +1604,8 @@
   {
    "type": "node",
    "id": 13805961415,
+   "lat": 22.5183751,
+   "lon": 88.3228879,
    "tags": {
     "name": "Majherhat Gate A",
     "railway": "subway_entrance"
@@ -1318,6 +1614,8 @@
   {
    "type": "node",
    "id": 13805961416,
+   "lat": 22.5070633,
+   "lon": 88.3201872,
    "tags": {
     "name": "Taratala Gate F",
     "railway": "subway_entrance"
@@ -1326,6 +1624,8 @@
   {
    "type": "node",
    "id": 13805961417,
+   "lat": 22.5071864,
+   "lon": 88.320014,
    "tags": {
     "name": "Taratala Gate A",
     "railway": "subway_entrance"
@@ -1334,6 +1634,8 @@
   {
    "type": "node",
    "id": 13805961418,
+   "lat": 22.5077922,
+   "lon": 88.3202509,
    "tags": {
     "name": "Taratala Gate B",
     "railway": "subway_entrance"
@@ -1342,6 +1644,8 @@
   {
    "type": "node",
    "id": 13805961419,
+   "lat": 22.5084158,
+   "lon": 88.3205296,
    "tags": {
     "name": "Taratala Gate C",
     "railway": "subway_entrance"
@@ -1350,6 +1654,8 @@
   {
    "type": "node",
    "id": 13805961420,
+   "lat": 22.50834,
+   "lon": 88.3207306,
    "tags": {
     "name": "Taratala Gate D",
     "railway": "subway_entrance"
@@ -1358,6 +1664,8 @@
   {
    "type": "node",
    "id": 13805961421,
+   "lat": 22.5076263,
+   "lon": 88.320399,
    "tags": {
     "name": "Taratala Gate E",
     "railway": "subway_entrance"
@@ -1366,6 +1674,8 @@
   {
    "type": "node",
    "id": 13805961422,
+   "lat": 22.4982302,
+   "lon": 88.3171577,
    "tags": {
     "name": "Behala Bazar Gate A",
     "railway": "subway_entrance"
@@ -1374,6 +1684,8 @@
   {
    "type": "node",
    "id": 13805961423,
+   "lat": 22.4987862,
+   "lon": 88.3174365,
    "tags": {
     "name": "Behala Bazar Gate E",
     "railway": "subway_entrance"
@@ -1382,6 +1694,8 @@
   {
    "type": "node",
    "id": 13805961424,
+   "lat": 22.4995233,
+   "lon": 88.317574,
    "tags": {
     "name": "Behala Bazar Gate D",
     "railway": "subway_entrance"
@@ -1390,6 +1704,8 @@
   {
    "type": "node",
    "id": 13805961425,
+   "lat": 22.4995478,
+   "lon": 88.3173974,
    "tags": {
     "name": "Behala Bazar Gate C",
     "railway": "subway_entrance"
@@ -1398,6 +1714,8 @@
   {
    "type": "node",
    "id": 13805961426,
+   "lat": 22.4987579,
+   "lon": 88.3172758,
    "tags": {
     "name": "Behala Bazar Gate B",
     "railway": "subway_entrance"
@@ -1406,6 +1724,8 @@
   {
    "type": "node",
    "id": 13805961427,
+   "lat": 22.49807,
+   "lon": 88.3173293,
    "tags": {
     "name": "Behala Bazar Gate F",
     "railway": "subway_entrance"
@@ -1414,6 +1734,8 @@
   {
    "type": "node",
    "id": 13805961428,
+   "lat": 22.4881336,
+   "lon": 88.3135481,
    "tags": {
     "name": "Behala Chowrasta Gate C",
     "railway": "subway_entrance"
@@ -1422,6 +1744,8 @@
   {
    "type": "node",
    "id": 13805961429,
+   "lat": 22.4880365,
+   "lon": 88.3136803,
    "tags": {
     "name": "Behala Chowrasta Gate D",
     "railway": "subway_entrance"
@@ -1430,6 +1754,8 @@
   {
    "type": "node",
    "id": 13805961430,
+   "lat": 22.4867974,
+   "lon": 88.3130162,
    "tags": {
     "name": "Behala Chowrasta Gate A",
     "railway": "subway_entrance"
@@ -1438,6 +1764,8 @@
   {
    "type": "node",
    "id": 13805961431,
+   "lat": 22.4876009,
+   "lon": 88.313287,
    "tags": {
     "name": "Behala Chowrasta Gate B",
     "railway": "subway_entrance"
@@ -1446,6 +1774,8 @@
   {
    "type": "node",
    "id": 13805961432,
+   "lat": 22.4868122,
+   "lon": 88.3132742,
    "tags": {
     "name": "Behala Chowrasta Gate F",
     "railway": "subway_entrance"
@@ -1454,6 +1784,8 @@
   {
    "type": "node",
    "id": 13805961433,
+   "lat": 22.4870962,
+   "lon": 88.3133777,
    "tags": {
     "name": "Behala Chowrasta Gate E",
     "railway": "subway_entrance"
@@ -1462,6 +1794,8 @@
   {
    "type": "node",
    "id": 13805961434,
+   "lat": 22.47563,
+   "lon": 88.3101167,
    "tags": {
     "name": "Sakher Bazar Gate D",
     "railway": "subway_entrance"
@@ -1470,6 +1804,8 @@
   {
    "type": "node",
    "id": 13805961435,
+   "lat": 22.4756009,
+   "lon": 88.3098759,
    "tags": {
     "name": "Sakher Bazar Gate C",
     "railway": "subway_entrance"
@@ -1478,6 +1814,8 @@
   {
    "type": "node",
    "id": 13805961436,
+   "lat": 22.4746763,
+   "lon": 88.309823,
    "tags": {
     "name": "Sakher Bazar Gate B",
     "railway": "subway_entrance"
@@ -1486,6 +1824,8 @@
   {
    "type": "node",
    "id": 13805961437,
+   "lat": 22.4742438,
+   "lon": 88.3097606,
    "tags": {
     "name": "Sakher Bazar Gate A",
     "railway": "subway_entrance"
@@ -1494,6 +1834,8 @@
   {
    "type": "node",
    "id": 13805961438,
+   "lat": 22.4748238,
+   "lon": 88.3100797,
    "tags": {
     "name": "Sakher Bazar Gate E",
     "railway": "subway_entrance"
@@ -1502,6 +1844,8 @@
   {
    "type": "node",
    "id": 13805961439,
+   "lat": 22.4742793,
+   "lon": 88.3100033,
    "tags": {
     "name": "Sakher Bazar Gate F",
     "railway": "subway_entrance"
@@ -1510,6 +1854,8 @@
   {
    "type": "node",
    "id": 13805961440,
+   "lat": 22.4648683,
+   "lon": 88.3075785,
    "tags": {
     "name": "Thakurpukur Gate C",
     "railway": "subway_entrance"
@@ -1518,6 +1864,8 @@
   {
    "type": "node",
    "id": 13805961441,
+   "lat": 22.464802,
+   "lon": 88.307768,
    "tags": {
     "name": "Thakurpukur Gate D",
     "railway": "subway_entrance"
@@ -1526,6 +1874,8 @@
   {
    "type": "node",
    "id": 13805961442,
+   "lat": 22.4637406,
+   "lon": 88.3072366,
    "tags": {
     "name": "Thakurpukur Gate A",
     "railway": "subway_entrance"
@@ -1534,6 +1884,8 @@
   {
    "type": "node",
    "id": 13805961443,
+   "lat": 22.4645058,
+   "lon": 88.3074562,
    "tags": {
     "name": "Thakurpukur Gate B",
     "railway": "subway_entrance"
@@ -1542,6 +1894,8 @@
   {
    "type": "node",
    "id": 13805961444,
+   "lat": 22.4644063,
+   "lon": 88.3076503,
    "tags": {
     "name": "Thakurpukur Gate E",
     "railway": "subway_entrance"
@@ -1550,6 +1904,8 @@
   {
    "type": "node",
    "id": 13805961445,
+   "lat": 22.4635937,
+   "lon": 88.307409,
    "tags": {
     "name": "Thakurpukur Gate E",
     "railway": "subway_entrance"
@@ -1558,6 +1914,8 @@
   {
    "type": "node",
    "id": 13805961446,
+   "lat": 22.4519084,
+   "lon": 88.3014043,
    "tags": {
     "name": "Joka Gate A",
     "railway": "subway_entrance",
@@ -1567,6 +1925,8 @@
   {
    "type": "node",
    "id": 13805961447,
+   "lat": 22.4523798,
+   "lon": 88.3017424,
    "tags": {
     "name": "Joka Gate B",
     "railway": "subway_entrance",
@@ -1576,6 +1936,8 @@
   {
    "type": "node",
    "id": 13805961448,
+   "lat": 22.4528771,
+   "lon": 88.3020624,
    "tags": {
     "name": "Joka Gate C",
     "railway": "subway_entrance",
@@ -1585,6 +1947,8 @@
   {
    "type": "node",
    "id": 13805961449,
+   "lat": 22.4526773,
+   "lon": 88.3021897,
    "tags": {
     "name": "Joka Gate D",
     "railway": "subway_entrance",
@@ -1594,6 +1958,8 @@
   {
    "type": "node",
    "id": 13805961450,
+   "lat": 22.4518431,
+   "lon": 88.3016167,
    "tags": {
     "name": "Joka Gate E",
     "railway": "subway_entrance",
@@ -1603,6 +1969,8 @@
   {
    "type": "node",
    "id": 13875696026,
+   "lat": 22.5805792,
+   "lon": 88.4286596,
    "tags": {
     "name": "Salt Lake Sector V Gate A",
     "railway": "subway_entrance",
@@ -1612,6 +1980,8 @@
   {
    "type": "node",
    "id": 13875696027,
+   "lat": 22.581226,
+   "lon": 88.4290159,
    "tags": {
     "name": "Salt Lake Sector V Gate B",
     "railway": "subway_entrance",
@@ -1621,6 +1991,8 @@
   {
    "type": "node",
    "id": 13875696028,
+   "lat": 22.5866368,
+   "lon": 88.4210532,
    "tags": {
     "name": "Karunamoyee Gate A",
     "railway": "subway_entrance",
@@ -1630,6 +2002,8 @@
   {
    "type": "node",
    "id": 13875696029,
+   "lat": 22.5857814,
+   "lon": 88.4216755,
    "tags": {
     "name": "Karunamoyee Gate D",
     "railway": "subway_entrance",
@@ -1639,6 +2013,8 @@
   {
    "type": "node",
    "id": 13875696030,
+   "lat": 22.5860498,
+   "lon": 88.4219392,
    "tags": {
     "name": "Karunamoyee Gate C",
     "railway": "subway_entrance",
@@ -1648,6 +2024,8 @@
   {
    "type": "node",
    "id": 13875696031,
+   "lat": 22.5870419,
+   "lon": 88.4212405,
    "tags": {
     "name": "Karunamoyee Gate B",
     "railway": "subway_entrance",
@@ -1657,6 +2035,8 @@
   {
    "type": "node",
    "id": 13875696032,
+   "lat": 22.5863631,
+   "lon": 88.4217323,
    "tags": {
     "name": "Karunamoyee Gate C",
     "railway": "subway_entrance",
@@ -1666,6 +2046,8 @@
   {
    "type": "node",
    "id": 13875696033,
+   "lat": 22.5905795,
+   "lon": 88.4161054,
    "tags": {
     "name": "Central Park Gate B",
     "railway": "subway_entrance",
@@ -1675,6 +2057,8 @@
   {
    "type": "node",
    "id": 13875696034,
+   "lat": 22.5907234,
+   "lon": 88.4153385,
    "tags": {
     "name": "Central Park Gate A",
     "railway": "subway_entrance",
@@ -1684,6 +2068,8 @@
   {
    "type": "node",
    "id": 13875696035,
+   "lat": 22.5873392,
+   "lon": 88.408623,
    "tags": {
     "name": "City Centre Gate A",
     "railway": "subway_entrance",
@@ -1693,6 +2079,8 @@
   {
    "type": "node",
    "id": 13875696036,
+   "lat": 22.5870753,
+   "lon": 88.4081885,
    "tags": {
     "name": "City Centre Gate A",
     "railway": "subway_entrance",
@@ -1702,6 +2090,8 @@
   {
    "type": "node",
    "id": 13875696037,
+   "lat": 22.5874201,
+   "lon": 88.4082149,
    "tags": {
     "name": "City Centre Gate C",
     "railway": "subway_entrance",
@@ -1711,6 +2101,8 @@
   {
    "type": "node",
    "id": 13875696038,
+   "lat": 22.5870861,
+   "lon": 88.4075953,
    "tags": {
     "name": "City Centre Gate B",
     "railway": "subway_entrance",
@@ -1720,6 +2112,8 @@
   {
    "type": "node",
    "id": 13875696039,
+   "lat": 22.5795377,
+   "lon": 88.4016374,
    "tags": {
     "name": "Bengal Chemical Gate A",
     "railway": "subway_entrance",
@@ -1729,6 +2123,8 @@
   {
    "type": "node",
    "id": 13875696040,
+   "lat": 22.5796111,
+   "lon": 88.4011986,
    "tags": {
     "name": "Bengal Chemical Gate B",
     "railway": "subway_entrance",
@@ -1738,6 +2134,8 @@
   {
    "type": "node",
    "id": 13875696041,
+   "lat": 22.5804519,
+   "lon": 88.4014155,
    "tags": {
     "name": "Bengal Chemical Gate A",
     "railway": "subway_entrance",
@@ -1747,6 +2145,8 @@
   {
    "type": "node",
    "id": 13875696042,
+   "lat": 22.5727324,
+   "lon": 88.4034248,
    "tags": {
     "name": "Salt Lake Statdium Gate A",
     "railway": "subway_entrance",
@@ -1756,6 +2156,8 @@
   {
    "type": "node",
    "id": 13875696043,
+   "lat": 22.5729485,
+   "lon": 88.4029796,
    "tags": {
     "name": "Bengal Chemical Gate B",
     "railway": "subway_entrance",
@@ -1765,6 +2167,8 @@
   {
    "type": "node",
    "id": 13875696044,
+   "lat": 22.5721677,
+   "lon": 88.3889902,
    "tags": {
     "name": "Phoolbagan Gate A",
     "name:hi": "फूलबगान",
@@ -1774,6 +2178,8 @@
   {
    "type": "node",
    "id": 13875696045,
+   "lat": 22.5721741,
+   "lon": 88.3903816,
    "tags": {
     "name": "Phoolbagan Gate B",
     "name:hi": "फूलबगान",
@@ -1783,6 +2189,8 @@
   {
    "type": "node",
    "id": 14062169989,
+   "lat": 22.5726445,
+   "lon": 88.3504161,
    "tags": {
     "name": "Mahakaran",
     "railway": "subway_entrance",
@@ -1792,6 +2200,8 @@
   {
    "type": "node",
    "id": 14383454008,
+   "lat": 22.5647795,
+   "lon": 88.3495226,
    "tags": {
     "name": "Esplanade",
     "railway": "subway_entrance",
@@ -1801,6 +2211,8 @@
   {
    "type": "node",
    "id": 14383454086,
+   "lat": 22.5641703,
+   "lon": 88.350177,
    "tags": {
     "name": "Esplanade",
     "railway": "subway_entrance",
@@ -1810,6 +2222,8 @@
   {
    "type": "node",
    "id": 14395678235,
+   "lat": 22.5726079,
+   "lon": 88.3508606,
    "tags": {
     "name": "Mahakaran",
     "railway": "subway_entrance",
@@ -1819,6 +2233,8 @@
   {
    "type": "node",
    "id": 14395678236,
+   "lat": 22.5718649,
+   "lon": 88.3505964,
    "tags": {
     "name": "Mahakaran",
     "railway": "subway_entrance",
@@ -1828,6 +2244,8 @@
   {
    "type": "node",
    "id": 14395678237,
+   "lat": 22.5708575,
+   "lon": 88.3494168,
    "tags": {
     "name": "Mahakaran",
     "railway": "subway_entrance",

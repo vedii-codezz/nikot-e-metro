@@ -18,7 +18,7 @@ const QUERIES: Record<string, string> = {
 out center tags;`,
   entrances: `[out:json][timeout:90][bbox:${bbox}];
 node["railway"="subway_entrance"];
-out tags;`,
+out body;`,
   routes: `[out:json][timeout:120][bbox:${bbox}];
 rel["route"="subway"]->.r;
 .r out body;
