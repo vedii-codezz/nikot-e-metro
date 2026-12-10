@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { shortestPath } from "./dijkstra";
 import {
+  branch,
   disconnected,
   linear,
   makeNetwork,
@@ -77,6 +78,12 @@ describe("shortestPath", () => {
       expect(route(tieSameCost, "s", "t")?.nodes).toEqual(expected);
       expect(route(reversed, "s", "t")?.nodes).toEqual(expected);
     });
+  });
+
+  it("routes from one branch to the other through the junction", () => {
+    // red: a – b – c, then c – d and c – e.
+    expect(route(branch, "d", "e")?.nodes).toEqual(["d@red", "c@red", "e@red"]);
+    expect(route(branch, "a", "e")).toMatchObject({ stops: 3 });
   });
 
   it("same origin and destination costs nothing", () => {
