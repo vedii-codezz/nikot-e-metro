@@ -1,0 +1,218 @@
+# TASKS: Nikot-e-Metro
+
+Each task fits one sitting. Work top to bottom; algorithm tests come before UI. No fixed deadline: milestones run in order, no dates.
+Names follow [SPEC.md](SPEC.md). MVP = M0–M7.
+
+## M0 · Planning (now)
+
+- [x] Draft README, SPEC, DATA_MODEL, ARCHITECTURE, API, DESIGN, TASKS, AGENTS
+- [x] Answer open questions Q1–Q10 (see Decisions log)
+- [ ] Answer remaining open questions that block M1–M2 (none currently)
+- [ ] Freeze docs v1 (tag in git)
+
+## M1 · Scaffold & tooling
+
+- [ ] `git init`, public GitHub repo, MIT `LICENSE`, `.gitignore`, `.env.example` (vars from ARCHITECTURE §7)
+- [ ] Scaffold Next.js (App Router, TypeScript strict, Tailwind, ESLint)
+- [ ] Monsoon Green colour tokens (DESIGN §2) as CSS variables + Tailwind theme, light + dark, page background
+- [ ] Add Vitest with one passing smoke test
+- [ ] ESLint `no-restricted-imports` rule for `src/lib/routing/**`
+- [ ] Fill commands in AGENTS.md
+- [ ] Connect repo to Vercel; deploy blank page
+- [ ] CI (GitHub Actions free): lint + typecheck + test on push
+
+## M2 · Routing core (pure, tests first)
+
+- [ ] `types.ts`: Point, GraphNode, GraphEdge, Graph, Leg, Journey
+- [ ] `config.ts`: decided constants from SPEC §8 (hop 120 s, penalty 300 s / 3 stops, 75 m/min, detour 1.3, walk-only 1 km, bbox)
+- [ ] `haversine.ts` + tests against reference distances
+- [ ] `nearest.ts` + tests (ties, limit, empty list)
+- [ ] Fixture graphs in `src/lib/routing/fixtures/` (fictional stations: linear, branch, two-line with Interchange, disconnected)
+- [ ] `graph.ts` `buildGraph` + tests (excludes unverified/non-operational rows)
+- [ ] `dijkstra.ts` with binary heap + tests (stops and time weights, Interchange penalty, multi-source/target, no route)
+- [ ] Ride time + `rideTimeQuality` tests (all verified → `verified`; any default → `approximate`)
+- [ ] `journey.ts` `assembleJourney` + tests (merges Metro Legs, direction, Interchange legs)
+- [ ] Virtual origin/destination nodes with Walking Leg weights + tests
+
+## M3 · Data
+
+- [ ] Drizzle schema per DATA_MODEL §3; generate first migration
+- [ ] Create Neon project (free tier), run migration
+- [ ] Write `data/seed/README.md` with ODbL + MRK source attribution
+- [ ] Collect Lines CSV with `source_url` (human-verified)
+- [ ] Collect Stations + StationLines CSV per Line, one Line per sitting
+- [ ] Derive Connections CSV from verified station order
+- [ ] Collect Interchanges CSV, each verified individually
+- [ ] `scripts/seed.ts` with Zod row validation; rejects verified rows without source
+- [ ] Graph integrity tests (DATA_MODEL §4)
+- [ ] Spike: `pg_trgm` quality for Bengali search; record result
+- [ ] Collect initial Landmarks CSV: ~50 (transport hubs, hospitals, colleges/universities, tourist sights, malls/markets)
+
+## M4 · API (Route Handlers)
+
+- [ ] `src/lib/validation` Zod schemas from API.md + tests (incl. service-area bbox)
+- [ ] Error helper (shape + codes from API.md)
+- [ ] `loadGraph()` with in-memory cache
+- [ ] `GET /api/stations/nearest` (estimated only) + tests
+- [ ] `GET /api/search` + tests
+- [ ] `POST /api/journey` (estimated walking) + tests
+- [ ] `GET /api/stations/[id]` + tests
+- [ ] `GET /api/network` GeoJSON + cache headers
+
+## M5 · Walking Legs (routed + fallback)
+
+- [ ] Read FOSSGIS usage policy; set identifying `User-Agent` (app name + repo URL); confirm request path format
+- [ ] `getWalkingLeg` with timeout, `mode` field, Haversine × 1.3 fallback + tests with mocked fetch (success, timeout, 429, 5xx)
+- [ ] In-memory LRU for walking results
+- [ ] Wire into nearest + journey; `walkingFallback` flag; test with provider disabled
+
+## M6 · UI core
+
+- [ ] i18n dictionaries `en.ts`, `bn.ts` + Language Toggle (persist on device)
+- [ ] Fonts (Noto Sans + Noto Sans Bengali) from DESIGN §3 (colour tokens done in M1)
+- [ ] Layout + bottom nav
+- [ ] Home / Search screen with Landmark Search suggestions
+- [ ] Geolocation hook with denied/unavailable states
+- [ ] Nearest Stations screen (list first, mini map later)
+- [ ] Journey Result screen (legs, labels `estimated`/`routed`, ride time with `approximate` label, walk-only suggestion)
+- [ ] Station Details screen
+- [ ] Empty, loading and error states for each screen
+
+## M7 · Network Map + MVP release
+
+- [ ] OpenFreeMap styles via env: `liberty` (light), `dark` (dark mode)
+- [ ] MapLibre component (client-only) with attribution
+- [ ] Render `/api/network` Lines + Stations; Yellow Line casing (light), all-Line casing (dark)
+- [ ] "Show planned" toggle, dashed/faded styling
+- [ ] Station tap → Station Details sheet
+- [ ] List view alternative
+- [ ] Mini map on Nearest Stations and Journey Result
+- [ ] Accessibility pass (axe + keyboard + screen reader, EN and BN, light and dark)
+- [ ] Lighthouse mobile run + < 2 s check on the reference device profile (SPEC §8: 4× CPU, Fast 4G), fix issues
+- [ ] About page: OSM/ODbL, OpenFreeMap, MRK attribution
+- [ ] Revisit MRK terms of use before public launch
+- [ ] MVP deploy on Vercel
+
+## M8 · Advanced routing (post-MVP)
+
+- [ ] `astar.ts` + tests (equal cost to Dijkstra on all fixtures)
+- [ ] `pareto.ts` Multi-Label Pareto Dijkstra + tests (no dominated output, label cap)
+- [ ] `alternatives: true` in `POST /api/journey`
+- [ ] "Other options" UI on Journey Result
+- [ ] "Fastest" option using `time` weight (approximate unless verified)
+
+## M9 · Polish
+
+- [ ] Self-hosted OSRM or Valhalla (swap via env)
+- [ ] PWA / offline mode
+- [ ] Fares (only from a verified MRK source)
+- [ ] Framer Motion transitions (reduced-motion aware)
+- [ ] Shareable Journey URL (query params only, no storage)
+- [ ] Privacy note page (location not stored)
+
+## M10 · 3D Metro View (post-MVP, after M9, before M11)
+
+Logic and tests first:
+- [ ] Install approved deps (`three`, dev `@gltf-transform/cli`; R3F/drei wait for M11); measure gzipped 3D chunk vs < ~250 KB target
+- [ ] Drizzle: `line_geometries`, `station_entrances` + migration
+- [ ] Collect LineGeometry from OSM per Line, cite refs, one Line per sitting
+- [ ] Collect StationEntrances (optional, verified only)
+- [ ] `src/lib/routing/bearing.ts`: `bearingDeg`, `pointAlong` + tests
+- [ ] `src/lib/routing/slice-line.ts` + tests (forward, reverse, branch, missing geometry → straight)
+- [ ] API: Metro Leg `geometry` + `geometrySource`; Station Details `entrances[]`; network geometry + tests
+- [ ] `src/lib/three-d/timeline.ts`: Journey → preview segments, `t` → position/heading + tests (Interchanges, scrub to any `t`, length-scaled ≤ 20 s, one scale for walk + train, `estimated` legs skipped)
+- [ ] `src/lib/three-d/fallback.ts`: WebGL / fps / reduced-motion decision + tests
+
+Assets:
+- [ ] Generic Station Model, Interchange Model, Preview Train `.glb` (Blender or CC0), LOD levels; `public/three-d/LICENSES.md`
+- [ ] Asset size test: 3D Metro View assets ≤ ~1.5 MB compressed (fails CI)
+
+UI:
+- [ ] Station Card component (2D first, from Station Details data)
+- [ ] 2D/3D ViewToggle + map pitch, lazy-load 3D chunk
+- [ ] `three-d-layer` custom layer with instanced Station Models + LOD, zoom ≥ 15, pitch 50° (45–60°)
+- [ ] Tap picking → Station Card; keyboard Station list
+- [ ] Line highlight (`feature-state`) + camera fly-to / jump
+- [ ] Check OpenFreeMap tiles for building heights; if present, `fill-extrusion` in 3D view, else skip
+- [ ] Journey Preview: Preview Train, play/pause/scrub, "not live" banner, step text
+- [ ] Moving 2D pin on `routed` walking legs in preview (Avatar Walker hook in M11)
+- [ ] Auto-fallback to 2D + notice; manual 3D toggle
+- [ ] EN/BN strings; check "যাত্রার প্রিভিউ – লাইভ নয়" renders correctly in Noto Sans Bengali in the browser (not the terminal)
+- [ ] Accessibility pass (keyboard, screen reader, reduced motion, dark mode)
+- [ ] Performance pass on the reference device class (SPEC §8): DevTools 4× CPU + Fast 4G, and a real ~₹8–10k Android if available
+
+## M11 · Avatar Builder (after M10)
+
+- [ ] Fill avatar preset hex values and names in DESIGN (skin tones, outfits, hair)
+- [ ] `src/lib/avatar/config.ts`: AvatarConfig Zod schema, preset id lists, defaults + tests
+- [ ] `storage.ts`: load/save/delete, corrupt data → null + tests
+- [ ] `code.ts`: Avatar Code export/import + tests (round-trip, tampered, oversize, unknown version)
+- [ ] `alt-text.ts`: EN/BN description from AvatarConfig + tests
+- [ ] Install `@react-three/fiber`, `@react-three/drei`
+- [ ] Make low-poly `.glb` parts in Blender (CC0 Kenney/Quaternius as starting point allowed); `public/avatar/LICENSES.md`
+- [ ] Asset size test: avatar parts ≤ ~300 KB compressed (fails CI if over)
+- [ ] Capability check hook: 3D → sprite (< 30 fps / 2 s) → Pin Fallback (< 20 fps, no WebGL, reduced motion)
+- [ ] Pin Fallback component (also used in MVP maps if not already)
+- [ ] `/avatar` page: R3F preview (lazy), radiogroups, rotate buttons, Save / Skip / Reset
+- [ ] EN/BN strings for builder, alt text, errors
+- [ ] Export / import code UI with error states
+- [ ] Avatar Marker in the shared `three-d-layer`
+- [ ] Avatar Walker driven by the Journey Preview timeline
+- [ ] Sprite mode for low-end devices
+- [ ] Avatar Walker on `routed` legs: distance-scaled, ≤ ~6 s, plays once, pause + replay
+- [ ] One-time dismissible card after first Journey Result + Settings entry
+- [ ] Bundle check: three.js absent from 2D routes' initial JS
+- [ ] Accessibility pass (keyboard-only build, screen reader, reduced motion, dark mode)
+
+## Backlog (later, needs verified data first)
+
+- [ ] Collect verified `stations.structure` (MRK / OSM tags)
+- [ ] Underground / elevated / at-grade Station Model variants (within the 1.5 MB budget)
+- [ ] Walking routes to the nearest verified StationEntrance instead of the main entrance (routing + tests)
+
+## Decisions log (resolved questions)
+
+| # | Decision | Recorded in |
+|---|---|---|
+| Q1 | No fixed deadline; milestones in order, no dates | README |
+| Q2 | MRK official site/maps for names, codes, Interchanges, colours; OSM (ODbL) for coordinates; BN names from signage/MRK; one source per row | DATA_MODEL §1, §4 |
+| Q3 | Superseded by Q11 | – |
+| Q4 | OpenFreeMap; style URL in env, swappable for MapTiler free tier | ARCHITECTURE §7, DESIGN §6 |
+| Q5 | Interchange penalty 300 s / 3 stops; walk-only suggestion < 1 km | SPEC §8 |
+| Q6 | 4.5 km/h (75 m/min); 1.3 × detour for `estimated` | SPEC §8 |
+| Q7 | bbox lat 22.40–22.75, lon 88.20–88.55 | SPEC §8, API |
+| Q8 | Dark mode in MVP (system setting); PWA/offline and fares later | SPEC §6, DESIGN §2 |
+| Q9 | 120 s per hop default labelled `approximate`; verified times override | SPEC F7, DATA_MODEL |
+| Q10 | Public GitHub, MIT code licence, data keeps ODbL/source attribution | README, DATA_MODEL §4 |
+| Q11 | Walking router: FOSSGIS `routed-foot` (OSRM), usage policy respected, Haversine fallback | ARCHITECTURE §4, API |
+| Q12 | 2500 ms timeout; timeout/error → `estimated` | ARCHITECTURE §4, API |
+| Q13 | MRK names/codes as factual data with attribution; our own colour values; revisit terms before launch (M7 task) | DATA_MODEL §1, §4 |
+| Q14 | OpenFreeMap `liberty` (light), `dark` (dark) | DESIGN §6, ARCHITECTURE §7 |
+| Q15 | Station `lat`/`lon` = main entrance; optional platform centre fields | DATA_MODEL §3 |
+| Q16 | ~50 Landmarks; 5 categories (enum) | DATA_MODEL §3 |
+| Q17 | < 2 s on 4G; Lighthouse accessibility ≥ 95 | SPEC §7 |
+| Q18 | Noto Sans Bengali | DESIGN §3 |
+| Q19 | Asset budgets = models/textures only (avatar ~300 KB, 3D view ~1.5 MB); separate 3D JS chunk target < ~250 KB gz | SPEC AV9, ARCHITECTURE §5a |
+| Q20 | Self-made Blender parts; CC0 Kenney/Quaternius as starting point; licence per asset | SPEC AV10, DATA_MODEL §6 |
+| Q21 | 4 per part, 6 skin tones, 8 outfit colours; hex TODO | SPEC AV1, DESIGN §5 |
+| Q22 | Sprite < 30 fps / 2 s; pin < 20 fps, no WebGL, or reduced motion | SPEC AV8 |
+| Q23 | Distance-scaled, capped ~6 s, plays once, replay button | SPEC AV7, DESIGN §6 |
+| Q24 | Order: M8 → M9 → M10 3D Metro View → M11 Avatar Builder | TASKS |
+| Q25 | Walker on `routed` legs only | SPEC AV7 |
+| Q26 | Settings + one-time card after first Journey Result | SPEC AV13 |
+| – | Agreed: 75 m/min for both modes; penalty affects route choice only; dark-mode light outline; own line colours | SPEC §8–9, DESIGN §2 |
+| – | New 3D deps approved; sizes confirmed in first M10 task | AGENTS, TASKS M10 |
+| Q27 | 3D Metro View defined: Station Models, Station Card, Journey Preview, 2D default/fallback | SPEC §11 TD1–TD14 |
+| Q28 | Separate budgets: 3D Metro View ~1.5 MB + avatar ~300 KB (≤ ~1.8 MB), both lazy | SPEC TD12, ARCHITECTURE §5a |
+| Q29 | Generic Station Model + Interchange Model; structure variants in Backlog | SPEC TD3, TASKS Backlog |
+| Q30 | Preview scaled to route length, ≤ ~20 s, one scale for walk + train | SPEC §8, TD9 |
+| Q31 | Moving 2D pin on `routed` walks before M11; no animation on `estimated` | SPEC TD7 |
+| Q32 | Nearest-entrance walking: later, after entrance data verified | TASKS Backlog |
+| Q33 | 3D from zoom 15; pitch default 50°, range 45–60° | SPEC §8, TD2 |
+| Q34 | BN label approved; render check in browser with Noto Sans Bengali | SPEC TD8, TASKS M10 |
+| Q35 | Reference: ~₹8–10k Android, 4 GB RAM; DevTools 4× CPU + Fast 4G | SPEC §8 |
+| – | Building heights: check in M10; skip extrusions if missing, no new data source | SPEC TD6 |
+
+## Open questions (single list for the project)
+
+None open. New questions get the next number (Q36).

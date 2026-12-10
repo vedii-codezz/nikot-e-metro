@@ -1,0 +1,179 @@
+# API: Nikot-e-Metro
+
+Next.js Route Handlers under `src/app/api`. JSON only. No auth. Zod schemas live in `src/lib/validation` and are shared with the client.
+
+Examples use **placeholder** ids and coordinates (`stn-a`, `line-x`); they are not real data.
+
+## Conventions
+
+- Coordinates: WGS84 decimals, `lat` ∈ [-90, 90], `lon` ∈ [-180, 180]; then checked against the service-area bbox: lat 22.40–22.75, lon 88.20–88.55 (SPEC §8).
+- `lang`: `en` | `bn` (default `en`). Responses always include both `nameEn` and `nameBn`; `lang` only affects search ranking and messages.
+- Walking Leg `mode`: `"estimated"` (Haversine × 1.3 detour factor) or `"routed"` (OSRM foot via FOSSGIS `routed-foot`; self-host later). Never omitted.
+- Walking `durationS` = `distanceM` ÷ 75 m/min (4.5 km/h) in both modes.
+- Ride time: `rideTimeS` always present; `rideTimeQuality` is `"verified"` only if every Connection used has a verified time, otherwise `"approximate"` (120 s per hop default).
+- Error shape (all endpoints):
+
+```json
+{ "error": { "code": "INVALID_INPUT", "message": "lat must be a number", "details": {} } }
+```
+
+| Code | HTTP | When |
+|---|---|---|
+| `INVALID_INPUT` | 400 | Zod validation failed |
+| `OUT_OF_SERVICE_AREA` | 422 | Point outside service-area bbox |
+| `NOT_FOUND` | 404 | Unknown Station / Landmark id |
+| `NO_ROUTE` | 404 | No path over verified operational graph |
+| `INTERNAL` | 500 | Unexpected error (DB down etc.) |
+
+Walking-router failure is **not** an error: the response falls back to `estimated` and sets `walkingFallback: true`.
+
+Shared Zod pieces:
+
+```ts
+const Point = z.object({ lat: z.coerce.number().min(-90).max(90), lon: z.coerce.number().min(-180).max(180) });
+const Place = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('point'), lat: Point.shape.lat, lon: Point.shape.lon }),
+  z.object({ type: z.literal('station'), id: z.string().min(1).max(64) }),
+  z.object({ type: z.literal('landmark'), id: z.string().min(1).max(64) }),
+]);
+const WalkingLeg = { mode: 'estimated' | 'routed', distanceM: number, durationS: number, geometry: GeoJSON.LineString };
+```
+
+---
+
+## GET `/api/stations/nearest`: Nearest Station Finder
+
+Query (Zod):
+
+```ts
+z.object({ lat: Point.shape.lat, lon: Point.shape.lon,
+  limit: z.coerce.number().int().min(1).max(5).default(3),
+  walk: z.enum(['routed', 'estimated']).default('routed') })   // 'estimated' skips the external router
+```
+
+200:
+
+```json
+{
+  "origin": { "lat": 22.5, "lon": 88.3 },
+  "walkingFallback": false,
+  "stations": [
+    {
+      "id": "stn-a", "nameEn": "Station A", "nameBn": "স্টেশন এ",
+      "lat": 22.501, "lon": 88.301,
+      "lines": [{ "id": "line-x", "nameEn": "X Line", "nameBn": "এক্স লাইন", "colorHex": "#1D4ED8" }],
+      "straightLineM": 140,
+      "walk": { "mode": "routed", "distanceM": 190, "durationS": 152, "geometry": { "type": "LineString", "coordinates": [[88.3, 22.5], [88.301, 22.501]] } }
+    }
+  ]
+}
+```
+
+Errors: `INVALID_INPUT`, `OUT_OF_SERVICE_AREA`, `INTERNAL`.
+
+---
+
+## GET `/api/search`: Landmark Search
+
+Query: `z.object({ q: z.string().trim().min(1).max(80), lang: z.enum(['en','bn']).default('en'), limit: z.coerce.number().int().min(1).max(10).default(8) })`
+
+200:
+
+```json
+{
+  "results": [
+    { "type": "station",  "id": "stn-a", "nameEn": "Station A",  "nameBn": "স্টেশন এ",  "lat": 22.501, "lon": 88.301, "score": 0.92 },
+    { "type": "landmark", "id": "lmk-b", "nameEn": "Landmark B", "nameBn": "ল্যান্ডমার্ক বি", "lat": 22.51, "lon": 88.32, "category": "college_university", "score": 0.81 }
+  ]
+}
+```
+
+Empty result is `200` with `results: []`. Errors: `INVALID_INPUT`, `INTERNAL`.
+
+---
+
+## POST `/api/journey`: Journey Planner
+
+Body:
+
+```ts
+z.object({
+  origin: Place,
+  destination: Place,
+  optimize: z.enum(['fewest_stops', 'fewest_interchanges', 'least_walking']).default('fewest_stops'),
+  alternatives: z.boolean().default(false),   // true → Pareto set, max 3 (M8; before M8 returns 1)
+  walk: z.enum(['routed', 'estimated']).default('routed'),
+}).refine(b => JSON.stringify(b.origin) !== JSON.stringify(b.destination), 'origin equals destination')
+```
+
+200:
+
+```json
+{
+  "walkingFallback": true,
+  "journeys": [
+    {
+      "summary": { "stops": 6, "interchanges": 1, "walkingM": 520, "walkingMode": "estimated", "rideTimeS": 720, "rideTimeQuality": "approximate" },
+      "legs": [
+        { "kind": "walk", "from": { "type": "point", "lat": 22.5, "lon": 88.3 }, "to": { "type": "station", "id": "stn-a" },
+          "mode": "estimated", "distanceM": 210, "durationS": 168, "geometry": { "type": "LineString", "coordinates": [] } },
+        { "kind": "metro", "lineId": "line-x", "colorHex": "#1D4ED8", "fromStationId": "stn-a", "toStationId": "stn-c",
+          "stops": 4, "stationIds": ["stn-a", "stn-b", "stn-c"], "geometry": { "type": "LineString", "coordinates": [] }, "geometrySource": "line", "directionEn": "towards Station Z", "directionBn": "স্টেশন জেড অভিমুখে", "rideTimeS": 480, "rideTimeQuality": "approximate" },
+        { "kind": "interchange", "atStationId": "stn-c", "fromLineId": "line-x", "toLineId": "line-y", "walkDistanceM": null },
+        { "kind": "metro", "lineId": "line-y", "colorHex": "#15803D", "fromStationId": "stn-c", "toStationId": "stn-e",
+          "stops": 2, "stationIds": ["stn-c", "stn-d", "stn-e"], "directionEn": "towards Station Q", "directionBn": "স্টেশন কিউ অভিমুখে", "rideTimeS": 240, "rideTimeQuality": "approximate" },
+        { "kind": "walk", "from": { "type": "station", "id": "stn-e" }, "to": { "type": "point", "lat": 22.52, "lon": 88.35 },
+          "mode": "estimated", "distanceM": 310, "durationS": 248, "geometry": { "type": "LineString", "coordinates": [] } }
+      ]
+    }
+  ],
+  "suggestWalkOnly": false
+}
+```
+
+- `rideTimeS` sums Connection times (verified, else 120 s); the Interchange penalty is a routing weight only and is **not** added to `rideTimeS` (SPEC F7).
+- Metro Leg `geometry` is sliced from LineGeometry (`geometrySource: "line"`) or, if none is verified, straight segments between Stations (`"straight"`, shown as "approximate path"). Used for drawing and the Journey Preview only (M10; before M10 always `"straight"`).
+- `suggestWalkOnly` is `true` when origin → destination straight-line distance < 1 km (SPEC F8).
+- `walkingMode` in summary is `routed` only if all Walking Legs are routed; otherwise `estimated`.
+
+Errors: `INVALID_INPUT`, `OUT_OF_SERVICE_AREA`, `NOT_FOUND`, `NO_ROUTE`, `INTERNAL`.
+
+---
+
+## GET `/api/stations/[id]`: Station Details
+
+Params: `z.object({ id: z.string().min(1).max(64) })`
+
+200: Station fields + `lines[]` + `interchanges[]` (`{ toStationId, toLineId, walkDistanceM, notesEn, notesBn }`) + `nearbyLandmarks[]` (top 5 by Haversine, `straightLineM`) + `entrances[]` (`{ id, label, nameEn, nameBn, lat, lon }`, M10, may be empty) + `structure` (later, `null` until verified) + `status`, `verified`. Same payload feeds the Station Card.
+
+Errors: `INVALID_INPUT`, `NOT_FOUND`, `INTERNAL`.
+
+---
+
+## GET `/api/network`: Network Map
+
+Query: `z.object({ include: z.enum(['operational', 'all']).default('operational') })`
+
+200: one GeoJSON `FeatureCollection`:
+
+- `Point` features for Stations: `{ kind: 'station', id, nameEn, nameBn, lineIds, status, verified }`
+- `LineString` features per Connection: `{ kind: 'connection', lineId, colorHex, status, geometrySource }`, geometry sliced from LineGeometry when available (M10), else straight
+
+Cacheable: `Cache-Control: public, s-maxage=86400, stale-while-revalidate=604800` (data changes only on seed/deploy).
+
+Errors: `INVALID_INPUT`, `INTERNAL`.
+
+---
+
+## Walking fallback (all endpoints that return Walking Legs)
+
+| Step | Behaviour |
+|---|---|
+| 1 | `walk=estimated` or `WALK_PROVIDER=none` → Haversine only, `mode: "estimated"`, `walkingFallback: false` |
+| 2 | Call FOSSGIS `routed-foot` with 2500 ms timeout, cached per instance. Success → `mode: "routed"` |
+| 3 | Timeout / non-2xx / rate-limited / no route → Haversine × 1.3, `mode: "estimated"`, `walkingFallback: true` |
+| 4 | Never return 5xx because the walking router failed |
+
+## Not provided (by design)
+
+No train arrival times, no timetables, no live train positions (the Journey Preview is computed client-side from the Journey response and is not live), no user accounts, no chat endpoint.
