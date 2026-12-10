@@ -15,7 +15,7 @@ Names follow [SPEC.md](SPEC.md). MVP = M0–M7.
 - [x] `git init`, public GitHub repo, MIT `LICENSE`, `.gitignore`, `.env.example` (vars from ARCHITECTURE §7)
 - [x] Scaffold Next.js (App Router, TypeScript strict, Tailwind, ESLint)
 - [x] Monsoon Green colour tokens (DESIGN §2) as CSS variables + Tailwind theme, light + dark, page background
-- [ ] Add Vitest with one passing smoke test
+- [x] Add Vitest with one passing smoke test
 - [ ] ESLint `no-restricted-imports` rule for `src/lib/routing/**`
 - [ ] Fill commands in AGENTS.md
 - [ ] Connect repo to Vercel; deploy blank page
