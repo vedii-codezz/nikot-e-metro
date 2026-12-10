@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# Next.js / build output
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# tests
+coverage/
+
+# env: real values never committed; .env.example is the template
+.env*
+!.env.example
+
+# Vercel
+.vercel/
+
+# logs / OS
+npm-debug.log*
+.DS_Store
