@@ -22,6 +22,13 @@ export type InterchangeInput = Provenance & {
   toLineId: string;
 };
 
+export type NetworkInput = {
+  stations: StationInput[];
+  stationLines: StationLineInput[];
+  connections: ConnectionInput[];
+  interchanges: InterchangeInput[];
+};
+
 // Graph: one node per Station on each Line it serves.
 export type NodeId = string; // `${stationId}@${lineId}`
 export type GraphNode = { id: NodeId; stationId: string; lineId: string; seq: number };
