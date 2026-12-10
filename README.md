@@ -41,7 +41,25 @@ Navigation is fully deterministic (Haversine, Dijkstra, A*, Multi-Label Pareto D
 
 ## Getting started
 
-TODO: added once the project is scaffolded (milestone M1).
+Requires Node.js 24 or newer and npm.
+
+```bash
+git clone https://github.com/vedii-codezz/nikot-e-metro.git
+cd nikot-e-metro
+npm ci
+cp .env.example .env.local   # fill in real values; never commit .env.local
+npm run dev                  # http://localhost:3000
+```
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run lint` | ESLint (incl. the `src/lib/routing` purity rules) |
+| `npm run typecheck` | Generate route types, then `tsc --noEmit` |
+| `npm test` | Vitest, single run |
+| `npm run build` | Production build |
+
+No environment variable is needed yet: the database (M3), walking router (M5) and map styles (M7) arrive in later milestones.
 
 ## Project facts
 

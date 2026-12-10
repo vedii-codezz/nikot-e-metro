@@ -23,13 +23,16 @@ Repo: public GitHub, MIT licence for code. Seed data keeps ODbL / source attribu
 
 | Task | Command |
 |---|---|
-| Install | TODO (after M1 scaffold) |
-| Dev server | TODO |
-| Lint | TODO |
-| Typecheck | TODO |
-| Test | TODO |
-| DB migrate | TODO |
-| Seed | TODO |
+| Install | `npm ci` (Node ≥ 24) |
+| Dev server | `npm run dev` → http://localhost:3000 |
+| Lint | `npm run lint` |
+| Typecheck | `npm run typecheck` (runs `next typegen` first) |
+| Test | `npm test` (Vitest, single run) |
+| Build | `npm run build` |
+| DB migrate | TODO (M3) |
+| Seed | TODO (M3) |
+
+Run lint, typecheck and test before every commit; CI runs the same three.
 
 ## Conventions
 

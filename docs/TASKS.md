@@ -17,7 +17,7 @@ Names follow [SPEC.md](SPEC.md). MVP = M0–M7.
 - [x] Monsoon Green colour tokens (DESIGN §2) as CSS variables + Tailwind theme, light + dark, page background
 - [x] Add Vitest with one passing smoke test
 - [x] ESLint `no-restricted-imports` rule for `src/lib/routing/**`
-- [ ] Fill commands in AGENTS.md
+- [x] Fill commands in AGENTS.md
 - [ ] Connect repo to Vercel; deploy blank page
 - [x] CI (GitHub Actions free): lint + typecheck + test on push
 
