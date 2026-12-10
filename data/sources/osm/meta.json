@@ -2,25 +2,30 @@
   "source": "OpenStreetMap via Overpass API",
   "licence": "© OpenStreetMap contributors, ODbL 1.0",
   "endpoint": "https://overpass-api.de/api/interpreter",
-  "fetchedAt": "2026-12-10T20:46:28.842Z",
+  "fetchedAt": "2026-12-10T20:52:23.778Z",
   "bbox": "22.4,88.2,22.75,88.55",
   "queries": {
     "stations": "[out:json][timeout:90][bbox:22.4,88.2,22.75,88.55];\n(\n  nwr[\"railway\"=\"station\"][\"station\"=\"subway\"];\n  nwr[\"public_transport\"=\"station\"][\"subway\"=\"yes\"];\n  nwr[\"railway\"=\"station\"][\"network\"~\"Kolkata Metro\",i];\n);\nout center tags;",
     "entrances": "[out:json][timeout:90][bbox:22.4,88.2,22.75,88.55];\nnode[\"railway\"=\"subway_entrance\"];\nout tags;",
-    "routes": "[out:json][timeout:120][bbox:22.4,88.2,22.75,88.55];\nrel[\"route\"=\"subway\"]->.r;\n.r out body;\nnode(r.r);\nout tags;\nway(r.r:\"platform\");\nout center tags;\nrel[\"route_master\"=\"subway\"];\nout body;"
+    "routes": "[out:json][timeout:120][bbox:22.4,88.2,22.75,88.55];\nrel[\"route\"=\"subway\"]->.r;\n.r out body;\nnode(r.r);\nout body;\nway(r.r:\"platform\");\nout center tags;\nrel[\"route_master\"=\"subway\"];\nout body;",
+    "stopAreas": "[out:json][timeout:90][bbox:22.4,88.2,22.75,88.55];\nnode[\"railway\"=\"station\"][\"station\"=\"subway\"]->.s;\nrel(bn.s)[\"public_transport\"=\"stop_area\"];\nout body;"
   },
   "results": {
     "stations": {
       "count": 71,
-      "osmBase": "2026-12-10T20:44:21Z"
+      "osmBase": "2026-12-10T20:49:23Z"
     },
     "entrances": {
       "count": 209,
-      "osmBase": "2026-12-10T20:44:21Z"
+      "osmBase": "2026-12-10T20:50:18Z"
     },
     "routes": {
       "count": 124,
-      "osmBase": "2026-12-10T20:45:19Z"
+      "osmBase": "2026-12-10T20:50:18Z"
+    },
+    "stopAreas": {
+      "count": 57,
+      "osmBase": "2026-12-10T20:50:18Z"
     }
   }
 }

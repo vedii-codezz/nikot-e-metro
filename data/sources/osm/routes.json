@@ -3,6 +3,8 @@
   {
    "type": "node",
    "id": 5189264044,
+   "lat": 22.5190793,
+   "lon": 88.3236185,
    "tags": {
     "name": "Majerhat",
     "name:bn": "মাঝেরহাট",
@@ -14,6 +16,8 @@
   {
    "type": "node",
    "id": 5189264046,
+   "lat": 22.4987979,
+   "lon": 88.3173606,
    "tags": {
     "name": "Behala Bazar",
     "name:bn": "বেহালা বাজার",
@@ -25,6 +29,8 @@
   {
    "type": "node",
    "id": 5189264080,
+   "lat": 22.4874045,
+   "lon": 88.3133394,
    "tags": {
     "name": "Behala Chowrasta",
     "name:bn": "বেহালা চৌরাস্তা",
@@ -37,6 +43,8 @@
   {
    "type": "node",
    "id": 5189264107,
+   "lat": 22.5190628,
+   "lon": 88.3236648,
    "tags": {
     "name": "Majerhat",
     "name:bn": "মাঝেরহাট",
@@ -48,6 +56,8 @@
   {
    "type": "node",
    "id": 5189264544,
+   "lat": 22.4956125,
+   "lon": 88.3984786,
    "tags": {
     "alt_name": "Mukundpur",
     "name": "Jyotirindra Nandi",
@@ -62,6 +72,8 @@
   {
    "type": "node",
    "id": 5189264549,
+   "lat": 22.4846644,
+   "lon": 88.3926762,
    "tags": {
     "name": "Satyajit Roy",
     "name:bn": "সত্যজিৎ রায়",
@@ -75,6 +87,8 @@
   {
    "type": "node",
    "id": 5189264572,
+   "lat": 22.5506812,
+   "lon": 88.4040128,
    "tags": {
     "name": "Beleghata",
     "name:bn": "বেলেঘাটা",
@@ -90,6 +104,8 @@
   {
    "type": "node",
    "id": 5189264598,
+   "lat": 22.505295,
+   "lon": 88.4010276,
    "tags": {
     "alt_name": "Kalikapur",
     "name": "Kavi Sukanta",
@@ -104,6 +120,8 @@
   {
    "type": "node",
    "id": 5189264654,
+   "lat": 22.5148584,
+   "lon": 88.4014626,
    "tags": {
     "alt_name": "Ruby Hospital",
     "name": "Hemanta Mukhopadhyay",
@@ -119,6 +137,8 @@
   {
    "type": "node",
    "id": 5189265012,
+   "lat": 22.6399665,
+   "lon": 88.3941153,
    "tags": {
     "name": "Noapara (Blue Line)",
     "name:bn": "নোয়াপাড়া",
@@ -132,6 +152,8 @@
   {
    "type": "node",
    "id": 5189265396,
+   "lat": 22.6531239,
+   "lon": 88.3806898,
    "tags": {
     "name": "Baranagar",
     "name:bn": "বরাহনগর",
@@ -146,6 +168,8 @@
   {
    "type": "node",
    "id": 5189265436,
+   "lat": 22.5720265,
+   "lon": 88.3902669,
    "tags": {
     "name": "Phoolbagan",
     "name:bn": "ফুলবাগান",
@@ -159,6 +183,8 @@
   {
    "type": "node",
    "id": 5189265479,
+   "lat": 22.5862751,
+   "lon": 88.4215241,
    "tags": {
     "name": "Karunamoyee",
     "name:bn": "করুণাময়ী",
@@ -171,6 +197,8 @@
   {
    "type": "node",
    "id": 5421533679,
+   "lat": 22.4734143,
+   "lon": 88.3608305,
    "tags": {
     "alt_name": "Bansdroni",
     "name": "Masterda Surya Sen",
@@ -186,6 +214,8 @@
   {
    "type": "node",
    "id": 5421533680,
+   "lat": 22.4694227,
+   "lon": 88.3700224,
    "tags": {
     "name": "Gitanjali",
     "name:bn": "গীতাঞ্জলি",
@@ -200,6 +230,8 @@
   {
    "type": "node",
    "id": 5777572045,
+   "lat": 22.5507265,
+   "lon": 88.4039735,
    "tags": {
     "name": "Beleghata",
     "name:bn": "বেলেঘাটা",
@@ -215,6 +247,8 @@
   {
    "type": "node",
    "id": 5777572069,
+   "lat": 22.5148457,
+   "lon": 88.4014013,
    "tags": {
     "alt_name": "Ruby Hospital",
     "name": "Hemanta Mukhopadhyay",
@@ -230,6 +264,8 @@
   {
    "type": "node",
    "id": 5777572075,
+   "lat": 22.5053042,
+   "lon": 88.4009656,
    "tags": {
     "alt_name": "Kalikapur",
     "name": "Kavi Sukanta",
@@ -244,6 +280,8 @@
   {
    "type": "node",
    "id": 5777572081,
+   "lat": 22.4956354,
+   "lon": 88.3984209,
    "tags": {
     "alt_name": "Mukundpur",
     "name": "Jyotirindra Nandi",
@@ -258,6 +296,8 @@
   {
    "type": "node",
    "id": 5777572086,
+   "lat": 22.4846894,
+   "lon": 88.3926196,
    "tags": {
     "name": "Satyajit Roy",
     "name:bn": "সত্যজিৎ রায়",
@@ -271,6 +311,8 @@
   {
    "type": "node",
    "id": 5777572361,
+   "lat": 22.5862923,
+   "lon": 88.421568,
    "tags": {
     "name": "Karunamoyee",
     "name:bn": "করুণাময়ী",
@@ -283,6 +325,8 @@
   {
    "type": "node",
    "id": 5777572412,
+   "lat": 22.5720898,
+   "lon": 88.3902604,
    "tags": {
     "name": "Phoolbagan",
     "name:bn": "ফুলবাগান",
@@ -296,6 +340,8 @@
   {
    "type": "node",
    "id": 5777572424,
+   "lat": 22.5809412,
+   "lon": 88.4290204,
    "tags": {
     "name": "Salt Lake Sector V",
     "name:bn": "সল্টলেক সেক্টর V",
@@ -310,6 +356,8 @@
   {
    "type": "node",
    "id": 5777572434,
+   "lat": 22.6530658,
+   "lon": 88.3806696,
    "tags": {
     "name": "Baranagar",
     "name:bn": "বরাহনগর",
@@ -324,6 +372,8 @@
   {
    "type": "node",
    "id": 5777572460,
+   "lat": 22.6213386,
+   "lon": 88.392777,
    "tags": {
     "name": "Dum Dum",
     "name:bn": "দমদম",
@@ -337,6 +387,8 @@
   {
    "type": "node",
    "id": 5777572592,
+   "lat": 22.5670985,
+   "lon": 88.3543062,
    "tags": {
     "addr:city": "चाँदनी चौक",
     "name": "Chandni Chowk",
@@ -351,6 +403,8 @@
   {
    "type": "node",
    "id": 5777572638,
+   "lat": 22.639981,
+   "lon": 88.3940511,
    "tags": {
     "name": "Noapara (Blue Line)",
     "name:bn": "নোয়াপাড়া",
@@ -364,6 +418,8 @@
   {
    "type": "node",
    "id": 7628479190,
+   "lat": 22.580895,
+   "lon": 88.4290467,
    "tags": {
     "name": "Salt Lake Sector V",
     "name:bn": "সল্টলেক সেক্টর V",
@@ -378,6 +434,8 @@
   {
    "type": "node",
    "id": 7976140061,
+   "lat": 22.5903984,
+   "lon": 88.4156434,
    "tags": {
     "name": "Central Park",
     "name:bn": "সেন্ট্রাল পার্ক",
@@ -391,6 +449,8 @@
   {
    "type": "node",
    "id": 7976140062,
+   "lat": 22.5903593,
+   "lon": 88.4156358,
    "tags": {
     "name": "Central Park",
     "name:bn": "সেন্ট্রাল পার্ক",
@@ -404,6 +464,8 @@
   {
    "type": "node",
    "id": 7976140064,
+   "lat": 22.5869882,
+   "lon": 88.4079174,
    "tags": {
     "name": "City Centre",
     "name:bn": "সিটি সেন্টার",
@@ -417,6 +479,8 @@
   {
    "type": "node",
    "id": 7976140065,
+   "lat": 22.5869532,
+   "lon": 88.4079412,
    "tags": {
     "name": "City Centre",
     "name:bn": "সিটি সেন্টার",
@@ -430,6 +494,8 @@
   {
    "type": "node",
    "id": 7976140067,
+   "lat": 22.5799802,
+   "lon": 88.4013845,
    "tags": {
     "name": "Bengal Chemical",
     "name:bn": "বেঙ্গল কেমিক্যালস",
@@ -442,6 +508,8 @@
   {
    "type": "node",
    "id": 7976140068,
+   "lat": 22.5799701,
+   "lon": 88.401335,
    "tags": {
     "name": "Bengal Chemical",
     "name:bn": "বেঙ্গল কেমিক্যালস",
@@ -454,6 +522,8 @@
   {
    "type": "node",
    "id": 7976140070,
+   "lat": 22.572966,
+   "lon": 88.4030833,
    "tags": {
     "name": "Salt Lake Stadium",
     "name:bn": "সল্ট লেক স্টেডিয়াম",
@@ -466,6 +536,8 @@
   {
    "type": "node",
    "id": 7976140071,
+   "lat": 22.5729746,
+   "lon": 88.4031237,
    "tags": {
     "name": "Salt Lake Stadium",
     "name:bn": "সল্ট লেক স্টেডিয়াম",
@@ -478,6 +550,8 @@
   {
    "type": "node",
    "id": 8475640178,
+   "lat": 22.6540156,
+   "lon": 88.3637585,
    "tags": {
     "name": "Dakshineshwar",
     "name:bn": "দক্ষিণেশ্বর",
@@ -493,6 +567,8 @@
   {
    "type": "node",
    "id": 8475640179,
+   "lat": 22.6540511,
+   "lon": 88.3637502,
    "tags": {
     "name": "Dakshineshwar",
     "name:bn": "দক্ষিণেশ্বর",
@@ -507,6 +583,8 @@
   {
    "type": "node",
    "id": 8506805607,
+   "lat": 22.4709804,
+   "lon": 88.3981619,
    "tags": {
     "alt_name": "New Garia",
     "name": "Kavi Subhash (Orange Line)",
@@ -522,6 +600,8 @@
   {
    "type": "node",
    "id": 8506805609,
+   "lat": 22.471056,
+   "lon": 88.3982344,
    "tags": {
     "alt_name": "New Garia",
     "name": "Kavi Subhash (Orange Line)",
@@ -537,6 +617,8 @@
   {
    "type": "node",
    "id": 9144035336,
+   "lat": 22.469362,
+   "lon": 88.3700144,
    "tags": {
     "name": "Gitanjali",
     "name:bn": "গীতাঞ্জলি",
@@ -551,6 +633,8 @@
   {
    "type": "node",
    "id": 9144035337,
+   "lat": 22.4734675,
+   "lon": 88.3608636,
    "tags": {
     "alt_name": "Bansdroni",
     "name": "Masterda Surya Sen",
@@ -566,6 +650,8 @@
   {
    "type": "node",
    "id": 9884790402,
+   "lat": 22.5664154,
+   "lon": 88.3700235,
    "tags": {
     "name": "Sealdah",
     "name:en": "Sealdah",
@@ -579,6 +665,8 @@
   {
    "type": "node",
    "id": 9884790403,
+   "lat": 22.5664743,
+   "lon": 88.3700496,
    "tags": {
     "name": "Sealdah",
     "name:en": "Sealdah",
@@ -592,6 +680,8 @@
   {
    "type": "node",
    "id": 10296539470,
+   "lat": 22.4644079,
+   "lon": 88.307532,
    "tags": {
     "name": "Thakurpukur",
     "name:bn": "ঠাকুরপুকুর",
@@ -604,6 +694,8 @@
   {
    "type": "node",
    "id": 10296539473,
+   "lat": 22.4748938,
+   "lon": 88.3099377,
    "tags": {
     "name": "Sakher bazar",
     "name:bn": "সখের বাজার",
@@ -616,6 +708,8 @@
   {
    "type": "node",
    "id": 10296539475,
+   "lat": 22.5076953,
+   "lon": 88.320353,
    "tags": {
     "name": "Taratala",
     "name:bn": "তারাতলা",
@@ -628,6 +722,8 @@
   {
    "type": "node",
    "id": 10296539479,
+   "lat": 22.4523728,
+   "lon": 88.301852,
    "tags": {
     "name": "Joka",
     "name:bn": "জোকা",
@@ -642,6 +738,8 @@
   {
    "type": "node",
    "id": 10672068202,
+   "lat": 22.4644198,
+   "lon": 88.3074846,
    "tags": {
     "name": "Thakurpukur",
     "name:bn": "ঠাকুরপুকুর",
@@ -654,6 +752,8 @@
   {
    "type": "node",
    "id": 10672068267,
+   "lat": 22.4988046,
+   "lon": 88.3173119,
    "tags": {
     "name": "Behala Bazar",
     "name:bn": "বেহালা বাজার",
@@ -666,6 +766,8 @@
   {
    "type": "node",
    "id": 10672068303,
+   "lat": 22.4524006,
+   "lon": 88.3018025,
    "tags": {
     "name": "Joka",
     "name:bn": "জোকা",
@@ -678,6 +780,8 @@
   {
    "type": "node",
    "id": 10672068406,
+   "lat": 22.5077106,
+   "lon": 88.3203067,
    "tags": {
     "name": "Taratala",
     "name:bn": "তারাতলা",
@@ -689,6 +793,8 @@
   {
    "type": "node",
    "id": 10672068455,
+   "lat": 22.4748966,
+   "lon": 88.3098887,
    "tags": {
     "name": "Sakherbazar",
     "name:bn": "সখেরবাজার",
@@ -701,6 +807,8 @@
   {
    "type": "node",
    "id": 10672068519,
+   "lat": 22.4874196,
+   "lon": 88.313293,
    "tags": {
     "name": "Behala Chowrasta",
     "name:bn": "বেহালা চৌরাস্তা",
@@ -713,6 +821,8 @@
   {
    "type": "node",
    "id": 11699262522,
+   "lat": 22.5830293,
+   "lon": 88.3407192,
    "tags": {
     "name": "Howrah",
     "name:bn": "হাওড়া",
@@ -724,6 +834,8 @@
   {
    "type": "node",
    "id": 11699262523,
+   "lat": 22.583066,
+   "lon": 88.3407377,
    "tags": {
     "name": "Howrah",
     "name:bn": "হাওড়া",
@@ -735,6 +847,8 @@
   {
    "type": "node",
    "id": 11699262524,
+   "lat": 22.5838828,
+   "lon": 88.3340057,
    "tags": {
     "name": "Howrah Maidan",
     "name:bn": "হাওড়া ময়দান",
@@ -747,6 +861,8 @@
   {
    "type": "node",
    "id": 11699262525,
+   "lat": 22.5838646,
+   "lon": 88.3340448,
    "tags": {
     "name": "Howrah Maidan",
     "name:bn": "হাওড়া ময়দান",
@@ -759,6 +875,8 @@
   {
    "type": "node",
    "id": 11699268219,
+   "lat": 22.5644934,
+   "lon": 88.3498615,
    "tags": {
     "name": "Esplanade (Line 2)",
     "name:bn": "এসপ্ল্যানেড",
@@ -770,6 +888,8 @@
   {
    "type": "node",
    "id": 11699268220,
+   "lat": 22.5645227,
+   "lon": 88.3498915,
    "tags": {
     "name": "Esplanade (Line 2)",
     "name:bn": "এসপ্ল্যানেড",
@@ -781,6 +901,8 @@
   {
    "type": "node",
    "id": 11699268221,
+   "lat": 22.5636505,
+   "lon": 88.351106,
    "tags": {
     "name": "Esplanade (Line 1)",
     "name:bn": "এসপ্ল্যানেড",
@@ -794,6 +916,8 @@
   {
    "type": "node",
    "id": 11699268222,
+   "lat": 22.5636389,
+   "lon": 88.3511709,
    "tags": {
     "name": "Esplanade (Line 1)",
     "name:bn": "এসপ্ল্যানেড",
@@ -807,6 +931,8 @@
   {
    "type": "node",
    "id": 11703491149,
+   "lat": 22.6204985,
+   "lon": 88.3929036,
    "tags": {
     "name": "Dum Dum",
     "name:bn": "দমদম",
@@ -820,6 +946,8 @@
   {
    "type": "node",
    "id": 11703491150,
+   "lat": 22.6059281,
+   "lon": 88.3861588,
    "tags": {
     "name": "Belgachia",
     "name:bn": "বেলগাছিয়া",
@@ -833,6 +961,8 @@
   {
    "type": "node",
    "id": 11703491151,
+   "lat": 22.6061148,
+   "lon": 88.3865976,
    "tags": {
     "name": "Belgachia",
     "name:bn": "বেলগাছিয়া",
@@ -846,6 +976,8 @@
   {
    "type": "node",
    "id": 11703491152,
+   "lat": 22.6014912,
+   "lon": 88.3726119,
    "tags": {
     "name": "Shyambazar",
     "name:bn": "শ্যামবাজার",
@@ -860,6 +992,8 @@
   {
    "type": "node",
    "id": 11703491153,
+   "lat": 22.6013443,
+   "lon": 88.3723435,
    "tags": {
     "name": "Shyambazar",
     "name:bn": "শ্যামবাজার",
@@ -874,6 +1008,8 @@
   {
    "type": "node",
    "id": 11703491155,
+   "lat": 22.595589,
+   "lon": 88.3650434,
    "tags": {
     "name": "Shobhabazar Sutanuti",
     "name:bn": "শোভাবাজার সুতানুটি",
@@ -887,6 +1023,8 @@
   {
    "type": "node",
    "id": 11703491156,
+   "lat": 22.5960768,
+   "lon": 88.3650951,
    "tags": {
     "name": "Shobhabazar Sutanuti",
     "name:bn": "শোভাবাজার সুতানুটি",
@@ -900,6 +1038,8 @@
   {
    "type": "node",
    "id": 11703491157,
+   "lat": 22.5867702,
+   "lon": 88.3628753,
    "tags": {
     "name": "Girish Park",
     "name:bn": "গিরিশ পার্ক",
@@ -914,6 +1054,8 @@
   {
    "type": "node",
    "id": 11703491158,
+   "lat": 22.5873608,
+   "lon": 88.3629625,
    "tags": {
     "name": "Girish Park",
     "name:bn": "গিরিশ পার্ক",
@@ -928,6 +1070,8 @@
   {
    "type": "node",
    "id": 11703491159,
+   "lat": 22.5807704,
+   "lon": 88.3613153,
    "tags": {
     "name": "Mahatma Gandhi Road",
     "name:bn": "মহাত্মা গান্ধী রোড",
@@ -942,6 +1086,8 @@
   {
    "type": "node",
    "id": 11703491160,
+   "lat": 22.5811183,
+   "lon": 88.3613384,
    "tags": {
     "name": "Mahatma Gandhi Road",
     "name:bn": "মহাত্মা গান্ধী রোড",
@@ -956,6 +1102,8 @@
   {
    "type": "node",
    "id": 11703491161,
+   "lat": 22.5722888,
+   "lon": 88.3587062,
    "tags": {
     "name": "Central",
     "name:bn": "সেন্ট্রাল",
@@ -971,6 +1119,8 @@
   {
    "type": "node",
    "id": 11703491162,
+   "lat": 22.5726466,
+   "lon": 88.3587523,
    "tags": {
     "name": "Central",
     "name:bn": "সেন্ট্রাল",
@@ -986,6 +1136,8 @@
   {
    "type": "node",
    "id": 11703491163,
+   "lat": 22.5669164,
+   "lon": 88.3540584,
    "tags": {
     "addr:city": "चाँदनी चौक",
     "name": "Chandni Chowk",
@@ -1000,6 +1152,8 @@
   {
    "type": "node",
    "id": 11703491164,
+   "lat": 22.5549758,
+   "lon": 88.3500469,
    "tags": {
     "name": "Park Street",
     "name:bn": "পার্ক স্ট্রীট",
@@ -1014,6 +1168,8 @@
   {
    "type": "node",
    "id": 11703491165,
+   "lat": 22.5552804,
+   "lon": 88.3500414,
    "tags": {
     "name": "Park Street",
     "name:bn": "পার্ক স্ট্রীট",
@@ -1028,6 +1184,8 @@
   {
    "type": "node",
    "id": 11703491166,
+   "lat": 22.5493752,
+   "lon": 88.3487245,
    "tags": {
     "name": "Maidan",
     "name:bn": "ময়দান",
@@ -1043,6 +1201,8 @@
   {
    "type": "node",
    "id": 11703491167,
+   "lat": 22.5497087,
+   "lon": 88.3487474,
    "tags": {
     "name": "Maidan",
     "name:bn": "ময়দান",
@@ -1058,6 +1218,8 @@
   {
    "type": "node",
    "id": 11703491168,
+   "lat": 22.5414273,
+   "lon": 88.3472361,
    "tags": {
     "name": "Rabindra Sadan",
     "name:bn": "রবীন্দ্র সদন",
@@ -1072,6 +1234,8 @@
   {
    "type": "node",
    "id": 11703500769,
+   "lat": 22.5417879,
+   "lon": 88.3472276,
    "tags": {
     "name": "Rabindra Sadan",
     "name:bn": "রবীন্দ্র সদন",
@@ -1086,6 +1250,8 @@
   {
    "type": "node",
    "id": 11703500770,
+   "lat": 22.5330323,
+   "lon": 88.3459483,
    "tags": {
     "name": "Netaji Bhavan",
     "name:bn": "নেতাজি ভবন",
@@ -1100,6 +1266,8 @@
   {
    "type": "node",
    "id": 11703500771,
+   "lat": 22.5334398,
+   "lon": 88.3459203,
    "tags": {
     "name": "Netaji Bhavan",
     "name:bn": "নেতাজি ভবন",
@@ -1114,6 +1282,8 @@
   {
    "type": "node",
    "id": 11703500772,
+   "lat": 22.523971,
+   "lon": 88.3465099,
    "tags": {
     "name": "Jatin Das Park",
     "name:bn": "যতীন দাস পার্ক",
@@ -1128,6 +1298,8 @@
   {
    "type": "node",
    "id": 11703500773,
+   "lat": 22.5242532,
+   "lon": 88.3464254,
    "tags": {
     "name": "Jatin Das Park",
     "name:bn": "যতীন দাস পার্ক",
@@ -1142,6 +1314,8 @@
   {
    "type": "node",
    "id": 11703500774,
+   "lat": 22.5167254,
+   "lon": 88.3458097,
    "tags": {
     "name": "Kalighat",
     "name:bn": "কালীঘাট",
@@ -1155,6 +1329,8 @@
   {
    "type": "node",
    "id": 11703500775,
+   "lat": 22.5171299,
+   "lon": 88.3457808,
    "tags": {
     "name": "Kalighat",
     "name:bn": "কালীঘাট",
@@ -1168,6 +1344,8 @@
   {
    "type": "node",
    "id": 11703500776,
+   "lat": 22.507203,
+   "lon": 88.3454779,
    "tags": {
     "name": "Rabindra Sarobar",
     "name:bn": "রবীন্দ্র সরোবর",
@@ -1182,6 +1360,8 @@
   {
    "type": "node",
    "id": 11703500777,
+   "lat": 22.5076062,
+   "lon": 88.3454327,
    "tags": {
     "name": "Rabindra Sarobar",
     "name:bn": "রবীন্দ্র সরোবর",
@@ -1196,6 +1376,8 @@
   {
    "type": "node",
    "id": 11703500778,
+   "lat": 22.4942654,
+   "lon": 88.3449466,
    "tags": {
     "name": "Mahanayak Uttam Kumar",
     "name:bn": "মহানায়ক উত্তমকুমার",
@@ -1210,6 +1392,8 @@
   {
    "type": "node",
    "id": 11703500779,
+   "lat": 22.495293,
+   "lon": 88.3449794,
    "tags": {
     "name": "Mahanayak Uttam Kumar",
     "name:bn": "মহানায়ক উত্তমকুমার",
@@ -1224,6 +1408,8 @@
   {
    "type": "node",
    "id": 11703500780,
+   "lat": 22.4807311,
+   "lon": 88.3464111,
    "tags": {
     "name": "Netaji",
     "name:bn": "নেতাজি",
@@ -1238,6 +1424,8 @@
   {
    "type": "node",
    "id": 11703500781,
+   "lat": 22.4812746,
+   "lon": 88.3455988,
    "tags": {
     "name": "Netaji",
     "name:bn": "নেতাজি",
@@ -1252,6 +1440,8 @@
   {
    "type": "node",
    "id": 11703500782,
+   "lat": 22.4643097,
+   "lon": 88.3811204,
    "tags": {
     "name": "Kavi Nazrul",
     "name:bn": "কবি নজরুল",
@@ -1265,6 +1455,8 @@
   {
    "type": "node",
    "id": 11703500783,
+   "lat": 22.4640623,
+   "lon": 88.3800406,
    "tags": {
     "name": "Kavi Nazrul",
     "name:bn": "কবি নজরুল",
@@ -1278,6 +1470,8 @@
   {
    "type": "node",
    "id": 11703500784,
+   "lat": 22.4660582,
+   "lon": 88.392121,
    "tags": {
     "name": "Shahid Khudiram",
     "name:bn": "শহিদ ক্ষুদিরাম",
@@ -1291,6 +1485,8 @@
   {
    "type": "node",
    "id": 11703500785,
+   "lat": 22.4658509,
+   "lon": 88.3912447,
    "tags": {
     "name": "Shahid Khudiram",
     "name:bn": "শহিদ ক্ষুদিরাম",
@@ -1305,6 +1501,8 @@
   {
    "type": "node",
    "id": 13088459000,
+   "lat": 22.5438008,
+   "lon": 88.3993044,
    "tags": {
     "alt_name": "Science City",
     "name": "Barun Sengupta",
@@ -1322,6 +1520,8 @@
   {
    "type": "node",
    "id": 13088485702,
+   "lat": 22.5438105,
+   "lon": 88.3992424,
    "tags": {
     "alt_name": "Science City",
     "name": "Barun Sengupta",
@@ -1339,6 +1539,8 @@
   {
    "type": "node",
    "id": 13088485703,
+   "lat": 22.5330009,
+   "lon": 88.3963939,
    "tags": {
     "alt_name": "Bantala Road",
     "name": "Ritwik Ghatak",
@@ -1357,6 +1559,8 @@
   {
    "type": "node",
    "id": 13088485705,
+   "lat": 22.5329913,
+   "lon": 88.396456,
    "tags": {
     "alt_name": "Bantala Road",
     "name": "Ritwik Ghatak",
@@ -1375,6 +1579,8 @@
   {
    "type": "node",
    "id": 13088485706,
+   "lat": 22.5246738,
+   "lon": 88.3962115,
    "tags": {
     "name": "VIP Bazar",
     "name:bn": "ভি আই পি বাজার",
@@ -1389,6 +1595,8 @@
   {
    "type": "node",
    "id": 13088485708,
+   "lat": 22.5246963,
+   "lon": 88.3962697,
    "tags": {
     "name": "VIP Bazar",
     "name:bn": "ভি আই পি বাজার",
@@ -1403,6 +1611,8 @@
   {
    "type": "node",
    "id": 13088491841,
+   "lat": 22.6472996,
+   "lon": 88.4373305,
    "tags": {
     "alt_name": "Biman Bandar",
     "alt_name:hi": "विमान बंदर",
@@ -1420,6 +1630,8 @@
   {
    "type": "node",
    "id": 13088491842,
+   "lat": 22.6473072,
+   "lon": 88.4372747,
    "tags": {
     "alt_name": "Biman Bandar",
     "alt_name:hi": "विमान बंदर",
@@ -1437,6 +1649,8 @@
   {
    "type": "node",
    "id": 13088491869,
+   "lat": 22.6392844,
+   "lon": 88.429756,
    "tags": {
     "name": "Jessore Road",
     "name:bn": "যশোহর রোড",
@@ -1451,6 +1665,8 @@
   {
    "type": "node",
    "id": 13088491870,
+   "lat": 22.6392435,
+   "lon": 88.4297906,
    "tags": {
     "name": "Jessore Road",
     "name:bn": "যশোহর রোড",
@@ -1465,6 +1681,8 @@
   {
    "type": "node",
    "id": 13088491872,
+   "lat": 22.6376036,
+   "lon": 88.4121414,
    "tags": {
     "name": "Dum Dum Cantonment",
     "name:bn": "দমদম ক্যান্টনমেন্ট",
@@ -1479,6 +1697,8 @@
   {
    "type": "node",
    "id": 13088491873,
+   "lat": 22.6375869,
+   "lon": 88.4121876,
    "tags": {
     "name": "Dum Dum Cantonment",
     "name:bn": "দমদম ক্যান্টনমেন্ট",
@@ -1493,6 +1713,8 @@
   {
    "type": "node",
    "id": 13088491875,
+   "lat": 22.6399424,
+   "lon": 88.3942188,
    "tags": {
     "name": "Noapara (Yellow Line)",
     "name:bn": "নোয়াপাড়া",
@@ -1506,6 +1728,8 @@
   {
    "type": "node",
    "id": 13088491876,
+   "lat": 22.639933,
+   "lon": 88.3942745,
    "tags": {
     "name": "Noapara (Yellow Line)",
     "name:bn": "নোয়াপাড়া",
@@ -1519,6 +1743,8 @@
   {
    "type": "node",
    "id": 14383454098,
+   "lat": 22.5720557,
+   "lon": 88.3505293,
    "tags": {
     "alt_name": "New Mahakaran",
     "name": "Mahakaran",
@@ -1532,6 +1758,8 @@
   {
    "type": "node",
    "id": 14383454099,
+   "lat": 22.5720432,
+   "lon": 88.350571,
    "tags": {
     "alt_name": "New Mahakaran",
     "name": "Mahakaran",

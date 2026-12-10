@@ -23,10 +23,15 @@ out tags;`,
 rel["route"="subway"]->.r;
 .r out body;
 node(r.r);
-out tags;
+out body;
 way(r.r:"platform");
 out center tags;
 rel["route_master"="subway"];
+out body;`,
+  // stop_area relations group a station with its stop positions and entrances: the OSM-native join key.
+  stopAreas: `[out:json][timeout:90][bbox:${bbox}];
+node["railway"="station"]["station"="subway"]->.s;
+rel(bn.s)["public_transport"="stop_area"];
 out body;`,
 };
 

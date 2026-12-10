@@ -1,0 +1,2817 @@
+{
+ "elements": [
+  {
+   "type": "relation",
+   "id": 8033920,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421533465,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703500782,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703500783,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13748847574,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13748847579,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Kavi Nazrul",
+    "name:bn": "কবি নজরুল",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 8033921,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421533466,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 4069901879,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 5576925239,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Shahid Khudiram",
+    "name:bn": "শহিদ ক্ষুদিরাম",
+    "name:hi": "शहीद खुदीराम",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 8033925,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421542551,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703491168,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703500769,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 2338944722,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 2338944721,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13752316436,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13752316435,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Rabindra Sadan",
+    "name:bn": "রবীন্দ্র সদন",
+    "name:hi": "रविंद्र सदन",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 8033929,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421528503,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 2283710601,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 2283710600,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 6135363276,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703491164,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703491165,
+     "role": "stop"
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Park Street",
+    "name:bn": "পার্ক স্ট্রীট",
+    "name:hi": "पार्क स्ट्रीट",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 8033930,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421545051,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11699268221,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11699268222,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 2283710598,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 2338930538,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 5199517206,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13291207176,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 6143233006,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13291207173,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Esplanade (Line 1)",
+    "name:bn": "এসপ্ল্যানেড",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 8034143,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421538365,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703500776,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703500777,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 4069884798,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13736974240,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 4069884799,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13736974241,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 4069884796,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 4069884795,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Rabindra Sarobar",
+    "name:bn": "রবীন্দ্র সরোবর",
+    "name:hi": "रविन्द्र सरोवर",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 8034177,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421536497,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703500779,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703500778,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13736953546,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13736953548,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13736953547,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Mahanayak Uttam Kumar",
+    "name:bn": "মহানায়ক উত্তমকুমার",
+    "name:hi": "महानायक उत्तम कुमार",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 10484550,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421543288,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 7055896005,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703491166,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703491167,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13755190864,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190872,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190873,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Maidan",
+    "name:bn": "ময়দান",
+    "name:hi": "मैदान",
+    "name:ur": "مَیدَان",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 11720065,
+   "members": [
+    {
+     "type": "node",
+     "ref": 7976140059,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 5777572361,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 5189265479,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13875696028,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13875696029,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13875696030,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13875696031,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13875696032,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "green",
+    "name": "Karunamoyee",
+    "network": "Kolkata Metro",
+    "public_transport": "stop_area",
+    "ref": "KESA",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 11720066,
+   "members": [
+    {
+     "type": "node",
+     "ref": 7976140060,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 7976140061,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 7976140062,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13875696033,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13875696034,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "green",
+    "name": "Central Park",
+    "name:hi": "सेंट्रल पार्क",
+    "network": "Kolkata Metro",
+    "public_transport": "stop_area",
+    "ref": "CPSA",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 11720067,
+   "members": [
+    {
+     "type": "node",
+     "ref": 7976140063,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 7976140064,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 7976140065,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13875696035,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13875696037,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13875696036,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13875696038,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "green",
+    "name": "City Centre",
+    "name:hi": "सिटी सेंटर",
+    "network": "Kolkata Metro",
+    "public_transport": "stop_area",
+    "ref": "CCSC",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 11720068,
+   "members": [
+    {
+     "type": "node",
+     "ref": 7976140066,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 7976140068,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 7976140067,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13875696039,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13875696040,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13875696041,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "green",
+    "name": "Bengal Chemical",
+    "network": "Kolkata Metro",
+    "public_transport": "stop_area",
+    "ref": "BCSD",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 11720069,
+   "members": [
+    {
+     "type": "node",
+     "ref": 7976140069,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 7976140070,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 7976140071,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13875696042,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13875696043,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "green",
+    "name": "Salt Lake Stadium",
+    "network": "Kolkata Metro",
+    "public_transport": "stop_area",
+    "ref": "SSSA",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 11720070,
+   "members": [
+    {
+     "type": "node",
+     "ref": 7976140072,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 5189265436,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 5777572412,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13290284992,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13875696044,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13875696045,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "green",
+    "name": "Phoolbagan",
+    "name:hi": "फूलबगान",
+    "network": "Kolkata Metro",
+    "public_transport": "stop_area",
+    "ref": "PBGB",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 11720073,
+   "members": [
+    {
+     "type": "node",
+     "ref": 7976140073,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 5777572424,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 7628479190,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13875696026,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13875696027,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "green",
+    "name": "Salt Lake Sector V",
+    "name:hi": "सॉल्ट लेक सेक्टर ५",
+    "network": "Kolkata Metro",
+    "public_transport": "stop_area",
+    "ref": "SVSA",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 12380741,
+   "members": [
+    {
+     "type": "node",
+     "ref": 8475640176,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 5777572434,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 5189265396,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 10948950630,
+     "role": ""
+    },
+    {
+     "type": "way",
+     "ref": 1178791309,
+     "role": "platform"
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Baranagar",
+    "name:bn": "বরাহনগর",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 12380742,
+   "members": [
+    {
+     "type": "way",
+     "ref": 535333557,
+     "role": "platform"
+    },
+    {
+     "type": "node",
+     "ref": 10036655361,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 8475640179,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 8475640178,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 10948950631,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948950633,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948950632,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13759097386,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13759097388,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Dakshineshwar",
+    "name:bn": "দক্ষিণেশ্বর",
+    "name:hi": "दक्षिणेश्वर",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 12380743,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421551283,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 5189265012,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 5777572638,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 10948950628,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948950629,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13759097378,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Noapara (Blue Line)",
+    "name:bn": "নোয়াপাড়া",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 14349885,
+   "members": [
+    {
+     "type": "node",
+     "ref": 9884790401,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 9884790403,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 9884790402,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13291177195,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "green",
+    "name": "Sealdah",
+    "name:en": "Sealdah",
+    "name:hi": "सियालदाह",
+    "network": "Kolkata Metro",
+    "public_transport": "stop_area",
+    "ref": "SDHM",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 14877833,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421537963,
+     "role": ""
+    },
+    {
+     "type": "way",
+     "ref": 218996388,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948950627,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948950626,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703491149,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 5777572460,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13759097389,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13759097383,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13759097382,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Dum Dum",
+    "name:bn": "দমদম",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 15068963,
+   "members": [
+    {
+     "type": "node",
+     "ref": 10296539469,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10296539470,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 10672068202,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13805961440,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961441,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961442,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961443,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961444,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961445,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "#CD00DE",
+    "name": "Thakurpukur",
+    "name:bn": "ঠাকুরপুকুর",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 15068964,
+   "members": [
+    {
+     "type": "node",
+     "ref": 10296539474,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10296539473,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 10672068455,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13805961434,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961435,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961436,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961437,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961438,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961439,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "#CD00DE",
+    "name": "Sakherbazar",
+    "name:bn": "সখেরবাজার",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 15068965,
+   "members": [
+    {
+     "type": "node",
+     "ref": 9321292345,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 5189264080,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 10672068519,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13805961428,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961429,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961433,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961432,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961430,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961431,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "#CD00DE",
+    "name": "Behala Chowrasta",
+    "name:bn": "বেহালা চৌরাস্তা",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 15068966,
+   "members": [
+    {
+     "type": "node",
+     "ref": 10296539476,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10296539475,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 10672068406,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13805961416,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961417,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961418,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961419,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961420,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961421,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "#CD00DE",
+    "name": "Taratala",
+    "name:bn": "তারাতলা",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 15068967,
+   "members": [
+    {
+     "type": "node",
+     "ref": 9321290815,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 5189264046,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 10672068267,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13805961422,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961423,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961424,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961425,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961426,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961427,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "#CD00DE",
+    "name": "Behala Bazar",
+    "name:bn": "বেহালা বাজার",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 15068968,
+   "members": [
+    {
+     "type": "node",
+     "ref": 10296539478,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10296539479,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 10672068303,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13805961446,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961447,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13805961448,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13805961449,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13805961450,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "#CD00DE",
+    "name": "Joka",
+    "name:bn": "জোকা",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16172618,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421548359,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948950625,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948950624,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948950623,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703491150,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703491151,
+     "role": "stop"
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Belgachia",
+    "name:bn": "বেলগাছিয়া",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16172619,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421546974,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948950622,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948950619,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948950620,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948950621,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703491153,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703491152,
+     "role": "stop"
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Shyambazar",
+    "name:bn": "শ্যামবাজার",
+    "name:hi": "श्याम बाज़ार",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16172620,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421546940,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948937739,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948937740,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948937741,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703491155,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703491156,
+     "role": "stop"
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Shobhabazar Sutanuti",
+    "name:bn": "শোভাবাজার সুতানুটি",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16172621,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421546475,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948911654,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948911652,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948911653,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703491157,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703491158,
+     "role": "stop"
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Girish Park",
+    "name:bn": "গিরিশ পার্ক",
+    "name:hi": "गिरीश पार्क",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16172622,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421543316,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10949287273,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10949287272,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10949287270,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10949287271,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703491163,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 5777572592,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13759097387,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "addr:city": "चाँदनी चौक",
+    "colour": "#0000ff",
+    "name": "Chandni Chowk",
+    "name:bn": "চাঁদনি চক",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16173002,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421545390,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10949287280,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10949287281,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10949287282,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703491159,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703491160,
+     "role": "stop"
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Mahatma Gandhi Road",
+    "name:bn": "মহাত্মা গান্ধী রোড",
+    "name:hi": "महात्मा गांधी रोड",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16173003,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421528426,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10949287279,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10949287278,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10949287274,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10949287275,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10949287276,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10949287277,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703491161,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703491162,
+     "role": "stop"
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Central",
+    "name:bn": "সেন্ট্রাল",
+    "name:hi": "सेंट्रल",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16865165,
+   "members": [
+    {
+     "type": "node",
+     "ref": 11447425091,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 5777572069,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 5189264654,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13769822070,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822071,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822072,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822073,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "alt_name": "Ruby Hospital",
+    "colour": "#F47421",
+    "name": "Hemanta Mukhopadhyay",
+    "name:bn": "হেমন্ত মুখোপাধ্যায়",
+    "name:hi": "हेमन्त मुखोपाध्याय",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16865166,
+   "members": [
+    {
+     "type": "node",
+     "ref": 11447425092,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 5777572075,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 5189264598,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13769822066,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822067,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822068,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822069,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "alt_name": "Kalikapur",
+    "colour": "#F47421",
+    "name": "Kavi Sukanta",
+    "name:bn": "কবি সুকান্ত",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16865167,
+   "members": [
+    {
+     "type": "node",
+     "ref": 11447425095,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 5777572081,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 5189264544,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13769822062,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822063,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822064,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822065,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "alt_name": "Mukundpur",
+    "colour": "#F47421",
+    "name": "Jyotirindra Nandi",
+    "name:bn": "জ্যোতিরিন্দ্র নন্দী",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16865168,
+   "members": [
+    {
+     "type": "node",
+     "ref": 11447425096,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 5777572086,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 5189264549,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13769822058,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822059,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822061,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822060,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "#F47421",
+    "name": "Satyajit Roy",
+    "name:bn": "সত্যজিৎ রায়",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16865169,
+   "members": [
+    {
+     "type": "node",
+     "ref": 11703389776,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 8506805609,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 8506805607,
+     "role": "stop"
+    }
+   ],
+   "tags": {
+    "alt_name": "New Garia",
+    "colour": "#F47421",
+    "name": "Kavi Subhash (Orange Line)",
+    "name:bn": "কবি সুভাষ",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 16865170,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421533467,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11447425098,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11447425097,
+     "role": "stop"
+    }
+   ],
+   "tags": {
+    "alt_name": "New Garia",
+    "colour": "#0000ff",
+    "name": "Kavi Subhash (Blue Line)",
+    "name:bn": "কবি সুভাষ",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 17320190,
+   "members": [
+    {
+     "type": "node",
+     "ref": 11699268226,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 5189264044,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 5189264107,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13805961412,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961413,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961414,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13805961415,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "#CD00DE",
+    "name": "Majerhat",
+    "name:bn": "মাঝেরহাট",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 17320196,
+   "members": [
+    {
+     "type": "node",
+     "ref": 11699268225,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11699262524,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11699262525,
+     "role": "stop"
+    }
+   ],
+   "tags": {
+    "colour": "green",
+    "name": "Howrah Maidan",
+    "name:bn": "হাওড়া ময়দান",
+    "name:hi": "हावड़ा मैदान",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "ref": "HWMM",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 17320197,
+   "members": [
+    {
+     "type": "node",
+     "ref": 11699268224,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11699262523,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11699262522,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13290121118,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "green",
+    "name": "Howrah",
+    "name:bn": "হাওড়া",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "ref": "HWHM",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 17320198,
+   "members": [
+    {
+     "type": "node",
+     "ref": 11699268223,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 14383454098,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 14383454099,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 14062169989,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 14395678237,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 14395678235,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 14395678236,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "alt": "New Mahakaran",
+    "colour": "green",
+    "name": "Mahakaran",
+    "name:bn": "মহাকরণ",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "ref": "MKNA",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 17320199,
+   "members": [
+    {
+     "type": "node",
+     "ref": 11703282685,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11699268220,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11699268219,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 14383454008,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 14383454086,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "green",
+    "name": "Esplanade (Line 2)",
+    "name:bn": "এসপ্ল্যানেড",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "ref": "KESP",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 17320440,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421541284,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703500770,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703500771,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13752316439,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13752316437,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13752316438,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190869,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Netaji Bhavan",
+    "name:bn": "নেতাজি ভবন",
+    "name:hi": "नेताजी भवन",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 17320441,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421540159,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703500772,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703500773,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13752316440,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13752316442,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13752316441,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190863,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190866,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190868,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190862,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Jatin Das Park",
+    "name:bn": "যতীন দাস পার্ক",
+    "name:hi": "जतिन दास पार्क",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 17320442,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421539684,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703500774,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703500775,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13755190867,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190874,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190861,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190860,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190870,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190857,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190875,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190865,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190858,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13755190871,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Kalighat",
+    "name:bn": "কালীঘাট",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 17320443,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421533468,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703500781,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703500780,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13748847583,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13748847584,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Netaji",
+    "name:bn": "নেতাজি",
+    "name:hi": "नेताजी",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 17320444,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421533466,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 11703500784,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 11703500785,
+     "role": "stop"
+    }
+   ],
+   "tags": {
+    "colour": "#0000ff",
+    "name": "Shahid Khudiram",
+    "name:bn": "শহিদ ক্ষুদিরাম",
+    "name:hi": "शहीद खुदीराम",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 19508966,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5777572045,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 5189264572,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13088458999,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13769874140,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769874141,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769874142,
+     "role": "entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769874143,
+     "role": "entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769874144,
+     "role": "entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769874146,
+     "role": "entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769874145,
+     "role": "entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769874147,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769874148,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "#F47421",
+    "name": "Beleghata",
+    "name:bn": "বেলেঘাটা",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 19508967,
+   "members": [
+    {
+     "type": "node",
+     "ref": 13088485701,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13088485702,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13088459000,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13769822081,
+     "role": "entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822083,
+     "role": "entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822084,
+     "role": "entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822082,
+     "role": "entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822085,
+     "role": "entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769874107,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769874108,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "alt_name": "Science City",
+    "colour": "#F47421",
+    "name": "Barun Sengupta",
+    "name:bn": "বরুণ সেনগুপ্ত",
+    "name:hi": "वरुण सेन गुप्ता",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 19508968,
+   "members": [
+    {
+     "type": "node",
+     "ref": 13088485704,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13088485703,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13088485705,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13769822078,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822079,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822080,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "alt_name": "Bantala Road",
+    "colour": "#F47421",
+    "name": "Ritwik Ghatak",
+    "name:bn": "ঋত্বিক ঘটক",
+    "name:hi": "ऋत्विक घटक",
+    "network": "Kolkata Metro",
+    "old_name": "Topsia",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 19508969,
+   "members": [
+    {
+     "type": "node",
+     "ref": 13088485707,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13088485706,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13088485708,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13769822074,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822075,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822076,
+     "role": "subway_entrance"
+    },
+    {
+     "type": "node",
+     "ref": 13769822077,
+     "role": "subway_entrance"
+    }
+   ],
+   "tags": {
+    "colour": "#F47421",
+    "name": "VIP Bazar",
+    "name:bn": "ভি আই পি বাজার",
+    "name:hi": "वी.आई.पी. बाज़ार",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 19508979,
+   "members": [
+    {
+     "type": "node",
+     "ref": 13088491869,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13088491870,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13088491871,
+     "role": ""
+    },
+    {
+     "type": "way",
+     "ref": 1436757858,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#ffff00",
+    "name": "Jessore Road",
+    "name:bn": "যশোহর রোড",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 19508980,
+   "members": [
+    {
+     "type": "node",
+     "ref": 13088491840,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13088491842,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13088491841,
+     "role": "stop"
+    }
+   ],
+   "tags": {
+    "alt_name": "Biman Bandar",
+    "alt_name:hi": "विमान बंदर",
+    "colour": "#ffff00",
+    "name": "Jai Hind",
+    "name:bn": "জয় হিন্দ",
+    "name:hi": "जय हिंद",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 19508981,
+   "members": [
+    {
+     "type": "node",
+     "ref": 13088491874,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13088491873,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13088491872,
+     "role": "stop"
+    }
+   ],
+   "tags": {
+    "colour": "#ffff00",
+    "name": "Dum Dum Cantonment",
+    "name:bn": "দমদম ক্যান্টনমেন্ট",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 19508982,
+   "members": [
+    {
+     "type": "node",
+     "ref": 5421551283,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13088491876,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 13088491875,
+     "role": "stop"
+    },
+    {
+     "type": "node",
+     "ref": 10948950628,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 10948950629,
+     "role": ""
+    },
+    {
+     "type": "node",
+     "ref": 13759097378,
+     "role": ""
+    }
+   ],
+   "tags": {
+    "colour": "#ffff00",
+    "name": "Noapara (Yellow Line)",
+    "name:bn": "নোয়াপাড়া",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "public_transport": "stop_area",
+    "public_transport:version": "2",
+    "subway": "yes",
+    "type": "public_transport"
+   }
+  }
+ ]
+}
