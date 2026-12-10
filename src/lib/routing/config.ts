@@ -1,0 +1,19 @@
+// Decided constants from docs/SPEC.md §8. Change only with the owner's approval.
+
+/** Default ride time per Connection when no verified time exists; labelled `approximate`. */
+export const DEFAULT_HOP_TIME_S = 120;
+
+/** Interchange penalty: a routing weight only, never added to displayed ride time. */
+export const INTERCHANGE_PENALTY = { time: 300, stops: 3 } as const;
+
+/** 4.5 km/h, used for both `estimated` and `routed` walking durations. */
+export const WALK_SPEED_M_PER_MIN = 75;
+
+/** `estimated` Walking Legs: straight-line Haversine distance × this factor. */
+export const ESTIMATED_DETOUR_FACTOR = 1.3;
+
+/** Suggest walking only when origin → destination straight-line distance is below this. */
+export const WALK_ONLY_THRESHOLD_M = 1000;
+
+/** Service area; the check itself lives in src/lib/validation (M4). */
+export const SERVICE_AREA_BBOX = { minLat: 22.4, maxLat: 22.75, minLon: 88.2, maxLon: 88.55 } as const;
