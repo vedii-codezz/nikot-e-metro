@@ -1,0 +1,6 @@
+id,code,name_en,name_bn,color_hex,status,verified,source_url,verified_at
+blue,Blue,Blue Line,,#1D4ED8,operational,false,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+green,Green,Green Line,,#15803D,operational,false,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+purple,Purple,Purple Line,,#7E22CE,operational,false,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+yellow,Yellow,Yellow Line,,#FACC15,operational,false,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+orange,Orange,Orange Line,,#C2410C,operational,false,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
