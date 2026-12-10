@@ -13,7 +13,7 @@ Names follow [SPEC.md](SPEC.md). MVP = M0–M7.
 ## M1 · Scaffold & tooling
 
 - [x] `git init`, public GitHub repo, MIT `LICENSE`, `.gitignore`, `.env.example` (vars from ARCHITECTURE §7)
-- [ ] Scaffold Next.js (App Router, TypeScript strict, Tailwind, ESLint)
+- [x] Scaffold Next.js (App Router, TypeScript strict, Tailwind, ESLint)
 - [ ] Monsoon Green colour tokens (DESIGN §2) as CSS variables + Tailwind theme, light + dark, page background
 - [ ] Add Vitest with one passing smoke test
 - [ ] ESLint `no-restricted-imports` rule for `src/lib/routing/**`
