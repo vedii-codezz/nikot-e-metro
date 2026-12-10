@@ -28,7 +28,7 @@ Names follow [SPEC.md](SPEC.md). MVP = M0–M7.
 - [x] `haversine.ts` + tests against reference distances
 - [x] `nearest.ts` + tests (ties, limit, empty list)
 - [x] Fixture graphs in `src/lib/routing/fixtures/` (fictional stations: linear, branch, two-line with Interchange, disconnected)
-- [ ] `graph.ts` `buildGraph` + tests (excludes unverified/non-operational rows)
+- [x] `graph.ts` `buildGraph` + tests (excludes unverified/non-operational rows)
 - [ ] `dijkstra.ts` with binary heap + tests (stops and time weights, Interchange penalty, multi-source/target, no route)
 - [ ] Ride time + `rideTimeQuality` tests (all verified → `verified`; any default → `approximate`)
 - [ ] `journey.ts` `assembleJourney` + tests (merges Metro Legs, direction, Interchange legs)

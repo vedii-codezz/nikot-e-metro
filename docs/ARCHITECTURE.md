@@ -42,7 +42,7 @@ Purity is enforced with an ESLint `no-restricted-imports` rule scoped to `src/li
 | `types.ts` | `Point`, `GraphNode`, `GraphEdge`, `Graph`, `Journey`, `Leg` | Plain objects only |
 | `haversine.ts` | `haversineM(a: Point, b: Point): number` | Earth radius 6 371 008.8 m (mean) |
 | `nearest.ts` | `nearestStations(p, stations, n)` | Sort by Haversine |
-| `graph.ts` | `buildGraph(stationLines, connections, interchanges)` | Node = (Station, Line); edges = ride + Interchange |
+| `graph.ts` | `buildGraph({ stations, stationLines, connections, interchanges })` | Node = (Station, Line); edges = ride + Interchange |
 | `dijkstra.ts` | `shortestPath(graph, sources, targets, weight)` | Binary-heap; multi-source/target |
 | `astar.ts` | `aStar(graph, ..., heuristic)` | Heuristic only admissible for time weights; with stops weight it equals Dijkstra |
 | `pareto.ts` | `paretoJourneys(graph, ..., criteria, maxLabels)` | Multi-Label Pareto Dijkstra: (stops, Interchanges, walking m) |
@@ -52,7 +52,8 @@ Purity is enforced with an ESLint `no-restricted-imports` rule scoped to `src/li
 
 ### Graph model
 
-- Node = `stationId@lineId` (one per StationLine). Ride edge per verified operational Connection.
+- Node = `stationId@lineId`, created only where a verified operational Connection (between routable Stations) serves it. Ride edge per such Connection, both directions unless `bidirectional = false`. A Connection whose Station is not on its Line throws (data error).
+- Each Interchange row is usable in both directions.
 - Interchange edge between nodes of different Lines, weight = Interchange penalty (300 s or 3 stops).
 - Virtual origin/destination nodes connect to the N nearest Stations' nodes with Walking Leg weights, so walking and riding trade off in one search.
 - Weight modes: `stops` (default; Connection = 1) and `time` (Connection = verified `travelTimeS`, else 120 s `approximate`). Journey records whether any default was used.
