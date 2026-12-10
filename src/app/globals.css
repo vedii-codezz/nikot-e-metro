@@ -1,1 +1,63 @@
 @import "tailwindcss";
+
+/* Monsoon Green palette: values and contrast checks in docs/DESIGN.md §2.
+   Line colours are not here: they come from lines.color_hex. */
+:root {
+  color-scheme: light dark;
+
+  --bg: #f3f5f1;
+  --surface: #ffffff;
+  --border: #d9dfd9; /* decorative only; inputs use --muted as border */
+  --text: #162019;
+  --muted: #5b6b62;
+  --primary: #2f5d50;
+  --primary-hover: #254a40;
+  --on-primary: #ffffff;
+  --accent: #dd6c4e; /* adjusted from #E07A5F for 3:1, see DESIGN §2 */
+  --accent-text: #b5513a;
+  --on-accent: #162019;
+  --danger: #b91c1c;
+  --warn: #92400e;
+  --ok: #166534;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101714;
+    --surface: #1c2621;
+    --border: #2c3a33;
+    --text: #e6ece8;
+    --muted: #a8b5ae;
+    --primary: #6fb3a0;
+    --primary-hover: #6fb3a0; /* TODO: DESIGN defines no dark hover colour */
+    --on-primary: #101714;
+    --accent: #f0957d;
+    --accent-text: #f0957d; /* dark accent passes as small text (DESIGN §2) */
+    --on-accent: #101714;
+    --danger: #f87171;
+    --warn: #fbbf24;
+    --ok: #4ade80;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-warn: var(--warn);
+  --color-ok: var(--ok);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}

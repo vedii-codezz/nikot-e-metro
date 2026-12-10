@@ -56,6 +56,15 @@ Contrast ratios computed with the WCAG 2.x formula. Thresholds: text 4.5:1; larg
 | `accent-text` on `bg` | 4.55:1 | Passes with a thin margin: don't place it on tinted fills darker than `bg` |
 | All other text pairs | ≥ 5.1:1 | No change |
 
+Implemented in `src/app/globals.css` as CSS variables + Tailwind theme (`bg-bg`, `text-text`, `bg-primary`, …). Derived tokens from the rules above:
+
+| Token | Light | Dark | Source |
+|---|---|---|---|
+| `on-primary` | `#FFFFFF` | `#101714` | Button text rule |
+| `on-accent` | `#162019` | `#101714` | Text on accent rule (dark: 8.1:1) |
+| `accent-text` (dark) | – | `#F0957D` | Dark accent passes as small text |
+| `primary-hover` (dark) | – | `#6FB3A0` | TODO: no dark hover colour defined yet; same as `dark-primary` |
+
 ### Kolkata Metro Line colours
 
 Line names follow Metro Railway Kolkata (MRK) naming. **Hex values are our own** (chosen for contrast, close to the familiar line colours; not copied from MRK assets) and are what we seed into `lines.color_hex`. Line colours are unchanged by the Monsoon Green palette; re-check this table if any value changes. MRK attribution for names/codes in the app's About page. Operational status per Line: TODO (from verified data, not this doc).
