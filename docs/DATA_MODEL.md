@@ -7,9 +7,9 @@ Entities are defined in [SPEC.md §3](SPEC.md#3-vocabulary). Database: Neon Post
 | Field | Values | Rule |
 |---|---|---|
 | `status` | `operational`, `under_construction`, `planned` | On Line, Station, Connection, Interchange |
-| `verified` | boolean | `true` only when `source_url` + `verified_at` are filled by a human |
+| `verified` | boolean | `true` only when **two sources agree** (MRK + OSM) **and** the owner approved the generated data; `verified_at` = approval date. DB check: verified ⇒ `source_url` and `verified_at` set |
 | `source_url` | text | Official or citable source for the row |
-| `verified_at` | date | When a human last checked the source |
+| `verified_at` | date | Date the owner approved the row (spot-check sign-off) |
 
 **Routing graph = rows where `status = 'operational' AND verified = true`** (Station, Connection, Interchange). Everything else is display-only on the Network Map (dashed/greyed).
 
@@ -21,13 +21,13 @@ No row may be added from memory or by an AI agent without a source. Unknown valu
 | Lines: colours | Our own hex values (DESIGN §2), not copied from MRK assets | Placeholders in DESIGN |
 | Station names EN, codes | MRK official site / maps | TODO: collect |
 | Station names BN | Official station signage or MRK site (photo or page as source) | TODO: collect |
-| Station coordinates | OpenStreetMap (cite `node/…` or `way/…`): **main entrance**; optional platform centre | TODO: collect |
+| Station coordinates | OpenStreetMap. `lat`/`lon` = main entrance when OSM marks one (or the station has exactly one entrance), else the station node, listed in `docs/DATA_REVIEW.md`. `platform_lat`/`platform_lon` = station node | M3 |
 | Connections | Derived from verified MRK station order per Line | TODO: derive |
 | Connection travel times | Verified per-segment source only; otherwise `NULL` → routing uses the 120 s `approximate` default (SPEC §8) | `NULL` |
 | Interchanges | MRK official site / maps, each verified individually | TODO: collect |
 | Landmarks | OpenStreetMap (cite node/way id) | TODO: ~50 to start, categories below |
 | LineGeometry | OpenStreetMap railway ways for each Line (cite way ids / relation id) | TODO: M10 |
-| StationEntrances | OpenStreetMap `railway=subway_entrance` / `entrance` nodes (cite node id); names from signage/MRK | TODO: M10, optional |
+| StationEntrances | OpenStreetMap `railway=subway_entrance` nodes (cite node id); `is_main` from OSM tags | M3 (moved from M10) |
 | Station `structure` | MRK or OSM (`layer`, `tunnel`, `bridge` tags) | Later (Backlog); not collected in M10 |
 
 ## 2. Relationships
@@ -43,7 +43,7 @@ Landmark *──? Station   (nearest Station cached, optional)
 
 ## 3. Drizzle schema (PostgreSQL)
 
-Planned file: `src/lib/db/schema.ts`. Illustrative; finalise in milestone M3.
+Implemented in `src/lib/db/schema.ts` (M3); the block below is the original draft. Differences: `structure` column deferred to Backlog; `station_entrances` added now; verified rows need `verified_at` too.
 
 ```ts
 import { pgTable, pgEnum, text, smallint, integer, boolean, date, jsonb,
@@ -142,7 +142,7 @@ export const landmarks = pgTable('landmarks', {
 });
 ```
 
-#### Added in M10 (3D Metro View)
+#### Added in M10 (3D Metro View): `line_geometries` only; `station_entrances` moved to M3 (now in `src/lib/db/schema.ts`, with an `is_main` flag)
 
 ```ts
 // One row per polyline part; a Line with branches has several parts.
@@ -173,7 +173,7 @@ export const stationEntrances = pgTable('station_entrances', {
 | Need | Approach |
 |---|---|
 | Nearest Station | Load all routable Stations into memory, Haversine in `src/lib/routing` (station count is small, < few hundred). No PostGIS needed |
-| Landmark Search | `pg_trgm` GIN indexes on `name_en`, `name_bn`, `aliases` (Neon supports `pg_trgm`). TODO: confirm BN trigram quality in M3 spike |
+| Landmark Search | `pg_trgm` GIN indexes on `name_en`, `name_bn` of stations and landmarks (extension enabled in migration `0000`). `aliases` (array) not indexed yet. TODO: confirm BN trigram quality in M3 spike |
 | Routing graph | Read once per server instance, cached in memory; invalidated on deploy |
 | LineGeometry slicing | Pure `sliceLine(geometry, fromPoint, toPoint)` in `src/lib/routing` at request time; geometry cached with the graph. No PostGIS |
 
@@ -181,7 +181,8 @@ export const stationEntrances = pgTable('station_entrances', {
 
 ## 4. Seed data
 
-- Source of truth: versioned CSV files in `data/seed/` (one per table), each row with `source_url`.
+- Raw sources: `data/sources/`. OSM Overpass snapshots committed in full (ODbL). MRK: only extracted facts are committed (URL, fetch date, page SHA-256 per record); raw pages stay in gitignored `data/sources/raw/` (MRK terms not yet reviewed, Q13).
+- Seed: `scripts/generate-seed.ts` turns sources into versioned CSV files in `data/seed/` (one per table, each row with `source_url`) and lists every disagreement or gap in `docs/DATA_REVIEW.md`. Nothing is guessed.
 - Licence: `data/seed/` is ODbL where it contains OSM-derived data, with "© OpenStreetMap contributors" attribution in `data/seed/README.md` and in the app. MRK-sourced fields keep their source link. Code stays MIT.
 - MRK names/codes are used as factual data with attribution ("Station names and codes: Metro Railway Kolkata"). TODO: revisit MRK terms of use before public launch (task in M7).
 - `scripts/seed.ts` validates every row with Zod, then upserts. Fails on any `verified = true` row with no `source_url`.

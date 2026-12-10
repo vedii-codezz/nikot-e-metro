@@ -36,7 +36,7 @@ Names follow [SPEC.md](SPEC.md). MVP = M0–M7.
 
 ## M3 · Data
 
-- [ ] Drizzle schema per DATA_MODEL §3; generate first migration
+- [x] Drizzle schema per DATA_MODEL §3; generate first migration
 - [ ] Create Neon project (free tier), run migration
 - [ ] Write `data/seed/README.md` with ODbL + MRK source attribution
 - [ ] Collect Lines CSV with `source_url` (human-verified)
