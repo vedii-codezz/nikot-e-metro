@@ -45,7 +45,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 - [x] `scripts/fetch-osm.ts`: Overpass snapshot of stations, entrances, subway route relations → `data/sources/osm/`
 - [x] MRK facts per Line → `data/sources/mrk/` (URL, fetch date, page hash per record)
 - [x] `scripts/generate-seed.ts`: sources → `data/seed/*.csv` + `docs/DATA_REVIEW.md`; matching rules tested on fictional snapshots
-- [ ] Data integrity tests on the generated seed (DATA_MODEL §4) incl. `buildGraph` on real seed
+- [x] Data integrity tests on the generated seed (DATA_MODEL §4) incl. `buildGraph` on real seed
 - [ ] Owner spot-check: conflict table + 10 sample stations (STOP until approved)
 - [ ] `scripts/seed.ts` with Zod row validation; rejects verified rows without source / verified_at; one transaction
 - [ ] Spike: `pg_trgm` quality for Bengali search; record result
