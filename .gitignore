@@ -21,3 +21,6 @@ coverage/
 # logs / OS
 npm-debug.log*
 .DS_Store
+
+# raw source pages (not republished; see data/sources/README.md)
+data/sources/raw/
