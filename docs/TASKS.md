@@ -18,7 +18,7 @@ Names follow [SPEC.md](SPEC.md). MVP = M0–M7.
 - [x] Add Vitest with one passing smoke test
 - [x] ESLint `no-restricted-imports` rule for `src/lib/routing/**`
 - [x] Fill commands in AGENTS.md
-- [ ] Connect repo to Vercel; deploy blank page
+- [x] Connect repo to Vercel; deploy blank page
 - [x] CI (GitHub Actions free): lint + typecheck + test on push
 
 ## M2 · Routing core (pure, tests first)
