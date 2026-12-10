@@ -36,17 +36,20 @@ Names follow [SPEC.md](SPEC.md). MVP = M0–M7.
 
 ## M3 · Data
 
+Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both agree + owner sign-off).
+
 - [x] Drizzle schema per DATA_MODEL §3; generate first migration
-- [ ] Create Neon project (free tier), run migration
+- [ ] Apply migrations to Neon (tables only, no data); Neon project created by owner
 - [x] Write `data/seed/README.md` with ODbL + MRK source attribution (+ `data/sources/README.md`)
-- [ ] Collect Lines CSV with `source_url` (human-verified)
-- [ ] Collect Stations + StationLines CSV per Line, one Line per sitting
-- [ ] Derive Connections CSV from verified station order
-- [ ] Collect Interchanges CSV, each verified individually
-- [ ] `scripts/seed.ts` with Zod row validation; rejects verified rows without source
-- [ ] Graph integrity tests (DATA_MODEL §4)
+- [x] CSV reader/writer for `data/seed` + tests
+- [ ] `scripts/fetch-osm.ts`: Overpass snapshot of stations, entrances, subway route relations → `data/sources/osm/`
+- [ ] MRK facts per Line → `data/sources/mrk/` (URL, fetch date, page hash per record)
+- [ ] `scripts/generate-seed.ts`: sources → `data/seed/*.csv` + `docs/DATA_REVIEW.md`; matching rules tested on fictional snapshots
+- [ ] Data integrity tests on the generated seed (DATA_MODEL §4) incl. `buildGraph` on real seed
+- [ ] Owner spot-check: conflict table + 10 sample stations (STOP until approved)
+- [ ] `scripts/seed.ts` with Zod row validation; rejects verified rows without source / verified_at; one transaction
 - [ ] Spike: `pg_trgm` quality for Bengali search; record result
-- [ ] Collect initial Landmarks CSV: ~50 (transport hubs, hospitals, colleges/universities, tourist sights, malls/markets)
+- [ ] Landmarks: Overpass candidates in 5 categories → owner picks ~50 → `landmarks.csv` → seed
 
 ## M4 · API (Route Handlers)
 
