@@ -25,7 +25,7 @@ Names follow [SPEC.md](SPEC.md). MVP = M0–M7.
 
 - [x] `types.ts`: Point, GraphNode, GraphEdge, Graph, Leg, Journey
 - [x] `config.ts`: decided constants from SPEC §8 (hop 120 s, penalty 300 s / 3 stops, 75 m/min, detour 1.3, walk-only 1 km, bbox)
-- [ ] `haversine.ts` + tests against reference distances
+- [x] `haversine.ts` + tests against reference distances
 - [ ] `nearest.ts` + tests (ties, limit, empty list)
 - [ ] Fixture graphs in `src/lib/routing/fixtures/` (fictional stations: linear, branch, two-line with Interchange, disconnected)
 - [ ] `graph.ts` `buildGraph` + tests (excludes unverified/non-operational rows)
