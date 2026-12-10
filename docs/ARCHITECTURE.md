@@ -46,7 +46,9 @@ Purity is enforced with an ESLint `no-restricted-imports` rule scoped to `src/li
 | `dijkstra.ts` | `shortestPath(graph, sources, targets, weight)` | Binary-heap; multi-source/target |
 | `astar.ts` | `aStar(graph, ..., heuristic)` | Heuristic only admissible for time weights; with stops weight it equals Dijkstra |
 | `pareto.ts` | `paretoJourneys(graph, ..., criteria, maxLabels)` | Multi-Label Pareto Dijkstra: (stops, Interchanges, walking m) |
-| `journey.ts` | `assembleJourney(path, walkingLegs)` | Merges consecutive edges into Metro Legs |
+| `journey.ts` | `assembleJourney(graph, path, walks)` | Merges consecutive edges into Metro Legs |
+| `ride-time.ts` | `rideTime(graph, nodes)` | Verified times, else 120 s `approximate`; penalty excluded |
+| `plan.ts` | `planJourney(graph, origin, destination, weight)` | Entry point: station or walk candidates at each end → Journey or null |
 | `bearing.ts` (M10) | `bearingDeg(a, b)`, `pointAlong(line, fraction)` | Preview Train and Avatar Walker position + facing; pure, tested |
 | `slice-line.ts` (M10) | `sliceLine(geometry, from, to)` | Metro Leg path from LineGeometry; straight-segment fallback flagged `approximate path` |
 
@@ -55,7 +57,8 @@ Purity is enforced with an ESLint `no-restricted-imports` rule scoped to `src/li
 - Node = `stationId@lineId`, created only where a verified operational Connection (between routable Stations) serves it. Ride edge per such Connection, both directions unless `bidirectional = false`. A Connection whose Station is not on its Line throws (data error).
 - Each Interchange row is usable in both directions.
 - Interchange edge between nodes of different Lines, weight = Interchange penalty (300 s or 3 stops).
-- Virtual origin/destination nodes connect to the N nearest Stations' nodes with Walking Leg weights, so walking and riding trade off in one search.
+- Origin/destination walking: candidate Walking Legs to the N nearest Stations become start/finish costs of the search (no virtual nodes are added; the graph stays immutable), so walking and riding trade off in one search. Stops mode converts walking at 120 s per stop-equivalent, fractional.
+- Tie-break (owner-approved): cost → fewer Interchanges → less walking time → fewer stops → node ids (code-point order).
 - Weight modes: `stops` (default; Connection = 1) and `time` (Connection = verified `travelTimeS`, else 120 s `approximate`). Journey records whether any default was used.
 
 ### Tests (Vitest, colocated `*.test.ts`)

@@ -32,7 +32,7 @@ Names follow [SPEC.md](SPEC.md). MVP = M0–M7.
 - [x] `dijkstra.ts` with binary heap + tests (stops and time weights, Interchange penalty, multi-source/target, no route)
 - [x] Ride time + `rideTimeQuality` tests (all verified → `verified`; any default → `approximate`)
 - [x] `journey.ts` `assembleJourney` + tests (merges Metro Legs, direction, Interchange legs)
-- [ ] Virtual origin/destination nodes with Walking Leg weights + tests
+- [x] Virtual origin/destination nodes with Walking Leg weights + tests
 
 ## M3 · Data
 
