@@ -1,0 +1,1838 @@
+{
+ "elements": [
+  {
+   "type": "node",
+   "id": 2283710598,
+   "tags": {
+    "colour": "green",
+    "name": "Esplanade Gate 1",
+    "name:bn": "এসপ্ল্যানেড গেট ১",
+    "railway": "subway_entrance",
+    "ref": "1",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2283710600,
+   "tags": {
+    "colour": "green",
+    "name": "Park Street Gate 2",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2283710601,
+   "tags": {
+    "colour": "green",
+    "name": "Park Street Gate 3",
+    "name:bn": "পার্ক স্ট্রীট",
+    "name:hi": "पार्क स्ट्रीट",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2338930538,
+   "tags": {
+    "colour": "green",
+    "name": "Esplanade Gate 2",
+    "name:bn": "এসপ্ল্যানেড গেট ২",
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2338944721,
+   "tags": {
+    "colour": "green",
+    "name": "Rabindra Sadan Gate 2",
+    "name:bn": "রবীন্দ্র সদন",
+    "name:hi": "रविंद्र सदन",
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2338944722,
+   "tags": {
+    "colour": "green",
+    "name": "Rabindra Sadan Gate 1",
+    "name:bn": "রবীন্দ্র সদন",
+    "name:hi": "रविंद्र सदन",
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4069785195,
+   "tags": {
+    "name": "New Alipore Station",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4069884795,
+   "tags": {
+    "name": "Rabindra Sarobar Metro Gate 6",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4069884796,
+   "tags": {
+    "name": "Rabindra Sarobar Metro Gate 5",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4069884798,
+   "tags": {
+    "name": "Rabindra Sarobar Metro Gate 1",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4069884799,
+   "tags": {
+    "name": "Rabindra Sarobar Metro Gate 3",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4069901879,
+   "tags": {
+    "name": "Shahid Khudiram Gate 2",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5199517206,
+   "tags": {
+    "colour": "green",
+    "name": "Esplanade Gate 4",
+    "name:bn": "এসপ্ল্যানেড গেট ৪",
+    "railway": "subway_entrance",
+    "ref": "4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5298778218,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5298778488,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5576925239,
+   "tags": {
+    "name": "Shahid Khudiram Gate 1",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6135363276,
+   "tags": {
+    "alt_name": "Museum Gate",
+    "name": "Park Street Gate 1",
+    "railway": "subway_entrance",
+    "ref": "1",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6143233006,
+   "tags": {
+    "name": "Esplanade Gate 6",
+    "name:bn": "এসপ্ল্যানেড গেট ৬",
+    "railway": "subway_entrance",
+    "ref": "6",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7055896005,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948911652,
+   "tags": {
+    "name": "Girish Park Gate 2",
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948911653,
+   "tags": {
+    "name": "Girish Park Gate 1",
+    "name:hi": "गिरीश पार्क",
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948911654,
+   "tags": {
+    "name": "Girish Park Gate 3",
+    "name:hi": "गिरीश पार्क",
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948937739,
+   "tags": {
+    "name": "Shobhabazar Sutanuti Gate 1",
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948937740,
+   "tags": {
+    "name": "Shobhabazar Sutanuti Gate 2",
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948937741,
+   "tags": {
+    "name": "Shobhabazar Sutanuti Gate 3",
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948950619,
+   "tags": {
+    "name": "Shyambazar Gate 2",
+    "name:hi": "श्याम बाज़ार",
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948950620,
+   "tags": {
+    "name": "Shyambazar Gate 3",
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948950621,
+   "tags": {
+    "name": "Shyambazar Gate 4",
+    "railway": "subway_entrance",
+    "ref": "4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948950622,
+   "tags": {
+    "name": "Shyambazar Gate 1",
+    "name:hi": "श्याम बाज़ार",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948950623,
+   "tags": {
+    "name": "Belgachia Gate 3",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948950624,
+   "tags": {
+    "name": "Belgachia Gate 2",
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948950625,
+   "tags": {
+    "name": "Belgachia Gate 1",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948950626,
+   "tags": {
+    "name": "Dum Dum Gate 1",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948950627,
+   "tags": {
+    "name": "Dum Dum",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948950628,
+   "tags": {
+    "name": "Noapara Gate 3",
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948950629,
+   "tags": {
+    "name": "Noapara Gate 2",
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948950630,
+   "tags": {
+    "name": "Baranagar Gate 1",
+    "name:bn": "বরাহনগর",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948950631,
+   "tags": {
+    "name": "Dakshineshwar Main Gate",
+    "name:bn": "দক্ষিণেশ্বর",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "railway": "subway_entrance",
+    "ref": "11"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948950632,
+   "tags": {
+    "name": "Dakshineshwar",
+    "name:bn": "দক্ষিণেশ্বর",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "railway": "subway_entrance",
+    "ref": "12"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10948950633,
+   "tags": {
+    "name": "Dakshineshwar",
+    "name:bn": "দক্ষিণেশ্বর",
+    "network": "Kolkata Metro",
+    "operator": "Metro Railway, Kolkata",
+    "railway": "subway_entrance",
+    "ref": "10"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10949287270,
+   "tags": {
+    "name": "Chandni Chowk Gate 5",
+    "railway": "subway_entrance",
+    "ref": "5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10949287271,
+   "tags": {
+    "name": "Chandni Chowk Gate 3",
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10949287272,
+   "tags": {
+    "addr:city": "चाँदनी चौक",
+    "name": "Chandni Chowk Gate 1",
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10949287273,
+   "tags": {
+    "addr:city": "चाँदनी चौक",
+    "name": "Chandni Chowk Gate 2",
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10949287274,
+   "tags": {
+    "name": "Central Gate 3",
+    "name:en": "Central",
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10949287275,
+   "tags": {
+    "name": "Central Gate 2",
+    "name:en": "Central",
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10949287276,
+   "tags": {
+    "name": "Central Gate 1",
+    "name:en": "Central",
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10949287277,
+   "tags": {
+    "name": "Central Gate 4",
+    "name:en": "Central",
+    "railway": "subway_entrance",
+    "ref": "4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10949287278,
+   "tags": {
+    "name": "Central Gate 6",
+    "name:en": "Central",
+    "name:hi": "सेंट्रल",
+    "railway": "subway_entrance",
+    "ref": "6"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10949287279,
+   "tags": {
+    "name": "Central Gate 5",
+    "name:en": "Central",
+    "name:hi": "सेंट्रल",
+    "railway": "subway_entrance",
+    "ref": "5"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10949287280,
+   "tags": {
+    "name": "Mahatma Gandhi Road Gate 2",
+    "name:hi": "महात्मा गांधी रोड",
+    "railway": "subway_entrance",
+    "ref": "2"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10949287281,
+   "tags": {
+    "name": "Mahatma Gandhi Road Gate 1",
+    "name:bn": "মহাত্মা গান্ধী রোড গেট ১",
+    "name:hi": "महात्मा गांधी रोड",
+    "railway": "subway_entrance",
+    "ref": "1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 10949287282,
+   "tags": {
+    "name": "Mahatma Gandhi Road Gate 3",
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13290121118,
+   "tags": {
+    "name": "Howrah Metro Subway",
+    "name:en": "Howrah Metro Subway",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13290284992,
+   "tags": {
+    "name": "Phoolbagan Gate C",
+    "name:hi": "फूलबगान",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13291177195,
+   "tags": {
+    "name": "Sealdah",
+    "railway": "subway_entrance",
+    "ref": "C"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13291207173,
+   "tags": {
+    "name": "Esplanade Gate 7",
+    "name:bn": "এসপ্ল্যানেড গেট ৭",
+    "name:hi": "एस्प्लानेड",
+    "railway": "subway_entrance",
+    "ref": "7",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13291207176,
+   "tags": {
+    "name": "Esplanade Gate 5",
+    "name:bn": "এসপ্ল্যানেড গেট ৫",
+    "railway": "subway_entrance",
+    "ref": "5",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13736953546,
+   "tags": {
+    "name": "Mahanayak Uttam Kumar Gate 3",
+    "railway": "subway_entrance",
+    "ref": "Mahanayak Uttam Kumar Metro",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13736953547,
+   "tags": {
+    "name": "Mahanayak Uttam Kumar Gate 1",
+    "railway": "subway_entrance",
+    "ref": "Mahanayak Uttam Kumar Metro",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13736953548,
+   "tags": {
+    "name": "Mahanayak Uttam Kumar Gate 2",
+    "railway": "subway_entrance",
+    "ref": "Mahanayak Uttam Kumar Metro",
+    "wheelchair": "designated"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13736974240,
+   "tags": {
+    "name": "Rabindra Sarobar Metro Gate 2",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13736974241,
+   "tags": {
+    "name": "Rabindra Sarobar Metro Gate 4",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13748847573,
+   "tags": {
+    "name": "Gitanjali Gate 1",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13748847574,
+   "tags": {
+    "name": "Kavi Nazrul Gate 2",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13748847576,
+   "tags": {
+    "name": "Masterda Surya Sen Gate 2",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13748847577,
+   "tags": {
+    "name": "Masterda Surya Sen Gate 1",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13748847579,
+   "tags": {
+    "name": "Kavi Nazrul Gate 1",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13748847583,
+   "tags": {
+    "name": "Netaji Gate 2",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13748847584,
+   "tags": {
+    "name": "Netaji Gate 1",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13748847585,
+   "tags": {
+    "name": "Gitanjali Gate 2",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13752316435,
+   "tags": {
+    "name": "Rabindra Sadan Gate 4",
+    "railway": "subway_entrance",
+    "ref": "4"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13752316436,
+   "tags": {
+    "name": "Rabindra Sadan Gate 3",
+    "railway": "subway_entrance",
+    "ref": "3"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13752316437,
+   "tags": {
+    "name": "Netaji Bhavan Gate 3",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13752316438,
+   "tags": {
+    "name": "Netaji Bhavan Gate 1",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13752316439,
+   "tags": {
+    "name": "Netaji Bhavan Gate 2",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13752316440,
+   "tags": {
+    "name": "Jatin Das Park Gate 1",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13752316441,
+   "tags": {
+    "name": "Jatin Das Park Gate 3",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13752316442,
+   "tags": {
+    "name": "Jatin Das Park Gate 3A",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190857,
+   "tags": {
+    "name": "Kalighat Gate 4",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190858,
+   "tags": {
+    "name": "Kalighat Gate 6",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190860,
+   "tags": {
+    "name": "Kalighat Gate 8",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190861,
+   "tags": {
+    "name": "Kalighat Gate 7",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190862,
+   "tags": {
+    "name": "Jatin Das Park Gate 2",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190863,
+   "tags": {
+    "name": "Jatin Das Park Gate 5",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190864,
+   "tags": {
+    "name": "Maidan Gate 1",
+    "name:bn": "ময়দান গেট ১",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190865,
+   "tags": {
+    "name": "Kalighat Gate 2",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190866,
+   "tags": {
+    "name": "Jatin Das Park Gate 6",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190867,
+   "tags": {
+    "name": "Kalighat Gate 10",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190868,
+   "tags": {
+    "name": "Jatin Das Park Gate 4",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190869,
+   "tags": {
+    "name": "Netaji Bhavan Gate 4",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190870,
+   "tags": {
+    "name": "Kalighat Gate 3",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190871,
+   "tags": {
+    "name": "Kalighat Gate 5",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190872,
+   "tags": {
+    "name": "Maidan Gate 3",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190873,
+   "tags": {
+    "name": "Maidan Gate 2",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190874,
+   "tags": {
+    "name": "Kalighat Gate 9",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13755190875,
+   "tags": {
+    "name": "Kalighat Gate 1",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13759097378,
+   "tags": {
+    "name": "Noapara Gate 1 (Officers Gate)",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13759097379,
+   "tags": {
+    "name": "Subway Jadavpur Crossing",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13759097382,
+   "tags": {
+    "name": "Dum Dum Gate 2",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13759097383,
+   "tags": {
+    "name": "Dum Dum Gate 3",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13759097386,
+   "tags": {
+    "name": "Dakshineshwar Gate A (Main Gate)",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13759097387,
+   "tags": {
+    "name": "Chandni Chowk Gate 4",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13759097388,
+   "tags": {
+    "name": "Dakshineshwar Gate C (Exit Gate)",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13759097389,
+   "tags": {
+    "name": "Dum Dum Gate 4",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822058,
+   "tags": {
+    "name": "Satyajit Ray Gate 1",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822059,
+   "tags": {
+    "name": "Satyajit Ray Gate 2",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822060,
+   "tags": {
+    "name": "Satyajit Ray Gate 3",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822061,
+   "tags": {
+    "name": "Satyajit Ray Gate 4",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822062,
+   "tags": {
+    "name": "Jyotirindra Nandi Gate 1",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822063,
+   "tags": {
+    "name": "Jyotirindra Nandi Gate 2",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822064,
+   "tags": {
+    "name": "Jyotirindra Nandi Gate 4",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822065,
+   "tags": {
+    "name": "Jyotirindra Nandi Gate 3",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822066,
+   "tags": {
+    "name": "Kavi Sukanta Gate 1",
+    "railway": "subway_entrance",
+    "wheelchair": "designated"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822067,
+   "tags": {
+    "name": "Kavi Sukanta Gate 2",
+    "railway": "subway_entrance",
+    "wheelchair": "designated"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822068,
+   "tags": {
+    "name": "Kavi Sukanta Gate 3",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822069,
+   "tags": {
+    "name": "Kavi Sukanta Gate 4",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822070,
+   "tags": {
+    "name": "Hemanta Mukhopadhyay Gate 1",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822071,
+   "tags": {
+    "name": "Hemanta Mukhopadhyay Gate 4",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822072,
+   "tags": {
+    "name": "Hemanta Mukhopadhyay Gate 2",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822073,
+   "tags": {
+    "name": "Hemanta Mukhopadhyay Gate 3",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822074,
+   "tags": {
+    "name": "VIP Bazar Gate 2",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822075,
+   "tags": {
+    "name": "VIP Bazar Gate 1",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822076,
+   "tags": {
+    "name": "VIP Bazar Gate 4",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822077,
+   "tags": {
+    "name": "VIP Bazar Gate 3",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822078,
+   "tags": {
+    "name": "Ritwick Ghatak Gate 1",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822079,
+   "tags": {
+    "name": "Ritwick Ghatak Gate 3",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822080,
+   "tags": {
+    "name": "Ritwick Ghatak Gate 2",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822081,
+   "tags": {
+    "name": "Barun Sengupta Gate 2",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822082,
+   "tags": {
+    "name": "Barun Sengupta Gate 3",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822083,
+   "tags": {
+    "name": "Barun Sengupta Gate 1",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822084,
+   "tags": {
+    "name": "Barun Sengupta Gate 7",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769822085,
+   "tags": {
+    "name": "Barun Sengupta Gate 6",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769874107,
+   "tags": {
+    "name": "Barun Sengupta Gate 5",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769874108,
+   "tags": {
+    "name": "Barun Sengupta Gate 4",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769874140,
+   "tags": {
+    "name": "Beleghata Gate",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769874141,
+   "tags": {
+    "name": "Beleghata Gate",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769874142,
+   "tags": {
+    "name": "Beleghata Gate 3",
+    "railway": "subway_entrance",
+    "wheelchair": "designated"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769874143,
+   "tags": {
+    "name": "Beleghata Gate 2",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769874144,
+   "tags": {
+    "name": "Beleghata Gate 1",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769874145,
+   "tags": {
+    "name": "Beleghata Gate 7",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769874146,
+   "tags": {
+    "name": "Beleghata Gate 6",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769874147,
+   "tags": {
+    "name": "Beleghat Gate",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13769874148,
+   "tags": {
+    "name": "Beleghat Gate",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961412,
+   "tags": {
+    "name": "Majherhat Gate C",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961413,
+   "tags": {
+    "name": "Majherhat Gate D",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961414,
+   "tags": {
+    "name": "Majherhat Gate B",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961415,
+   "tags": {
+    "name": "Majherhat Gate A",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961416,
+   "tags": {
+    "name": "Taratala Gate F",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961417,
+   "tags": {
+    "name": "Taratala Gate A",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961418,
+   "tags": {
+    "name": "Taratala Gate B",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961419,
+   "tags": {
+    "name": "Taratala Gate C",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961420,
+   "tags": {
+    "name": "Taratala Gate D",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961421,
+   "tags": {
+    "name": "Taratala Gate E",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961422,
+   "tags": {
+    "name": "Behala Bazar Gate A",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961423,
+   "tags": {
+    "name": "Behala Bazar Gate E",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961424,
+   "tags": {
+    "name": "Behala Bazar Gate D",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961425,
+   "tags": {
+    "name": "Behala Bazar Gate C",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961426,
+   "tags": {
+    "name": "Behala Bazar Gate B",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961427,
+   "tags": {
+    "name": "Behala Bazar Gate F",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961428,
+   "tags": {
+    "name": "Behala Chowrasta Gate C",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961429,
+   "tags": {
+    "name": "Behala Chowrasta Gate D",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961430,
+   "tags": {
+    "name": "Behala Chowrasta Gate A",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961431,
+   "tags": {
+    "name": "Behala Chowrasta Gate B",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961432,
+   "tags": {
+    "name": "Behala Chowrasta Gate F",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961433,
+   "tags": {
+    "name": "Behala Chowrasta Gate E",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961434,
+   "tags": {
+    "name": "Sakher Bazar Gate D",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961435,
+   "tags": {
+    "name": "Sakher Bazar Gate C",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961436,
+   "tags": {
+    "name": "Sakher Bazar Gate B",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961437,
+   "tags": {
+    "name": "Sakher Bazar Gate A",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961438,
+   "tags": {
+    "name": "Sakher Bazar Gate E",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961439,
+   "tags": {
+    "name": "Sakher Bazar Gate F",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961440,
+   "tags": {
+    "name": "Thakurpukur Gate C",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961441,
+   "tags": {
+    "name": "Thakurpukur Gate D",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961442,
+   "tags": {
+    "name": "Thakurpukur Gate A",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961443,
+   "tags": {
+    "name": "Thakurpukur Gate B",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961444,
+   "tags": {
+    "name": "Thakurpukur Gate E",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961445,
+   "tags": {
+    "name": "Thakurpukur Gate E",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961446,
+   "tags": {
+    "name": "Joka Gate A",
+    "railway": "subway_entrance",
+    "ref": "A"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961447,
+   "tags": {
+    "name": "Joka Gate B",
+    "railway": "subway_entrance",
+    "ref": "B"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961448,
+   "tags": {
+    "name": "Joka Gate C",
+    "railway": "subway_entrance",
+    "ref": "C"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961449,
+   "tags": {
+    "name": "Joka Gate D",
+    "railway": "subway_entrance",
+    "ref": "D"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13805961450,
+   "tags": {
+    "name": "Joka Gate E",
+    "railway": "subway_entrance",
+    "ref": "E"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696026,
+   "tags": {
+    "name": "Salt Lake Sector V Gate A",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696027,
+   "tags": {
+    "name": "Salt Lake Sector V Gate B",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696028,
+   "tags": {
+    "name": "Karunamoyee Gate A",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696029,
+   "tags": {
+    "name": "Karunamoyee Gate D",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696030,
+   "tags": {
+    "name": "Karunamoyee Gate C",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696031,
+   "tags": {
+    "name": "Karunamoyee Gate B",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696032,
+   "tags": {
+    "name": "Karunamoyee Gate C",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696033,
+   "tags": {
+    "name": "Central Park Gate B",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696034,
+   "tags": {
+    "name": "Central Park Gate A",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696035,
+   "tags": {
+    "name": "City Centre Gate A",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696036,
+   "tags": {
+    "name": "City Centre Gate A",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696037,
+   "tags": {
+    "name": "City Centre Gate C",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696038,
+   "tags": {
+    "name": "City Centre Gate B",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696039,
+   "tags": {
+    "name": "Bengal Chemical Gate A",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696040,
+   "tags": {
+    "name": "Bengal Chemical Gate B",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696041,
+   "tags": {
+    "name": "Bengal Chemical Gate A",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696042,
+   "tags": {
+    "name": "Salt Lake Statdium Gate A",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696043,
+   "tags": {
+    "name": "Bengal Chemical Gate B",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696044,
+   "tags": {
+    "name": "Phoolbagan Gate A",
+    "name:hi": "फूलबगान",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 13875696045,
+   "tags": {
+    "name": "Phoolbagan Gate B",
+    "name:hi": "फूलबगान",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14062169989,
+   "tags": {
+    "name": "Mahakaran",
+    "railway": "subway_entrance",
+    "ref": "B"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14383454008,
+   "tags": {
+    "name": "Esplanade",
+    "railway": "subway_entrance",
+    "wheelchair": "designated"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14383454086,
+   "tags": {
+    "name": "Esplanade",
+    "railway": "subway_entrance",
+    "wheelchair": "designated"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14395678235,
+   "tags": {
+    "name": "Mahakaran",
+    "railway": "subway_entrance",
+    "ref": "C"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14395678236,
+   "tags": {
+    "name": "Mahakaran",
+    "railway": "subway_entrance",
+    "ref": "D"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14395678237,
+   "tags": {
+    "name": "Mahakaran",
+    "railway": "subway_entrance",
+    "ref": "A"
+   }
+  }
+ ]
+}
