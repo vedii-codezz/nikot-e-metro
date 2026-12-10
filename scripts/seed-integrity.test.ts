@@ -50,7 +50,10 @@ describe("data/seed integrity", () => {
         for (const [a, b] of [[c.from_station_id, c.to_station_id], [c.to_station_id, c.from_station_id]]) adj.set(a, [...(adj.get(a) ?? []), b]);
       const seen = new Set([rows[0].station_id]);
       const queue = [rows[0].station_id];
-      while (queue.length) for (const n of adj.get(queue.pop()!) ?? []) if (!seen.has(n)) seen.add(n) && queue.push(n);
+      while (queue.length) for (const n of adj.get(queue.pop()!) ?? []) if (!seen.has(n)) {
+          seen.add(n);
+          queue.push(n);
+        }
       expect([...seen].sort(), line).toEqual(rows.map((r) => r.station_id).sort());
     }
   });
