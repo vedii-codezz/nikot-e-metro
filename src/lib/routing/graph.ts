@@ -53,3 +53,11 @@ export function buildGraph(network: NetworkInput): Graph {
 
   return { nodes, edges, lineEnds };
 }
+
+/** All graph nodes of one Station (one per Line serving it), in id order. */
+export function stationNodes(graph: Graph, stationId: string): NodeId[] {
+  return [...graph.nodes.values()]
+    .filter((n) => n.stationId === stationId)
+    .map((n) => n.id)
+    .sort();
+}
