@@ -7,6 +7,8 @@ import { formatCount, formatDistance, formatMinutes } from "@/lib/i18n/format";
 import { localizedName } from "@/lib/i18n/names";
 import { decodePlace, toApiPlace, type PlaceRef } from "@/lib/places";
 import { useApiRequest } from "@/lib/use-api-request";
+import { useWalkUpgrades } from "@/lib/use-walk-upgrades";
+import { applyJourneyUpgrades, walkTargets } from "@/lib/walk-upgrade";
 import { GeoProblem } from "./geo-problem";
 import { MiniMap } from "./mini-map";
 import { useLanguage } from "./language-provider";
@@ -41,8 +43,11 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
   const here = geo.state.status === "ready" ? { lat: geo.state.lat, lon: geo.state.lon } : undefined;
   const ready = valid && (!needsGps || here !== undefined);
   const api = useApiRequest<JourneyResponse>(ready ? `${from}>${to}>${here?.lat},${here?.lon}` : null, () =>
-    postJson("/api/journey", { origin: toApiPlace(origin!, here), destination: toApiPlace(destination!) }),
+    // Estimates first (instant, no router); the routed walks are swapped in below as they arrive.
+    postJson("/api/journey", { origin: toApiPlace(origin!, here), destination: toApiPlace(destination!), walk: "estimated" }),
   );
+  // shortcut: the Station pair was chosen on estimated walking distances, so a routed walk can make another pair slightly better; upgrade to re-planning if that shows up in practice.
+  const upgrades = useWalkUpgrades(api.status === "done" ? `${from}>${to}>${here?.lat},${here?.lon}` : null, walkTargets(api.data?.journeys[0].legs ?? []));
 
   if (!valid) return <Wrap><StateMessage kind="error" text={t.journey.noPlace} /></Wrap>;
   if (needsGps && ["denied", "unavailable", "timeout", "out-of-area"].includes(geo.state.status)) return <Wrap><GeoProblem status={geo.state.status} /></Wrap>;
@@ -50,7 +55,9 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
   if (api.status === "error") return <Wrap><StateMessage kind="error" text={t.errors[errorMessageKey(api.code!)]} action={{ label: t.states.retry, onClick: api.retry }} /></Wrap>;
 
   const { names, journeys } = api.data!;
-  const journey = journeys[0];
+  const base = journeys[0];
+  const upgraded = applyJourneyUpgrades(base.legs, upgrades.done);
+  const journey = { ...base, legs: upgraded.legs, summary: { ...base.summary, walkingM: upgraded.walkingM, walkingMode: upgraded.walkingMode } };
   const label = (p: PlaceRef) => (p.kind === "me" ? t.home.myLocation : localizedName(lang, p).text);
   const station = (id: string) => (names.stations[id] ? localizedName(lang, names.stations[id]).text : id);
   const placeName = (end: { type: string; id?: string }) => (end.type === "station" ? station(end.id!) : label(destination));
@@ -83,7 +90,9 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
           }}
         />
       </div>
-      {api.data!.walkingFallback && <p className="mt-3 text-warn">{t.journey.fallback}</p>}
+      {(api.data!.walkingFallback || upgrades.fellBack) && <p className="mt-3 text-warn">{t.journey.fallback}</p>}
+      {/* Announces a routed walk when it replaces its estimate; visually hidden, so nothing moves on screen. */}
+      <p aria-live="polite" className="sr-only">{upgrades.last !== null && t.walkUpgrade.updated(placeName((journey.legs[Number(upgrades.last)] as Extract<Leg, { kind: "walk" }>).to))}</p>
       {api.data!.suggestWalkOnly && <p className="mt-3 rounded-lg border border-primary p-3">{t.journey.walkOnly}</p>}
       <ol className="mt-4 flex flex-col gap-3">
         {journey.legs.map((leg, i) => (

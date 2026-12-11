@@ -27,12 +27,20 @@ const ok = (extra: Record<string, unknown> = {}, over = {}) => ({ walkingFallbac
 
 const dest: PlaceRef = { kind: "landmark", id: "l", nameEn: "Landmark L", nameBn: "ল্যান্ডমার্ক এল", lat: 22.52, lon: 88.35 };
 const fetchMock = vi.fn();
-const reply = (status: number, json: unknown) => fetchMock.mockResolvedValue(new Response(JSON.stringify(json), { status }));
+// /api/journey answers `reply`; /api/walk answers from `walkReplies` in order (default: routing off, so the upgrade loop stops at once).
+let walkReplies: unknown[] = [];
+const routedLeg = (distanceM: number) => ({ leg: { mode: "routed", distanceM, durationS: 100, geometry: { coordinates: [[88.3, 22.5], [88.305, 22.505], [88.31, 22.51]] } }, fellBack: false });
+const reply = (status: number, json: unknown) =>
+  fetchMock.mockImplementation(async (url: string) =>
+    url === "/api/walk"
+      ? new Response(JSON.stringify(walkReplies.shift() ?? { leg: { mode: "estimated", distanceM: 1, durationS: 1, geometry: { coordinates: [] } }, fellBack: false }))
+      : new Response(JSON.stringify(json), { status }),
+  );
 const geolocate = (at: { latitude: number; longitude: number } | 1) =>
   vi.stubGlobal("navigator", { geolocation: { getCurrentPosition: (s: PositionCallback, e: PositionErrorCallback) => (at === 1 ? e({ code: 1 } as GeolocationPositionError) : s({ coords: at } as GeolocationPosition)) } });
 const setup = (from = "me", to: string | undefined = encodePlace(dest), lang: "en" | "bn" = "en") => render(<LanguageProvider initialLang={lang}><JourneyScreen from={from} to={to} /></LanguageProvider>);
 
-beforeEach(() => { fetchMock.mockReset(); vi.stubGlobal("fetch", fetchMock); geolocate({ latitude: 22.5, longitude: 88.3 }); });
+beforeEach(() => { walkReplies = []; fetchMock.mockReset(); vi.stubGlobal("fetch", fetchMock); geolocate({ latitude: 22.5, longitude: 88.3 }); });
 afterEach(() => vi.unstubAllGlobals());
 
 describe("JourneyScreen", () => {
@@ -42,7 +50,7 @@ describe("JourneyScreen", () => {
     await screen.findByRole("heading", { name: /My location/ });
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("/api/journey");
-    expect(JSON.parse(init.body as string)).toEqual({ origin: { type: "point", lat: 22.5, lon: 88.3 }, destination: { type: "landmark", id: "l" } });
+    expect(JSON.parse(init.body as string)).toEqual({ origin: { type: "point", lat: 22.5, lon: 88.3 }, destination: { type: "landmark", id: "l" }, walk: "estimated" });
   });
 
   it("shows the heading, summary, and an approximate label on ride time built from default hops", async () => {
@@ -135,6 +143,34 @@ describe("JourneyScreen", () => {
     expect(overlay.lines.every((l: { dashed: boolean }) => l.dashed)).toBe(true);
     expect(overlay.you).toEqual({ lat: 22.5, lon: 88.3 });
     expect(mini.getAttribute("data-approx")).toBe("true");
+  });
+
+  it("shows estimates at once, then swaps each routed walk in with the total and label, announcing it politely", async () => {
+    walkReplies = [routedLeg(400), routedLeg(250)];
+    reply(200, ok());
+    setup();
+    await screen.findByTestId("summary");
+    expect(screen.getAllByText("Estimated (straight line)").length).toBeGreaterThan(0);
+    expect(await screen.findByText("Walk 400 m to Station A")).toBeTruthy();
+    expect(await screen.findByText("Walk 250 m to Landmark L")).toBeTruthy();
+    expect(screen.queryByText("Estimated (straight line)")).toBeNull();
+    expect(screen.getByTestId("summary").textContent).toContain("650 m walking");
+    expect(within(screen.getByTestId("summary")).getByText("Routed")).toBeTruthy();
+    const live = screen.getByText("Walking route to Landmark L found");
+    expect(live.getAttribute("aria-live")).toBe("polite");
+    expect(live.className).toMatch(/sr-only/);
+    const calls = fetchMock.mock.calls.filter((c) => c[0] === "/api/walk");
+    expect(calls).toHaveLength(2);
+    expect(JSON.parse((calls[0][1] as RequestInit).body as string)).toEqual({ from: { lat: 22.5, lon: 88.3 }, to: { lat: 22.51, lon: 88.31 } });
+  });
+
+  it("keeps a walk estimated and shows the fallback notice when its upgrade falls back", async () => {
+    walkReplies = [{ leg: { mode: "estimated", distanceM: 210, durationS: 168, geometry: { coordinates: [] } }, fellBack: true }, routedLeg(250)];
+    reply(200, ok());
+    setup();
+    expect(await screen.findByText(/Walking routes are unavailable/)).toBeTruthy();
+    expect(await screen.findByText("Walk 250 m to Landmark L")).toBeTruthy();
+    expect(screen.getByText("Walk 210 m to Station A")).toBeTruthy();
   });
 
   it("maps NO_ROUTE and other API errors to a message, with Try again", async () => {

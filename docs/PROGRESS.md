@@ -11,7 +11,7 @@ Branch `m7-finish`. Not merged to main. Rules: one commit per task, lint/typeche
 - Footer padding + fixed nav (measured: last footer link clear of the nav at scroll end, 360×640, EN/BN)
 - Stations ordered along each Line: `orderAlongLine` (pure, tested) + `lines[].stationIds` in /api/network + ordered list view; checked on real data (Blue 26 stations Dakshineshwar → … ; Green, Purple, Yellow, Orange also contiguous)
 
-## Next
+- Progressive walking: Nearest and Journey ask for `walk: "estimated"` (instant), then upgrade each Walking Leg via `POST /api/walk`, one at a time (server keeps FOSSGIS at 1 req/s); polite sr-only live region, no layout shift; fallback notice if a leg falls back
 All four M7-finish tasks are done. Remaining M7: MRK terms review (owner), production deploy of this branch (needs owner OK to merge).
 
 ## Open questions
