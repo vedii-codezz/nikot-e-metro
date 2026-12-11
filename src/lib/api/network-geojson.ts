@@ -1,5 +1,6 @@
 // Network Map data as one GeoJSON FeatureCollection (docs/API.md). Pure. Connections are straight lines until LineGeometry (M10).
 import type { Snapshot } from "../db/snapshot";
+import { orderAlongLine } from "./line-order";
 
 type Point = { type: "Point"; coordinates: [number, number] };
 type Line = { type: "LineString"; coordinates: [number, number][] };
@@ -25,6 +26,12 @@ export function networkGeoJson(net: Snapshot, include: "operational" | "all") {
     });
   }
   // Foreign member (allowed by GeoJSON): Line names for the legend, since Connection features only carry the Line id.
-  const lines = net.data.lines.filter((l) => shown(include, l)).map((l) => ({ id: l.id, nameEn: l.nameEn, nameBn: l.nameBn, colorHex: l.colorHex, status: l.status, verified: l.verified }));
+  // stationIds: the Line's visible Stations in running order, found by walking its visible Connections from a terminus (stationLines.seq only picks the start).
+  const lines = net.data.lines.filter((l) => shown(include, l)).map((l) => {
+    const rank = new Map(net.data.stationLines.filter((x) => x.lineId === l.id).map((x) => [x.stationId, x.seq]));
+    const ids = stations.filter((s) => net.lineIdsOf(s.id).includes(l.id)).map((s) => s.id);
+    const links = net.data.connections.filter((c) => c.lineId === l.id && shown(include, c)).map((c): [string, string] => [c.fromStationId, c.toStationId]);
+    return { id: l.id, nameEn: l.nameEn, nameBn: l.nameBn, colorHex: l.colorHex, status: l.status, verified: l.verified, stationIds: orderAlongLine(ids, links, rank) };
+  });
   return { type: "FeatureCollection" as const, features, lines };
 }

@@ -164,7 +164,7 @@ Query: `z.object({ include: z.enum(['operational', 'all']).default('operational'
 200: one GeoJSON `FeatureCollection`:
 
 - `Point` features for Stations: `{ kind: 'station', id, nameEn, nameBn, lineIds, status, verified }`
-- Top-level `lines[]` (GeoJSON foreign member): `{ id, nameEn, nameBn, colorHex, status, verified }` per Line, for the legend (added in M7).
+- Top-level `lines[]` (GeoJSON foreign member): `{ id, nameEn, nameBn, colorHex, status, verified, stationIds }` per Line, for the legend and the list view (added in M7). `stationIds` are the Line's included Stations in running order, found by walking its included Connections from a terminus.
 - `LineString` features per Connection: `{ kind: 'connection', lineId, colorHex, status, geometrySource }`, geometry sliced from LineGeometry when available (M10), else straight
 
 Cacheable: `Cache-Control: public, s-maxage=86400, stale-while-revalidate=604800` (data changes only on seed/deploy).

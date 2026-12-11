@@ -14,9 +14,9 @@ const fc: NetworkFC = {
   type: "FeatureCollection",
   features: [st("a", ["x"]), st("b", ["x", "y"]), st("d", ["y"], "under_construction"), st("p", ["z"], "planned"), st("u", ["x"], "operational", false), cn("x", "#FACC15"), cn("y", "#1D4ED8", "under_construction"), cn("z", "#7E22CE", "planned")],
   lines: [
-    { id: "x", nameEn: "X Line", nameBn: "এক্স", colorHex: "#FACC15", status: "operational", verified: true },
-    { id: "y", nameEn: "Y Line", nameBn: "ওয়াই", colorHex: "#1D4ED8", status: "operational", verified: true },
-    { id: "z", nameEn: "Z Line", nameBn: "জেড", colorHex: "#7E22CE", status: "planned", verified: true },
+    { id: "x", nameEn: "X Line", nameBn: "এক্স", colorHex: "#FACC15", status: "operational", verified: true, stationIds: ["a", "b"] },
+    { id: "y", nameEn: "Y Line", nameBn: "ওয়াই", colorHex: "#1D4ED8", status: "operational", verified: true, stationIds: ["b", "d"] },
+    { id: "z", nameEn: "Z Line", nameBn: "জেড", colorHex: "#7E22CE", status: "planned", verified: true, stationIds: ["p"] },
   ],
 };
 

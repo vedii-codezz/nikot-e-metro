@@ -9,9 +9,10 @@ Branch `m7-finish`. Not merged to main. Rules: one commit per task, lint/typeche
 - About page (`/about`, EN+BN, footer link) — tests, lint, typecheck green
 - Favicon (icon.svg, icon.png 32 px, favicon.ico; served and linked, verified locally)
 - Footer padding + fixed nav (measured: last footer link clear of the nav at scroll end, 360×640, EN/BN)
+- Stations ordered along each Line: `orderAlongLine` (pure, tested) + `lines[].stationIds` in /api/network + ordered list view; checked on real data (Blue 26 stations Dakshineshwar → … ; Green, Purple, Yellow, Orange also contiguous)
 
 ## Next
-4. Stations ordered along each Line
+All four M7-finish tasks are done. Remaining M7: MRK terms review (owner), production deploy of this branch (needs owner OK to merge).
 
 ## Open questions
 - Fresh routed Nearest takes ~4.5 s (see above). Options: route only the nearest 1 Station and estimate the rest (labelled), or show the estimated list first and upgrade to routed. Owner decision (scope).

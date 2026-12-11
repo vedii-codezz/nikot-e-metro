@@ -43,7 +43,7 @@ const data: NetworkFC = {
     { type: "Feature", geometry: { type: "Point", coordinates: [88.3, 22.5] }, properties: { kind: "station", id: "stn-a", nameEn: "A", nameBn: "এ", lineIds: ["x"], status: "operational", verified: true } },
     { type: "Feature", geometry: { type: "LineString", coordinates: [[88.3, 22.5], [88.31, 22.51]] }, properties: { kind: "connection", lineId: "x", colorHex: "#1D4ED8", status: "operational", verified: true, geometrySource: "straight" } },
   ],
-  lines: [{ id: "x", nameEn: "X", nameBn: "এক্স", colorHex: "#1D4ED8", status: "operational", verified: true }],
+  lines: [{ id: "x", nameEn: "X", nameBn: "এক্স", colorHex: "#1D4ED8", status: "operational", verified: true, stationIds: ["stn-a"] }],
 };
 const setup = (props: Partial<React.ComponentProps<typeof NetworkMap>> = {}) =>
   render(<LanguageProvider initialLang="en"><NetworkMap data={data} showPlanned={false} {...props} /></LanguageProvider>);

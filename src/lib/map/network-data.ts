@@ -4,7 +4,7 @@ import { needsLightCasing } from "../ui/line-color";
 import type { Scheme } from "./style";
 
 export type StatusGroup = "open" | "under_construction" | "planned" | "closed" | "unverified";
-export type NetLine = { id: string; nameEn: string; nameBn: string; colorHex: string; status: string; verified: boolean };
+export type NetLine = { id: string; nameEn: string; nameBn: string; colorHex: string; status: string; verified: boolean; stationIds: string[] };
 type Geometry = { type: "Point"; coordinates: [number, number] } | { type: "LineString"; coordinates: [number, number][] };
 type Raw = { type: "Feature"; geometry: Geometry; properties: Record<string, unknown> & { kind: "station" | "connection"; status: string; verified: boolean } };
 export type NetworkFC = { type: "FeatureCollection"; features: Raw[]; lines: NetLine[] };

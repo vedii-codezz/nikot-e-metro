@@ -48,6 +48,11 @@ describe("networkGeoJson", () => {
   });
 
   it("lists the Lines with names and status for the legend", () => {
-    expect(networkGeoJson(snap, "operational").lines).toEqual([{ id: "x", nameEn: "X", nameBn: "x", colorHex: "#111111", status: "operational", verified: true }]);
+    expect(networkGeoJson(snap, "operational").lines).toEqual([{ id: "x", nameEn: "X", nameBn: "x", colorHex: "#111111", status: "operational", verified: true, stationIds: ["a", "b"] }]);
+  });
+
+  it("orders each Line's Stations along its Connections, and with 'all' keeps runs split by a closed Connection", () => {
+    const all = networkGeoJson(snap, "all").lines[0].stationIds;
+    expect(all).toEqual(["a", "b", "c", "d"]); // a-b open, b-c closed, c-d unverified: separate runs, still in source order
   });
 });

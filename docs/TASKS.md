@@ -101,6 +101,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 - [x] About page: OSM/ODbL, OpenFreeMap, MRK, FOSSGIS attribution + issues URL (`/about`, linked from the footer)
 - [x] Favicon: SVG + 32 px PNG + favicon.ico in Monsoon Green (`src/app/icon.*`)
 - [x] Footer bottom padding: nav is fixed, footer keeps `pb-24`, so the nav never covers the last line (checked at 360×640, EN and BN)
+- [x] Stations ordered along each Line (API `lines[].stationIds`, found by walking Connections from a terminus; list view shows running order)
 - [ ] Revisit MRK terms of use before public launch (DRAFT notes written; owner review pending; draft notes in `docs/MRK-TERMS-NOTES.md` for the owner)
 - [ ] MVP deploy on Vercel (**ask the owner before the production deploy**)
 

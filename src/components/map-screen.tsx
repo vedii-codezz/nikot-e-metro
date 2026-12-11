@@ -39,15 +39,16 @@ export function MapScreen() {
       {list ? (
         <div className="mt-3 flex flex-col gap-3">
           {prepared!.lines.map((line) => {
-            const stations = prepared!.stations.features
-              .filter((f) => (data.features.find((r) => r.properties.id === f.properties.id)?.properties.lineIds as string[]).includes(line.id))
-              .map((f) => ({ id: f.properties.id as string, name: localizedName(lang, { nameEn: f.properties.nameEn as string, nameBn: f.properties.nameBn as string }) }))
-              .sort((a, b) => a.name.text.localeCompare(b.name.text, lang));
+            // Running order from the API (stationIds), limited to what is shown now; the Station sheet is one tap away from each.
+            const shown = new Map(prepared!.stations.features.map((f) => [f.properties.id as string, f.properties]));
+            const stations = line.stationIds
+              .filter((id) => shown.has(id))
+              .map((id) => ({ id, name: localizedName(lang, { nameEn: shown.get(id)!.nameEn as string, nameBn: shown.get(id)!.nameBn as string }) }));
             const name = localizedName(lang, line).text;
             return (
               <section key={line.id} className="rounded-lg bg-surface p-4">
                 <h2 className="mb-1 font-bold">{t.map.stationsOn(name)}</h2>
-                <ul>
+                <ol>
                   {stations.map((s) => (
                     <li key={s.id}>
                       <button type="button" lang={s.name.lang} onClick={() => setSelected(s.id)} className="inline-flex min-h-11 w-full items-center text-left text-primary underline">
@@ -55,7 +56,7 @@ export function MapScreen() {
                       </button>
                     </li>
                   ))}
-                </ul>
+                </ol>
               </section>
             );
           })}

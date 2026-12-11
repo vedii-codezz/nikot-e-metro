@@ -25,9 +25,9 @@ const net: NetworkFC = {
   type: "FeatureCollection",
   features: [st("b", "Beta", ["x"]), st("a", "Alpha", ["x", "y"]), st("p", "Planned P", ["z"], "planned")],
   lines: [
-    { id: "x", nameEn: "X Line", nameBn: "এক্স লাইন", colorHex: "#1D4ED8", status: "operational", verified: true },
-    { id: "y", nameEn: "Y Line", nameBn: "ওয়াই লাইন", colorHex: "#15803D", status: "operational", verified: true },
-    { id: "z", nameEn: "Z Line", nameBn: "জেড লাইন", colorHex: "#7E22CE", status: "planned", verified: true },
+    { id: "x", nameEn: "X Line", nameBn: "এক্স লাইন", colorHex: "#1D4ED8", status: "operational", verified: true, stationIds: ["b", "a"] },
+    { id: "y", nameEn: "Y Line", nameBn: "ওয়াই লাইন", colorHex: "#15803D", status: "operational", verified: true, stationIds: ["a"] },
+    { id: "z", nameEn: "Z Line", nameBn: "জেড লাইন", colorHex: "#7E22CE", status: "planned", verified: true, stationIds: ["p"] },
   ],
 };
 const fetchMock = vi.fn();
@@ -70,13 +70,13 @@ describe("MapScreen", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  it("list view: Stations per Line, sorted by name, each a button that opens the sheet; planned ones only when shown", async () => {
+  it("list view: Stations per Line in the running order the API gives (not alphabetical), each a button that opens the sheet; planned ones only when shown", async () => {
     setup();
     await screen.findByTestId("map");
     await userEvent.click(screen.getByRole("button", { name: "List view" }));
     expect(screen.queryByTestId("map")).toBeNull();
     const x = screen.getByRole("heading", { name: "Stations on X Line" }).parentElement!;
-    expect(within(x).getAllByRole("button").map((b) => b.textContent)).toEqual(["Alpha", "Beta"]);
+    expect(within(x).getAllByRole("button").map((b) => b.textContent)).toEqual(["Beta", "Alpha"]);
     expect(screen.getByRole("heading", { name: "Stations on Y Line" })).toBeTruthy();
     expect(screen.queryByRole("heading", { name: "Stations on Z Line" })).toBeNull();
     await userEvent.click(within(x).getByRole("button", { name: "Alpha" }));

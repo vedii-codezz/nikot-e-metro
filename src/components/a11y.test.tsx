@@ -26,7 +26,7 @@ const responses: Record<string, unknown> = {
   "/api/search?q=st&lang=bn&limit=5": found,
   "/api/stations/nearest": { origin: { lat: 22.5, lon: 88.3 }, walkingFallback: true, stations: [station] },
   "/api/stations/a": { ...station, aliases: [], status: "operational", verified: true, interchanges: [{ toStationId: "b", toStationNameEn: "B", toStationNameBn: "বি", toLineId: "x", walkDistanceM: null }], nearbyLandmarks: [{ id: "l", nameEn: "L", nameBn: "এল", category: "hospital", straightLineM: 50 }], entrances: [] },
-  "/api/network?include=all": { type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "Point", coordinates: [88.3, 22.5] }, properties: { kind: "station", id: "a", nameEn: "Station A", nameBn: "স্টেশন এ", lineIds: ["x"], status: "operational", verified: true } }], lines: [{ ...line, status: "operational", verified: true }] },
+  "/api/network?include=all": { type: "FeatureCollection", features: [{ type: "Feature", geometry: { type: "Point", coordinates: [88.3, 22.5] }, properties: { kind: "station", id: "a", nameEn: "Station A", nameBn: "স্টেশন এ", lineIds: ["x"], status: "operational", verified: true } }], lines: [{ ...line, status: "operational", verified: true, stationIds: ["a"] }] },
 };
 beforeEach(() => vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(JSON.stringify(responses[url] ?? {})))));
 afterEach(() => vi.unstubAllGlobals());
