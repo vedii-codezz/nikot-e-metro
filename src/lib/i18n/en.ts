@@ -90,6 +90,12 @@ export const en = {
     planTo: "Plan to here",
     notOpen: "This station is not open for journeys yet.",
   },
+  pages: {
+    notFoundTitle: "Page not found",
+    notFoundBody: "This page does not exist.",
+    goHome: "Go to the home screen",
+    crashed: "Something went wrong. Please try again.",
+  },
   shell: {
     skipToContent: "Skip to content",
     mainNav: "Main",

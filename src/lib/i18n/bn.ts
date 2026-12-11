@@ -92,6 +92,12 @@ export const bn: typeof en = {
     planTo: "এখানে যাওয়ার পরিকল্পনা",
     notOpen: "এই স্টেশন এখনও যাত্রার জন্য খোলেনি।",
   },
+  pages: {
+    notFoundTitle: "পাতাটি পাওয়া যায়নি",
+    notFoundBody: "এই পাতাটি নেই।",
+    goHome: "হোম স্ক্রিনে যান",
+    crashed: "কিছু সমস্যা হয়েছে। আবার চেষ্টা করুন।",
+  },
   shell: {
     skipToContent: "মূল অংশে যান",
     mainNav: "প্রধান মেনু",
