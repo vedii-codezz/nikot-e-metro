@@ -175,7 +175,7 @@ Errors: `INVALID_INPUT`, `INTERNAL`.
 
 ## Walking fallback (all endpoints that return Walking Legs)
 
-`POST /api/stations/nearest` and `POST /api/journey` send `x-walking: routed-enabled` or `x-walking: estimated-only`, so you can see from outside whether this deployment has routed walking configured (it is `estimated-only` when `WALK_PROVIDER` / `WALK_PROVIDER_URL` are missing or invalid). On startup each server instance logs one line `walking provider on|off: <reason>; dns order <order>` (no request data).
+`POST /api/stations/nearest` and `POST /api/journey` send `x-walking: routed-enabled` or `x-walking: estimated-only; off: <reason>` (the reason names the missing or invalid setting, never its value), so you can see from outside whether this deployment has routed walking configured (it is `estimated-only` when `WALK_PROVIDER` / `WALK_PROVIDER_URL` are missing or invalid). On startup each server instance logs one line `walking provider on|off: <reason>; dns order <order>` (no request data).
 
 > **Until M5** every request is served as `estimated` (`walk=routed` is accepted but treated as `estimated`) and `walkingFallback` is always `false`.
 

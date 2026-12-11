@@ -9,8 +9,9 @@ const status = describeProvider(process.env);
 // One line per server instance, so the function log says whether routed walking is on and which DNS order Node uses. No request data.
 console.info(`walking provider ${status.reason}; dns order ${getDefaultResultOrder()}`);
 
-/** Response header for Nearest and Journey: shows from outside whether routed walking is enabled on this deployment. */
-export const walkingHeaders = (): Record<string, string> => ({ "x-walking": status.provider ? "routed-enabled" : "estimated-only" });
+/** Response header for Nearest and Journey: shows from outside whether routed walking is enabled on this deployment, and if not, why.
+ *  The reason names the setting, never its value, so it holds no secret. */
+export const walkingHeaders = (): Record<string, string> => ({ "x-walking": status.provider ? "routed-enabled" : `estimated-only; ${status.reason}` });
 
 const service = createWalkingService({
   provider: status.provider,

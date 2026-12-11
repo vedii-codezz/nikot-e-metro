@@ -33,3 +33,10 @@ describe("describeProvider", () => {
     expect(describeProvider({ WALK_PROVIDER: "osrm", WALK_PROVIDER_URL: url }).reason).toBe("on: osrm");
   });
 });
+
+describe("reasons hold no secret", () => {
+  it("never include the configured URL", () => {
+    for (const env of [{ WALK_PROVIDER: "osrm", WALK_PROVIDER_URL: "ftp://secret.example/x" }, { WALK_PROVIDER: "osrm", WALK_PROVIDER_URL: "nope secret" }])
+      expect(describeProvider(env).reason).not.toContain("secret");
+  });
+});
