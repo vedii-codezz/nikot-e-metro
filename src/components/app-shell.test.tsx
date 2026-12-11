@@ -79,6 +79,14 @@ describe("bottom navigation", () => {
   });
 });
 
+describe("layout", () => {
+  it("keeps the footer clear of the fixed bottom nav with bottom padding", () => {
+    shell();
+    expect(screen.getByRole("navigation", { name: "Main" }).className).toMatch(/\bfixed\b/);
+    expect(screen.getByRole("contentinfo").className).toMatch(/pb-24/);
+  });
+});
+
 describe("footer", () => {
   it("links the repo issues page as the contact (no email) and lists the attributions", () => {
     shell();

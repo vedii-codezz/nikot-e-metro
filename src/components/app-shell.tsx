@@ -27,7 +27,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         <LanguageToggle />
       </header>
       <main id="main" className="flex-1 px-4 py-2">{children}</main>
-      <footer className="px-4 py-4 text-sm text-muted">
+      {/* pb-24 = room for the fixed bottom nav (about 68 px) plus the phone's bottom safe area, so the nav never covers the last line */}
+      <footer className="px-4 pb-24 pt-4 text-sm text-muted">
         <p>{t.footer.attribution}</p>
         <p>
           <Link href="/about" className="inline-flex min-h-11 items-center text-primary underline">{t.footer.about}</Link>
@@ -38,7 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </a>
         </p>
       </footer>
-      <nav aria-label={t.shell.mainNav} className="sticky bottom-0 flex border-t border-border bg-surface">
+      <nav aria-label={t.shell.mainNav} className="fixed inset-x-0 bottom-0 z-30 flex border-t border-border bg-surface pb-[env(safe-area-inset-bottom)]">
         {items.map(({ href, label }) => (
           <Link
             key={href}
