@@ -100,6 +100,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 
 - [ ] `astar.ts` + tests (equal cost to Dijkstra on all fixtures)
 - [ ] `pareto.ts` Multi-Label Pareto Dijkstra + tests (no dominated output, label cap)
+- [ ] `optimize: fewest_interchanges` and `least_walking` in `POST /api/journey` (M4 returns `INVALID_INPUT` for both; needs matching weights in `routing`)
 - [ ] `alternatives: true` in `POST /api/journey`
 - [ ] "Other options" UI on Journey Result
 - [ ] "Fastest" option using `time` weight (approximate unless verified)
