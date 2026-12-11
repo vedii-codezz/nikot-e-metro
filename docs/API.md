@@ -173,6 +173,12 @@ Errors: `INVALID_INPUT`, `INTERNAL`.
 
 ---
 
+## POST `/api/walk`: one routed Walking Leg
+
+Body: `{ "from": { "lat", "lon" }, "to": { "lat", "lon" } }` (both inside the service area; POST so the location is never in a URL).
+200: `{ "leg": { "mode", "distanceM", "durationS", "geometry" }, "fellBack": false }`. `fellBack: true` means the router failed or had no route and `leg` is the estimate. With routing not configured, `leg` is estimated and `fellBack` is `false` (see `x-walking`).
+Used by the screens to **upgrade** walks: Nearest and Journey are first requested with `walk: "estimated"` (instant), then the client calls this once per leg, one after another. The walking service keeps FOSSGIS at one request per second and caches results. Errors: `INVALID_INPUT`, `OUT_OF_SERVICE_AREA`, `INTERNAL`.
+
 ## Walking fallback (all endpoints that return Walking Legs)
 
 `POST /api/stations/nearest` and `POST /api/journey` send `x-walking: routed-enabled` or `x-walking: estimated-only; off: <reason>` (the reason names the missing or invalid setting, never its value), so you can see from outside whether this deployment has routed walking configured (it is `estimated-only` when `WALK_PROVIDER` / `WALK_PROVIDER_URL` are missing or invalid). On startup each server instance logs one line `walking provider on|off: <reason>; dns order <order>` (no request data).

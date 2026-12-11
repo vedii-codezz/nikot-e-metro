@@ -47,6 +47,10 @@ export const journeyBody = z
   })
   .refine((b) => JSON.stringify(b.origin) !== JSON.stringify(b.destination), "origin equals destination");
 
+const areaPoint = z.object({ lat, lon }).superRefine(inArea);
+/** One Walking Leg to route: both ends are checked against the service area. */
+export const walkBody = z.object({ from: areaPoint, to: areaPoint });
+
 export const stationParams = z.object({ id });
 export const networkQuery = z.object({ include: z.enum(["operational", "all"]).default("operational") });
 
