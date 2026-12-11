@@ -330,7 +330,7 @@ Same card in 2D and 3D. Empty sections are hidden, not shown as "unknown".
 ## 6. Map
 
 - MapLibre GL JS; OSM-based vector style, attribution "© OpenStreetMap contributors" always visible.
-- Tiles/style: OpenFreeMap (free, no key), URL in `NEXT_PUBLIC_MAP_STYLE_URL`; swappable for MapTiler free tier. Styles: `liberty` (light), `dark` (dark mode).
+- Tiles/style: OpenFreeMap (free, no key), URLs in `NEXT_PUBLIC_MAP_STYLE_LIGHT_URL` and `NEXT_PUBLIC_MAP_STYLE_DARK_URL`; swappable for MapTiler free tier. Styles: `liberty` (light), `dark` (dark mode).
 - Attribution: OpenFreeMap + "© OpenStreetMap contributors" (ODbL).
 - Line strokes 4 px (6 px at zoom ≥ 14); Station markers 10 px white fill, 2 px Line-colour ring; Interchange markers larger with `text` ring. Active route: `primary` / `dark-primary`.
 

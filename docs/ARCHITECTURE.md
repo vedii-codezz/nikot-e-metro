@@ -196,8 +196,8 @@ nikot-e-metro/
 | `DATABASE_URL` | Neon connection string |
 | `WALK_PROVIDER` | `osrm` (MVP, FOSSGIS) / `valhalla` (later) / `none` |
 | `WALK_PROVIDER_URL` | Base URL of walking router (MVP: `https://routing.openstreetmap.de/routed-foot`) |
-| `NEXT_PUBLIC_MAP_STYLE_URL` | MapLibre style URL: OpenFreeMap `liberty` (light) |
-| `NEXT_PUBLIC_MAP_STYLE_URL_DARK` | OpenFreeMap `dark` (dark mode). Both swappable for MapTiler free tier |
+| `NEXT_PUBLIC_MAP_STYLE_LIGHT_URL` | MapLibre style URL: OpenFreeMap `liberty` (light) |
+| `NEXT_PUBLIC_MAP_STYLE_DARK_URL` | OpenFreeMap `dark` (dark mode). Both swappable for MapTiler free tier |
 
 ## 8. Decisions
 
