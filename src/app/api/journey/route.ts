@@ -1,6 +1,6 @@
 // Journey Planner (docs/API.md). Walking routed via FOSSGIS when enabled, else estimated; one Journey until M8.
 import { ApiError, withErrors } from "@/lib/api/errors";
-import { toApiJourney } from "@/lib/api/journey-response";
+import { namesFor, toApiJourney } from "@/lib/api/journey-response";
 import { getLandmarkPoint } from "@/lib/db/landmarks";
 import { loadGraph, type Snapshot } from "@/lib/db/snapshot";
 import { planJourney, type JourneyEnd } from "@/lib/routing/plan";
@@ -78,5 +78,5 @@ export const POST = (request: Request) =>
       walkGeometry: (direction, stationId) => walkOf.get(`${direction}:${stationId}`)!.leg.geometry,
       interchangeWalkM: interchange,
     });
-    return Response.json({ walkingFallback: chosen.some((w) => w.fellBack), journeys: [api], suggestWalkOnly: suggestWalkOnly(from, to) });
+    return Response.json({ walkingFallback: chosen.some((w) => w.fellBack), journeys: [api], names: namesFor(api.legs, net.stations, net.lines), suggestWalkOnly: suggestWalkOnly(from, to) });
   });

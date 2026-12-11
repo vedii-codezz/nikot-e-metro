@@ -127,6 +127,10 @@ z.object({
       ]
     }
   ],
+  "names": {
+    "stations": { "stn-a": { "nameEn": "Station A", "nameBn": "স্টেশন এ" } },
+    "lines": { "line-x": { "nameEn": "X Line", "nameBn": "এক্স লাইন", "colorHex": "#1D4ED8" } }
+  },
   "suggestWalkOnly": false
 }
 ```
@@ -135,6 +139,7 @@ z.object({
 - `rideTimeS` sums Connection times (verified, else 120 s); the Interchange penalty is a routing weight only and is **not** added to `rideTimeS` (SPEC F7).
 - Metro Leg `geometry` is sliced from LineGeometry (`geometrySource: "line"`) or, if none is verified, straight segments between Stations (`"straight"`, shown as "approximate path"). Used for drawing and the Journey Preview only (M10; before M10 always `"straight"`).
 - Until M8, `optimize` accepts only `fewest_stops`; `fewest_interchanges` and `least_walking` return `INVALID_INPUT`.
+- `names` holds the bilingual name of every Station and Line the legs mention (added in M6 so the UI can label legs without a second request).
 - `suggestWalkOnly` is `true` when origin → destination straight-line distance < 1 km (SPEC F8).
 - `walkingMode` in summary is `routed` only if all Walking Legs are routed; otherwise `estimated`.
 

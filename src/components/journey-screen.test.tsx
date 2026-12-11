@@ -1,0 +1,158 @@
+// @vitest-environment jsdom
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { encodePlace, type PlaceRef } from "@/lib/places";
+import { JourneyScreen } from "./journey-screen";
+import { LanguageProvider } from "./language-provider";
+
+// Fictional fixture: walk to A, ride X (A→C via B), change at C to Y, ride to E, walk to the destination.
+const names = {
+  stations: { a: { nameEn: "Station A", nameBn: "স্টেশন এ" }, b: { nameEn: "Station B", nameBn: "স্টেশন বি" }, c: { nameEn: "Station C", nameBn: "স্টেশন সি" }, e: { nameEn: "Station E", nameBn: "স্টেশন ই" } },
+  lines: { x: { nameEn: "X Line", nameBn: "এক্স লাইন", colorHex: "#1D4ED8" }, y: { nameEn: "Y Line", nameBn: "ওয়াই লাইন", colorHex: "#15803D" } },
+};
+const stationEnd = (id: string) => ({ type: "station", id });
+const journey = (over: { walkMode?: "routed" | "estimated"; rideQuality?: "verified" | "approximate"; walkQuality?: "verified" | "approximate"; walkDistanceM?: number | null } = {}) => ({
+  summary: { stops: 6, interchanges: 1, walkingM: 520, walkingMode: over.walkMode ?? "estimated", rideTimeS: 720, rideTimeQuality: over.rideQuality ?? "approximate" },
+  legs: [
+    { kind: "walk", from: { type: "point", lat: 22.5, lon: 88.3 }, to: stationEnd("a"), mode: over.walkMode ?? "estimated", distanceM: 210, durationS: 168 },
+    { kind: "metro", lineId: "x", colorHex: "#1D4ED8", fromStationId: "a", toStationId: "c", stops: 2, stationIds: ["a", "b", "c"], directionEn: "towards Station C", directionBn: "স্টেশন সি অভিমুখে", rideTimeS: 240, rideTimeQuality: over.rideQuality ?? "approximate" },
+    { kind: "interchange", atStationId: "c", fromLineId: "x", toLineId: "y", walkDistanceM: over.walkDistanceM === undefined ? null : over.walkDistanceM, walkQuality: over.walkQuality ?? "approximate" },
+    { kind: "metro", lineId: "y", colorHex: "#15803D", fromStationId: "c", toStationId: "e", stops: 4, stationIds: ["c", "d", "e"], directionEn: "towards Station E", directionBn: "স্টেশন ই অভিমুখে", rideTimeS: 480, rideTimeQuality: over.rideQuality ?? "approximate" },
+    { kind: "walk", from: stationEnd("e"), to: { type: "landmark", id: "l" }, mode: over.walkMode ?? "estimated", distanceM: 310, durationS: 248 },
+  ],
+});
+const ok = (extra: Record<string, unknown> = {}, over = {}) => ({ walkingFallback: false, suggestWalkOnly: false, names, journeys: [journey(over)], ...extra });
+
+const dest: PlaceRef = { kind: "landmark", id: "l", nameEn: "Landmark L", nameBn: "ল্যান্ডমার্ক এল", lat: 22.52, lon: 88.35 };
+const fetchMock = vi.fn();
+const reply = (status: number, json: unknown) => fetchMock.mockResolvedValue(new Response(JSON.stringify(json), { status }));
+const geolocate = (at: { latitude: number; longitude: number } | 1) =>
+  vi.stubGlobal("navigator", { geolocation: { getCurrentPosition: (s: PositionCallback, e: PositionErrorCallback) => (at === 1 ? e({ code: 1 } as GeolocationPositionError) : s({ coords: at } as GeolocationPosition)) } });
+const setup = (from = "me", to: string | undefined = encodePlace(dest), lang: "en" | "bn" = "en") => render(<LanguageProvider initialLang={lang}><JourneyScreen from={from} to={to} /></LanguageProvider>);
+
+beforeEach(() => { fetchMock.mockReset(); vi.stubGlobal("fetch", fetchMock); geolocate({ latitude: 22.5, longitude: 88.3 }); });
+afterEach(() => vi.unstubAllGlobals());
+
+describe("JourneyScreen", () => {
+  it("POSTs places in the body: the user's point for 'me', ids for chosen places", async () => {
+    reply(200, ok());
+    setup();
+    await screen.findByRole("heading", { name: /My location/ });
+    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(url).toBe("/api/journey");
+    expect(JSON.parse(init.body as string)).toEqual({ origin: { type: "point", lat: 22.5, lon: 88.3 }, destination: { type: "landmark", id: "l" } });
+  });
+
+  it("shows the heading, summary, and an approximate label on ride time built from default hops", async () => {
+    reply(200, ok());
+    setup();
+    expect(await screen.findByRole("heading", { name: "My location → Landmark L" })).toBeTruthy();
+    const summary = screen.getByTestId("summary");
+    expect(summary.textContent).toContain("12 min ride · 6 stops · 1 change");
+    expect(summary.textContent).toContain("520 m walking");
+    expect(within(summary).getAllByText("Approximate").length).toBeGreaterThan(0);
+    expect(screen.getByText(/standard 2 minutes per stop/)).toBeTruthy();
+  });
+
+  it("omits the approximate ride label when every time is verified", async () => {
+    reply(200, ok({}, { rideQuality: "verified", walkQuality: "verified", walkDistanceM: 90 }));
+    setup();
+    await screen.findByTestId("summary");
+    expect(screen.queryByText("Approximate")).toBeNull() ;
+  });
+
+  it("walks every leg through in order, each Walking Leg with its mode label", async () => {
+    reply(200, ok({}, { walkMode: "routed" }));
+    setup();
+    await screen.findByTestId("summary");
+    const items = screen.getAllByRole("listitem").filter((li) => li.getAttribute("data-leg"));
+    expect(items.map((li) => li.getAttribute("data-leg"))).toEqual(["walk", "metro", "interchange", "metro", "walk"]);
+    expect(items[0].textContent).toContain("Walk 210 m to Station A");
+    expect(within(items[0]).getByText("Routed")).toBeTruthy();
+    expect(items[4].textContent).toContain("Walk 310 m to Landmark L");
+  });
+
+  it("shows Line chips with names, the direction and a stop count with the ride time", async () => {
+    reply(200, ok());
+    setup();
+    await screen.findByTestId("summary");
+    const [first, , second] = screen.getAllByRole("listitem").filter((li) => li.getAttribute("data-leg") === "metro" || li.getAttribute("data-leg") === "interchange");
+    expect(within(first).getByText("X Line")).toBeTruthy();
+    expect(first.textContent).toContain("towards Station C");
+    expect(first.textContent).toContain("Station A → Station C");
+    expect(first.textContent).toContain("2 stops · 4 min");
+    expect(within(second).getByText("Y Line")).toBeTruthy();
+  });
+
+  it("expands to show the stops (a real details element, keyboard operable)", async () => {
+    reply(200, ok());
+    setup();
+    await screen.findByTestId("summary");
+    const toggle = screen.getAllByText("Show stops")[0];
+    expect(toggle.tagName).toBe("SUMMARY");
+    const details = toggle.closest("details")!;
+    expect(details.open).toBe(false);
+    await userEvent.click(toggle);
+    expect(details.open).toBe(true);
+    expect(within(details).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["Station A", "Station B", "Station C"]);
+  });
+
+  it("labels an Interchange walk without a verified distance as approximate, and shows a verified one", async () => {
+    reply(200, ok());
+    const { unmount } = setup();
+    const change = (await screen.findByText(/Change at Station C/)).closest("li")!;
+    expect(within(change).getByText("Approximate")).toBeTruthy();
+    expect(change.textContent).not.toMatch(/Walk about/);
+    unmount();
+    reply(200, ok({}, { walkQuality: "verified", walkDistanceM: 90 }));
+    setup();
+    const verified = (await screen.findByText(/Change at Station C/)).closest("li")!;
+    expect(verified.textContent).toContain("Walk about 90 m between platforms");
+    expect(within(verified).queryByText("Approximate")).toBeNull();
+  });
+
+  it("shows the fallback notice and the walk-only suggestion only when the API says so", async () => {
+    reply(200, ok({ walkingFallback: true, suggestWalkOnly: true }));
+    const { unmount } = setup();
+    expect(await screen.findByText(/Walking routes are unavailable/)).toBeTruthy();
+    expect(screen.getByText(/less than 1 km apart/)).toBeTruthy();
+    unmount();
+    reply(200, ok());
+    setup();
+    await screen.findByTestId("summary");
+    expect(screen.queryByText(/Walking routes are unavailable/)).toBeNull();
+    expect(screen.queryByText(/less than 1 km apart/)).toBeNull();
+  });
+
+  it("maps NO_ROUTE and other API errors to a message, with Try again", async () => {
+    reply(404, { error: { code: "NO_ROUTE" } });
+    setup();
+    expect((await screen.findByRole("alert")).textContent).toContain("No metro route");
+    expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
+  });
+
+  it("explains a denied location and links to search, without calling the API", async () => {
+    geolocate(1);
+    setup();
+    expect((await screen.findByRole("alert")).textContent).toContain("Location permission is off");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("asks the user to choose places when the link is incomplete or invalid", async () => {
+    setup("me", "garbage");
+    expect((await screen.findByRole("alert")).textContent).toContain("Choose where");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("is fully Bengali with Bengali digits", async () => {
+    reply(200, ok());
+    setup("me", encodePlace(dest), "bn");
+    expect(await screen.findByRole("heading", { name: "আমার অবস্থান → ল্যান্ডমার্ক এল" })).toBeTruthy();
+    const summary = screen.getByTestId("summary");
+    expect(summary.textContent).toContain("১২ মিনিট যাত্রা");
+    expect(summary.textContent).toContain("৬টি স্টেশন");
+    expect(screen.getAllByText("এক্স লাইন").length).toBeGreaterThan(0);
+    expect(screen.getByText(/স্টেশন সি অভিমুখে/)).toBeTruthy();
+  });
+});

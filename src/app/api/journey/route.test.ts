@@ -56,6 +56,12 @@ describe("POST /api/journey", () => {
     expect(legs[1]).toMatchObject({ atStationId: "b", walkDistanceM: 40, walkQuality: "verified" });
   });
 
+  it("names every Station and Line the Journey mentions, so the UI needs no second request", async () => {
+    const j = await (await post({ origin: station("a"), destination: station("c") })).json();
+    expect(j.names.stations).toEqual({ a: { nameEn: "A", nameBn: "a-bn" }, b: { nameEn: "B", nameBn: "b-bn" }, c: { nameEn: "C", nameBn: "c-bn" } });
+    expect(j.names.lines).toEqual({ x: { nameEn: "X Line", nameBn: "এক্স", colorHex: "#111111" }, y: { nameEn: "Y Line", nameBn: "ওয়াই", colorHex: "#222222" } });
+  });
+
   it("adds estimated Walking Legs for points and Landmarks", async () => {
     const r = await post({ origin: { type: "point", lat: 22.4995, lon: 88.3 }, destination: { type: "landmark", id: "lmk" } });
     const { legs, summary } = (await r.json()).journeys[0];

@@ -1,0 +1,125 @@
+"use client";
+
+import { useEffect, useMemo } from "react";
+import { errorMessageKey, postJson } from "@/lib/api-client";
+import { useGeolocation } from "@/lib/geo/use-geolocation";
+import { formatCount, formatDistance, formatMinutes } from "@/lib/i18n/format";
+import { localizedName } from "@/lib/i18n/names";
+import { decodePlace, toApiPlace, type PlaceRef } from "@/lib/places";
+import { useApiRequest } from "@/lib/use-api-request";
+import { GeoProblem } from "./geo-problem";
+import { useLanguage } from "./language-provider";
+import { ApproximateLabel, LineChip, StateMessage, WalkModeLabel } from "./ui-pieces";
+
+type Named = { nameEn: string; nameBn: string };
+type LineInfo = Named & { colorHex: string };
+type Leg =
+  | { kind: "walk"; from: { type: string; id?: string }; to: { type: string; id?: string }; mode: "routed" | "estimated"; distanceM: number; durationS: number }
+  | { kind: "metro"; lineId: string; fromStationId: string; toStationId: string; stops: number; stationIds: string[]; directionEn: string; directionBn: string; rideTimeS: number; rideTimeQuality: "verified" | "approximate" }
+  | { kind: "interchange"; atStationId: string; fromLineId: string; toLineId: string; walkDistanceM: number | null; walkQuality: "verified" | "approximate" };
+type JourneyResponse = {
+  walkingFallback: boolean;
+  suggestWalkOnly: boolean;
+  names: { stations: Record<string, Named>; lines: Record<string, LineInfo> };
+  journeys: { summary: { stops: number; interchanges: number; walkingM: number; walkingMode: "routed" | "estimated" | null; rideTimeS: number; rideTimeQuality: "verified" | "approximate" }; legs: Leg[] }[];
+};
+
+export function JourneyScreen({ from, to }: { from: string | undefined; to: string | undefined }) {
+  const { lang, t } = useLanguage();
+  const origin = useMemo(() => decodePlace(from), [from]);
+  const destination = useMemo(() => decodePlace(to), [to]);
+  const valid = origin !== null && destination !== null && destination.kind !== "me";
+  const geo = useGeolocation();
+  const { request } = geo;
+  const needsGps = origin?.kind === "me";
+  useEffect(() => {
+    if (needsGps) void request();
+  }, [needsGps, request]);
+
+  const here = geo.state.status === "ready" ? { lat: geo.state.lat, lon: geo.state.lon } : undefined;
+  const ready = valid && (!needsGps || here !== undefined);
+  const api = useApiRequest<JourneyResponse>(ready ? `${from}>${to}>${here?.lat},${here?.lon}` : null, () =>
+    postJson("/api/journey", { origin: toApiPlace(origin!, here), destination: toApiPlace(destination!) }),
+  );
+
+  if (!valid) return <Wrap><StateMessage kind="error" text={t.journey.noPlace} /></Wrap>;
+  if (needsGps && ["denied", "unavailable", "timeout", "out-of-area"].includes(geo.state.status)) return <Wrap><GeoProblem status={geo.state.status} /></Wrap>;
+  if (!ready || api.status === "loading") return <Wrap><StateMessage kind="loading" text={needsGps && !here ? t.geo.locating : t.states.loading} /></Wrap>;
+  if (api.status === "error") return <Wrap><StateMessage kind="error" text={t.errors[errorMessageKey(api.code!)]} action={{ label: t.states.retry, onClick: api.retry }} /></Wrap>;
+
+  const { names, journeys } = api.data!;
+  const journey = journeys[0];
+  const label = (p: PlaceRef) => (p.kind === "me" ? t.home.myLocation : localizedName(lang, p).text);
+  const station = (id: string) => (names.stations[id] ? localizedName(lang, names.stations[id]).text : id);
+  const placeName = (end: { type: string; id?: string }) => (end.type === "station" ? station(end.id!) : label(destination));
+  const { summary } = journey;
+
+  return (
+    <Wrap title={t.journey.fromTo(label(origin), label(destination))}>
+      <div data-testid="summary" className="rounded-lg bg-surface p-4">
+        <p className="numeric font-medium">
+          {t.journey.summary(formatMinutes(lang, summary.rideTimeS), t.journey.stops(summary.stops, formatCount(lang, summary.stops)), t.journey.changes(summary.interchanges, formatCount(lang, summary.interchanges)))}
+        </p>
+        {summary.rideTimeQuality === "approximate" && (
+          <p className="mt-1">
+            <ApproximateLabel />
+            <span className="block text-sm text-muted">{t.journey.rideTimeNote}</span>
+          </p>
+        )}
+        {summary.walkingM > 0 && summary.walkingMode && (
+          <p className="numeric mt-2">
+            {t.journey.walkingTotal(formatDistance(lang, summary.walkingM))} <WalkModeLabel mode={summary.walkingMode} />
+          </p>
+        )}
+      </div>
+      {api.data!.walkingFallback && <p className="mt-3 text-warn">{t.journey.fallback}</p>}
+      {api.data!.suggestWalkOnly && <p className="mt-3 rounded-lg border border-primary p-3">{t.journey.walkOnly}</p>}
+      <ol className="mt-4 flex flex-col gap-3">
+        {journey.legs.map((leg, i) => (
+          <li key={i} data-leg={leg.kind} className="rounded-lg bg-surface p-4">
+            {leg.kind === "walk" && (
+              <>
+                <p className="numeric">{t.journey.walkTo(formatDistance(lang, leg.distanceM), placeName(leg.to))}</p>
+                <WalkModeLabel mode={leg.mode} />
+              </>
+            )}
+            {leg.kind === "metro" && (
+              <>
+                <p className="flex flex-wrap items-center gap-2">
+                  {names.lines[leg.lineId] && <LineChip line={names.lines[leg.lineId]} />}
+                  <span>{lang === "bn" ? leg.directionBn : leg.directionEn}</span>
+                </p>
+                <p className="mt-1 font-medium">{station(leg.fromStationId)} → {station(leg.toStationId)}</p>
+                <p className="numeric">{t.journey.ride(t.journey.stops(leg.stops, formatCount(lang, leg.stops)), formatMinutes(lang, leg.rideTimeS))}</p>
+                {leg.rideTimeQuality === "approximate" && <ApproximateLabel />}
+                <details className="mt-2">
+                  <summary className="inline-flex min-h-11 cursor-pointer items-center text-primary underline">{t.journey.showStops}</summary>
+                  <ol className="ml-4 list-disc">{leg.stationIds.map((id) => <li key={id}>{station(id)}</li>)}</ol>
+                </details>
+              </>
+            )}
+            {leg.kind === "interchange" && (
+              <>
+                <p className="flex flex-wrap items-center gap-2">
+                  <span>{t.journey.changeAt(station(leg.atStationId))}</span>
+                  {names.lines[leg.toLineId] && <LineChip line={names.lines[leg.toLineId]} />}
+                </p>
+                {leg.walkQuality === "verified" && leg.walkDistanceM !== null ? <p className="numeric">{t.journey.interchangeWalk(formatDistance(lang, leg.walkDistanceM))}</p> : <ApproximateLabel />}
+              </>
+            )}
+          </li>
+        ))}
+      </ol>
+    </Wrap>
+  );
+}
+
+function Wrap({ title, children }: { title?: string; children: React.ReactNode }) {
+  const { t } = useLanguage();
+  return (
+    <div className="mx-auto max-w-md">
+      <h1 className="mb-3 text-xl font-bold">{title ?? t.journey.title}</h1>
+      {children}
+    </div>
+  );
+}

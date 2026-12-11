@@ -68,3 +68,21 @@ export function toApiJourney(journey: Journey, ctx: JourneyContext) {
   });
   return { summary: journey.summary, legs };
 }
+
+type ApiLeg = ReturnType<typeof toApiJourney>["legs"][number];
+
+/** Names of every Station and Line a Journey mentions, so the client never needs a second request to label legs. */
+export function namesFor(legs: ApiLeg[], stations: Map<string, Located>, lines: Map<string, { nameEn: string; nameBn: string; colorHex: string }>) {
+  const stationIds = new Set<string>();
+  const lineIds = new Set<string>();
+  for (const l of legs) {
+    if (l.kind === "walk") for (const p of [l.from, l.to]) if (p.type === "station") stationIds.add(p.id);
+    if (l.kind === "metro") { l.stationIds.forEach((id) => stationIds.add(id)); lineIds.add(l.lineId); }
+    if (l.kind === "interchange") { stationIds.add(l.atStationId); lineIds.add(l.fromLineId); lineIds.add(l.toLineId); }
+  }
+  const pick = <T,>(ids: Set<string>, from: Map<string, T>, f: (v: T) => object) => Object.fromEntries([...ids].filter((id) => from.has(id)).map((id) => [id, f(from.get(id)!)]));
+  return {
+    stations: pick(stationIds, stations, (s) => ({ nameEn: s.nameEn, nameBn: s.nameBn })),
+    lines: pick(lineIds, lines, (l) => ({ nameEn: l.nameEn, nameBn: l.nameBn, colorHex: l.colorHex })),
+  };
+}

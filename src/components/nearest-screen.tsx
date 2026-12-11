@@ -9,6 +9,7 @@ import { localizedName } from "@/lib/i18n/names";
 import { decodePlace, encodePlace } from "@/lib/places";
 import { useApiRequest } from "@/lib/use-api-request";
 import { useLanguage } from "./language-provider";
+import { GeoProblem } from "./geo-problem";
 import { LineChip, StateMessage, WalkModeLabel } from "./ui-pieces";
 
 type Line = { id: string; nameEn: string; nameBn: string; colorHex: string };
@@ -31,18 +32,9 @@ export function NearestScreen({ from }: { from: string | undefined }) {
   const point = !place ? null : place.kind === "me" ? (geo.state.status === "ready" ? { lat: geo.state.lat, lon: geo.state.lon } : null) : { lat: place.lat, lon: place.lon };
   const api = useApiRequest<NearestResponse>(point && `${point.lat},${point.lon}`, () => postJson("/api/stations/nearest", point));
 
-  const searchLink = <Link href="/" className="mt-3 inline-flex min-h-11 items-center text-primary underline">{t.geo.searchInstead}</Link>;
-  const geoText: Record<string, string> = { denied: t.geo.denied, unavailable: t.geo.unavailable, timeout: t.geo.timeout, "out-of-area": t.geo.outOfArea };
-
   let body;
   if (!place) body = <StateMessage kind="error" text={t.errors.INVALID_INPUT} />;
-  else if (needsGps && geo.state.status in geoText)
-    body = (
-      <div>
-        <StateMessage kind="error" text={geoText[geo.state.status]} />
-        {searchLink}
-      </div>
-    );
+  else if (needsGps && ["denied", "unavailable", "timeout", "out-of-area"].includes(geo.state.status)) body = <GeoProblem status={geo.state.status} />;
   else if (!point || api.status === "loading") body = <StateMessage kind="loading" text={needsGps && !point ? t.geo.locating : t.states.loading} />;
   else if (api.status === "error") body = <StateMessage kind="error" text={t.errors[errorMessageKey(api.code!)]} action={{ label: t.states.retry, onClick: api.retry }} />;
   else if (api.data && api.data.stations.length === 0) body = <StateMessage kind="empty" text={t.nearest.empty} />;
