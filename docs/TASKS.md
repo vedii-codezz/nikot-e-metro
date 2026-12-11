@@ -75,7 +75,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 
 - [x] i18n dictionaries `en.ts`, `bn.ts` + Language Toggle (persist on device)
 - [x] Fonts (Noto Sans + Noto Sans Bengali) from DESIGN §3 (colour tokens done in M1)
-- [ ] Layout + bottom nav + footer/about with the repo issues URL as contact and the OSM/ODbL, MRK and FOSSGIS attributions (no email)
+- [x] Layout + bottom nav + footer/about with the repo issues URL as contact and the OSM/ODbL, MRK and FOSSGIS attributions (no email)
 - [ ] Home / Search screen with Landmark Search suggestions (show the top 5 results only)
 - [ ] Geolocation hook with denied/unavailable states
 - [ ] Nearest Stations screen (list first, mini map later)

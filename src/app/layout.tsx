@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { Noto_Sans, Noto_Sans_Bengali } from "next/font/google";
+import { AppShell } from "@/components/app-shell";
 import { LanguageProvider } from "@/components/language-provider";
 import { LANG_COOKIE, parseLang } from "@/lib/i18n";
 import "./globals.css";
@@ -21,7 +22,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang={lang} className={`${notoSans.variable} ${notoSansBengali.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
-        <LanguageProvider initialLang={lang}>{children}</LanguageProvider>
+        <LanguageProvider initialLang={lang}><AppShell>{children}</AppShell></LanguageProvider>
       </body>
     </html>
   );

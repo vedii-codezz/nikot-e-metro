@@ -1,0 +1,51 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+import { ISSUES_URL } from "@/lib/site";
+import { useLanguage } from "./language-provider";
+import { LanguageToggle } from "./language-toggle";
+
+/** Header, main landmark, footer and bottom nav shared by every screen. Map joins the nav in M7. */
+export function AppShell({ children }: { children: ReactNode }) {
+  const { t } = useLanguage();
+  const path = usePathname();
+  const items = [
+    { href: "/", label: t.shell.home },
+    { href: "/nearest", label: t.shell.nearest },
+  ];
+  const current = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
+  return (
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-primary focus:px-4 focus:py-3 focus:text-on-primary">
+        {t.shell.skipToContent}
+      </a>
+      <header className="flex items-center justify-between gap-3 px-4 py-2">
+        <span className="text-lg font-bold">{t.app.name}</span>
+        <LanguageToggle />
+      </header>
+      <main id="main" className="flex-1 px-4 py-2">{children}</main>
+      <footer className="px-4 py-4 text-sm text-muted">
+        <p>{t.footer.attribution}</p>
+        <p>
+          <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-primary underline">
+            {t.footer.contact}
+          </a>
+        </p>
+      </footer>
+      <nav aria-label={t.shell.mainNav} className="sticky bottom-0 flex border-t border-border bg-surface">
+        {items.map(({ href, label }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={current(href) ? "page" : undefined}
+            className={`flex min-h-11 flex-1 items-center justify-center px-2 py-3 ${current(href) ? "font-bold underline underline-offset-4" : ""}`}
+          >
+            {label}
+          </Link>
+        ))}
+      </nav>
+    </>
+  );
+}
