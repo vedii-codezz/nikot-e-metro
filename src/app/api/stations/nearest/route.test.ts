@@ -24,12 +24,20 @@ const data: NetworkData = {
 const load = vi.fn();
 vi.mock("@/lib/db/snapshot", async (orig) => ({ ...(await orig<typeof import("@/lib/db/snapshot")>()), loadGraph: () => load() }));
 
+const walkLegs = vi.fn();
+vi.mock("@/lib/walking/instance", () => ({ walkLegs: (...a: unknown[]) => walkLegs(...a) }));
+const { estimatedWalk } = await import("@/lib/walking/estimated");
+type Pair = { from: { lat: number; lon: number }; to: { lat: number; lon: number } };
+const estimatedAll = (pairs: Pair[]) => pairs.map((p) => ({ leg: estimatedWalk(p.from, p.to), fellBack: false }));
+const routedLeg = (p: Pair) => ({ mode: "routed" as const, distanceM: 77, durationS: 62, geometry: { type: "LineString" as const, coordinates: [[p.from.lon, p.from.lat], [88.2999, 22.5001], [p.to.lon, p.to.lat]] } });
+
 const { GET } = await import("./route");
 const get = (qs: string) => GET(new Request(`http://t/api/stations/nearest?${qs}`));
 
 beforeEach(() => {
   load.mockReset();
   load.mockResolvedValue(buildSnapshot(data));
+  walkLegs.mockReset().mockImplementation(async (pairs: Pair[]) => estimatedAll(pairs));
 });
 
 describe("GET /api/stations/nearest", () => {
@@ -46,14 +54,38 @@ describe("GET /api/stations/nearest", () => {
     });
     expect(j.stations[0].straightLineM).toBeGreaterThan(40);
     expect(j.stations[0].walk).toMatchObject({ mode: "estimated", geometry: { type: "LineString" } });
+    expect(walkLegs).toHaveBeenCalledTimes(1);
     expect(j.stations[1].lines.map((l: { id: string }) => l.id)).toEqual(["x", "y"]);
   });
 
-  it("treats walk=routed (the default) as estimated until M5, without flagging a fallback", async () => {
+  it("asks the walking service for one leg per Station, in order, from the origin; routed legs keep their geometry", async () => {
+    walkLegs.mockImplementation(async (pairs: Pair[]) => pairs.map((p) => ({ leg: routedLeg(p), fellBack: false })));
     const j = await (await get("lat=22.5&lon=88.3")).json();
-    expect(j.stations.every((s: { walk: { mode: string } }) => s.walk.mode === "estimated")).toBe(true);
+    const [pairs, mode] = walkLegs.mock.calls[0];
+    expect(mode).toBe("routed");
+    expect(pairs.map((p: Pair) => p.to.lat)).toEqual([22.5, 22.52, 22.54]);
+    expect(pairs.every((p: Pair) => p.from.lat === 22.5 && p.from.lon === 88.3)).toBe(true);
     expect(j.walkingFallback).toBe(false);
-    expect(j.stations).toHaveLength(3);
+    expect(j.stations[1].walk).toMatchObject({ mode: "routed", distanceM: 77, durationS: 62 });
+    expect(j.stations[1].walk.geometry.coordinates).toHaveLength(3);
+  });
+
+  it("walk=estimated is passed through to the service", async () => {
+    await get("lat=22.5&lon=88.3&walk=estimated");
+    expect(walkLegs.mock.calls[0][1]).toBe("estimated");
+  });
+
+  it("sets walkingFallback when any returned leg fell back to the estimate", async () => {
+    walkLegs.mockImplementation(async (pairs: Pair[]) => pairs.map((p, i) => ({ leg: i === 1 ? estimatedWalk(p.from, p.to) : routedLeg(p), fellBack: i === 1 })));
+    const j = await (await get("lat=22.5&lon=88.3")).json();
+    expect(j.walkingFallback).toBe(true);
+    expect(j.stations.map((s: { walk: { mode: string } }) => s.walk.mode)).toEqual(["routed", "estimated", "routed"]);
+  });
+
+  it("with the provider off (service returns estimates, no fallback) the answer is estimated and walkingFallback false", async () => {
+    const j = await (await get("lat=22.5&lon=88.3")).json();
+    expect(j.walkingFallback).toBe(false);
+    expect(j.stations.every((s: { walk: { mode: string } }) => s.walk.mode === "estimated")).toBe(true);
   });
 
   it("rejects bad input with INVALID_INPUT and points outside the service area with 422", async () => {

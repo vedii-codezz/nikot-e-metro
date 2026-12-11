@@ -2,7 +2,7 @@
 import type { Journey, Point } from "../routing/types";
 import { bn } from "../i18n/bn";
 import { en } from "../i18n/en";
-import { estimatedWalk } from "../walking/estimated";
+import type { LineString } from "../walking/estimated";
 import type { Place } from "../validation";
 
 type Located = { id: string; nameEn: string; nameBn: string; lat: number; lon: number };
@@ -11,6 +11,8 @@ export type JourneyContext = {
   destination: { place: Place; point: Point };
   stations: Map<string, Located>;
   lines: Map<string, { colorHex: string }>;
+  /** Geometry of the Walking Leg the planner chose, so a routed path is drawn as routed. */
+  walkGeometry: (direction: "to_station" | "from_station", stationId: string) => LineString;
   interchangeWalkM: (stationId: string, fromLineId: string, toLineId: string) => number | null;
 };
 
@@ -27,8 +29,7 @@ export function toApiJourney(journey: Journey, ctx: JourneyContext) {
       const station = stationOf(ctx, leg.stationId);
       const toStation = leg.direction === "to_station";
       const end = toStation ? ctx.origin : ctx.destination;
-      // Same estimate the Walk was built from, so the geometry matches distanceM and durationS.
-      const geometry = estimatedWalk(toStation ? end.point : station, toStation ? station : end.point).geometry;
+      const geometry = ctx.walkGeometry(leg.direction, leg.stationId);
       const stationPlace = { type: "station" as const, id: station.id };
       return {
         kind: "walk" as const,

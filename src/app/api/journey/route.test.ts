@@ -24,12 +24,22 @@ const landmark = vi.fn();
 vi.mock("@/lib/db/snapshot", async (orig) => ({ ...(await orig<typeof import("@/lib/db/snapshot")>()), loadGraph: async () => buildSnapshot(data) }));
 vi.mock("@/lib/db/landmarks", () => ({ getLandmarkPoint: (id: string) => landmark(id) }));
 
+const walkLegs = vi.fn();
+vi.mock("@/lib/walking/instance", () => ({ walkLegs: (...a: unknown[]) => walkLegs(...a) }));
+const { estimatedWalk } = await import("@/lib/walking/estimated");
+type Pair = { from: { lat: number; lon: number }; to: { lat: number; lon: number } };
+const estimatedAll = (pairs: Pair[]) => pairs.map((p) => ({ leg: estimatedWalk(p.from, p.to), fellBack: false }));
+const routedLeg = (p: Pair) => ({ mode: "routed" as const, distanceM: 90, durationS: 72, geometry: { type: "LineString" as const, coordinates: [[p.from.lon, p.from.lat], [88.2999, 22.5001], [p.to.lon, p.to.lat]] } });
+
 const { POST } = await import("./route");
 const post = (body: unknown) => POST(new Request("http://t/api/journey", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body) }));
 const station = (id: string) => ({ type: "station", id });
 const err = async (r: Response) => (await r.json()).error;
 
-beforeEach(() => landmark.mockReset().mockImplementation(async (id: string) => (id === "lmk" ? { lat: 22.5405, lon: 88.3 } : null)));
+beforeEach(() => {
+  walkLegs.mockReset().mockImplementation(async (pairs: Pair[]) => estimatedAll(pairs));
+  landmark.mockReset().mockImplementation(async (id: string) => (id === "lmk" ? { lat: 22.5405, lon: 88.3 } : null));
+});
 
 describe("POST /api/journey", () => {
   it("plans Station to Station with a Metro Leg, Interchange and bilingual direction", async () => {
@@ -53,6 +63,47 @@ describe("POST /api/journey", () => {
     expect(legs.at(-1)).toMatchObject({ kind: "walk", from: { type: "station", id: "c" }, to: { type: "landmark", id: "lmk" }, mode: "estimated" });
     expect(summary.walkingMode).toBe("estimated");
     expect(summary.walkingM).toBeGreaterThan(0);
+  });
+
+  it("asks for walks only at free ends, interleaving origin and destination candidates so a tight budget keeps the best of each", async () => {
+    await post({ origin: { type: "point", lat: 22.4995, lon: 88.3 }, destination: { type: "landmark", id: "lmk" } });
+    const [pairs, mode] = walkLegs.mock.calls[0];
+    expect(mode).toBe("routed");
+    expect(pairs).toHaveLength(6);
+    // origin → station (nearest first), station → destination (nearest first), alternating
+    expect(pairs.map((p: Pair) => (p.to.lat === 22.4995 || p.to.lat === 22.5405 ? `d:${p.from.lat}` : `o:${p.to.lat}`))).toEqual(["o:22.5", "d:22.54", "o:22.52", "d:22.52", "o:22.54", "d:22.5"]);
+  });
+
+  it("does not call the walking service for Station to Station", async () => {
+    await post({ origin: station("a"), destination: station("c") });
+    expect(walkLegs).not.toHaveBeenCalled();
+  });
+
+  it("passes walk=estimated through", async () => {
+    await post({ origin: { type: "point", lat: 22.4995, lon: 88.3 }, destination: station("c"), walk: "estimated" });
+    expect(walkLegs.mock.calls[0][1]).toBe("estimated");
+  });
+
+  it("draws the chosen routed walk with its routed geometry and labels the Journey routed", async () => {
+    walkLegs.mockImplementation(async (pairs: Pair[]) => pairs.map((p) => ({ leg: routedLeg(p), fellBack: false })));
+    const j = await (await post({ origin: { type: "point", lat: 22.4995, lon: 88.3 }, destination: station("c") })).json();
+    expect(j.walkingFallback).toBe(false);
+    const { legs, summary } = j.journeys[0];
+    expect(legs[0]).toMatchObject({ kind: "walk", mode: "routed", distanceM: 90 });
+    expect(legs[0].geometry.coordinates).toHaveLength(3);
+    expect(summary).toMatchObject({ walkingMode: "routed", walkingM: 90 });
+  });
+
+  it("sets walkingFallback only when a walk that is actually in the Journey fell back", async () => {
+    const origin = { type: "point", lat: 22.4995, lon: 88.3 };
+    // Candidate b (not chosen) fell back; the chosen walk to a is routed → no fallback flag.
+    walkLegs.mockImplementation(async (pairs: Pair[]) => pairs.map((p) => (p.to.lat === 22.52 ? { leg: estimatedWalk(p.from, p.to), fellBack: true } : { leg: routedLeg(p), fellBack: false })));
+    expect((await (await post({ origin, destination: station("c") })).json()).walkingFallback).toBe(false);
+    // Now the chosen walk to a fell back.
+    walkLegs.mockImplementation(async (pairs: Pair[]) => pairs.map((p) => ({ leg: estimatedWalk(p.from, p.to), fellBack: true })));
+    const j = await (await post({ origin, destination: station("c") })).json();
+    expect(j.walkingFallback).toBe(true);
+    expect(j.journeys[0].legs[0]).toMatchObject({ mode: "estimated" });
   });
 
   it("suggests walking under 1 km straight-line, and still returns the metro Journey", async () => {

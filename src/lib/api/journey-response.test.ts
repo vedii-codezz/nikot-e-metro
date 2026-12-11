@@ -1,13 +1,20 @@
 import { describe, expect, it } from "vitest";
 import type { Journey } from "../routing/types";
+import type { LineString } from "../walking/estimated";
 import { toApiJourney, type JourneyContext } from "./journey-response";
 
 const station = (id: string, lat: number) => [id, { id, nameEn: id.toUpperCase(), nameBn: `${id}-bn`, lat, lon: 88.3 }] as const;
+// The geometry of the Walking Leg actually chosen (routed or estimated); the mapper must pass it through untouched.
+const walkLines: Record<string, LineString> = {
+  "to_station:a": { type: "LineString", coordinates: [[88.3, 22.495], [88.301, 22.497], [88.3, 22.5]] },
+  "from_station:c": { type: "LineString", coordinates: [[88.3, 22.54], [88.299, 22.55], [88.3, 22.56]] },
+};
 const ctx: JourneyContext = {
   origin: { place: { type: "point", lat: 22.495, lon: 88.3 }, point: { lat: 22.495, lon: 88.3 } },
   destination: { place: { type: "landmark", id: "lmk-1" }, point: { lat: 22.56, lon: 88.3 } },
   stations: new Map([station("a", 22.5), station("b", 22.52), station("c", 22.54)]),
   lines: new Map([["x", { colorHex: "#111111" }], ["y", { colorHex: "#222222" }]]),
+  walkGeometry: (direction, stationId) => walkLines[`${direction}:${stationId}`],
   interchangeWalkM: (at, from, to) => (at === "b" && from === "x" && to === "y" ? 40 : null),
 };
 const journey: Journey = {
@@ -28,13 +35,13 @@ describe("toApiJourney", () => {
     expect(out.summary).toEqual(journey.summary);
   });
 
-  it("maps Walking Legs to API places with a straight geometry in [lon, lat] order", () => {
+  it("maps Walking Legs to API places and keeps the chosen leg's own geometry", () => {
     expect(out.legs[0]).toEqual({
       kind: "walk", from: { type: "point", lat: 22.495, lon: 88.3 }, to: { type: "station", id: "a" },
-      mode: "estimated", distanceM: 80, durationS: 64, geometry: { type: "LineString", coordinates: [[88.3, 22.495], [88.3, 22.5]] },
+      mode: "estimated", distanceM: 80, durationS: 64, geometry: walkLines["to_station:a"],
     });
     expect(out.legs[4]).toMatchObject({ kind: "walk", from: { type: "station", id: "c" }, to: { type: "landmark", id: "lmk-1" } });
-    expect((out.legs[4] as { geometry: { coordinates: number[][] } }).geometry.coordinates).toEqual([[88.3, 22.54], [88.3, 22.56]]);
+    expect((out.legs[4] as { geometry: unknown }).geometry).toBe(walkLines["from_station:c"]);
   });
 
   it("maps Metro Legs with Line colour, straight Station geometry and bilingual direction", () => {
