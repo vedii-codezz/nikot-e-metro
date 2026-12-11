@@ -4,7 +4,7 @@ import { GeoJSONSource, Map as MapLibreMap, NavigationControl } from "maplibre-g
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SERVICE_AREA_BBOX as B } from "@/lib/routing/config";
-import { networkLayers, prepareNetwork, type NetworkFC } from "@/lib/map/network-data";
+import { networkLayers, overlayCollection, overlayLayers, prepareNetwork, type NetworkFC, type Overlay } from "@/lib/map/network-data";
 import { mapStyleUrl, type Scheme } from "@/lib/map/style";
 import { webglAvailable } from "@/lib/map/webgl";
 import { useLanguage } from "./language-provider";
@@ -14,18 +14,18 @@ import { StateMessage } from "./ui-pieces";
 const env = { NEXT_PUBLIC_MAP_STYLE_LIGHT_URL: process.env.NEXT_PUBLIC_MAP_STYLE_LIGHT_URL, NEXT_PUBLIC_MAP_STYLE_DARK_URL: process.env.NEXT_PUBLIC_MAP_STYLE_DARK_URL };
 const currentScheme = (): Scheme => (typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
-type Props = { data: NetworkFC; showPlanned: boolean; onSelectStation?: (id: string) => void; className?: string; interactive?: boolean };
+type Props = { overlay?: Overlay; data: NetworkFC; showPlanned: boolean; onSelectStation?: (id: string) => void; className?: string; interactive?: boolean };
 
 /** MapLibre network map. Client-only; load it through network-map-lazy so the library stays out of other screens. */
-export function NetworkMap({ data, showPlanned, onSelectStation, className = "h-80", interactive = true }: Props) {
+export function NetworkMap({ overlay, data, showPlanned, onSelectStation, className = "h-80", interactive = true }: Props) {
   const { t } = useLanguage();
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
   const [supported] = useState(webglAvailable); // SSR is off for this component, so the browser check is safe
   const prepared = useMemo(() => prepareNetwork(data, showPlanned), [data, showPlanned]);
-  const latest = useRef({ prepared, onSelectStation });
+  const latest = useRef({ prepared, onSelectStation, overlay });
   useEffect(() => {
-    latest.current = { prepared, onSelectStation };
+    latest.current = { prepared, onSelectStation, overlay };
   });
 
   useEffect(() => {
@@ -43,8 +43,11 @@ export function NetworkMap({ data, showPlanned, onSelectStation, className = "h-
       const scheme = currentScheme();
       m.addSource("net-lines", { type: "geojson", data: p.connections as never });
       m.addSource("net-stations", { type: "geojson", data: p.stations as never });
-      for (const layer of networkLayers(scheme)) m.addLayer(layer);
-      const coords = p.stations.features.flatMap((f) => (f.geometry.type === "Point" ? [f.geometry.coordinates] : []));
+      m.addSource("overlay", { type: "geojson", data: overlayCollection(latest.current.overlay) as never });
+      for (const layer of [...networkLayers(scheme), ...overlayLayers(scheme)]) m.addLayer(layer);
+      // With a route, frame the route; otherwise the whole network.
+      const overlayCoords = overlayCollection(latest.current.overlay).features.flatMap((f) => (f.geometry.type === "Point" ? [f.geometry.coordinates] : f.geometry.coordinates));
+      const coords = overlayCoords.length ? overlayCoords : p.stations.features.flatMap((f) => (f.geometry.type === "Point" ? [f.geometry.coordinates] : []));
       if (coords.length) {
         const [lons, lats] = [coords.map((c) => c[0]), coords.map((c) => c[1])];
         m.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: 32, duration: 0 });
@@ -74,6 +77,10 @@ export function NetworkMap({ data, showPlanned, onSelectStation, className = "h-
     (m.getSource("net-lines") as GeoJSONSource).setData(prepared.connections as never);
     (m.getSource("net-stations") as GeoJSONSource).setData(prepared.stations as never);
   }, [prepared]);
+
+  useEffect(() => {
+    (map.current?.getSource("overlay") as GeoJSONSource | undefined)?.setData(overlayCollection(overlay) as never);
+  }, [overlay]);
 
   if (!supported) return <StateMessage kind="empty" text={t.map.unavailable} />;
   return <div ref={box} role="region" aria-label={t.map.regionLabel} className={`w-full overflow-hidden rounded-lg ${className}`} />;

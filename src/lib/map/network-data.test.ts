@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { networkLayers, prepareNetwork, statusGroup, type NetworkFC } from "./network-data";
+import { networkLayers, overlayCollection, overlayLayers, prepareNetwork, statusGroup, type NetworkFC } from "./network-data";
 
 // Fictional fixture. x: a-b-c (open, Yellow-like colour). y: b-d, d is under construction. z: planned.
 const st = (id: string, lineIds: string[], status = "operational", verified = true) => ({
@@ -81,5 +81,22 @@ describe("networkLayers", () => {
     expect(JSON.stringify(light.paint)).toContain("lightCasing");
     expect(JSON.stringify(dark.paint)).not.toContain("lightCasing");
     expect((dark.paint as Record<string, unknown>)["line-color"]).toBe("#e6ece8");
+  });
+});
+
+describe("overlay", () => {
+  it("turns route lines and the user's pin into one collection (lon, lat order)", () => {
+    const c = overlayCollection({ lines: [{ coordinates: [[88.3, 22.5], [88.31, 22.51]], dashed: true }], you: { lat: 22.5, lon: 88.3 } });
+    expect(c.features.map((f) => f.properties)).toEqual([{ role: "route", dashed: true }, { role: "you", dashed: false }]);
+    expect(c.features[1].geometry).toEqual({ type: "Point", coordinates: [88.3, 22.5] });
+  });
+  it("is empty without an overlay", () => {
+    expect(overlayCollection(undefined).features).toEqual([]);
+  });
+  it("draws estimated paths dashed, routed solid, and the pin as a 24 px accent circle", () => {
+    const l = overlayLayers("light");
+    expect(l.find((x) => x.id === "overlay-dashed")!.paint).toMatchObject({ "line-dasharray": [2, 2] });
+    expect(l.find((x) => x.id === "overlay-you")!.paint).toMatchObject({ "circle-radius": 12, "circle-color": "#dd6c4e", "circle-stroke-width": 3 });
+    expect(overlayLayers("dark").find((x) => x.id === "overlay-you")!.paint).toMatchObject({ "circle-color": "#f0957d" });
   });
 });

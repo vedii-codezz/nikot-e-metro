@@ -94,7 +94,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 - [x] "Show planned" toggle, dashed/faded styling
 - [x] Station tap → Station Details sheet
 - [x] List view alternative
-- [ ] Mini map on Nearest Stations and Journey Result
+- [x] Mini map on Nearest Stations and Journey Result
 - [x] Map in the bottom nav + `/map` page
 - [ ] Accessibility pass (axe + keyboard, EN and BN, light and dark) and TalkBack checklist in `docs/A11Y-TALKBACK.md` (owner runs it)
 - [ ] Lighthouse mobile performance run: DevTools "Fast 4G" + 4× CPU, < 2 s (SPEC §8), fix issues. **Push after this task for a phone preview.**

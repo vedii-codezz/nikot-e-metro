@@ -8,14 +8,16 @@ import { localizedName } from "@/lib/i18n/names";
 import { decodePlace, toApiPlace, type PlaceRef } from "@/lib/places";
 import { useApiRequest } from "@/lib/use-api-request";
 import { GeoProblem } from "./geo-problem";
+import { MiniMap } from "./mini-map";
 import { useLanguage } from "./language-provider";
 import { ApproximateLabel, LineChip, StateMessage, WalkModeLabel } from "./ui-pieces";
 
 type Named = { nameEn: string; nameBn: string };
 type LineInfo = Named & { colorHex: string };
+type Geo = { coordinates: [number, number][] };
 type Leg =
-  | { kind: "walk"; from: { type: string; id?: string }; to: { type: string; id?: string }; mode: "routed" | "estimated"; distanceM: number; durationS: number }
-  | { kind: "metro"; lineId: string; fromStationId: string; toStationId: string; stops: number; stationIds: string[]; directionEn: string; directionBn: string; rideTimeS: number; rideTimeQuality: "verified" | "approximate" }
+  | { kind: "walk"; from: { type: string; id?: string }; to: { type: string; id?: string }; mode: "routed" | "estimated"; distanceM: number; durationS: number; geometry: Geo }
+  | { kind: "metro"; lineId: string; fromStationId: string; toStationId: string; stops: number; stationIds: string[]; directionEn: string; directionBn: string; rideTimeS: number; rideTimeQuality: "verified" | "approximate"; geometry: Geo; geometrySource: "line" | "straight" }
   | { kind: "interchange"; atStationId: string; fromLineId: string; toLineId: string; walkDistanceM: number | null; walkQuality: "verified" | "approximate" };
 type JourneyResponse = {
   walkingFallback: boolean;
@@ -71,6 +73,15 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
             {t.journey.walkingTotal(formatDistance(lang, summary.walkingM))} <WalkModeLabel mode={summary.walkingMode} />
           </p>
         )}
+      </div>
+      <div className="mt-3">
+        <MiniMap
+          approximatePath={journey.legs.some((l) => l.kind === "metro" && l.geometrySource === "straight")}
+          overlay={{
+            lines: journey.legs.flatMap((l) => (l.kind === "interchange" ? [] : [{ coordinates: l.geometry.coordinates, dashed: l.kind === "walk" ? l.mode === "estimated" : l.geometrySource === "straight" }])),
+            you: origin.kind === "me" && here ? here : undefined,
+          }}
+        />
       </div>
       {api.data!.walkingFallback && <p className="mt-3 text-warn">{t.journey.fallback}</p>}
       {api.data!.suggestWalkOnly && <p className="mt-3 rounded-lg border border-primary p-3">{t.journey.walkOnly}</p>}

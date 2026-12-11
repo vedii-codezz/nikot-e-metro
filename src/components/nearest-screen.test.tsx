@@ -9,10 +9,11 @@ import { NearestScreen } from "./nearest-screen";
 const line = { id: "x", nameEn: "X Line", nameBn: "এক্স লাইন", colorHex: "#1D4ED8" };
 const station = (id: string, walk: "routed" | "estimated", distanceM = 190) => ({
   id, nameEn: `Station ${id}`, nameBn: `স্টেশন ${id}`, lat: 22.5, lon: 88.3, lines: [line], straightLineM: 140,
-  walk: { mode: walk, distanceM, durationS: 152, geometry: { type: "LineString", coordinates: [] } },
+  walk: { mode: walk, distanceM, durationS: 152, geometry: { type: "LineString", coordinates: [[88.3, 22.5], [88.301, 22.501]] } },
 });
 const body = (stations: unknown[], walkingFallback = false) => ({ origin: { lat: 22.5, lon: 88.3 }, walkingFallback, stations });
 
+vi.mock("./mini-map", () => ({ MiniMap: (p: { overlay: unknown }) => <div data-testid="mini" data-overlay={JSON.stringify(p.overlay)} /> }));
 const fetchMock = vi.fn();
 const geolocate = (result: "ok" | 1 | 2 | 3, at = { latitude: 22.5, longitude: 88.3 }) =>
   vi.stubGlobal("navigator", { geolocation: { getCurrentPosition: (s: PositionCallback, e: PositionErrorCallback) => (result === "ok" ? s({ coords: at } as GeolocationPosition) : e({ code: result } as GeolocationPositionError)) } });
@@ -36,6 +37,15 @@ describe("NearestScreen from My location", () => {
     expect(screen.getByText("190 m · 3 min walk")).toBeTruthy();
     expect(screen.getByText("Routed")).toBeTruthy();
     expect(screen.getByText("Estimated (straight line)")).toBeTruthy();
+  });
+
+  it("draws the walks on a mini map with the user's pin (estimated walks dashed)", async () => {
+    geolocate("ok");
+    reply(200, body([station("a", "estimated")]));
+    setup("me");
+    const overlay = JSON.parse((await screen.findByTestId("mini")).getAttribute("data-overlay")!);
+    expect(overlay.lines).toEqual([{ coordinates: [[88.3, 22.5], [88.301, 22.501]], dashed: true }]);
+    expect(overlay.you).toEqual({ lat: 22.5, lon: 88.3 });
   });
 
   it("shows the fallback notice only when the API says walking fell back", async () => {
@@ -109,6 +119,12 @@ describe("NearestScreen from My location", () => {
 });
 
 describe("NearestScreen from a chosen place", () => {
+  it("a chosen place gets no 'you are here' pin", async () => {
+    reply(200, body([station("a", "routed")]));
+    setup(encodePlace({ kind: "landmark", id: "l", nameEn: "L", nameBn: "এল", lat: 22.51, lon: 88.31 }));
+    expect(JSON.parse((await screen.findByTestId("mini")).getAttribute("data-overlay")!).you).toBeUndefined();
+  });
+
   it("uses the place's own coordinates and does not ask for the user's location", async () => {
     const asked = vi.fn();
     vi.stubGlobal("navigator", { geolocation: { getCurrentPosition: asked } });

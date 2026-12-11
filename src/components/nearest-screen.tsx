@@ -10,14 +10,15 @@ import { decodePlace, encodePlace } from "@/lib/places";
 import { useApiRequest } from "@/lib/use-api-request";
 import { useLanguage } from "./language-provider";
 import { GeoProblem } from "./geo-problem";
+import { MiniMap } from "./mini-map";
 import { LineChip, StateMessage, WalkModeLabel } from "./ui-pieces";
 
 type Line = { id: string; nameEn: string; nameBn: string; colorHex: string };
 export type NearestStation = {
   id: string; nameEn: string; nameBn: string; lat: number; lon: number; lines: Line[];
-  walk: { mode: "routed" | "estimated"; distanceM: number; durationS: number };
+  walk: { mode: "routed" | "estimated"; distanceM: number; durationS: number; geometry: { coordinates: [number, number][] } };
 };
-type NearestResponse = { walkingFallback: boolean; stations: NearestStation[] };
+type NearestResponse = { origin: { lat: number; lon: number }; walkingFallback: boolean; stations: NearestStation[] };
 
 export function NearestScreen({ from }: { from: string | undefined }) {
   const { lang, t } = useLanguage();
@@ -41,6 +42,12 @@ export function NearestScreen({ from }: { from: string | undefined }) {
   else if (api.data)
     body = (
       <>
+        <MiniMap
+          overlay={{
+            lines: api.data.stations.map((s) => ({ coordinates: s.walk.geometry.coordinates, dashed: s.walk.mode === "estimated" })),
+            you: place.kind === "me" ? api.data.origin : undefined, // a pin only for the user's own location, never for a chosen place
+          }}
+        />
         {api.data.walkingFallback && <p className="mb-3 text-warn">{t.nearest.fallback}</p>}
         <ol className="flex flex-col gap-3">
           {api.data.stations.map((s, i) => {

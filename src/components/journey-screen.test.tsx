@@ -7,6 +7,7 @@ import { JourneyScreen } from "./journey-screen";
 import { LanguageProvider } from "./language-provider";
 
 // Fictional fixture: walk to A, ride X (A→C via B), change at C to Y, ride to E, walk to the destination.
+vi.mock("./mini-map", () => ({ MiniMap: (p: { overlay: unknown; approximatePath: boolean }) => <div data-testid="mini" data-approx={String(p.approximatePath)} data-overlay={JSON.stringify(p.overlay)} /> }));
 const names = {
   stations: { a: { nameEn: "Station A", nameBn: "স্টেশন এ" }, b: { nameEn: "Station B", nameBn: "স্টেশন বি" }, c: { nameEn: "Station C", nameBn: "স্টেশন সি" }, e: { nameEn: "Station E", nameBn: "স্টেশন ই" } },
   lines: { x: { nameEn: "X Line", nameBn: "এক্স লাইন", colorHex: "#1D4ED8" }, y: { nameEn: "Y Line", nameBn: "ওয়াই লাইন", colorHex: "#15803D" } },
@@ -15,11 +16,11 @@ const stationEnd = (id: string) => ({ type: "station", id });
 const journey = (over: { walkMode?: "routed" | "estimated"; rideQuality?: "verified" | "approximate"; walkQuality?: "verified" | "approximate"; walkDistanceM?: number | null } = {}) => ({
   summary: { stops: 6, interchanges: 1, walkingM: 520, walkingMode: over.walkMode ?? "estimated", rideTimeS: 720, rideTimeQuality: over.rideQuality ?? "approximate" },
   legs: [
-    { kind: "walk", from: { type: "point", lat: 22.5, lon: 88.3 }, to: stationEnd("a"), mode: over.walkMode ?? "estimated", distanceM: 210, durationS: 168 },
-    { kind: "metro", lineId: "x", colorHex: "#1D4ED8", fromStationId: "a", toStationId: "c", stops: 2, stationIds: ["a", "b", "c"], directionEn: "towards Station C", directionBn: "স্টেশন সি অভিমুখে", rideTimeS: 240, rideTimeQuality: over.rideQuality ?? "approximate" },
+    { kind: "walk", from: { type: "point", lat: 22.5, lon: 88.3 }, to: stationEnd("a"), mode: over.walkMode ?? "estimated", distanceM: 210, durationS: 168, geometry: { coordinates: [[88.3, 22.5], [88.31, 22.51]] } },
+    { kind: "metro", lineId: "x", colorHex: "#1D4ED8", fromStationId: "a", toStationId: "c", stops: 2, stationIds: ["a", "b", "c"], directionEn: "towards Station C", directionBn: "স্টেশন সি অভিমুখে", rideTimeS: 240, rideTimeQuality: over.rideQuality ?? "approximate", geometrySource: "straight", geometry: { coordinates: [[88.3, 22.5], [88.31, 22.51]] } },
     { kind: "interchange", atStationId: "c", fromLineId: "x", toLineId: "y", walkDistanceM: over.walkDistanceM === undefined ? null : over.walkDistanceM, walkQuality: over.walkQuality ?? "approximate" },
-    { kind: "metro", lineId: "y", colorHex: "#15803D", fromStationId: "c", toStationId: "e", stops: 4, stationIds: ["c", "d", "e"], directionEn: "towards Station E", directionBn: "স্টেশন ই অভিমুখে", rideTimeS: 480, rideTimeQuality: over.rideQuality ?? "approximate" },
-    { kind: "walk", from: stationEnd("e"), to: { type: "landmark", id: "l" }, mode: over.walkMode ?? "estimated", distanceM: 310, durationS: 248 },
+    { kind: "metro", lineId: "y", colorHex: "#15803D", fromStationId: "c", toStationId: "e", stops: 4, stationIds: ["c", "d", "e"], directionEn: "towards Station E", directionBn: "স্টেশন ই অভিমুখে", rideTimeS: 480, rideTimeQuality: over.rideQuality ?? "approximate", geometrySource: "straight", geometry: { coordinates: [[88.3, 22.5], [88.31, 22.51]] } },
+    { kind: "walk", from: stationEnd("e"), to: { type: "landmark", id: "l" }, mode: over.walkMode ?? "estimated", distanceM: 310, durationS: 248, geometry: { coordinates: [[88.3, 22.5], [88.31, 22.51]] } },
   ],
 });
 const ok = (extra: Record<string, unknown> = {}, over = {}) => ({ walkingFallback: false, suggestWalkOnly: false, names, journeys: [journey(over)], ...extra });
@@ -123,6 +124,17 @@ describe("JourneyScreen", () => {
     await screen.findByTestId("summary");
     expect(screen.queryByText(/Walking routes are unavailable/)).toBeNull();
     expect(screen.queryByText(/less than 1 km apart/)).toBeNull();
+  });
+
+  it("draws the route on a mini map: walks dashed when estimated, the user's pin only for 'me', and flags an approximate path", async () => {
+    reply(200, ok());
+    setup();
+    const mini = await screen.findByTestId("mini");
+    const overlay = JSON.parse(mini.getAttribute("data-overlay")!);
+    expect(overlay.lines).toHaveLength(4); // 2 walks + 2 metro legs; Interchange legs have no path
+    expect(overlay.lines.every((l: { dashed: boolean }) => l.dashed)).toBe(true);
+    expect(overlay.you).toEqual({ lat: 22.5, lon: 88.3 });
+    expect(mini.getAttribute("data-approx")).toBe("true");
   });
 
   it("maps NO_ROUTE and other API errors to a message, with Try again", async () => {

@@ -61,3 +61,27 @@ export function networkLayers(scheme: Scheme): LayerSpecification[] {
     },
   ];
 }
+
+/** Route and "you are here" drawn over the network (mini maps). `dashed` marks estimated or approximate paths. */
+export type Overlay = {
+  lines: { coordinates: [number, number][]; dashed: boolean }[];
+  you?: { lat: number; lon: number };
+};
+export const overlayCollection = (o: Overlay | undefined) => ({
+  type: "FeatureCollection" as const,
+  features: [
+    ...(o?.lines ?? []).map((l) => ({ type: "Feature" as const, geometry: { type: "LineString" as const, coordinates: l.coordinates }, properties: { role: "route", dashed: l.dashed } })),
+    ...(o?.you ? [{ type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [o.you.lon, o.you.lat] as [number, number] }, properties: { role: "you", dashed: false } }] : []),
+  ],
+});
+
+export function overlayLayers(scheme: Scheme): LayerSpecification[] {
+  const primary = scheme === "dark" ? "#6fb3a0" : "#2f5d50";
+  const accent = scheme === "dark" ? "#f0957d" : "#dd6c4e";
+  return [
+    { id: "overlay-solid", type: "line", source: "overlay", filter: ["all", ["==", ["get", "role"], "route"], ["==", ["get", "dashed"], false]], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": primary, "line-width": 5 } },
+    { id: "overlay-dashed", type: "line", source: "overlay", filter: ["all", ["==", ["get", "role"], "route"], ["==", ["get", "dashed"], true]], layout: { "line-join": "round" }, paint: { "line-color": primary, "line-width": 4, "line-dasharray": [2, 2] } },
+    // Pin Fallback (DESIGN §6): 24 px accent circle with a 3 px white ring
+    { id: "overlay-you", type: "circle", source: "overlay", filter: ["==", ["get", "role"], "you"], paint: { "circle-radius": 12, "circle-color": accent, "circle-stroke-width": 3, "circle-stroke-color": "#ffffff" } },
+  ];
+}
