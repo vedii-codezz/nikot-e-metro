@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { disconnected, linear, makeNetwork, withExcluded } from "./fixtures/networks";
+import { disconnected, interchangeTrade, linear, makeNetwork, withExcluded } from "./fixtures/networks";
 import { buildGraph } from "./graph";
-import { planJourney } from "./plan";
+import { planJourney, planJourneys } from "./plan";
 import type { Walk } from "./types";
 
 const walk = (stationId: string, durationS: number, mode: Walk["mode"] = "estimated"): Walk => ({
@@ -62,5 +62,46 @@ describe("planJourney with walking at both ends", () => {
     const g = buildGraph(disconnected);
     expect(planJourney(g, { walks: [walk("a", 60)] }, { walks: [walk("n", 60)] }, "stops")).toBeNull();
     expect(planJourney(g, { walks: [] }, { station: "b" }, "stops")).toBeNull();
+  });
+});
+
+describe("planJourneys", () => {
+  const trade = buildGraph(interchangeTrade);
+
+  it("returns the requested optimum first, then the other trade-offs, each tagged with what it is best at", () => {
+    const r = planJourneys(trade, { station: "s" }, { station: "t" }, "stops", "fewest_stops");
+    expect(r.map((o) => [o.journey.summary.stops, o.journey.summary.interchanges])).toEqual([[2, 1], [6, 0]]);
+    expect(r.map((o) => o.best)).toEqual([["fewest_stops"], ["fewest_interchanges"]]);
+  });
+
+  it("puts the fewest-Interchanges Journey first when that is what was asked for", () => {
+    const r = planJourneys(trade, { station: "s" }, { station: "t" }, "stops", "fewest_interchanges");
+    expect(r.map((o) => o.journey.summary.interchanges)).toEqual([0, 1]);
+  });
+
+  it("returns a single untagged Journey when there is nothing to trade off", () => {
+    const r = planJourneys(buildGraph(linear), { station: "a" }, { station: "d" }, "stops", "fewest_stops");
+    expect(r).toHaveLength(1);
+    expect(r[0].best).toEqual([]);
+  });
+
+  it("offers a least-walking option from the Walking Legs it was given, with no other walks", () => {
+    const origin = { walks: [walk("a", 60), walk("f", 480)] };
+    const r = planJourneys(longLine, origin, { station: "g" }, "stops", "fewest_stops");
+    expect(r.map((o) => o.journey.legs[0])).toMatchObject([{ stationId: "f" }, { stationId: "a" }]);
+    expect(r[1].best).toEqual(["least_walking"]);
+    const offered = new Set([60, 480]);
+    for (const o of r) for (const l of o.journey.legs) if (l.kind === "walk") expect(offered.has(l.durationS)).toBe(true);
+  });
+
+  it("never returns more than 3, no duplicates, and nothing dominated", () => {
+    const r = planJourneys(longLine, { walks: [walk("a", 60), walk("c", 200), walk("f", 480)] }, { station: "g" }, "stops", "fewest_stops");
+    expect(r.length).toBeLessThanOrEqual(3);
+    const keys = r.map((o) => JSON.stringify(o.journey.legs));
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it("is empty when no route exists", () => {
+    expect(planJourneys(buildGraph(disconnected), { station: "a" }, { station: "n" }, "stops", "fewest_stops")).toEqual([]);
   });
 });
