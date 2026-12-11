@@ -108,12 +108,14 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 
 ## M8 · Advanced routing (post-MVP)
 
-- [ ] `astar.ts` + tests (equal cost to Dijkstra on all fixtures)
-- [ ] `pareto.ts` Multi-Label Pareto Dijkstra + tests (no dominated output, label cap)
-- [ ] `optimize: fewest_interchanges` and `least_walking` in `POST /api/journey` (M4 returns `INVALID_INPUT` for both; needs matching weights in `routing`)
-- [ ] `alternatives: true` in `POST /api/journey`
-- [ ] "Other options" UI on Journey Result
-- [ ] "Fastest" option using `time` weight (approximate unless verified)
+Plan (owner approved the milestone; order matters):
+- [x] 1. `optimize` objectives in `src/lib/routing` (`fewest_interchanges`, `least_walking`; `fewest_stops` unchanged) + fixture tests
+- [ ] 2. `pareto.ts` Multi-Label Pareto Dijkstra over (stops, Interchanges, walking time) + tests (no dominated output, label cap, includes the default optimum)
+- [ ] 3. `planJourneys` in `plan.ts`: up to 3 distinct Journeys (the `optimize` optimum first, then fewest Interchanges, least walking, fastest) + tests
+- [ ] 4. `POST /api/journey`: accept the three `optimize` values and `alternatives: true`; alternatives reuse the same Walking Legs already fetched (no extra routing calls); docs/API.md
+- [ ] 5. "Other options" UI on Journey Result (labelled, keyboard and screen-reader friendly, EN + BN); only the selected option's walks are upgraded to routed
+- [ ] 6. "Fastest" option using the `time` weight, labelled approximate unless every Connection time is verified
+- [ ] `astar.ts` + tests: **deferred**, needs station coordinates in the Graph and the network has ~100 nodes, so Dijkstra is already instant; ask the owner before building
 
 ## M9 · Polish
 

@@ -157,3 +157,16 @@ export const withExcluded = makeNetwork({
   interchanges: [{ from: ["b", "red"], to: ["b", "blue"], verified: false }],
   stationFlags: { e: { status: "planned" } },
 });
+
+/**
+ * s → t: red direct = 6 stops, no Interchange. blue s – x and green x – t = 2 stops + 1 Interchange.
+ * fewest_stops (penalty 3 stops) takes blue + green (2 + 3 = 5 < 6); fewest_interchanges must stay on red.
+ */
+export const interchangeTrade = makeNetwork({
+  lines: [
+    { id: "red", stations: ["s", "r1", "r2", "r3", "r4", "r5", "t"] },
+    { id: "blue", stations: ["s", "x"] },
+    { id: "green", stations: ["x", "t"] },
+  ],
+  interchanges: [{ from: ["x", "blue"], to: ["x", "green"] }],
+});

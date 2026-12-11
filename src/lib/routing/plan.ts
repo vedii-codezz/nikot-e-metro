@@ -1,7 +1,7 @@
 import { shortestPath, type Endpoint } from "./dijkstra";
 import { stationNodes } from "./graph";
 import { assembleJourney } from "./journey";
-import type { Graph, Journey, Walk, WeightMode } from "./types";
+import type { Graph, Journey, Optimize, Walk, WeightMode } from "./types";
 
 /** One end of a Journey: a known Station, or candidate Walking Legs to nearby Stations. */
 export type JourneyEnd = { station: string } | { walks: Walk[] };
@@ -21,8 +21,8 @@ function chosenWalk(end: JourneyEnd, stationId: string): Walk | undefined {
  * Best Journey between two ends. Walking is a start/end cost in the same search as riding, so a
  * farther Station with a shorter ride can win. Returns null when no route exists.
  */
-export function planJourney(graph: Graph, origin: JourneyEnd, destination: JourneyEnd, weight: WeightMode): Journey | null {
-  const path = shortestPath(graph, endpoints(graph, origin), endpoints(graph, destination), weight);
+export function planJourney(graph: Graph, origin: JourneyEnd, destination: JourneyEnd, weight: WeightMode, optimize: Optimize = "fewest_stops"): Journey | null {
+  const path = shortestPath(graph, endpoints(graph, origin), endpoints(graph, destination), weight, optimize);
   if (!path) return null;
   const stationOf = (id: string) => graph.nodes.get(id)!.stationId; // path nodes always exist in the graph
   return assembleJourney(graph, path, {

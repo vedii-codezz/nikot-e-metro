@@ -1,5 +1,8 @@
 # PROGRESS (resume notes)
 
+## M8 (branch `m8`, not merged; started 2026-12-12)
+Plan is in docs/TASKS.md (M8). Done: task 1 (optimize objectives in routing). Next: task 2 (pareto.ts). One commit per task, push after each.
+
 Branch `m7-finish`. Not merged to main. Rules: one commit per task, lint/typecheck/tests green, push after each commit, do not start M8.
 
 ## Production walking check (2026-12-12)
