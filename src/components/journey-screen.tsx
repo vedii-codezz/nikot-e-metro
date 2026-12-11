@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { errorMessageKey, postJson } from "@/lib/api-client";
 import { useGeolocation } from "@/lib/geo/use-geolocation";
 import { formatCount, formatDistance, formatMinutes } from "@/lib/i18n/format";
@@ -25,7 +25,7 @@ type JourneyResponse = {
   walkingFallback: boolean;
   suggestWalkOnly: boolean;
   names: { stations: Record<string, Named>; lines: Record<string, LineInfo> };
-  journeys: { summary: { stops: number; interchanges: number; walkingM: number; walkingMode: "routed" | "estimated" | null; rideTimeS: number; rideTimeQuality: "verified" | "approximate" }; legs: Leg[] }[];
+  journeys: { summary: { stops: number; interchanges: number; walkingM: number; walkingMode: "routed" | "estimated" | null; rideTimeS: number; rideTimeQuality: "verified" | "approximate" }; legs: Leg[]; best: ("fewest_stops" | "fewest_interchanges" | "least_walking")[] }[];
 };
 
 export function JourneyScreen({ from, to }: { from: string | undefined; to: string | undefined }) {
@@ -42,12 +42,16 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
 
   const here = geo.state.status === "ready" ? { lat: geo.state.lat, lon: geo.state.lon } : undefined;
   const ready = valid && (!needsGps || here !== undefined);
-  const api = useApiRequest<JourneyResponse>(ready ? `${from}>${to}>${here?.lat},${here?.lon}` : null, () =>
-    // Estimates first (instant, no router); the routed walks are swapped in below as they arrive.
-    postJson("/api/journey", { origin: toApiPlace(origin!, here), destination: toApiPlace(destination!), walk: "estimated" }),
+  const reqKey = `${from}>${to}>${here?.lat},${here?.lon}`;
+  const api = useApiRequest<JourneyResponse>(ready ? reqKey : null, () =>
+    // Estimates first (instant, no router); the routed walks are swapped in below as they arrive. Options come from the same walks, so they cost no extra routing.
+    postJson("/api/journey", { origin: toApiPlace(origin!, here), destination: toApiPlace(destination!), alternatives: true, walk: "estimated" }),
   );
+  const [pick, setPick] = useState({ key: "", index: 0 });
+  const index = pick.key === reqKey ? pick.index : 0; // a new search starts on the first option
   // shortcut: the Station pair was chosen on estimated walking distances, so a routed walk can make another pair slightly better; upgrade to re-planning if that shows up in practice.
-  const upgrades = useWalkUpgrades(api.status === "done" ? `${from}>${to}>${here?.lat},${here?.lon}` : null, walkTargets(api.data?.journeys[0].legs ?? []));
+  // Only the shown option's walks are routed (one at a time); switching options starts that option's walks, which the server may have cached.
+  const upgrades = useWalkUpgrades(api.status === "done" ? `${reqKey}#${index}` : null, walkTargets(api.data?.journeys[index]?.legs ?? []));
 
   if (!valid) return <Wrap><StateMessage kind="error" text={t.journey.noPlace} /></Wrap>;
   if (needsGps && ["denied", "unavailable", "timeout", "out-of-area"].includes(geo.state.status)) return <Wrap><GeoProblem status={geo.state.status} /></Wrap>;
@@ -55,13 +59,16 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
   if (api.status === "error") return <Wrap><StateMessage kind="error" text={t.errors[errorMessageKey(api.code!)]} action={{ label: t.states.retry, onClick: api.retry }} /></Wrap>;
 
   const { names, journeys } = api.data!;
-  const base = journeys[0];
+  const base = journeys[index] ?? journeys[0];
   const upgraded = applyJourneyUpgrades(base.legs, upgrades.done);
   const journey = { ...base, legs: upgraded.legs, summary: { ...base.summary, walkingM: upgraded.walkingM, walkingMode: upgraded.walkingMode } };
   const label = (p: PlaceRef) => (p.kind === "me" ? t.home.myLocation : localizedName(lang, p).text);
   const station = (id: string) => (names.stations[id] ? localizedName(lang, names.stations[id]).text : id);
   const placeName = (end: { type: string; id?: string }) => (end.type === "station" ? station(end.id!) : label(destination));
   const { summary } = journey;
+  // The shown option uses the upgraded totals so its card and the summary agree.
+  const optionSummary = (i: number) => (i === index ? summary : journeys[i].summary);
+  const optionName = (i: number) => (journeys[i].best.length > 0 ? journeys[i].best.map((b) => t.journey.options.best[b]).join(" · ") : t.journey.options.option(i + 1, formatCount(lang, i + 1)));
 
   return (
     <Wrap title={t.journey.fromTo(label(origin), label(destination))}>
@@ -81,6 +88,28 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
           </p>
         )}
       </div>
+      {journeys.length > 1 && (
+        <fieldset className="mt-3">
+          <legend className="mb-1 font-medium">{t.journey.options.heading}</legend>
+          <div className="grid gap-2">
+            {journeys.map((_, i) => {
+              const o = optionSummary(i);
+              return (
+                <label key={i} className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border p-3 ${i === index ? "border-primary bg-surface" : "border-border"}`}>
+                  <input type="radio" name="journey-option" className="mt-1" checked={i === index} onChange={() => setPick({ key: reqKey, index: i })} />
+                  <span>
+                    <span className="block font-medium">{optionName(i)}</span>
+                    <span className="numeric block text-sm text-muted">
+                      {t.journey.summary(formatMinutes(lang, o.rideTimeS), t.journey.stops(o.stops, formatCount(lang, o.stops)), t.journey.changes(o.interchanges, formatCount(lang, o.interchanges)))}
+                      {o.walkingM > 0 && ` · ${t.journey.walkingTotal(formatDistance(lang, o.walkingM))}`}
+                    </span>
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
+      )}
       <div className="mt-3">
         <MiniMap
           approximatePath={journey.legs.some((l) => l.kind === "metro" && l.geometrySource === "straight")}

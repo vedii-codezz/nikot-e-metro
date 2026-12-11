@@ -23,6 +23,16 @@ const journey = (over: { walkMode?: "routed" | "estimated"; rideQuality?: "verif
     { kind: "walk", from: stationEnd("e"), to: { type: "landmark", id: "l" }, mode: over.walkMode ?? "estimated", distanceM: 310, durationS: 248, geometry: { coordinates: [[88.3, 22.5], [88.31, 22.51]] } },
   ],
 });
+// Option 2: one Line, no change, a longer ride. Its Walking Legs have their own end points.
+const altJourney = () => ({
+  summary: { stops: 9, interchanges: 0, walkingM: 400, walkingMode: "estimated", rideTimeS: 1080, rideTimeQuality: "approximate" },
+  legs: [
+    { kind: "walk", from: { type: "point", lat: 22.5, lon: 88.3 }, to: stationEnd("a"), mode: "estimated", distanceM: 190, durationS: 152, geometry: { coordinates: [[88.4, 22.6], [88.41, 22.61]] } },
+    { kind: "metro", lineId: "x", colorHex: "#1D4ED8", fromStationId: "a", toStationId: "e", stops: 9, stationIds: ["a", "b", "c", "d", "e"], directionEn: "towards Station E", directionBn: "স্টেশন ই অভিমুখে", rideTimeS: 1080, rideTimeQuality: "approximate", geometrySource: "straight", geometry: { coordinates: [[88.31, 22.51], [88.32, 22.52]] } },
+    { kind: "walk", from: stationEnd("e"), to: { type: "landmark", id: "l" }, mode: "estimated", distanceM: 210, durationS: 168, geometry: { coordinates: [[88.5, 22.7], [88.51, 22.71]] } },
+  ],
+});
+const withOptions = () => ok({ journeys: [{ ...journey(), best: ["fewest_stops"] }, { ...altJourney(), best: ["fewest_interchanges", "least_walking"] }] });
 const ok = (extra: Record<string, unknown> = {}, over = {}) => ({ walkingFallback: false, suggestWalkOnly: false, names, journeys: [journey(over)], ...extra });
 
 const dest: PlaceRef = { kind: "landmark", id: "l", nameEn: "Landmark L", nameBn: "ল্যান্ডমার্ক এল", lat: 22.52, lon: 88.35 };
@@ -51,7 +61,7 @@ describe("JourneyScreen", () => {
     await screen.findByRole("heading", { name: /My location/ });
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("/api/journey");
-    expect(JSON.parse(init.body as string)).toEqual({ origin: { type: "point", lat: 22.5, lon: 88.3 }, destination: { type: "landmark", id: "l" }, walk: "estimated" });
+    expect(JSON.parse(init.body as string)).toEqual({ origin: { type: "point", lat: 22.5, lon: 88.3 }, destination: { type: "landmark", id: "l" }, alternatives: true, walk: "estimated" });
   });
 
   it("shows the heading, summary, and an approximate label on ride time built from default hops", async () => {
@@ -175,6 +185,45 @@ describe("JourneyScreen", () => {
     expect(await screen.findByText(/Walking routes are unavailable/)).toBeTruthy();
     expect(await screen.findByText("Walk 250 m to Landmark L")).toBeTruthy();
     expect(screen.getByText("Walk 210 m to Station A")).toBeTruthy();
+  });
+
+  describe("other options", () => {
+    it("is not shown when there is only one Journey", async () => {
+      reply(200, ok());
+      setup();
+      await screen.findByTestId("summary");
+      expect(screen.queryByRole("group", { name: "Other options" })).toBeNull();
+    });
+
+    it("lists the options as radios labelled by what each is best at, the first selected and shown", async () => {
+      reply(200, withOptions());
+      setup();
+      const group = await screen.findByRole("group", { name: "Other options" });
+      const radios = within(group).getAllByRole("radio");
+      expect(radios.map((r) => (r as HTMLInputElement).checked)).toEqual([true, false]);
+      expect(within(group).getByText("Fewest stops")).toBeTruthy();
+      expect(within(group).getByText("Fewest changes · Least walking")).toBeTruthy();
+      expect(within(group).getByText(/no changes/)).toBeTruthy();
+      expect(screen.getByTestId("summary").textContent).toContain("6 stops");
+    });
+
+    it("choosing another option swaps in its legs and summary, and upgrades only that option's walks", async () => {
+      reply(200, withOptions());
+      setup();
+      await screen.findByRole("group", { name: "Other options" });
+      await userEvent.click(screen.getByRole("radio", { name: /Fewest changes/ }));
+      expect(screen.getByTestId("summary").textContent).toContain("9 stops");
+      expect(screen.getByText("Walk 190 m to Station A")).toBeTruthy();
+      const walks = fetchMock.mock.calls.filter((c) => c[0] === "/api/walk").map((c) => JSON.parse((c[1] as RequestInit).body as string));
+      expect(walks.at(-1)).toEqual({ from: { lat: 22.6, lon: 88.4 }, to: { lat: 22.61, lon: 88.41 } }); // the second option's first walk, nothing batched
+    });
+
+    it("is in Bengali", async () => {
+      reply(200, withOptions());
+      setup("me", encodePlace(dest), "bn");
+      const group = await screen.findByRole("group", { name: "অন্যান্য বিকল্প" });
+      expect(within(group).getByText("সবচেয়ে কম স্টেশন")).toBeTruthy();
+    });
   });
 
   it("maps NO_ROUTE and other API errors to a message, with Try again", async () => {

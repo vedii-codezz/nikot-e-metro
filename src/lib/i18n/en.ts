@@ -80,6 +80,11 @@ export const en = {
     walkOnly: "These places are less than 1 km apart. Walking may be as quick as the metro.",
     fallback: "Walking routes are unavailable right now, so some walking distances are estimated.",
     rideTimeNote: "Ride time uses a standard 2 minutes per stop where no measured time is known.",
+    options: {
+      heading: "Other options",
+      best: { fewest_stops: "Fewest stops", fewest_interchanges: "Fewest changes", least_walking: "Least walking" },
+      option: (_n: number, formatted: string) => `Option ${formatted}`,
+    },
     noPlace: "Choose where to start and where to go on the home screen.",
   },
   station: {
