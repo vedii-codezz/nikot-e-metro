@@ -56,7 +56,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 - [x] `src/lib/validation` Zod schemas from API.md + tests (incl. service-area bbox)
 - [x] Error helper (shape + codes from API.md)
 - [x] `loadGraph()` with in-memory cache
-- [ ] `GET /api/stations/nearest` (estimated only) + tests
+- [x] `GET /api/stations/nearest` (estimated only) + tests
 - [ ] `GET /api/search` + tests
 - [ ] `POST /api/journey` (estimated walking) + tests
 - [ ] `GET /api/stations/[id]` + tests
