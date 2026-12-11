@@ -5,6 +5,15 @@ export const bn: typeof en = {
   app: { name: "নিকটে মেট্রো" },
   units: { m: "মি", km: "কিমি", min: "মিনিট" },
   direction: { towards: (stationName) => `${stationName} অভিমুখে` },
+  labels: {
+    routed: "রুট ধরে মাপা",
+    estimated: "আনুমানিক (সরলরেখা ধরে)",
+    approximate: "মোটামুটি",
+  },
+  states: {
+    loading: "লোড হচ্ছে…",
+    retry: "আবার চেষ্টা করুন",
+  },
   shell: {
     skipToContent: "মূল অংশে যান",
     mainNav: "প্রধান মেনু",

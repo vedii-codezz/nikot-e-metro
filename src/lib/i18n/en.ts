@@ -3,6 +3,15 @@ export const en = {
   app: { name: "Nikot-e-Metro" },
   units: { m: "m", km: "km", min: "min" },
   direction: { towards: (stationName: string) => `towards ${stationName}` },
+  labels: {
+    routed: "Routed",
+    estimated: "Estimated (straight line)",
+    approximate: "Approximate",
+  },
+  states: {
+    loading: "Loading…",
+    retry: "Try again",
+  },
   shell: {
     skipToContent: "Skip to content",
     mainNav: "Main",

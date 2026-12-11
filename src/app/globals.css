@@ -89,3 +89,16 @@ html[lang="bn"] body {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+
+/* Line chip casing (DESIGN §2): light mode only Yellow-like colours; dark mode every Line, so strokes hold 3:1. */
+.line-chip {
+  border: 1px solid transparent;
+}
+.line-chip[data-light-casing="true"] {
+  border-color: var(--text);
+}
+@media (prefers-color-scheme: dark) {
+  .line-chip {
+    border-color: var(--text);
+  }
+}
