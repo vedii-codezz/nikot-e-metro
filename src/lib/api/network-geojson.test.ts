@@ -1,0 +1,49 @@
+import { describe, expect, it } from "vitest";
+import { buildSnapshot, type NetworkData } from "../db/snapshot";
+import { networkGeoJson } from "./network-geojson";
+
+const prov = { status: "operational", verified: true } as const;
+const st = (id: string, lat: number, extra = {}) => ({ id, nameEn: id.toUpperCase(), nameBn: `${id}-bn`, aliases: [], lat, lon: 88.3, ...prov, ...extra });
+// x: a-b-c-d. b-c is closed, c is unverified (display-only).
+const snap = buildSnapshot({
+  lines: [{ id: "x", code: "X", nameEn: "X", nameBn: "x", colorHex: "#111111", ...prov }],
+  stations: [st("a", 22.5), st("b", 22.51), st("c", 22.52, { verified: false }), st("d", 22.53, { status: "planned" })],
+  stationLines: ["a", "b", "c", "d"].map((stationId, i) => ({ stationId, lineId: "x", seq: i + 1 })),
+  connections: [
+    { lineId: "x", fromStationId: "a", toStationId: "b", bidirectional: true, travelTimeS: null, ...prov },
+    { lineId: "x", fromStationId: "b", toStationId: "c", bidirectional: true, travelTimeS: null, ...prov, status: "closed" },
+    { lineId: "x", fromStationId: "c", toStationId: "d", bidirectional: true, travelTimeS: null, ...prov, verified: false },
+  ],
+  interchanges: [],
+} satisfies NetworkData);
+
+const kinds = (fc: ReturnType<typeof networkGeoJson>, kind: string) => fc.features.filter((f) => f.properties.kind === kind);
+
+describe("networkGeoJson", () => {
+  it("'operational' keeps only verified operational Stations and Connections between them", () => {
+    const fc = networkGeoJson(snap, "operational");
+    expect(fc.type).toBe("FeatureCollection");
+    expect(kinds(fc, "station").map((f) => f.properties.id)).toEqual(["a", "b"]);
+    expect(kinds(fc, "connection")).toHaveLength(1);
+  });
+
+  it("'all' adds the display-only rows with their status and verified flags", () => {
+    const fc = networkGeoJson(snap, "all");
+    expect(kinds(fc, "station").map((f) => [f.properties.id, f.properties.status, f.properties.verified])).toEqual([
+      ["a", "operational", true], ["b", "operational", true], ["c", "operational", false], ["d", "planned", true],
+    ]);
+    expect(kinds(fc, "connection").map((f) => [f.properties.status, f.properties.verified])).toEqual([["operational", true], ["closed", true], ["operational", false]]);
+  });
+
+  it("writes Station Points as [lon, lat] with names and Line ids", () => {
+    const a = kinds(networkGeoJson(snap, "all"), "station")[0];
+    expect(a.geometry).toEqual({ type: "Point", coordinates: [88.3, 22.5] });
+    expect(a.properties).toEqual({ kind: "station", id: "a", nameEn: "A", nameBn: "a-bn", lineIds: ["x"], status: "operational", verified: true });
+  });
+
+  it("draws Connections straight between their Stations, in the Line colour, labelled straight", () => {
+    const c = kinds(networkGeoJson(snap, "operational"), "connection")[0];
+    expect(c.geometry).toEqual({ type: "LineString", coordinates: [[88.3, 22.5], [88.3, 22.51]] });
+    expect(c.properties).toEqual({ kind: "connection", lineId: "x", colorHex: "#111111", status: "operational", verified: true, geometrySource: "straight" });
+  });
+});

@@ -1,0 +1,28 @@
+// Network Map data as one GeoJSON FeatureCollection (docs/API.md). Pure. Connections are straight lines until LineGeometry (M10).
+import type { Snapshot } from "../db/snapshot";
+
+type Point = { type: "Point"; coordinates: [number, number] };
+type Line = { type: "LineString"; coordinates: [number, number][] };
+type Feature = { type: "Feature"; geometry: Point | Line; properties: Record<string, string | boolean | string[]> & { kind: "station" | "connection" } };
+
+const shown = (include: "operational" | "all", row: { status: string; verified: boolean }) => include === "all" || (row.status === "operational" && row.verified);
+
+export function networkGeoJson(net: Snapshot, include: "operational" | "all") {
+  const stations = net.data.stations.filter((s) => shown(include, s));
+  const visible = new Set(stations.map((s) => s.id));
+  const features: Feature[] = stations.map((s) => ({
+    type: "Feature",
+    geometry: { type: "Point", coordinates: [s.lon, s.lat] },
+    properties: { kind: "station", id: s.id, nameEn: s.nameEn, nameBn: s.nameBn, lineIds: net.lineIdsOf(s.id), status: s.status, verified: s.verified },
+  }));
+  for (const c of net.data.connections) {
+    const [a, b] = [net.stations.get(c.fromStationId), net.stations.get(c.toStationId)];
+    if (!a || !b || !shown(include, c) || !visible.has(a.id) || !visible.has(b.id)) continue;
+    features.push({
+      type: "Feature",
+      geometry: { type: "LineString", coordinates: [[a.lon, a.lat], [b.lon, b.lat]] },
+      properties: { kind: "connection", lineId: c.lineId, colorHex: net.lines.get(c.lineId)?.colorHex ?? "", status: c.status, verified: c.verified, geometrySource: "straight" },
+    });
+  }
+  return { type: "FeatureCollection" as const, features };
+}
