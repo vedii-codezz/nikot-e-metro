@@ -114,7 +114,7 @@ Plan (owner approved the milestone; order matters):
 - [x] 3. `planJourneys` in `plan.ts`: up to 3 distinct Journeys (the `optimize` optimum first, then fewest Interchanges, least walking, fastest) + tests
 - [x] 4. `POST /api/journey`: accept the three `optimize` values and `alternatives: true`; alternatives reuse the same Walking Legs already fetched (no extra routing calls); docs/API.md
 - [x] 5. "Other options" UI on Journey Result (labelled, keyboard and screen-reader friendly, EN + BN); only the selected option's walks are upgraded to routed
-- [ ] 6. "Fastest" option using the `time` weight, labelled approximate unless every Connection time is verified
+- [x] 6. "Fastest" option using the `time` weight, labelled approximate unless every Connection time is verified
 - [ ] `astar.ts` + tests: **deferred**, needs station coordinates in the Graph and the network has ~100 nodes, so Dijkstra is already instant; ask the owner before building
 
 ## M9 · Polish

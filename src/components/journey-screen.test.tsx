@@ -32,7 +32,7 @@ const altJourney = () => ({
     { kind: "walk", from: stationEnd("e"), to: { type: "landmark", id: "l" }, mode: "estimated", distanceM: 210, durationS: 168, geometry: { coordinates: [[88.5, 22.7], [88.51, 22.71]] } },
   ],
 });
-const withOptions = () => ok({ journeys: [{ ...journey(), best: ["fewest_stops"] }, { ...altJourney(), best: ["fewest_interchanges", "least_walking"] }] });
+const withOptions = (secondBest = ["fewest_interchanges", "least_walking"]) => ({ ...ok(), journeys: [{ ...journey(), best: ["fewest_stops"] }, { ...altJourney(), best: secondBest }] });
 const ok = (extra: Record<string, unknown> = {}, over = {}) => ({ walkingFallback: false, suggestWalkOnly: false, names, journeys: [journey(over)], ...extra });
 
 const dest: PlaceRef = { kind: "landmark", id: "l", nameEn: "Landmark L", nameBn: "ল্যান্ডমার্ক এল", lat: 22.52, lon: 88.35 };
@@ -216,6 +216,14 @@ describe("JourneyScreen", () => {
       expect(screen.getByText("Walk 190 m to Station A")).toBeTruthy();
       const walks = fetchMock.mock.calls.filter((c) => c[0] === "/api/walk").map((c) => JSON.parse((c[1] as RequestInit).body as string));
       expect(walks.at(-1)).toEqual({ from: { lat: 22.6, lon: 88.4 }, to: { lat: 22.61, lon: 88.41 } }); // the second option's first walk, nothing batched
+    });
+
+    it("marks a Fastest option as approximate while its ride time is not measured", async () => {
+      reply(200, withOptions(["fewest_interchanges", "least_walking", "fastest"]));
+      setup();
+      const group = await screen.findByRole("group", { name: "Other options" });
+      expect(within(group).getByText("Fewest changes · Least walking · Fastest")).toBeTruthy();
+      expect(within(group).getAllByText("Approximate")).toHaveLength(1); // only the Fastest card
     });
 
     it("is in Bengali", async () => {

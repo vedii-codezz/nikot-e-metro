@@ -45,6 +45,8 @@ export type Graph = {
 export type WeightMode = "stops" | "time";
 /** What a search puts first (docs/API.md `optimize`); the others only break ties. */
 export type Optimize = "fewest_stops" | "fewest_interchanges" | "least_walking";
+/** What a returned option can be best at: an `Optimize` value, or the shortest ride time (time weight). */
+export type Objective = Optimize | "fastest";
 export type WalkMode = "estimated" | "routed";
 export type RideTimeQuality = "verified" | "approximate";
 

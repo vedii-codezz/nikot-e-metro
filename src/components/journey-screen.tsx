@@ -25,7 +25,7 @@ type JourneyResponse = {
   walkingFallback: boolean;
   suggestWalkOnly: boolean;
   names: { stations: Record<string, Named>; lines: Record<string, LineInfo> };
-  journeys: { summary: { stops: number; interchanges: number; walkingM: number; walkingMode: "routed" | "estimated" | null; rideTimeS: number; rideTimeQuality: "verified" | "approximate" }; legs: Leg[]; best: ("fewest_stops" | "fewest_interchanges" | "least_walking")[] }[];
+  journeys: { summary: { stops: number; interchanges: number; walkingM: number; walkingMode: "routed" | "estimated" | null; rideTimeS: number; rideTimeQuality: "verified" | "approximate" }; legs: Leg[]; best: ("fewest_stops" | "fewest_interchanges" | "least_walking" | "fastest")[] }[];
 };
 
 export function JourneyScreen({ from, to }: { from: string | undefined; to: string | undefined }) {
@@ -99,6 +99,7 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
                   <input type="radio" name="journey-option" className="mt-1" checked={i === index} onChange={() => setPick({ key: reqKey, index: i })} />
                   <span>
                     <span className="block font-medium">{optionName(i)}</span>
+                    {journeys[i].best.includes("fastest") && o.rideTimeQuality === "approximate" && <span className="block"><ApproximateLabel /></span>}
                     <span className="numeric block text-sm text-muted">
                       {t.journey.summary(formatMinutes(lang, o.rideTimeS), t.journey.stops(o.stops, formatCount(lang, o.stops)), t.journey.changes(o.interchanges, formatCount(lang, o.interchanges)))}
                       {o.walkingM > 0 && ` · ${t.journey.walkingTotal(formatDistance(lang, o.walkingM))}`}

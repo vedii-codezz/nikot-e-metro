@@ -82,7 +82,7 @@ export const en = {
     rideTimeNote: "Ride time uses a standard 2 minutes per stop where no measured time is known.",
     options: {
       heading: "Other options",
-      best: { fewest_stops: "Fewest stops", fewest_interchanges: "Fewest changes", least_walking: "Least walking" },
+      best: { fewest_stops: "Fewest stops", fewest_interchanges: "Fewest changes", least_walking: "Least walking", fastest: "Fastest" },
       option: (_n: number, formatted: string) => `Option ${formatted}`,
     },
     noPlace: "Choose where to start and where to go on the home screen.",

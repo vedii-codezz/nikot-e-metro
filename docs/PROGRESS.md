@@ -1,7 +1,7 @@
 # PROGRESS (resume notes)
 
 ## M8 (branch `m8`, not merged; started 2026-12-12)
-Plan is in docs/TASKS.md (M8). Done: task 1 (optimize objectives in routing), task 2 (`pareto.ts`, `paretoPaths`). task 3 (`planJourneys` returns up to 3 `JourneyOption { journey, best[] }`). task 4 (`POST /api/journey`: optimize values + `alternatives`, `journeys[].best`). task 5 (Other options UI: radio group, labelled by `best`, only the shown option is upgraded to routed). Next: task 6 (Fastest), then Lighthouse a11y re-run. One commit per task, push after each.
+Plan is in docs/TASKS.md (M8). Done: task 1 (optimize objectives in routing), task 2 (`pareto.ts`, `paretoPaths`). task 3 (`planJourneys` returns up to 3 `JourneyOption { journey, best[] }`). task 4 (`POST /api/journey`: optimize values + `alternatives`, `journeys[].best`). task 5 (Other options UI: radio group, labelled by `best`, only the shown option is upgraded to routed). task 6 (Fastest: time-weight candidate, tagged `fastest` on displayed rideTimeS, labelled Approximate unless verified). Next: Lighthouse a11y re-run, real-data check, summary for owner. One commit per task, push after each.
 
 Branch `m7-finish`. Not merged to main. Rules: one commit per task, lint/typecheck/tests green, push after each commit, do not start M8.
 

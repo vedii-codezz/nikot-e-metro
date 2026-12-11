@@ -170,3 +170,13 @@ export const interchangeTrade = makeNetwork({
   ],
   interchanges: [{ from: ["x", "blue"], to: ["x", "green"] }],
 });
+
+/** interchangeTrade with measured times: red 6 × 60 s = 360 s; blue + green 2 × 300 s = 600 s. Time weight must pick red, stop weight blue + green. */
+export const timedTrade = makeNetwork({
+  lines: [
+    { id: "red", stations: ["s", "r1", "r2", "r3", "r4", "r5", "t"], times: [60, 60, 60, 60, 60, 60] },
+    { id: "blue", stations: ["s", "x"], times: [300] },
+    { id: "green", stations: ["x", "t"], times: [300] },
+  ],
+  interchanges: [{ from: ["x", "blue"], to: ["x", "green"] }],
+});

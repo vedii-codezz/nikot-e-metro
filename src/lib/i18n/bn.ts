@@ -84,7 +84,7 @@ export const bn: typeof en = {
     rideTimeNote: "যেখানে মাপা সময় জানা নেই, সেখানে প্রতি স্টেশনে ২ মিনিট ধরা হয়েছে।",
     options: {
       heading: "অন্যান্য বিকল্প",
-      best: { fewest_stops: "সবচেয়ে কম স্টেশন", fewest_interchanges: "সবচেয়ে কম বদল", least_walking: "সবচেয়ে কম হাঁটা" },
+      best: { fewest_stops: "সবচেয়ে কম স্টেশন", fewest_interchanges: "সবচেয়ে কম বদল", least_walking: "সবচেয়ে কম হাঁটা", fastest: "সবচেয়ে দ্রুত" },
       option: (_n, formatted) => `বিকল্প ${formatted}`,
     },
     noPlace: "হোম স্ক্রিনে কোথা থেকে শুরু ও কোথায় যাবেন বাছুন।",

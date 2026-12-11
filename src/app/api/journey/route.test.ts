@@ -194,7 +194,7 @@ describe("POST /api/journey", () => {
     it("alternatives: true returns up to 3 Journeys, the requested optimum first, each tagged", async () => {
       const j = await (await trade({ alternatives: true })).json();
       expect(shape(j)).toEqual([[4, 0], [2, 1]]);
-      expect(j.journeys.map((x: { best: string[] }) => x.best)).toEqual([["fewest_interchanges"], ["fewest_stops"]]);
+      expect(j.journeys.map((x: { best: string[] }) => x.best)).toEqual([["fewest_interchanges"], ["fewest_stops", "fastest"]]); // unknown times are 120 s a hop: red shows 480 s, blue + green 240 s (the Interchange penalty is not shown time)
       const named = Object.keys(j.names.stations).sort();
       expect(named).toEqual(["m1", "m2", "m3", "s", "t", "x"]); // names cover every option, not only the first
       const first = await (await trade({ alternatives: true, optimize: "fewest_interchanges" })).json();

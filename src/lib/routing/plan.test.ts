@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { disconnected, interchangeTrade, linear, makeNetwork, withExcluded } from "./fixtures/networks";
+import { disconnected, interchangeTrade, linear, makeNetwork, timedTrade, withExcluded } from "./fixtures/networks";
 import { buildGraph } from "./graph";
 import { planJourney, planJourneys } from "./plan";
 import type { Walk } from "./types";
@@ -71,12 +71,28 @@ describe("planJourneys", () => {
   it("returns the requested optimum first, then the other trade-offs, each tagged with what it is best at", () => {
     const r = planJourneys(trade, { station: "s" }, { station: "t" }, "stops", "fewest_stops");
     expect(r.map((o) => [o.journey.summary.stops, o.journey.summary.interchanges])).toEqual([[2, 1], [6, 0]]);
-    expect(r.map((o) => o.best)).toEqual([["fewest_stops"], ["fewest_interchanges"]]);
+    // unknown times are 120 s a hop: blue + green is 2 × 120 + 300 s of penalty = 540 s, red 720 s
+    expect(r.map((o) => o.best)).toEqual([["fewest_stops", "fastest"], ["fewest_interchanges"]]);
   });
 
   it("puts the fewest-Interchanges Journey first when that is what was asked for", () => {
     const r = planJourneys(trade, { station: "s" }, { station: "t" }, "stops", "fewest_interchanges");
     expect(r.map((o) => o.journey.summary.interchanges)).toEqual([0, 1]);
+  });
+
+  it("adds a Fastest option from the time weight when measured times make it differ", () => {
+    const r = planJourneys(buildGraph(timedTrade), { station: "s" }, { station: "t" }, "stops", "fewest_stops");
+    expect(r.map((o) => o.journey.summary.rideTimeS)).toEqual([600, 360]);
+    expect(r.map((o) => o.best)).toEqual([["fewest_stops"], ["fewest_interchanges", "fastest"]]);
+    expect(r[1].journey.summary.rideTimeQuality).toBe("verified");
+  });
+
+  it("keeps a Fastest Journey that has the same stops, changes and walking as another but a different time", () => {
+    // two equal-stop routes: a – b – c on alpha (2 × 300 s) or a – x – c on zeta (2 × 60 s); both 2 stops, no change. The id tie-break makes alpha the default.
+    const g = buildGraph(makeNetwork({ lines: [{ id: "alpha", stations: ["a", "b", "c"], times: [300, 300] }, { id: "zeta", stations: ["a", "x", "c"], times: [60, 60] }] }));
+    const r = planJourneys(g, { station: "a" }, { station: "c" }, "stops", "fewest_stops");
+    expect(r.map((o) => o.journey.summary.rideTimeS)).toContain(120);
+    expect(r.find((o) => o.journey.summary.rideTimeS === 120)?.best).toEqual(["fastest"]);
   });
 
   it("returns a single untagged Journey when there is nothing to trade off", () => {
