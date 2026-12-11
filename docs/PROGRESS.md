@@ -1,7 +1,7 @@
 # PROGRESS (resume notes)
 
 ## M8 (branch `m8`, not merged; started 2026-12-12)
-Plan is in docs/TASKS.md (M8). Done: task 1 (optimize objectives in routing), task 2 (`pareto.ts`, `paretoPaths`). task 3 (`planJourneys` returns up to 3 `JourneyOption { journey, best[] }`). task 4 (`POST /api/journey`: optimize values + `alternatives`, `journeys[].best`). task 5 (Other options UI: radio group, labelled by `best`, only the shown option is upgraded to routed). task 6 (Fastest: time-weight candidate, tagged `fastest` on displayed rideTimeS, labelled Approximate unless verified). Next: Lighthouse a11y re-run, real-data check, summary for owner. One commit per task, push after each.
+Plan is in docs/TASKS.md (M8). Done: task 1 (optimize objectives in routing), task 2 (`pareto.ts`, `paretoPaths`). task 3 (`planJourneys` returns up to 3 `JourneyOption { journey, best[] }`). task 4 (`POST /api/journey`: optimize values + `alternatives`, `journeys[].best`). task 5 (Other options UI: radio group, labelled by `best`, only the shown option is upgraded to routed). task 6 (Fastest: time-weight candidate, tagged `fastest` on displayed rideTimeS, labelled Approximate unless verified). Checked: real data gives up to 3 options between points (e.g. 5 stops/0 changes/3.7 km walk vs 9/1/3.0 km); Lighthouse accessibility 100 on all screens EN+BN after the change. All M8 tasks done except deferred `astar.ts`. Next: owner review of m8 (not merged); answer the open questions below. One commit per task, push after each.
 
 Branch `m7-finish`. Not merged to main. Rules: one commit per task, lint/typecheck/tests green, push after each commit, do not start M8.
 
@@ -23,6 +23,8 @@ Branch `m7-finish`. Not merged to main. Rules: one commit per task, lint/typeche
 Nothing queued on this branch. Waiting on the owner: MRK terms review, TalkBack run, mini-map check on a phone. Do not start M8 yet.
 
 ## Open questions
+- M8: `astar.ts` deferred (see TASKS). Build it anyway? Needs station coordinates in the Graph; no speed need today.
+- M8: `fastest` is a returned tag, not an `optimize` value (API enum unchanged). Add `optimize: fastest`?
 - Resolved: fresh routed Nearest was ~4.5 s; now the estimated list shows at once and walks upgrade one by one (owner's decision, 2026-12-12). Not measured on production yet.
 - MRK terms review is still the owner's (docs/MRK-TERMS-NOTES.md). The About page keeps the "independent project, not run by Metro Railway Kolkata" sentence (owner confirmed).
 - Mini map on the owner's phone: owner will report.
