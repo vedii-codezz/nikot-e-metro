@@ -38,6 +38,19 @@ export function StationDetails({ id }: { id: string }) {
       {other.text.trim() !== "" && other.text !== name.text && <p lang={other.lang} className="text-muted">{other.text}</p>}
       <p className="mt-2 flex flex-wrap gap-1">{s.lines.map((l) => <LineChip key={l.id} line={l} />)}</p>
       {!open && <p className="mt-3 text-warn">{t.station.notOpen}</p>}
+      {open && (
+        <p className="mt-3 flex flex-wrap gap-2">
+          <Link
+            href={`/journey?${new URLSearchParams({ from: "me", to: here })}`}
+            className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-on-primary hover:bg-primary-hover"
+          >
+            {t.station.planTo}
+          </Link>
+          <Link href={`/?${new URLSearchParams({ from: here })}`} className="inline-flex min-h-11 items-center rounded-lg border border-primary px-4 text-primary hover:bg-bg">
+            {t.station.planFrom}
+          </Link>
+        </p>
+      )}
 
       {s.interchanges.length > 0 && (
         <section className={section}>
@@ -79,19 +92,6 @@ export function StationDetails({ id }: { id: string }) {
         </section>
       )}
 
-      {open && (
-        <p className="mt-4 flex flex-wrap gap-2">
-          <Link
-            href={`/journey?${new URLSearchParams({ from: "me", to: here })}`}
-            className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-on-primary hover:bg-primary-hover"
-          >
-            {t.station.planTo}
-          </Link>
-          <Link href={`/?${new URLSearchParams({ from: here })}`} className="inline-flex min-h-11 items-center rounded-lg border border-primary px-4 text-primary hover:bg-bg">
-            {t.station.planFrom}
-          </Link>
-        </p>
-      )}
     </div>
   );
 }

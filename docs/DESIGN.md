@@ -103,7 +103,7 @@ Non-operational Lines/Stations on the Network Map: 50 % opacity + dashed stroke 
 - Map is never the only way: every map view has a list equivalent (Stations list, Journey steps).
 - Geolocation denied → clear message + Landmark Search fallback, never a dead end.
 - Live region (`aria-live="polite"`) announces search results count and Journey ready.
-- Language Toggle is a real `<button>` with `aria-pressed`, labelled in both languages ("English / বাংলা").
+- Language Toggle is a real `<button>` with `aria-pressed`; its visible text "English / বাংলা" is its accessible name (WCAG 2.5.3 Label in Name; an `aria-label` that differs from the visible text failed Lighthouse).
 
 ## 5. Wireframes (360 px)
 

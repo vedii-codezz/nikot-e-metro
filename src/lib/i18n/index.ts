@@ -6,8 +6,6 @@ export type Dictionary = typeof en;
 export const dictionaries: Record<Lang, Dictionary> = { en, bn };
 
 export const LANG_COOKIE = "lang";
-/** The Language Toggle's accessible name: the same in both languages on purpose (DESIGN §4). */
-export const LANGUAGE_TOGGLE_LABEL = "English / বাংলা";
 
 export const parseLang = (value: string | null | undefined): Lang => (value === "bn" ? "bn" : "en");
 

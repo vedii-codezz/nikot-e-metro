@@ -32,7 +32,7 @@ const eslintConfig = defineConfig([
   // shortcut: two-level-deep routing folders would get false positives on "../../"; add a third block if ever needed.
   { files: ["src/lib/routing/*/**/*.ts"], rules: routingPurity("../../*") },
   // Override default ignores of eslint-config-next.
-  globalIgnores([
+  globalIgnores(["public/maplibre/**", 
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

@@ -41,6 +41,6 @@ describe("LanguageToggle", () => {
   it("marks the active language with text weight and an underline cue, not colour alone", () => {
     renderToggle("bn");
     expect(screen.getByText("বাংলা").className).toMatch(/font-bold/);
-    expect(screen.getByText("EN").className).not.toMatch(/font-bold/);
+    expect(screen.getByText("English").className).not.toMatch(/font-bold/);
   });
 });

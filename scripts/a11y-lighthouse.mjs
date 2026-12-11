@@ -1,4 +1,4 @@
-// Accessibility-only Lighthouse gate (TASKS M6): the four main screens, EN and BN, score must be >= 95.
+// Accessibility-only Lighthouse gate (TASKS M6): the main screens (Home, Nearest, Journey, Station Details, Map), EN and BN, score must be >= 95.
 // Usage: node scripts/a11y-lighthouse.mjs http://localhost:3000   (server must be running and read the real DB)
 // Uses real Stations from /api/network, so no station data is written here. Run the server with WALK_PROVIDER=none: this must not call FOSSGIS.
 import { launch } from "chrome-launcher";
@@ -18,6 +18,7 @@ const screens = {
   nearest: `/nearest?${q({ from: place("station", a) })}`,
   journey: `/journey?${q({ from: place("station", a), to: place("station", b) })}`,
   station: `/stations/${encodeURIComponent(a.id)}`,
+  map: "/map",
 };
 
 const chrome = await launch({ chromePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", chromeFlags: ["--headless=new", "--no-sandbox"] });
