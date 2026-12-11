@@ -75,7 +75,9 @@ export function PlaceSearch({ label, onSelect }: { label: string; onSelect: (pla
 
   const searching = text.trim().length >= MIN_CHARS;
   const showList = open && searching && status === "done" && hits.length > 0;
-  const live = searching && status === "done" ? (hits.length ? t.search.results(hits.length) : t.search.none) : "";
+  // Visible while we wait (a cold server can take a second or two) and when nothing matches; screen readers hear the same text.
+  const live = !searching ? "" : status === "loading" ? t.search.searching : status === "done" ? (hits.length ? t.search.results(hits.length) : t.search.none) : "";
+  const showLive = live !== "" && !(status === "done" && hits.length > 0);
 
   return (
     <div className="relative">
@@ -99,7 +101,7 @@ export function PlaceSearch({ label, onSelect }: { label: string; onSelect: (pla
           className="mt-1 block min-h-11 w-full rounded-lg border border-muted bg-surface px-3 text-base text-text"
         />
       </label>
-      <div aria-live="polite" className={live && !hits.length ? "mt-2 text-sm text-muted" : "sr-only"}>{live}</div>
+      <div aria-live="polite" className={showLive ? "mt-2 text-sm text-muted" : "sr-only"}>{live}</div>
       {searching && status === "error" && <StateMessage kind="error" text={t.search.failed} action={{ label: t.states.retry, onClick: () => setRetry((n) => n + 1) }} />}
       <ul id={listId} role="listbox" aria-label={label} hidden={!showList} className="absolute z-10 mt-1 w-full overflow-hidden rounded-lg border border-muted bg-surface shadow">
         {showList &&

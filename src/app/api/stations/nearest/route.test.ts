@@ -25,7 +25,7 @@ const load = vi.fn();
 vi.mock("@/lib/db/snapshot", async (orig) => ({ ...(await orig<typeof import("@/lib/db/snapshot")>()), loadGraph: () => load() }));
 
 const walkLegs = vi.fn();
-vi.mock("@/lib/walking/instance", () => ({ walkLegs: (...a: unknown[]) => walkLegs(...a) }));
+vi.mock("@/lib/walking/instance", () => ({ walkLegs: (...a: unknown[]) => walkLegs(...a), walkingHeaders: () => ({ "x-walking": "estimated-only" }) }));
 const { estimatedWalk } = await import("@/lib/walking/estimated");
 type Pair = { from: { lat: number; lon: number }; to: { lat: number; lon: number } };
 const estimatedAll = (pairs: Pair[]) => pairs.map((p) => ({ leg: estimatedWalk(p.from, p.to), fellBack: false }));
@@ -103,6 +103,11 @@ describe("POST /api/stations/nearest", () => {
     expect(r.status).toBe(400);
     expect((await r.json()).error.code).toBe("INVALID_INPUT");
     expect(((await import("./route")) as Record<string, unknown>).GET).toBeUndefined();
+  });
+
+  it("tells from outside whether routed walking is enabled, via x-walking", async () => {
+    const r = await post({ lat: 22.5, lon: 88.3 });
+    expect(r.headers.get("x-walking")).toBe("estimated-only");
   });
 
   it("answers INTERNAL when the database is down", async () => {

@@ -16,7 +16,8 @@ export const bn: typeof en = {
   },
   search: {
     results: (n) => (n === 1 ? "১টি ফলাফল" : `${new Intl.NumberFormat("bn-IN").format(n)}টি ফলাফল`),
-    none: "কোনো জায়গা পাওয়া যায়নি",
+    searching: "খোঁজা হচ্ছে…",
+    none: "কোনো ফলাফল নেই",
     failed: "এখন অনুসন্ধান কাজ করছে না।",
     station: "স্টেশন",
     landmark: "দর্শনীয় স্থান",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { providerFromEnv } from "./provider-config";
+import { describeProvider, providerFromEnv } from "./provider-config";
 
 const url = "https://router.test/routed-foot";
 
@@ -17,5 +17,19 @@ describe("providerFromEnv", () => {
       { WALK_PROVIDER: "osrm", WALK_PROVIDER_URL: "ftp://x" },
     ])
       expect(providerFromEnv(env), JSON.stringify(env)).toBeNull();
+  });
+});
+
+describe("describeProvider", () => {
+  it("tolerates a pasted trailing space and upper case", () => {
+    expect(providerFromEnv({ WALK_PROVIDER: " OSRM ", WALK_PROVIDER_URL: ` ${url} ` })).toEqual({ baseUrl: url });
+  });
+  it("says why routing is off, so the function log shows the cause", () => {
+    expect(describeProvider({}).reason).toBe("off: WALK_PROVIDER is not set");
+    expect(describeProvider({ WALK_PROVIDER: "none" }).reason).toBe("off: WALK_PROVIDER is not osrm");
+    expect(describeProvider({ WALK_PROVIDER: "osrm" }).reason).toBe("off: WALK_PROVIDER_URL is not set");
+    expect(describeProvider({ WALK_PROVIDER: "osrm", WALK_PROVIDER_URL: "ftp://x" }).reason).toBe("off: WALK_PROVIDER_URL is not http(s)");
+    expect(describeProvider({ WALK_PROVIDER: "osrm", WALK_PROVIDER_URL: "nope" }).reason).toBe("off: WALK_PROVIDER_URL is not a valid URL");
+    expect(describeProvider({ WALK_PROVIDER: "osrm", WALK_PROVIDER_URL: url }).reason).toBe("on: osrm");
   });
 });

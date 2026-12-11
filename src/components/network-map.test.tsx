@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { NetworkFC } from "@/lib/map/network-data";
 import { LanguageProvider } from "./language-provider";
@@ -25,6 +25,7 @@ class FakeMap {
   addLayer(l: { id: string }) { this.layers.push(l.id); }
   getLayer(id: string) { return this.layers.includes(id) ? {} : undefined; }
   isStyleLoaded() { return true; }
+  loaded() { return false; }
   setStyle(s: unknown) { this.style = s; this.sources.clear(); this.layers = []; }
   fitBounds = vi.fn();
   getCanvas() { return { style: {} as CSSStyleDeclaration }; }
@@ -76,6 +77,30 @@ describe("NetworkMap", () => {
     state.fail = true;
     setup();
     expect(screen.getByRole("status").textContent).toContain("map cannot be shown");
+  });
+
+  it("says so when the map has not loaded after 10 s, with the last error, and clears it when it loads", () => {
+    vi.useFakeTimers();
+    try {
+      setup();
+      state.maps[0].handlers["error"]({ error: { message: "Failed to fetch style" } });
+      act(() => vi.advanceTimersByTime(10_000));
+      expect(screen.getByRole("status").textContent).toContain("map cannot be shown");
+      expect(screen.getByRole("status").textContent).toContain("Failed to fetch style");
+      state.maps[0].handlers["load"]();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("reloads the whole style on a colour-scheme change (no diff), so the layers are drawn again", () => {
+    let listener: () => void = () => {};
+    vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener: (_: string, l: () => void) => (listener = l), removeEventListener: () => {} }));
+    const spy = vi.spyOn(FakeMap.prototype, "setStyle");
+    setup();
+    listener();
+    expect(spy).toHaveBeenCalledWith(expect.any(String), { diff: false });
+    vi.unstubAllGlobals();
   });
 
   it("removes the map on unmount", () => {

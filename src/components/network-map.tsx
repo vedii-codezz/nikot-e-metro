@@ -24,6 +24,7 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
   const { t } = useLanguage();
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
   const [supported] = useState(webglAvailable); // SSR is off for this component, so the browser check is safe
   const prepared = useMemo(() => prepareNetwork(data, showPlanned), [data, showPlanned]);
   const latest = useRef({ prepared, onSelectStation, overlay });
@@ -57,6 +58,18 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
       }
     };
     m.on("style.load", draw);
+    // A phone whose map stays blank gives no clue why. If the map has not finished loading after 10 s, say so and keep the last error text.
+    let lastError = "";
+    m.on("error", (e: { error?: { message?: string } }) => {
+      lastError = String(e.error?.message ?? "").slice(0, 120);
+    });
+    const watchdog = window.setTimeout(() => {
+      if (!m.loaded()) setProblem(lastError || "timeout");
+    }, 10_000);
+    m.on("load", () => {
+      window.clearTimeout(watchdog);
+      setProblem(null);
+    });
     if (interactive) {
       m.addControl(new NavigationControl({ showCompass: false }));
       m.on("click", "stations", (e: { point: unknown }) => {
@@ -65,9 +78,11 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
       });
     }
     const dark = matchMedia("(prefers-color-scheme: dark)");
-    const onScheme = () => m.setStyle(mapStyleUrl(currentScheme(), env)); // style.load fires again and draw() re-adds the layers
+    // diff:false forces a full reload, so style.load fires again and draw() re-adds our layers (a diffed update would silently drop them)
+    const onScheme = () => m.setStyle(mapStyleUrl(currentScheme(), env), { diff: false });
     dark.addEventListener("change", onScheme);
     return () => {
+      window.clearTimeout(watchdog);
       dark.removeEventListener("change", onScheme);
       m.remove();
       map.current = null;
@@ -86,5 +101,14 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
   }, [overlay]);
 
   if (!supported) return <StateMessage kind="empty" text={t.map.unavailable} />;
-  return <div ref={box} role="region" aria-label={t.map.regionLabel} className={`w-full overflow-hidden rounded-lg ${className}`} />;
+  return (
+    <>
+      <div ref={box} role="region" aria-label={t.map.regionLabel} className={`w-full overflow-hidden rounded-lg ${className}`} />
+      {problem && (
+        <p role="status" className="mt-1 text-sm text-muted">
+          {t.map.unavailable} <span className="numeric">({problem})</span>
+        </p>
+      )}
+    </>
+  );
 }

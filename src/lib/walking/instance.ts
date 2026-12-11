@@ -1,11 +1,19 @@
 // The per-server-instance walking service the Route Handlers share (limiter, cache and breaker live here), from env.
 import type { Point } from "../routing/types";
 import { estimatedWalk } from "./estimated";
-import { providerFromEnv } from "./provider-config";
+import { getDefaultResultOrder } from "node:dns";
+import { describeProvider } from "./provider-config";
 import { createWalkingService, type WalkResult } from "./walking-service";
 
+const status = describeProvider(process.env);
+// One line per server instance, so the function log says whether routed walking is on and which DNS order Node uses. No request data.
+console.info(`walking provider ${status.reason}; dns order ${getDefaultResultOrder()}`);
+
+/** Response header for Nearest and Journey: shows from outside whether routed walking is enabled on this deployment. */
+export const walkingHeaders = (): Record<string, string> => ({ "x-walking": status.provider ? "routed-enabled" : "estimated-only" });
+
 const service = createWalkingService({
-  provider: providerFromEnv(process.env),
+  provider: status.provider,
   now: () => Date.now(),
   sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 });

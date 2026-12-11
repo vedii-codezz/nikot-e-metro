@@ -25,7 +25,7 @@ vi.mock("@/lib/db/snapshot", async (orig) => ({ ...(await orig<typeof import("@/
 vi.mock("@/lib/db/landmarks", () => ({ getLandmarkPoint: (id: string) => landmark(id) }));
 
 const walkLegs = vi.fn();
-vi.mock("@/lib/walking/instance", () => ({ walkLegs: (...a: unknown[]) => walkLegs(...a) }));
+vi.mock("@/lib/walking/instance", () => ({ walkLegs: (...a: unknown[]) => walkLegs(...a), walkingHeaders: () => ({ "x-walking": "estimated-only" }) }));
 const { estimatedWalk } = await import("@/lib/walking/estimated");
 type Pair = { from: { lat: number; lon: number }; to: { lat: number; lon: number } };
 const estimatedAll = (pairs: Pair[]) => pairs.map((p) => ({ leg: estimatedWalk(p.from, p.to), fellBack: false }));
@@ -60,6 +60,10 @@ describe("POST /api/journey", () => {
     const j = await (await post({ origin: station("a"), destination: station("c") })).json();
     expect(j.names.stations).toEqual({ a: { nameEn: "A", nameBn: "a-bn" }, b: { nameEn: "B", nameBn: "b-bn" }, c: { nameEn: "C", nameBn: "c-bn" } });
     expect(j.names.lines).toEqual({ x: { nameEn: "X Line", nameBn: "এক্স", colorHex: "#111111" }, y: { nameEn: "Y Line", nameBn: "ওয়াই", colorHex: "#222222" } });
+  });
+
+  it("tells from outside whether routed walking is enabled, via x-walking", async () => {
+    expect((await post({ origin: station("a"), destination: station("c") })).headers.get("x-walking")).toBe("estimated-only");
   });
 
   it("adds estimated Walking Legs for points and Landmarks", async () => {

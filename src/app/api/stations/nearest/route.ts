@@ -3,7 +3,7 @@ import { ApiError, withErrors } from "@/lib/api/errors";
 import { loadGraph } from "@/lib/db/snapshot";
 import { nearestStations } from "@/lib/routing/nearest";
 import { nearestQuery } from "@/lib/validation";
-import { walkLegs } from "@/lib/walking/instance";
+import { walkLegs, walkingHeaders } from "@/lib/walking/instance";
 
 export const POST = (request: Request) =>
   withErrors(async () => {
@@ -28,5 +28,5 @@ export const POST = (request: Request) =>
       straightLineM: Math.round(distanceM),
       walk: walks[i].leg,
     }));
-    return Response.json({ origin: { lat: q.lat, lon: q.lon }, walkingFallback: walks.some((w) => w.fellBack), stations });
+    return Response.json({ origin: { lat: q.lat, lon: q.lon }, walkingFallback: walks.some((w) => w.fellBack), stations }, { headers: walkingHeaders() });
   });

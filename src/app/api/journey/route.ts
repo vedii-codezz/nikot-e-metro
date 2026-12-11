@@ -8,7 +8,7 @@ import { nearestStations } from "@/lib/routing/nearest";
 import type { Point } from "@/lib/routing/types";
 import { suggestWalkOnly } from "@/lib/routing/walk-only";
 import { journeyBody, type Place } from "@/lib/validation";
-import { walkLegs } from "@/lib/walking/instance";
+import { walkLegs, walkingHeaders } from "@/lib/walking/instance";
 
 const CANDIDATE_STATIONS = 3; // SPEC F2: top N (default 3) Stations are offered at each free end
 
@@ -78,5 +78,5 @@ export const POST = (request: Request) =>
       walkGeometry: (direction, stationId) => walkOf.get(`${direction}:${stationId}`)!.leg.geometry,
       interchangeWalkM: interchange,
     });
-    return Response.json({ walkingFallback: chosen.some((w) => w.fellBack), journeys: [api], names: namesFor(api.legs, net.stations, net.lines), suggestWalkOnly: suggestWalkOnly(from, to) });
+    return Response.json({ walkingFallback: chosen.some((w) => w.fellBack), journeys: [api], names: namesFor(api.legs, net.stations, net.lines), suggestWalkOnly: suggestWalkOnly(from, to) }, { headers: walkingHeaders() });
   });

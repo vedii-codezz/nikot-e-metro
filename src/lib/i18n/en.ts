@@ -14,7 +14,8 @@ export const en = {
   },
   search: {
     results: (n: number) => (n === 1 ? "1 result" : `${n} results`),
-    none: "No places found",
+    searching: "Searching…",
+    none: "No results",
     failed: "Search is not working right now.",
     station: "Station",
     landmark: "Landmark",

@@ -82,11 +82,22 @@ describe("PlaceSearch", () => {
     expect((input as HTMLInputElement).value).toBe("");
   });
 
+  it("shows Searching… (visibly) while the request is slow, then the results", async () => {
+    let release: (r: Response) => void = () => {};
+    vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>((res) => (release = res))));
+    const { input } = setup();
+    await userEvent.type(input, "salt");
+    expect((await screen.findByText("Searching…")).className).not.toMatch(/sr-only/);
+    release(new Response(JSON.stringify({ results: [hit(1)] })));
+    expect(await screen.findAllByRole("option")).toHaveLength(1);
+    expect(screen.queryByText("Searching…")).toBeNull();
+  });
+
   it("says when nothing matches, and when the search fails (with a way to retry)", async () => {
     mockFetch([]);
     const { input } = setup();
     await userEvent.type(input, "zzz");
-    expect(await screen.findByText("No places found")).toBeTruthy();
+    expect(await screen.findByText("No results")).toBeTruthy();
     mockFetch([], false);
     await userEvent.clear(input);
     await userEvent.type(input, "yyy");
