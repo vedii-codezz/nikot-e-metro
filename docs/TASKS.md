@@ -64,7 +64,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 
 ## M5 · Walking Legs (routed + fallback)
 
-- [ ] Read FOSSGIS usage policy; set identifying `User-Agent` (app name + repo URL); confirm request path format
+- [x] Read FOSSGIS usage policy; set identifying `User-Agent` (app name + repo URL); confirm request path format
 - [ ] `getWalkingLeg` with timeout, `mode` field, Haversine × 1.3 fallback + tests with mocked fetch (success, timeout, 429, 5xx)
 - [ ] In-memory LRU for walking results
 - [ ] Wire into nearest + journey; `walkingFallback` flag; test with provider disabled

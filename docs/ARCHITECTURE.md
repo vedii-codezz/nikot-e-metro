@@ -79,11 +79,16 @@ getWalkingLeg(from, to):
   return { mode: 'estimated', distanceM: haversineM × 1.3, durationS: distanceM / 75 m/min, geometry: straight line }
 ```
 
-- Provider: FOSSGIS OSRM foot instance `https://routing.openstreetmap.de/routed-foot`, within its usage policy (identify the app in `User-Agent`/`Referer`, low volume, cached). Self-hosted OSRM/Valhalla is a later task (swap via env).
-- Timeout or any error → `estimated`. TODO (M5): confirm exact request path format against FOSSGIS docs.
-- ⚠ TODO (M5 spike): confirm the demo server really serves a foot profile. If it only routes by car, switch `WALK_PROVIDER_URL` to a public OSRM foot instance (e.g. FOSSGIS `routing.openstreetmap.de/routed-foot`), subject to owner approval.
-- Only first and last Walking Legs, and only for the top N candidate Stations, are routed: bounds external calls per request to ≤ 2N.
-- In-memory LRU (per server instance) keyed by rounded coordinates to reduce calls. No external cache service. `shortcut:` cache is per instance and lost on cold start; upgrade only if the router's rate limit is hit.
+- Provider: FOSSGIS OSRM foot instance `https://routing.openstreetmap.de/routed-foot` (`WALK_PROVIDER_URL`, never hard-coded).
+- **Request format (confirmed 2026-12-11 with one test request):** `GET {WALK_PROVIDER_URL}/route/v1/foot/{lon},{lat};{lon},{lat}?overview=full&geometries=geojson` → `{ code: "Ok", routes: [{ distance /* m */, geometry: GeoJSON LineString }] }`. The foot profile is real (604 m, duration ≈ 4.5 km/h). `code: "NoRoute"` and any other code → fall back. We use `distance` and the geometry; `durationS` is always `distanceM` ÷ 75 m/min (SPEC §8).
+- **FOSSGIS terms (routing servers, read 2026-12-11, <https://fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen>):** maximum **one request per second**; valid HTTP `User-Agent` that identifies the application (library defaults are not enough; faking another app gets blocked); a valid `Referer` where technically possible; scripts limited to **one connection**; no high-traffic sites; no availability guarantee (single server); do not hard-code the service URL. We send `User-Agent: nikot-e-metro (https://github.com/vedii-codezz/nikot-e-metro)` and `Referer` = the repo URL: generic, no personal data.
+- **Concurrency cap (owner condition):** because of the above, walking calls are **never parallel**. One limiter per server instance runs routed calls one at a time, starting at most one per second. A request has a **2500 ms budget** for routed walking: calls are made in order (Journey interleaves origin and destination candidates: o1, d1, o2, d2, …); candidates not started within the budget use the estimate. Cache hits cost nothing.
+- `walkingFallback` is `true` when routing was enabled and at least one **returned** Walking Leg is `estimated` (failed, skipped for the budget, or no route).
+- ⚠ Website operator contact: the terms ask that a website show an operator contact email. Owner decision (TODO): which contact to publish in the app/repo; the app itself sends none.
+- `shortcut:` the limiter is per instance, so several serverless instances can exceed 1 request/s in total. Fine at MVP volume; self-host OSRM/Valhalla (swap via env) before traffic grows. FOSSGIS says high-traffic sites are not allowed.
+- Only first and last Walking Legs, and only for the top N (3) candidate Stations, are routed: ≤ 2N calls per Journey, ≤ `limit` per nearest request, subject to the budget.
+- In-memory LRU (per server instance) keyed by coordinates rounded to 4 decimals (about 11 m), max 500 entries, 1 hour TTL, routed results only. The key is the only place a user coordinate is kept; it is never logged or persisted. `shortcut:` lost on cold start; no external cache service.
+- Outage breaker: after a failed routed call, routed calls are skipped for 60 s per instance (estimated, `walkingFallback: true`).
 - Response always carries `mode`; UI must label it (SPEC F6).
 
 ## 5. Data flow: Journey Planner
