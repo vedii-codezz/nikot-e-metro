@@ -31,8 +31,8 @@ type Pair = { from: { lat: number; lon: number }; to: { lat: number; lon: number
 const estimatedAll = (pairs: Pair[]) => pairs.map((p) => ({ leg: estimatedWalk(p.from, p.to), fellBack: false }));
 const routedLeg = (p: Pair) => ({ mode: "routed" as const, distanceM: 77, durationS: 62, geometry: { type: "LineString" as const, coordinates: [[p.from.lon, p.from.lat], [88.2999, 22.5001], [p.to.lon, p.to.lat]] } });
 
-const { GET } = await import("./route");
-const get = (qs: string) => GET(new Request(`http://t/api/stations/nearest?${qs}`));
+const { POST } = await import("./route");
+const post = (body: unknown) => POST(new Request("http://t/api/stations/nearest", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body) }));
 
 beforeEach(() => {
   load.mockReset();
@@ -40,9 +40,9 @@ beforeEach(() => {
   walkLegs.mockReset().mockImplementation(async (pairs: Pair[]) => estimatedAll(pairs));
 });
 
-describe("GET /api/stations/nearest", () => {
+describe("POST /api/stations/nearest", () => {
   it("returns the nearest routable Stations with Lines and an estimated Walking Leg", async () => {
-    const r = await get("lat=22.5005&lon=88.3&limit=2");
+    const r = await post({ lat: 22.5005, lon: 88.3, limit: 2 });
     expect(r.status).toBe(200);
     const j = await r.json();
     expect(j.origin).toEqual({ lat: 22.5005, lon: 88.3 });
@@ -60,7 +60,7 @@ describe("GET /api/stations/nearest", () => {
 
   it("asks the walking service for one leg per Station, in order, from the origin; routed legs keep their geometry", async () => {
     walkLegs.mockImplementation(async (pairs: Pair[]) => pairs.map((p) => ({ leg: routedLeg(p), fellBack: false })));
-    const j = await (await get("lat=22.5&lon=88.3")).json();
+    const j = await (await post({ lat: 22.5, lon: 88.3 })).json();
     const [pairs, mode] = walkLegs.mock.calls[0];
     expect(mode).toBe("routed");
     expect(pairs.map((p: Pair) => p.to.lat)).toEqual([22.5, 22.52, 22.54]);
@@ -71,37 +71,44 @@ describe("GET /api/stations/nearest", () => {
   });
 
   it("walk=estimated is passed through to the service", async () => {
-    await get("lat=22.5&lon=88.3&walk=estimated");
+    await post({ lat: 22.5, lon: 88.3, walk: "estimated" });
     expect(walkLegs.mock.calls[0][1]).toBe("estimated");
   });
 
   it("sets walkingFallback when any returned leg fell back to the estimate", async () => {
     walkLegs.mockImplementation(async (pairs: Pair[]) => pairs.map((p, i) => ({ leg: i === 1 ? estimatedWalk(p.from, p.to) : routedLeg(p), fellBack: i === 1 })));
-    const j = await (await get("lat=22.5&lon=88.3")).json();
+    const j = await (await post({ lat: 22.5, lon: 88.3 })).json();
     expect(j.walkingFallback).toBe(true);
     expect(j.stations.map((s: { walk: { mode: string } }) => s.walk.mode)).toEqual(["routed", "estimated", "routed"]);
   });
 
   it("with the provider off (service returns estimates, no fallback) the answer is estimated and walkingFallback false", async () => {
-    const j = await (await get("lat=22.5&lon=88.3")).json();
+    const j = await (await post({ lat: 22.5, lon: 88.3 })).json();
     expect(j.walkingFallback).toBe(false);
     expect(j.stations.every((s: { walk: { mode: string } }) => s.walk.mode === "estimated")).toBe(true);
   });
 
   it("rejects bad input with INVALID_INPUT and points outside the service area with 422", async () => {
-    const bad = await get("lat=abc&lon=88.3");
+    const bad = await post({ lat: "abc", lon: 88.3 });
     expect(bad.status).toBe(400);
     expect((await bad.json()).error.code).toBe("INVALID_INPUT");
-    const out = await get("lat=10&lon=10");
+    const out = await post({ lat: 10, lon: 10 });
     expect(out.status).toBe(422);
     expect((await out.json()).error.code).toBe("OUT_OF_SERVICE_AREA");
     expect(load).not.toHaveBeenCalled();
   });
 
+  it("rejects a body that is not JSON, and no longer answers GET (coordinates stay out of URLs)", async () => {
+    const r = await post("not json");
+    expect(r.status).toBe(400);
+    expect((await r.json()).error.code).toBe("INVALID_INPUT");
+    expect(((await import("./route")) as Record<string, unknown>).GET).toBeUndefined();
+  });
+
   it("answers INTERNAL when the database is down", async () => {
     load.mockRejectedValue(new Error("db down"));
     vi.spyOn(console, "error").mockImplementation(() => {});
-    const r = await get("lat=22.5&lon=88.3");
+    const r = await post({ lat: 22.5, lon: 88.3 });
     expect(r.status).toBe(500);
     expect((await r.json()).error.code).toBe("INTERNAL");
   });

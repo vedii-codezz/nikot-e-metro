@@ -41,9 +41,9 @@ const WalkingLeg = { mode: 'estimated' | 'routed', distanceM: number, durationS:
 
 ---
 
-## GET `/api/stations/nearest`: Nearest Station Finder
+## POST `/api/stations/nearest`: Nearest Station Finder
 
-Query (Zod):
+POST with a JSON body, not GET: the user's location must never be in a URL, which hosts log (AGENTS rule 6). Body (Zod, same fields as before; numbers or numeric strings accepted):
 
 ```ts
 z.object({ lat: Point.shape.lat, lon: Point.shape.lon,
@@ -177,6 +177,12 @@ Errors: `INVALID_INPUT`, `INTERNAL`.
 | 2 | Call FOSSGIS `routed-foot` with 2500 ms timeout, cached per instance. Success → `mode: "routed"` |
 | 3 | Timeout / non-2xx / rate-limited / no route → Haversine × 1.3, `mode: "estimated"`, `walkingFallback: true` |
 | 4 | Never return 5xx because the walking router failed |
+
+## Location privacy
+
+- Only `POST /api/stations/nearest` and `POST /api/journey` can receive the user's location, and both take it in the JSON body. No GET URL carries coordinates of the user.
+- `GET /api/search` takes `q` (typed text), `GET /api/stations/[id]` an id, `GET /api/network` a fixed option.
+- Handlers log nothing about requests. Unexpected errors log only the error name (`withErrors`).
 
 ## Not provided (by design)
 

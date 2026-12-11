@@ -1,13 +1,16 @@
-// Nearest Station Finder (docs/API.md). Walking is routed via FOSSGIS when enabled, else estimated (ARCHITECTURE §4).
-import { withErrors } from "@/lib/api/errors";
+// Nearest Station Finder (docs/API.md). POST with a JSON body, not GET: the user's location must never appear in a URL, which hosts log. Walking is routed via FOSSGIS when enabled, else estimated (ARCHITECTURE §4).
+import { ApiError, withErrors } from "@/lib/api/errors";
 import { loadGraph } from "@/lib/db/snapshot";
 import { nearestStations } from "@/lib/routing/nearest";
 import { nearestQuery } from "@/lib/validation";
 import { walkLegs } from "@/lib/walking/instance";
 
-export const GET = (request: Request) =>
+export const POST = (request: Request) =>
   withErrors(async () => {
-    const q = nearestQuery.parse(Object.fromEntries(new URL(request.url).searchParams));
+    const raw: unknown = await request.json().catch(() => {
+      throw new ApiError("INVALID_INPUT", "Body must be valid JSON");
+    });
+    const q = nearestQuery.parse(raw);
     const net = await loadGraph();
     const candidates = [...net.routableStationIds].map((id) => net.stations.get(id)!);
     const nearest = nearestStations(q, candidates, q.limit);
