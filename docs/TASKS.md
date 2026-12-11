@@ -66,7 +66,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 
 - [x] Read FOSSGIS usage policy; set identifying `User-Agent` (app name + repo URL); confirm request path format
 - [x] `getWalkingLeg` with timeout, `mode` field, Haversine × 1.3 fallback + tests with mocked fetch (success, timeout, 429, 5xx)
-- [ ] In-memory LRU for walking results
+- [x] In-memory LRU for walking results
 - [ ] Walking service: one routed call at a time, max 1 per second, 2500 ms budget per request, 60 s outage breaker (FOSSGIS terms, ARCHITECTURE §4) + tests
 - [ ] Wire into nearest + journey; `walkingFallback` flag; test with provider disabled
 - [ ] Interchange leg `walkQuality: "verified" | "approximate"` (approximate when `walkDistanceM` is null, e.g. Esplanade); API.md + tests
