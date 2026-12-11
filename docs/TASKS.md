@@ -68,13 +68,14 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 - [ ] `getWalkingLeg` with timeout, `mode` field, Haversine × 1.3 fallback + tests with mocked fetch (success, timeout, 429, 5xx)
 - [ ] In-memory LRU for walking results
 - [ ] Wire into nearest + journey; `walkingFallback` flag; test with provider disabled
+- [ ] Interchange leg `walkQuality: "verified" | "approximate"` (approximate when `walkDistanceM` is null, e.g. Esplanade); API.md + tests
 
 ## M6 · UI core
 
 - [ ] i18n dictionaries `en.ts`, `bn.ts` + Language Toggle (persist on device)
 - [ ] Fonts (Noto Sans + Noto Sans Bengali) from DESIGN §3 (colour tokens done in M1)
 - [ ] Layout + bottom nav
-- [ ] Home / Search screen with Landmark Search suggestions
+- [ ] Home / Search screen with Landmark Search suggestions (show the top 5 results only)
 - [ ] Geolocation hook with denied/unavailable states
 - [ ] Nearest Stations screen (list first, mini map later)
 - [ ] Journey Result screen (legs, labels `estimated`/`routed`, ride time with `approximate` label, walk-only suggestion)
