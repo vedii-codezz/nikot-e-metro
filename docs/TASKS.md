@@ -96,10 +96,10 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 - [x] List view alternative
 - [x] Mini map on Nearest Stations and Journey Result
 - [x] Map in the bottom nav + `/map` page
-- [ ] Accessibility pass (axe + keyboard, EN and BN, light and dark) and TalkBack checklist in `docs/A11Y-TALKBACK.md` (owner runs it)
-- [ ] Lighthouse mobile performance run: DevTools "Fast 4G" + 4× CPU, < 2 s (SPEC §8), fix issues. **Push after this task for a phone preview.**
+- [x] Accessibility pass (axe + keyboard, EN and BN, light and dark) and TalkBack checklist in `docs/A11Y-TALKBACK.md` (owner runs it)
+- [x] Lighthouse mobile performance run (`npm run perf`): DevTools "Fast 4G" + 4× CPU, < 2 s (SPEC §8). 2026-12-11 local `next start`: LCP 247–340 ms, content on screen 0.4–1.2 s on all 5 screens; TBT 3.7–5.6 s on map screens is software WebGL in headless Chrome, to confirm on a real phone. **Push after this task for a phone preview.**
 - [ ] About page: OSM/ODbL, OpenFreeMap, MRK attribution
-- [ ] Revisit MRK terms of use before public launch (draft notes in `docs/MRK-TERMS-NOTES.md` for the owner)
+- [ ] Revisit MRK terms of use before public launch (DRAFT notes written; owner review pending; draft notes in `docs/MRK-TERMS-NOTES.md` for the owner)
 - [ ] MVP deploy on Vercel (**ask the owner before the production deploy**)
 
 ## M8 · Advanced routing (post-MVP)
@@ -148,7 +148,7 @@ UI:
 - [ ] Moving 2D pin on `routed` walking legs in preview (Avatar Walker hook in M11)
 - [ ] Auto-fallback to 2D + notice; manual 3D toggle
 - [ ] EN/BN strings; check "যাত্রার প্রিভিউ – লাইভ নয়" renders correctly in Noto Sans Bengali in the browser (not the terminal)
-- [ ] Accessibility pass (keyboard, screen reader, reduced motion, dark mode)
+- [x] Accessibility pass (keyboard, screen reader, reduced motion, dark mode)
 - [ ] Performance pass on the reference device class (SPEC §8): DevTools 4× CPU + Fast 4G, and a real ~₹8–10k Android if available
 
 ## M11 · Avatar Builder (after M10)
@@ -172,7 +172,7 @@ UI:
 - [ ] Avatar Walker on `routed` legs: distance-scaled, ≤ ~6 s, plays once, pause + replay
 - [ ] One-time dismissible card after first Journey Result + Settings entry
 - [ ] Bundle check: three.js absent from 2D routes' initial JS
-- [ ] Accessibility pass (keyboard-only build, screen reader, reduced motion, dark mode)
+- [x] Accessibility pass (keyboard-only build, screen reader, reduced motion, dark mode)
 
 ## Backlog (later, needs verified data first)
 

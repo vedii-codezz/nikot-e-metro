@@ -1,9 +1,10 @@
 // Performance check on the reference profile (SPEC §8): mobile, 4x CPU slowdown, DevTools "Fast 4G" network preset
-// (9 Mbps down, 1.5 Mbps up, 60 ms RTT). Target: LCP < 2 s (SPEC §7 "< 2 s on 4G").
+// (9 Mbps down, 1.5 Mbps up, 60 ms RTT). Target: LCP and "content on screen" both < 2 s (SPEC §7 "< 2 s on 4G"). Headless Chrome renders WebGL in software, so TBT on map screens is pessimistic.
 // Usage: node scripts/lighthouse-perf.mjs http://localhost:3000 [runs]   (run against `next start`, never `next dev`)
 // Run the server with WALK_PROVIDER=none so this does not call FOSSGIS.
 import { launch } from "chrome-launcher";
 import lighthouse from "lighthouse";
+import puppeteer from "puppeteer-core"; // comes with lighthouse
 
 const base = process.argv[2] ?? "http://localhost:3000";
 const runs = Number(process.argv[3] ?? 3);
@@ -27,6 +28,26 @@ const settings = {
   throttlingMethod: "simulate",
   throttling: { rttMs: 60, throughputKbps: 9000, uploadThroughputKbps: 1500, cpuSlowdownMultiplier: 4, requestLatencyMs: 0, downloadThroughputKbps: 0 },
 };
+// LCP only sees the page title for screens that fetch on the client, so also time "the real content is on screen":
+// navigation start -> first element of the result (Stations list, Journey summary, Station name, map canvas).
+const contentSelector = { home: "input", nearest: "ol li", journey: "[data-testid=summary]", station: "h1", map: "canvas" };
+async function contentMs(browserURL, path, selector, runs) {
+  const browser = await puppeteer.connect({ browserURL });
+  const times = [];
+  for (let i = 0; i < runs; i++) {
+    const page = await browser.newPage();
+    await page.emulateCPUThrottling(4);
+    await page.emulateNetworkConditions({ download: (9000 * 1000) / 8, upload: (1500 * 1000) / 8, latency: 60 });
+    await page.setViewport({ width: 360, height: 800, deviceScaleFactor: 2, isMobile: true });
+    const t0 = Date.now();
+    await page.goto(`${base}${path}`, { waitUntil: "domcontentloaded" });
+    await page.waitForSelector(selector, { timeout: 30000 });
+    times.push(Date.now() - t0);
+    await page.close();
+  }
+  await browser.disconnect();
+  return times;
+}
 const median = (xs) => [...xs].sort((x, y) => x - y)[Math.floor(xs.length / 2)];
 
 const chrome = await launch({ chromePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome", chromeFlags: ["--headless=new", "--no-sandbox"] });
@@ -44,8 +65,9 @@ try {
       m.perf.push(r.lhr.categories.performance.score * 100);
     }
     const lcp = median(m.lcp);
-    if (lcp >= TARGET_LCP_MS) failed = true;
-    console.log(`${name.padEnd(8)} score ${Math.round(median(m.perf))}  FCP ${Math.round(median(m.fcp))} ms  LCP ${Math.round(lcp)} ms  TBT ${Math.round(median(m.tbt))} ms  CLS ${median(m.cls).toFixed(3)}  ${lcp < TARGET_LCP_MS ? "ok" : "OVER 2 s"}`);
+    const content = median(await contentMs(`http://localhost:${chrome.port}`, path, contentSelector[name], runs));
+    if (lcp >= TARGET_LCP_MS || content >= TARGET_LCP_MS) failed = true;
+    console.log(`${name.padEnd(8)} score ${Math.round(median(m.perf))}  FCP ${Math.round(median(m.fcp))} ms  LCP ${Math.round(lcp)} ms  TBT ${Math.round(median(m.tbt))} ms  CLS ${median(m.cls).toFixed(3)}  content ${content} ms  ${lcp < TARGET_LCP_MS && content < TARGET_LCP_MS ? "ok" : "OVER 2 s"}`);
   }
 } finally {
   await chrome.kill();

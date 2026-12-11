@@ -61,8 +61,8 @@ export function MapScreen() {
           })}
         </div>
       ) : (
-        <div className="mt-3">
-          <NetworkMapLazy data={data} showPlanned={showPlanned} onSelectStation={setSelected} className="h-[60vh]" />
+        <div className="mt-3 h-[60vh]">
+          <NetworkMapLazy data={data} showPlanned={showPlanned} onSelectStation={setSelected} className="h-full" />
         </div>
       )}
 
