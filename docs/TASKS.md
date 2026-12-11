@@ -86,8 +86,8 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 ## M7 · Network Map + MVP release
 
 - [x] Station Details: Interchange response names the other Station
-- [ ] Home reads a preset start (`?from=station:<id>|…`); "Plan from here" on Station Details
-- [ ] Swap button on Home, shown only when From and To are both places (not "My location")
+- [x] Home reads a preset start (`?from=station:<id>|…`); "Plan from here" on Station Details
+- [x] Swap button on Home, shown only when From and To are both places (not "My location")
 - [ ] OpenFreeMap styles via env `NEXT_PUBLIC_MAP_STYLE_LIGHT_URL` / `NEXT_PUBLIC_MAP_STYLE_DARK_URL` (`liberty` / `dark`)
 - [ ] MapLibre component (client-only, lazy) with attribution
 - [ ] Render `/api/network` Lines + Stations; Yellow Line casing (light), all-Line casing (dark)

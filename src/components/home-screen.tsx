@@ -2,17 +2,18 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { encodePlace, type PlaceRef } from "@/lib/places";
+import { decodePlace, encodePlace, type PlaceRef } from "@/lib/places";
 import { localizedName } from "@/lib/i18n/names";
 import { useLanguage } from "./language-provider";
 import { PlaceSearch } from "./place-search";
 
 const secondary = "inline-flex min-h-11 items-center justify-center rounded-lg border border-primary px-4 text-primary hover:bg-bg";
 
-export function HomeScreen() {
+/** `initialFrom` is a `?from=` value (e.g. from "Plan from here"); anything that is not a valid place is ignored. */
+export function HomeScreen({ initialFrom }: { initialFrom?: string }) {
   const { lang, t } = useLanguage();
   const router = useRouter();
-  const [from, setFrom] = useState<PlaceRef>({ kind: "me" });
+  const [from, setFrom] = useState<PlaceRef>(() => decodePlace(initialFrom) ?? { kind: "me" });
   const [choosingFrom, setChoosingFrom] = useState(false);
   const [to, setTo] = useState<PlaceRef | null>(null);
   const [hint, setHint] = useState(false);
@@ -53,6 +54,11 @@ export function HomeScreen() {
         )}
         <PlaceSearch label={t.home.to} onSelect={(p) => { setTo(p); setHint(false); }} />
       </section>
+      {from.kind !== "me" && to && (
+        <button type="button" className={secondary} onClick={() => { setFrom(to); setTo(from); }}>
+          {t.home.swap}
+        </button>
+      )}
       {hint && <p role="alert" className="text-danger">{t.home.needDestination}</p>}
       <div className="flex flex-col gap-3">
         <button type="button" className={secondary} onClick={() => router.push(`/nearest?${new URLSearchParams({ from: encodePlace(from) })}`)}>

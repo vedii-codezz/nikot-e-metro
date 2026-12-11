@@ -79,6 +79,14 @@ describe("StationDetails", () => {
     expect(q.get("to")).toMatch(/^station:stn-a\|Station A\|/);
   });
 
+  it("links Plan from here to Home with this Station as the start", async () => {
+    reply(200, base);
+    setup();
+    const href = (await screen.findByRole("link", { name: "Plan from here" })).getAttribute("href")!;
+    expect(new URL(href, "http://x").pathname).toBe("/");
+    expect(new URL(href, "http://x").searchParams.get("from")).toMatch(/^station:stn-a\|Station A\|/);
+  });
+
   it("warns when the Station is not operational or not verified", async () => {
     reply(200, { ...base, status: "planned" });
     setup();

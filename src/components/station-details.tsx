@@ -29,6 +29,7 @@ export function StationDetails({ id }: { id: string }) {
   const other = name.lang === "bn" ? { text: s.nameEn, lang: "en" } : { text: s.nameBn, lang: "bn" };
   const open = s.status === "operational" && s.verified;
   const lineById = new Map(s.lines.map((l) => [l.id, l]));
+  const here = encodePlace({ kind: "station", id: s.id, nameEn: s.nameEn, nameBn: s.nameBn, lat: s.lat, lon: s.lon });
   const section = "mt-4 rounded-lg bg-surface p-4";
 
   return (
@@ -79,12 +80,17 @@ export function StationDetails({ id }: { id: string }) {
       )}
 
       {open && (
-        <Link
-          href={`/journey?${new URLSearchParams({ from: "me", to: encodePlace({ kind: "station", id: s.id, nameEn: s.nameEn, nameBn: s.nameBn, lat: s.lat, lon: s.lon }) })}`}
-          className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-on-primary hover:bg-primary-hover"
-        >
-          {t.station.planTo}
-        </Link>
+        <p className="mt-4 flex flex-wrap gap-2">
+          <Link
+            href={`/journey?${new URLSearchParams({ from: "me", to: here })}`}
+            className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-on-primary hover:bg-primary-hover"
+          >
+            {t.station.planTo}
+          </Link>
+          <Link href={`/?${new URLSearchParams({ from: here })}`} className="inline-flex min-h-11 items-center rounded-lg border border-primary px-4 text-primary hover:bg-bg">
+            {t.station.planFrom}
+          </Link>
+        </p>
       )}
     </div>
   );
