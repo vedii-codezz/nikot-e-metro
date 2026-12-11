@@ -68,6 +68,13 @@ describe("withErrors", () => {
     spy.mockRestore();
   });
 
+  it("rethrows Next.js control-flow errors (prerender bail-out, redirects) instead of answering INTERNAL", async () => {
+    for (const digest of ["NEXT_PRERENDER_INTERRUPTED", "DYNAMIC_SERVER_USAGE", "NEXT_REDIRECT;replace;/x;307;"]) {
+      const signal = Object.assign(new Error("control flow"), { digest });
+      await expect(withErrors(async () => { throw signal; })).rejects.toBe(signal);
+    }
+  });
+
   it("treats a plain ZodError the same way, including nested paths", async () => {
     const r = await withErrors(async () => {
       z.object({ origin: z.object({ id: z.string() }) }).parse({ origin: { id: 1 } });

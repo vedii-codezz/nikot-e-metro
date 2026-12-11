@@ -31,6 +31,9 @@ export async function withErrors(run: () => Promise<Response>): Promise<Response
   try {
     return await run();
   } catch (e) {
+    // Next.js signals "this route is dynamic" or a redirect by throwing; swallowing it would break the framework.
+    const digest = (e as { digest?: unknown } | null)?.digest;
+    if (typeof digest === "string" && (digest.startsWith("NEXT_") || digest === "DYNAMIC_SERVER_USAGE")) throw e;
     if (e instanceof ApiError) return apiError(e.code, e.message, e.details);
     if (e instanceof ZodError) return fromZod(e);
     // Log the error type only: messages from the DB or fetch can contain request values, and user location is never logged (AGENTS rule 6).
