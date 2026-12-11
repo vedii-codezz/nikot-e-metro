@@ -16,14 +16,14 @@ export type PathResult = {
 
 const EPSILON = 1e-9; // fractional walking costs make exact float equality unreliable
 
-const edgeCost = (edge: GraphEdge, weight: WeightMode): number =>
+export const edgeCost = (edge: GraphEdge, weight: WeightMode): number =>
   edge.kind === "interchange"
     ? INTERCHANGE_PENALTY[weight]
     : weight === "stops"
       ? 1
       : (edge.travelTimeS ?? DEFAULT_HOP_TIME_S);
 
-const walkCost = (walkS: number, weight: WeightMode) => (weight === "stops" ? walkS / DEFAULT_HOP_TIME_S : walkS);
+export const walkCost = (walkS: number, weight: WeightMode) => (weight === "stops" ? walkS / DEFAULT_HOP_TIME_S : walkS);
 
 function compareNodes(a: NodeId[], b: NodeId[]): number {
   for (let i = 0; i < Math.min(a.length, b.length); i++) {

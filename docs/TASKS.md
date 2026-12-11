@@ -110,7 +110,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 
 Plan (owner approved the milestone; order matters):
 - [x] 1. `optimize` objectives in `src/lib/routing` (`fewest_interchanges`, `least_walking`; `fewest_stops` unchanged) + fixture tests
-- [ ] 2. `pareto.ts` Multi-Label Pareto Dijkstra over (stops, Interchanges, walking time) + tests (no dominated output, label cap, includes the default optimum)
+- [x] 2. `pareto.ts` Multi-Label Pareto Dijkstra over (stops, Interchanges, walking time) + tests (no dominated output, label cap, includes the default optimum)
 - [ ] 3. `planJourneys` in `plan.ts`: up to 3 distinct Journeys (the `optimize` optimum first, then fewest Interchanges, least walking, fastest) + tests
 - [ ] 4. `POST /api/journey`: accept the three `optimize` values and `alternatives: true`; alternatives reuse the same Walking Legs already fetched (no extra routing calls); docs/API.md
 - [ ] 5. "Other options" UI on Journey Result (labelled, keyboard and screen-reader friendly, EN + BN); only the selected option's walks are upgraded to routed
