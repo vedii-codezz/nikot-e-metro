@@ -29,18 +29,19 @@ const dest: PlaceRef = { kind: "landmark", id: "l", nameEn: "Landmark L", nameBn
 const fetchMock = vi.fn();
 // /api/journey answers `reply`; /api/walk answers from `walkReplies` in order (default: routing off, so the upgrade loop stops at once).
 let walkReplies: unknown[] = [];
+let walkGate: Promise<void> = Promise.resolve(); // hold /api/walk answers until a test lets them through
 const routedLeg = (distanceM: number) => ({ leg: { mode: "routed", distanceM, durationS: 100, geometry: { coordinates: [[88.3, 22.5], [88.305, 22.505], [88.31, 22.51]] } }, fellBack: false });
 const reply = (status: number, json: unknown) =>
   fetchMock.mockImplementation(async (url: string) =>
     url === "/api/walk"
-      ? new Response(JSON.stringify(walkReplies.shift() ?? { leg: { mode: "estimated", distanceM: 1, durationS: 1, geometry: { coordinates: [] } }, fellBack: false }))
+      ? (await walkGate, new Response(JSON.stringify(walkReplies.shift() ?? { leg: { mode: "estimated", distanceM: 1, durationS: 1, geometry: { coordinates: [] } }, fellBack: false })))
       : new Response(JSON.stringify(json), { status }),
   );
 const geolocate = (at: { latitude: number; longitude: number } | 1) =>
   vi.stubGlobal("navigator", { geolocation: { getCurrentPosition: (s: PositionCallback, e: PositionErrorCallback) => (at === 1 ? e({ code: 1 } as GeolocationPositionError) : s({ coords: at } as GeolocationPosition)) } });
 const setup = (from = "me", to: string | undefined = encodePlace(dest), lang: "en" | "bn" = "en") => render(<LanguageProvider initialLang={lang}><JourneyScreen from={from} to={to} /></LanguageProvider>);
 
-beforeEach(() => { walkReplies = []; fetchMock.mockReset(); vi.stubGlobal("fetch", fetchMock); geolocate({ latitude: 22.5, longitude: 88.3 }); });
+beforeEach(() => { walkGate = Promise.resolve(); walkReplies = []; fetchMock.mockReset(); vi.stubGlobal("fetch", fetchMock); geolocate({ latitude: 22.5, longitude: 88.3 }); });
 afterEach(() => vi.unstubAllGlobals());
 
 describe("JourneyScreen", () => {
@@ -147,10 +148,13 @@ describe("JourneyScreen", () => {
 
   it("shows estimates at once, then swaps each routed walk in with the total and label, announcing it politely", async () => {
     walkReplies = [routedLeg(400), routedLeg(250)];
+    let release!: () => void;
+    walkGate = new Promise((r) => (release = r));
     reply(200, ok());
     setup();
     await screen.findByTestId("summary");
     expect(screen.getAllByText("Estimated (straight line)").length).toBeGreaterThan(0);
+    release();
     expect(await screen.findByText("Walk 400 m to Station A")).toBeTruthy();
     expect(await screen.findByText("Walk 250 m to Landmark L")).toBeTruthy();
     expect(screen.queryByText("Estimated (straight line)")).toBeNull();
