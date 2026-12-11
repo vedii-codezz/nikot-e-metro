@@ -31,7 +31,7 @@ class FakeMap {
   queryRenderedFeatures = vi.fn(() => [{ properties: { id: "stn-a" } }]);
   remove = vi.fn();
 }
-vi.mock("maplibre-gl", () => ({ Map: FakeMap, NavigationControl: class {}, GeoJSONSource: class {} }));
+vi.mock("maplibre-gl", () => ({ Map: FakeMap, NavigationControl: class {}, GeoJSONSource: class {}, setWorkerUrl: vi.fn() }));
 vi.mock("maplibre-gl/dist/maplibre-gl.css", () => ({}));
 vi.mock("@/lib/map/webgl", () => ({ webglAvailable: () => !state.fail }));
 

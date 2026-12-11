@@ -24,3 +24,4 @@ npm-debug.log*
 
 # raw source pages (not republished; see data/sources/README.md)
 data/sources/raw/
+public/maplibre/

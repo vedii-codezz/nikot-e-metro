@@ -1,6 +1,6 @@
 "use client";
 
-import { GeoJSONSource, Map as MapLibreMap, NavigationControl } from "maplibre-gl";
+import { GeoJSONSource, Map as MapLibreMap, NavigationControl, setWorkerUrl } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SERVICE_AREA_BBOX as B } from "@/lib/routing/config";
@@ -13,6 +13,9 @@ import { StateMessage } from "./ui-pieces";
 // process.env.NEXT_PUBLIC_* must be written out in full for Next to inline it into the browser bundle.
 const env = { NEXT_PUBLIC_MAP_STYLE_LIGHT_URL: process.env.NEXT_PUBLIC_MAP_STYLE_LIGHT_URL, NEXT_PUBLIC_MAP_STYLE_DARK_URL: process.env.NEXT_PUBLIC_MAP_STYLE_DARK_URL };
 const currentScheme = (): Scheme => (typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+// The worker files are copied to /public/maplibre by scripts/copy-maplibre-worker.mjs (runs before dev and build).
+setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
 type Props = { overlay?: Overlay; data: NetworkFC; showPlanned: boolean; onSelectStation?: (id: string) => void; className?: string; interactive?: boolean };
 
