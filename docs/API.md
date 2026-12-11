@@ -102,7 +102,7 @@ z.object({
   origin: Place,
   destination: Place,
   optimize: z.enum(['fewest_stops', 'fewest_interchanges', 'least_walking']).default('fewest_stops'),
-  alternatives: z.boolean().default(false),   // true → Pareto set, max 3 (M8; before M8 returns 1)
+  alternatives: z.boolean().default(false),   // true → up to 3 different Journeys (Pareto set), the `optimize` optimum first
   walk: z.enum(['routed', 'estimated']).default('routed'),
 }).refine(b => JSON.stringify(b.origin) !== JSON.stringify(b.destination), 'origin equals destination')
 ```
@@ -114,6 +114,7 @@ z.object({
   "walkingFallback": true,
   "journeys": [
     {
+      "best": [],
       "summary": { "stops": 6, "interchanges": 1, "walkingM": 520, "walkingMode": "estimated", "rideTimeS": 720, "rideTimeQuality": "approximate" },
       "legs": [
         { "kind": "walk", "from": { "type": "point", "lat": 22.5, "lon": 88.3 }, "to": { "type": "station", "id": "stn-a" },
@@ -139,7 +140,9 @@ z.object({
 - Interchange leg `walkQuality` is `"verified"` when `walkDistanceM` is a verified number, else `"approximate"` (distance `null`); the routing weight is the default Interchange penalty either way and is not shown as walking time.
 - `rideTimeS` sums Connection times (verified, else 120 s); the Interchange penalty is a routing weight only and is **not** added to `rideTimeS` (SPEC F7).
 - Metro Leg `geometry` is sliced from LineGeometry (`geometrySource: "line"`) or, if none is verified, straight segments between Stations (`"straight"`, shown as "approximate path"). Used for drawing and the Journey Preview only (M10; before M10 always `"straight"`).
-- Until M8, `optimize` accepts only `fewest_stops`; `fewest_interchanges` and `least_walking` return `INVALID_INPUT`.
+- `optimize` puts one thing first and only breaks ties with the rest: `fewest_stops` (stops with the Interchange penalty of SPEC §8, the default), `fewest_interchanges` (Interchanges, then stops), `least_walking` (start and end walking time, then Interchanges, then stops). Interchange walks are not counted as walking (their distances are mostly unknown).
+- `alternatives: true` returns up to 3 different Journeys, the `optimize` optimum first, then the best for each other objective, then the rest of the Pareto set over (stops, Interchanges, walking time); none is dominated by another. Without it the response holds one Journey. Alternatives are built from the same Walking Legs the first request already fetched (nearest 3 Stations per free end), so they cause **no extra walking route requests**.
+- Each Journey has `best`: the objectives it wins among the returned Journeys (`fewest_stops`, `fewest_interchanges`, `least_walking`), only where the Journeys differ; otherwise `[]`. The UI uses it for the option labels.
 - `names` holds the bilingual name of every Station and Line the legs mention (added in M6 so the UI can label legs without a second request).
 - `suggestWalkOnly` is `true` when origin → destination straight-line distance < 1 km (SPEC F8).
 - `walkingMode` in summary is `routed` only if all Walking Legs are routed; otherwise `estimated`.

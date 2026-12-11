@@ -20,8 +20,30 @@ const data: NetworkData = {
   ],
   interchanges: [{ fromStationId: "b", fromLineId: "x", toStationId: "b", toLineId: "y", walkDistanceM: 40, notesEn: null, notesBn: null, ...prov }],
 };
+// Fictional. red: s – m1 – m2 – m3 – t (4 stops, no Interchange). blue s – x, green x – t, Interchange at x (2 stops + 1 Interchange).
+const tradeSt = (id: string, lat: number) => st(id, lat);
+const tradeData: NetworkData = {
+  lines: [
+    { id: "red", code: "R", nameEn: "Red", nameBn: "লাল", colorHex: "#aa0000", ...prov },
+    { id: "blue", code: "B", nameEn: "Blue", nameBn: "নীল", colorHex: "#0000aa", ...prov },
+    { id: "green", code: "G", nameEn: "Green", nameBn: "সবুজ", colorHex: "#00aa00", ...prov },
+  ],
+  stations: [tradeSt("s", 22.5), tradeSt("m1", 22.51), tradeSt("m2", 22.52), tradeSt("m3", 22.53), tradeSt("t", 22.56), tradeSt("x", 22.53)],
+  stationLines: [
+    ...["s", "m1", "m2", "m3", "t"].map((id, i) => ({ stationId: id, lineId: "red", seq: i + 1 })),
+    { stationId: "s", lineId: "blue", seq: 1 }, { stationId: "x", lineId: "blue", seq: 2 },
+    { stationId: "x", lineId: "green", seq: 1 }, { stationId: "t", lineId: "green", seq: 2 },
+  ],
+  connections: [
+    ...[["s", "m1"], ["m1", "m2"], ["m2", "m3"], ["m3", "t"]].map(([f, t]) => ({ lineId: "red", fromStationId: f, toStationId: t, bidirectional: true, travelTimeS: null, ...prov })),
+    { lineId: "blue", fromStationId: "s", toStationId: "x", bidirectional: true, travelTimeS: null, ...prov },
+    { lineId: "green", fromStationId: "x", toStationId: "t", bidirectional: true, travelTimeS: null, ...prov },
+  ],
+  interchanges: [{ fromStationId: "x", fromLineId: "blue", toStationId: "x", toLineId: "green", walkDistanceM: null, notesEn: null, notesBn: null, ...prov }],
+};
+let current = data;
 const landmark = vi.fn();
-vi.mock("@/lib/db/snapshot", async (orig) => ({ ...(await orig<typeof import("@/lib/db/snapshot")>()), loadGraph: async () => buildSnapshot(data) }));
+vi.mock("@/lib/db/snapshot", async (orig) => ({ ...(await orig<typeof import("@/lib/db/snapshot")>()), loadGraph: async () => buildSnapshot(current) }));
 vi.mock("@/lib/db/landmarks", () => ({ getLandmarkPoint: (id: string) => landmark(id) }));
 
 const walkLegs = vi.fn();
@@ -37,6 +59,7 @@ const station = (id: string) => ({ type: "station", id });
 const err = async (r: Response) => (await r.json()).error;
 
 beforeEach(() => {
+  current = data;
   walkLegs.mockReset().mockImplementation(async (pairs: Pair[]) => estimatedAll(pairs));
   landmark.mockReset().mockImplementation(async (id: string) => (id === "lmk" ? { lat: 22.5405, lon: 88.3 } : null));
 });
@@ -145,9 +168,52 @@ describe("POST /api/journey", () => {
   it("validates the body: bad JSON, same origin and destination, unsupported optimize, outside the service area", async () => {
     expect((await err(await post("{nope"))).code).toBe("INVALID_INPUT");
     expect((await err(await post({ origin: station("a"), destination: station("a") }))).code).toBe("INVALID_INPUT");
-    expect((await err(await post({ origin: station("a"), destination: station("b"), optimize: "least_walking" }))).code).toBe("INVALID_INPUT");
+    expect((await err(await post({ origin: station("a"), destination: station("b"), optimize: "cheapest" }))).code).toBe("INVALID_INPUT");
     const out = await post({ origin: { type: "point", lat: 51.5, lon: -0.1 }, destination: station("a") });
     expect(out.status).toBe(422);
     expect((await err(out)).code).toBe("OUT_OF_SERVICE_AREA");
+  });
+
+  describe("optimize and alternatives", () => {
+    const trade = (extra: object) => post({ origin: station("s"), destination: station("t"), ...extra });
+    const shape = (j: { journeys: { summary: { stops: number; interchanges: number } }[] }) => j.journeys.map((x) => [x.summary.stops, x.summary.interchanges]);
+    beforeEach(() => void (current = tradeData));
+
+    it("plans the default optimum: one Journey, even if alternatives exist", async () => {
+      const j = await (await trade({})).json();
+      expect(shape(j)).toEqual([[4, 0]]);
+      expect(j.journeys[0].best).toEqual([]);
+    });
+
+    it("optimize fewest_interchanges and least_walking are accepted and change the plan", async () => {
+      expect(shape(await (await trade({ optimize: "fewest_interchanges" })).json())).toEqual([[4, 0]]);
+      const walking = await (await post({ origin: { type: "point", lat: 22.5, lon: 88.3 }, destination: station("t"), optimize: "least_walking" })).json();
+      expect(walking.journeys).toHaveLength(1);
+    });
+
+    it("alternatives: true returns up to 3 Journeys, the requested optimum first, each tagged", async () => {
+      const j = await (await trade({ alternatives: true })).json();
+      expect(shape(j)).toEqual([[4, 0], [2, 1]]);
+      expect(j.journeys.map((x: { best: string[] }) => x.best)).toEqual([["fewest_interchanges"], ["fewest_stops"]]);
+      const named = Object.keys(j.names.stations).sort();
+      expect(named).toEqual(["m1", "m2", "m3", "s", "t", "x"]); // names cover every option, not only the first
+      const first = await (await trade({ alternatives: true, optimize: "fewest_interchanges" })).json();
+      expect(shape(first)[0]).toEqual([4, 0]);
+    });
+
+    it("alternatives reuse the same walking requests: no extra walking calls", async () => {
+      const body = { origin: { type: "point", lat: 22.5, lon: 88.3 }, destination: station("t") };
+      await post(body);
+      const plain = walkLegs.mock.calls.length;
+      await post({ ...body, alternatives: true });
+      expect(walkLegs.mock.calls.length).toBe(plain * 2);
+      expect(walkLegs.mock.calls[1][0]).toEqual(walkLegs.mock.calls[0][0]);
+    });
+
+    it("reports walkingFallback when any offered walk fell back", async () => {
+      walkLegs.mockImplementation(async (pairs: Pair[]) => pairs.map((p) => ({ leg: estimatedWalk(p.from, p.to), fellBack: true })));
+      const j = await (await post({ origin: { type: "point", lat: 22.5, lon: 88.3 }, destination: station("t"), alternatives: true })).json();
+      expect(j.walkingFallback).toBe(true);
+    });
   });
 });

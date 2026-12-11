@@ -63,8 +63,9 @@ describe("journeyBody", () => {
   it("rejects origin equal to destination", () => {
     expect(journeyBody.safeParse({ origin: a, destination: a }).success).toBe(false);
   });
-  it("rejects the two optimize values routing cannot do yet, and unknown ones (TODO M8)", () => {
-    for (const optimize of ["fewest_interchanges", "least_walking", "fastest"]) expect(journeyBody.safeParse({ origin: a, destination: b, optimize }).success).toBe(false);
+  it("accepts the three optimize values and alternatives, and rejects unknown optimize values", () => {
+    for (const optimize of ["fewest_stops", "fewest_interchanges", "least_walking"]) expect(journeyBody.parse({ origin: a, destination: b, optimize, alternatives: true })).toMatchObject({ optimize, alternatives: true });
+    for (const optimize of ["fastest", "cheapest", ""]) expect(journeyBody.safeParse({ origin: a, destination: b, optimize }).success).toBe(false);
   });
   it("surfaces an out-of-area point as OUT_OF_SERVICE_AREA", () => {
     expect(codes(journeyBody.safeParse({ origin: { type: "point", lat: 0, lon: 0 }, destination: b }))).toEqual([OUT_OF_SERVICE_AREA]);

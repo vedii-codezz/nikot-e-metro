@@ -1,9 +1,9 @@
-// Journey Planner (docs/API.md). Walking routed via FOSSGIS when enabled, else estimated; one Journey until M8.
+// Journey Planner (docs/API.md). Walking routed via FOSSGIS when enabled, else estimated. Alternatives reuse the same Walking Legs, so they add no routing calls.
 import { ApiError, withErrors } from "@/lib/api/errors";
 import { namesFor, toApiJourney } from "@/lib/api/journey-response";
 import { getLandmarkPoint } from "@/lib/db/landmarks";
 import { loadGraph, type Snapshot } from "@/lib/db/snapshot";
-import { planJourney, type JourneyEnd } from "@/lib/routing/plan";
+import { planJourney, planJourneys, type JourneyEnd, type JourneyOption } from "@/lib/routing/plan";
 import { nearestStations } from "@/lib/routing/nearest";
 import type { Point } from "@/lib/routing/types";
 import { suggestWalkOnly } from "@/lib/routing/walk-only";
@@ -63,20 +63,27 @@ export const POST = (request: Request) =>
             }),
           };
 
-    // optimize is always fewest_stops here (validation rejects the rest); alternatives arrive in M8.
-    const journey = planJourney(net.graph, endOf("origin", body.origin), endOf("destination", body.destination), "stops");
-    if (!journey) throw new ApiError("NO_ROUTE", "No route over verified operational Connections");
-    const chosen = journey.legs.flatMap((l) => (l.kind === "walk" ? [walkOf.get(`${l.direction}:${l.stationId}`)!] : []));
+    const [originEnd, destinationEnd] = [endOf("origin", body.origin), endOf("destination", body.destination)];
+    const single = body.alternatives ? null : planJourney(net.graph, originEnd, destinationEnd, "stops", body.optimize);
+    const options: JourneyOption[] = body.alternatives ? planJourneys(net.graph, originEnd, destinationEnd, "stops", body.optimize) : single ? [{ journey: single, best: [] }] : [];
+    if (options.length === 0) throw new ApiError("NO_ROUTE", "No route over verified operational Connections");
 
     const interchange = (at: string, fromLine: string, toLine: string) =>
       net.data.interchanges.find((x) => x.status === "operational" && x.verified && ((x.fromStationId === at && x.fromLineId === fromLine && x.toLineId === toLine) || (x.toStationId === at && x.toLineId === fromLine && x.fromLineId === toLine)))?.walkDistanceM ?? null;
-    const api = toApiJourney(journey, {
-      origin: { place: body.origin, point: from },
-      destination: { place: body.destination, point: to },
-      stations: net.stations,
-      lines: net.lines,
-      walkGeometry: (direction, stationId) => walkOf.get(`${direction}:${stationId}`)!.leg.geometry,
-      interchangeWalkM: interchange,
-    });
-    return Response.json({ walkingFallback: chosen.some((w) => w.fellBack), journeys: [api], names: namesFor(api.legs, net.stations, net.lines), suggestWalkOnly: suggestWalkOnly(from, to) }, { headers: walkingHeaders() });
+    const apis = options.map(({ journey, best }) => ({
+      ...toApiJourney(journey, {
+        origin: { place: body.origin, point: from },
+        destination: { place: body.destination, point: to },
+        stations: net.stations,
+        lines: net.lines,
+        walkGeometry: (direction, stationId) => walkOf.get(`${direction}:${stationId}`)!.leg.geometry,
+        interchangeWalkM: interchange,
+      }),
+      best,
+    }));
+    const used = options.flatMap(({ journey }) => journey.legs.flatMap((l) => (l.kind === "walk" ? [walkOf.get(`${l.direction}:${l.stationId}`)!] : [])));
+    return Response.json(
+      { walkingFallback: used.some((w) => w.fellBack), journeys: apis, names: namesFor(apis.flatMap((j) => j.legs), net.stations, net.lines), suggestWalkOnly: suggestWalkOnly(from, to) },
+      { headers: walkingHeaders() },
+    );
   });

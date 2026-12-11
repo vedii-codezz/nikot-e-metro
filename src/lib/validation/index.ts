@@ -39,10 +39,8 @@ export const journeyBody = z
   .object({
     origin: placeSchema,
     destination: placeSchema,
-    // TODO(M8): fewest_interchanges and least_walking need matching weights in src/lib/routing; until then they are rejected.
-    optimize: z.enum(["fewest_stops", "fewest_interchanges", "least_walking"]).default("fewest_stops")
-      .refine((v) => v === "fewest_stops", "optimize value not supported yet"),
-    alternatives: z.boolean().default(false), // before M8 the response holds one Journey either way
+    optimize: z.enum(["fewest_stops", "fewest_interchanges", "least_walking"]).default("fewest_stops"),
+    alternatives: z.boolean().default(false), // true: up to 3 different Journeys, the requested optimum first
     walk,
   })
   .refine((b) => JSON.stringify(b.origin) !== JSON.stringify(b.destination), "origin equals destination");
