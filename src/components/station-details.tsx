@@ -13,7 +13,7 @@ type Line = { id: string; nameEn: string; nameBn: string; colorHex: string };
 type Details = {
   id: string; nameEn: string; nameBn: string; lat: number; lon: number; status: string; verified: boolean;
   lines: Line[];
-  interchanges: { toStationId: string; toLineId: string; walkDistanceM: number | null }[];
+  interchanges: { toStationId: string; toStationNameEn: string; toStationNameBn: string; toLineId: string; walkDistanceM: number | null }[];
   nearbyLandmarks: { id: string; nameEn: string; nameBn: string; category: string; straightLineM: number }[];
   entrances: { id: number; label: string | null; nameEn: string | null; nameBn: string | null }[];
 };
@@ -45,6 +45,7 @@ export function StationDetails({ id }: { id: string }) {
             <p key={`${x.toStationId}:${x.toLineId}`} className="mt-1 flex flex-wrap items-center gap-2">
               <span>{t.station.changeTo}</span>
               {lineById.get(x.toLineId) && <LineChip line={lineById.get(x.toLineId)!} />}
+              {x.toStationId !== s.id && <span>{t.station.atStation(localizedName(lang, { nameEn: x.toStationNameEn, nameBn: x.toStationNameBn }).text)}</span>}
               {x.walkDistanceM !== null ? <span className="numeric">{t.station.walkBetween(formatDistance(lang, x.walkDistanceM))}</span> : <ApproximateLabel />}
             </p>
           ))}

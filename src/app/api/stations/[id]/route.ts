@@ -18,9 +18,13 @@ export const GET = (_request: Request, ctx: { params: Promise<{ id: string }> })
       .filter((x) => x.status === "operational" && x.verified && (x.fromStationId === id || x.toStationId === id))
       .flatMap((x) => {
         const common = { walkDistanceM: x.walkDistanceM, notesEn: x.notesEn, notesBn: x.notesBn };
+        const other = (stationId: string, lineId: string) => {
+          const o = net.stations.get(stationId);
+          return { toStationId: stationId, toStationNameEn: o?.nameEn ?? "", toStationNameBn: o?.nameBn ?? "", toLineId: lineId, ...common };
+        };
         return [
-          ...(x.fromStationId === id ? [{ toStationId: x.toStationId, toLineId: x.toLineId, ...common }] : []),
-          ...(x.toStationId === id ? [{ toStationId: x.fromStationId, toLineId: x.fromLineId, ...common }] : []),
+          ...(x.fromStationId === id ? [other(x.toStationId, x.toLineId)] : []),
+          ...(x.toStationId === id ? [other(x.fromStationId, x.fromLineId)] : []),
         ];
       });
 

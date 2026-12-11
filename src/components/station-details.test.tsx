@@ -7,7 +7,7 @@ import { StationDetails } from "./station-details";
 const base = {
   id: "stn-a", nameEn: "Station A", nameBn: "স্টেশন এ", aliases: [], lat: 22.5, lon: 88.3, status: "operational", verified: true, structure: null,
   lines: [{ id: "x", nameEn: "X Line", nameBn: "এক্স লাইন", colorHex: "#1D4ED8" }, { id: "y", nameEn: "Y Line", nameBn: "ওয়াই লাইন", colorHex: "#15803D" }],
-  interchanges: [{ toStationId: "stn-b", toLineId: "y", walkDistanceM: 90, notesEn: null, notesBn: null }],
+  interchanges: [{ toStationId: "stn-a", toStationNameEn: "Station A", toStationNameBn: "স্টেশন এ", toLineId: "y", walkDistanceM: 90, notesEn: null, notesBn: null }],
   nearbyLandmarks: [{ id: "l1", nameEn: "Landmark One", nameBn: "ল্যান্ডমার্ক ১", category: "hospital", lat: 22.5, lon: 88.3, straightLineM: 350 }],
   entrances: [{ id: 7, label: "1", nameEn: "North gate", nameBn: "উত্তর গেট", lat: 22.5, lon: 88.3 }],
 };
@@ -45,6 +45,20 @@ describe("StationDetails", () => {
     setup();
     await screen.findByRole("heading", { level: 1 });
     for (const h of ["Interchange", "Entrances", "Nearby"]) expect(screen.queryByRole("heading", { name: h })).toBeNull();
+  });
+
+  it("names the other Station only when the Interchange is between different Stations", async () => {
+    reply(200, { ...base, interchanges: [{ ...base.interchanges[0], toStationId: "stn-b", toStationNameEn: "Station B", toStationNameBn: "স্টেশন বি" }] });
+    setup();
+    const inter = (await screen.findByRole("heading", { name: "Interchange" })).parentElement!;
+    expect(inter.textContent).toContain("at Station B");
+  });
+
+  it("does not repeat the Station's own name for a same-Station Interchange", async () => {
+    reply(200, base);
+    setup();
+    const inter = (await screen.findByRole("heading", { name: "Interchange" })).parentElement!;
+    expect(inter.textContent).not.toContain(" at ");
   });
 
   it("an Interchange with no verified walk distance is labelled approximate, not given a number", async () => {

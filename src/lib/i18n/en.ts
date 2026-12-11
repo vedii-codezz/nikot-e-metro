@@ -82,6 +82,7 @@ export const en = {
   },
   station: {
     interchanges: "Interchange",
+    atStation: (name: string) => `at ${name}`,
     changeTo: "Change to",
     walkBetween: (distance: string) => `Walk about ${distance} between platforms`,
     entrances: "Entrances",

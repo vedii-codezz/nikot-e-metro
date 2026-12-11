@@ -151,7 +151,7 @@ Errors: `INVALID_INPUT`, `OUT_OF_SERVICE_AREA`, `NOT_FOUND`, `NO_ROUTE`, `INTERN
 
 Params: `z.object({ id: z.string().min(1).max(64) })`
 
-200: Station fields + `lines[]` + `interchanges[]` (`{ toStationId, toLineId, walkDistanceM, notesEn, notesBn }`) + `nearbyLandmarks[]` (top 5 by Haversine, `straightLineM`) + `entrances[]` (`{ id, label, nameEn, nameBn, lat, lon }`, M10, may be empty) + `structure` (later, `null` until verified) + `status`, `verified`. Same payload feeds the Station Card.
+200: Station fields + `lines[]` + `interchanges[]` (`{ toStationId, toStationNameEn, toStationNameBn, toLineId, walkDistanceM, notesEn, notesBn }`) + `nearbyLandmarks[]` (top 5 by Haversine, `straightLineM`) + `entrances[]` (`{ id, label, nameEn, nameBn, lat, lon }`, M10, may be empty) + `structure` (later, `null` until verified) + `status`, `verified`. Same payload feeds the Station Card.
 
 Errors: `INVALID_INPUT`, `NOT_FOUND`, `INTERNAL`.
 

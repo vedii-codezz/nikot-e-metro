@@ -85,18 +85,22 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 
 ## M7 · Network Map + MVP release
 
-- [ ] OpenFreeMap styles via env: `liberty` (light), `dark` (dark mode)
-- [ ] MapLibre component (client-only) with attribution
+- [x] Station Details: Interchange response names the other Station
+- [ ] Home reads a preset start (`?from=station:<id>|…`); "Plan from here" on Station Details
+- [ ] Swap button on Home, shown only when From and To are both places (not "My location")
+- [ ] OpenFreeMap styles via env `NEXT_PUBLIC_MAP_STYLE_LIGHT_URL` / `NEXT_PUBLIC_MAP_STYLE_DARK_URL` (`liberty` / `dark`)
+- [ ] MapLibre component (client-only, lazy) with attribution
 - [ ] Render `/api/network` Lines + Stations; Yellow Line casing (light), all-Line casing (dark)
 - [ ] "Show planned" toggle, dashed/faded styling
 - [ ] Station tap → Station Details sheet
 - [ ] List view alternative
 - [ ] Mini map on Nearest Stations and Journey Result
-- [ ] Accessibility pass (axe + keyboard + screen reader, EN and BN, light and dark)
-- [ ] Lighthouse mobile run + < 2 s check on the reference device profile (SPEC §8: 4× CPU, Fast 4G), fix issues
+- [ ] Map in the bottom nav + `/map` page
+- [ ] Accessibility pass (axe + keyboard, EN and BN, light and dark) and TalkBack checklist in `docs/A11Y-TALKBACK.md` (owner runs it)
+- [ ] Lighthouse mobile performance run: DevTools "Fast 4G" + 4× CPU, < 2 s (SPEC §8), fix issues. **Push after this task for a phone preview.**
 - [ ] About page: OSM/ODbL, OpenFreeMap, MRK attribution
-- [ ] Revisit MRK terms of use before public launch
-- [ ] MVP deploy on Vercel
+- [ ] Revisit MRK terms of use before public launch (draft notes in `docs/MRK-TERMS-NOTES.md` for the owner)
+- [ ] MVP deploy on Vercel (**ask the owner before the production deploy**)
 
 ## M8 · Advanced routing (post-MVP)
 

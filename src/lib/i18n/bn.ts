@@ -84,6 +84,7 @@ export const bn: typeof en = {
   },
   station: {
     interchanges: "বদলের স্টেশন",
+    atStation: (name) => `${name}-এ`,
     changeTo: "বদলে যান",
     walkBetween: (distance) => `প্ল্যাটফর্মের মধ্যে প্রায় ${distance} হাঁটা`,
     entrances: "প্রবেশপথ",

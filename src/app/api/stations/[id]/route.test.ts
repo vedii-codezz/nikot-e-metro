@@ -48,8 +48,8 @@ describe("GET /api/stations/[id]", () => {
     });
     // One entry per Line you can change to; unverified Interchange rows are not listed.
     expect(j.interchanges).toEqual([
-      { toStationId: "b", toLineId: "y", walkDistanceM: 40, notesEn: "Follow signs", notesBn: "চিহ্ন" },
-      { toStationId: "b", toLineId: "x", walkDistanceM: 40, notesEn: "Follow signs", notesBn: "চিহ্ন" },
+      { toStationId: "b", toStationNameEn: "B", toStationNameBn: "b-bn", toLineId: "y", walkDistanceM: 40, notesEn: "Follow signs", notesBn: "চিহ্ন" },
+      { toStationId: "b", toStationNameEn: "B", toStationNameBn: "b-bn", toLineId: "x", walkDistanceM: 40, notesEn: "Follow signs", notesBn: "চিহ্ন" },
     ]);
   });
 
