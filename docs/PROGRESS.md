@@ -13,8 +13,11 @@ Branch `m7-finish`. Not merged to main. Rules: one commit per task, lint/typeche
 - Progressive walking: Nearest and Journey ask for `walk: "estimated"` (instant), then upgrade each Walking Leg via `POST /api/walk`, one at a time (server keeps FOSSGIS at 1 req/s); polite sr-only live region, no layout shift; fallback notice if a leg falls back
 - Lighthouse accessibility re-run (local production build): 100 on Home, Nearest, Journey, Station, Map in EN and BN (Bengali Journey was 96)
 
+- `POST /api/walk` rate limit: 10/min per caller, sliding window, in memory, IP hashed with a per-process salt, never logged (429 RATE_LIMITED + Retry-After)
+- m7-finish merged to main (beee62a) and deployed; production check: `x-walking: routed-enabled`, one `/api/walk` call returned `routed`, /about and /favicon.ico 200
+
 ## Next
-Nothing queued on this branch. Waiting on the owner: merge `m7-finish` to main (production deploy), MRK terms review, TalkBack run, mini-map check on a phone. Do not start M8 yet.
+Nothing queued on this branch. Waiting on the owner: MRK terms review, TalkBack run, mini-map check on a phone. Do not start M8 yet.
 
 ## Open questions
 - Resolved: fresh routed Nearest was ~4.5 s; now the estimated list shows at once and walks upgrade one by one (owner's decision, 2026-12-12). Not measured on production yet.
