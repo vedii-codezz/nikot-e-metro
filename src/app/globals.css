@@ -57,9 +57,31 @@
   --color-ok: var(--ok);
 }
 
+/* Fonts come from next/font in layout.tsx (self-hosted at build, no runtime request). */
+@theme inline {
+  --font-sans: var(--font-noto-sans), var(--font-noto-sans-bengali), system-ui, sans-serif;
+}
+
+html {
+  font-size: 16px;
+}
+
 body {
   background: var(--bg);
   color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  overflow-wrap: break-word; /* wrap long Station names; never cut mid-grapheme */
+}
+
+/* Bengali matras and descenders need more room (DESIGN §3). */
+html[lang="bn"] body {
+  line-height: 1.6;
+}
+
+/* Distances, stop counts: figures that line up. */
+.numeric {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Visible focus for every control: primary colour, 2 px, offset 2 px (DESIGN §4). */
