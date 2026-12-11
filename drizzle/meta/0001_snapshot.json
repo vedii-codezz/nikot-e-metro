@@ -980,7 +980,8 @@
       "values": [
         "operational",
         "under_construction",
-        "planned"
+        "planned",
+        "closed"
       ]
     },
     "public.landmark_category": {

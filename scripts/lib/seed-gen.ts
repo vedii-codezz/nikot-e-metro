@@ -21,7 +21,17 @@ export type MrkLine = {
 };
 export type Review = { kind: string; subject: string; detail: string };
 // `candidate` (not a CSV column) = the sources agree; `verified` additionally needs the owner's approval date.
-type Prov = { status: "operational"; candidate: boolean; verified: boolean; source_url: string; verified_at: string | null };
+type Prov = { status: Status; candidate: boolean; verified: boolean; source_url: string; verified_at: string | null };
+export type Status = "operational" | "under_construction" | "planned" | "closed";
+/** Owner decisions that override what the sources say. Keys: MRK station code; "FROM>TO" MRK codes; normName. */
+export type Decisions = {
+  stationNames: Record<string, string>; // code → display name; every other source spelling becomes an alias
+  connectionStatus: Record<string, Status>;
+  noInterchange: Record<string, string>; // normName of a same-name station pair → why none is seeded
+  bnSingleSource: boolean;
+  lineNamesBn: Record<string, string>; // Line id → Bengali name (owner-supplied)
+  ownerConfirmed: Record<string, string>; // MRK station code → date: owner verified it though the sources disagree
+};
 export type Row = Record<string, string | number | boolean | null>;
 
 const NEAR_M = 400; // fallback join radius when OSM has no stop_area link; every such join is reported
@@ -34,11 +44,11 @@ export const normName = (s: string) =>
 const slug = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const displayName = (s: string) => s.replace(/\s*\(.*?\)\s*/g, " ").trim();
 
-export function generateSeed(osm: Osm, mrk: MrkLine[], colours: Record<string, string>, approvedOn: string | null) {
+export function generateSeed(osm: Osm, mrk: MrkLine[], colours: Record<string, string>, approvedOn: string | null, decided: Decisions) {
   const review: Review[] = [];
   const note = (kind: string, subject: string, detail: string) => review.push({ kind, subject, detail });
-  const prov = (candidate: boolean, url: string): Prov => ({
-    status: "operational",
+  const prov = (candidate: boolean, url: string, status: Status = "operational"): Prov => ({
+    status,
     candidate,
     verified: candidate && approvedOn !== null,
     source_url: url,
@@ -83,7 +93,7 @@ export function generateSeed(osm: Osm, mrk: MrkLine[], colours: Record<string, s
   const stationLineRows: Row[] = [];
   const connectionRows: Row[] = [];
   // Station identity = MRK code; per code, the OSM station element and the evidence behind it.
-  type St = { code: string; osmKey: string; nameEn: string; nameAgrees: boolean; nameSource: string; lines: string[] };
+  type St = { code: string; osmKey: string; nameEn: string; seen: Set<string>; nameAgrees: boolean; nameSource: string; lines: string[] };
   const byCode = new Map<string, St>();
   const lineOsm = new Map<string, Map<string, string>>(); // line → code → OSM key
 
@@ -94,13 +104,14 @@ export function generateSeed(osm: Osm, mrk: MrkLine[], colours: Record<string, s
     const lineCode = rels.map((r) => r.tags?.ref).find(Boolean) ?? null;
     if (!rels.length) note("line", ml.lineNameEn, "no OSM route relation; Line and its stations are MRK-only");
     if (!lineCode) note("line", ml.lineNameEn, "no OSM route ref to use as Line code; TODO owner");
-    note("line", ml.lineNameEn, "name_bn: TODO (neither MRK pages nor OSM routes have a Bengali Line name)");
+    if (decided.lineNamesBn[ml.line]) note("line", ml.lineNameEn, "name_bn: single source (owner-supplied); check against MRK");
+    else note("line", ml.lineNameEn, "name_bn: TODO (neither MRK pages nor OSM routes have a Bengali Line name)");
     const lineCandidate = rels.length > 0;
     lineRows.push({
       id: ml.line,
       code: lineCode ?? `TODO-${ml.line}`,
       name_en: ml.lineNameEn,
-      name_bn: "",
+      name_bn: decided.lineNamesBn[ml.line] ?? "",
       color_hex: colours[ml.line] ?? null,
       ...prov(lineCandidate && lineCode !== null, ml.source.url),
     });
@@ -174,12 +185,14 @@ export function generateSeed(osm: Osm, mrk: MrkLine[], colours: Record<string, s
       const prev = byCode.get(s.code);
       if (prev) {
         prev.lines.push(ml.line);
+        if (s.nameEn) prev.seen.add(displayName(s.nameEn));
         if (prev.osmKey !== k) note("station", subject, `same MRK code as on ${prev.lines[0]} but OSM element ${k}; using ${prev.osmKey}`);
       } else
         byCode.set(s.code, {
           code: s.code,
           osmKey: k,
-          nameEn: displayName(el.tags?.name ?? s.nameEn ?? s.code),
+          nameEn: decided.stationNames[s.code] ?? displayName(el.tags?.name ?? s.nameEn ?? s.code),
+          seen: new Set([...names(el), ...(s.nameEn ? [s.nameEn] : []), ...(ref && ref !== s.code ? [ref] : [])].map(displayName)),
           nameAgrees: nameAgrees && confirmed[i],
           nameSource: (s.nameSource ?? s.codeSource).url,
           lines: [ml.line],
@@ -195,6 +208,8 @@ export function generateSeed(osm: Osm, mrk: MrkLine[], colours: Record<string, s
       stationLineRows.push({ station_code: s.code, line_id: ml.line, seq: s.seq });
       if (i === 0 || !matched[i - 1]) return;
       const a = ml.stations[i - 1];
+      const own = (c: string) => decided.ownerConfirmed[c];
+      const byOwner = (!confirmed[i - 1] && own(a.code)) || (!confirmed[i] && own(s.code));
       const osmAdj = adjacent.has(`${matched[i - 1]}>${matched[i]}`);
       if (!osmAdj) note("connection", `${ml.lineNameEn} ${a.code}–${s.code}`, "not adjacent on the OSM route");
       connectionRows.push({
@@ -203,7 +218,7 @@ export function generateSeed(osm: Osm, mrk: MrkLine[], colours: Record<string, s
         to_code: s.code,
         bidirectional: true,
         travel_time_s: null,
-        ...prov(osmAdj && confirmed[i - 1] && confirmed[i] && lineCandidate, ml.source.url),
+        ...prov(osmAdj && (confirmed[i - 1] || !!own(a.code)) && (confirmed[i] || !!own(s.code)) && lineCandidate, byOwner ? `owner-confirmed ${byOwner}` : ml.source.url, decided.connectionStatus[`${a.code}>${s.code}`]),
       });
     });
     if (matched.includes(null)) note("connection", ml.lineNameEn, "has a missing station: no Connection bridges the gap, so the Line is split");
@@ -271,13 +286,13 @@ export function generateSeed(osm: Osm, mrk: MrkLine[], colours: Record<string, s
       id,
       name_en: st.nameEn,
       name_bn: nameBn,
-      aliases: "",
+      aliases: [...new Map([...st.seen].map((n) => [normName(n), n]))].filter(([k]) => k !== normName(st.nameEn)).map(([, n]) => n).join(";"), // ";"-separated, see data/seed/README.md
       lat: at ? at.lat! : platform?.lat ?? null,
       lon: at ? at.lon! : platform?.lon ?? null,
       platform_lat: platform?.lat ?? null,
       platform_lon: platform?.lon ?? null,
       osm_id: st.osmKey,
-      ...prov(st.nameAgrees && !!platform, st.nameSource), // BN is OSM-only for every row: one review item, not per row
+      ...prov((st.nameAgrees || !!decided.ownerConfirmed[st.code]) && !!platform, decided.ownerConfirmed[st.code] ? `owner-confirmed ${decided.ownerConfirmed[st.code]}` : st.nameSource), // BN is OSM-only for every row: one review item, not per row
     });
     for (const e of ents)
       entranceRows.push({
@@ -295,6 +310,7 @@ export function generateSeed(osm: Osm, mrk: MrkLine[], colours: Record<string, s
   if (noEntrance.length) note("coords", "No OSM entrance", `lat/lon = station node: ${noEntrance.join(", ")}`);
   if (manyEntrances.length)
     note("coords", "Several entrances, none marked main", `lat/lon = station node: ${manyEntrances.join(", ")}`);
+  if (decided.bnSingleSource) note("name", "Bengali names: single source", `all name_bn come from OSM alone (MRK publishes none); display only, not cross-checked`);
   if (noBn.length) note("name", "No Bengali name in OSM", `name_bn left empty (TODO): ${noBn.join(", ")}`);
 
   // Interchanges: MRK lists the same code on two Lines; a candidate when OSM shows the same station or the same ref.
@@ -326,7 +342,7 @@ export function generateSeed(osm: Osm, mrk: MrkLine[], colours: Record<string, s
     if (group.length > 1) {
       const pts = group.map((s) => point(stationEls.get(s.osmKey)!));
       const d = pts[0] && pts[1] ? ` ${Math.round(haversineM(pts[0], pts[1]))} m apart` : "";
-      note("interchange", group.map((s) => `${s.nameEn} (${s.lines.join("+")} ${s.code})`).join(" / "), `same name, different MRK codes,${d}; no Interchange seeded: owner to decide`);
+      note("interchange", group.map((s) => `${s.nameEn} (${s.lines.join("+")} ${s.code})`).join(" / "), `same name, different MRK codes,${d}; no Interchange seeded: ${decided.noInterchange[normName(group[0].nameEn)] ?? "owner to decide"}`);
     }
 
   const idOf = (code: unknown) => ids.get(String(code))!;

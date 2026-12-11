@@ -2,11 +2,21 @@
 // Run: node scripts/generate-seed.ts [--approved=YYYY-MM-DD]  (the flag marks agreeing rows verified, after owner review)
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { toCsv } from "./lib/csv.ts";
-import { generateSeed, type MrkLine, type Osm, type Review, type Row } from "./lib/seed-gen.ts";
+import { generateSeed, type Decisions, type MrkLine, type Osm, type Review, type Row } from "./lib/seed-gen.ts";
 
 const LINES = ["blue", "green", "purple", "yellow", "orange"]; // MRK Lines with data; order = DESIGN §2 table
 // Our own values, mirrored from docs/DESIGN.md "Kolkata Metro Line colours"; change both together.
 const COLOURS: Record<string, string> = { blue: "#1D4ED8", green: "#15803D", purple: "#7E22CE", yellow: "#FACC15", pink: "#BE185D", orange: "#C2410C" };
+// Owner decisions of 2026-12-11 (docs/DATA_REVIEW.md "Decisions"); keys are MRK station codes.
+const DECIDED: Decisions = {
+  stationNames: { KSHO: "Shobhabazar", KJHD: "Jai Hind Bimanbandar", KMJH: "Majherhat" }, // MRK spellings; OSM ones become aliases
+  connectionStatus: { "KSKD>KKVS": "closed" }, // Blue platforms at Kavi Subhash closed since July 2025
+  noInterchange: { kavisubhash: "owner decision 2026-12-11: Orange stays unlinked (Blue platforms closed since July 2025)" },
+  bnSingleSource: true,
+  lineNamesBn: { blue: "নীল লাইন", green: "সবুজ লাইন", purple: "বেগুনি লাইন", orange: "কমলা লাইন", yellow: "হলুদ লাইন" },
+  // MRK and OSM disagree on spelling and code only; position and Line order agree (owner, 2026-12-11).
+  ownerConfirmed: { KSHO: "2026-12-11", KJHD: "2026-12-11", KMJH: "2026-12-11" },
+};
 const PROV = ["status", "verified", "source_url", "verified_at"];
 const COLUMNS: Record<string, string[]> = {
   lines: ["id", "code", "name_en", "name_bn", "color_hex", ...PROV],
@@ -28,7 +38,7 @@ const els = (name: string) => json<{ elements: Osm["stations"] }>(`data/sources/
 const osm: Osm = { stations: els("stations"), entrances: els("entrances"), routes: els("routes"), stopAreas: els("stopAreas") };
 const mrk = LINES.map((l) => json<MrkLine>(`data/sources/mrk/${l}.json`));
 
-const out = generateSeed(osm, mrk, COLOURS, approvedArg);
+const out = generateSeed(osm, mrk, COLOURS, approvedArg, DECIDED);
 const tables: Record<string, Row[]> = out;
 for (const [table, columns] of Object.entries(COLUMNS)) {
   const rows = tables[table];

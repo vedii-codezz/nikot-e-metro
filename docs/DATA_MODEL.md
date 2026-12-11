@@ -6,9 +6,9 @@ Entities are defined in [SPEC.md §3](SPEC.md#3-vocabulary). Database: Neon Post
 
 | Field | Values | Rule |
 |---|---|---|
-| `status` | `operational`, `under_construction`, `planned` | On Line, Station, Connection, Interchange |
+| `status` | `operational`, `under_construction`, `planned`, `closed` (was open, now shut) | On Line, Station, Connection, Interchange |
 | `verified` | boolean | `true` only when **two sources agree** (MRK + OSM) **and** the owner approved the generated data; `verified_at` = approval date. DB check: verified ⇒ `source_url` and `verified_at` set |
-| `source_url` | text | Official or citable source for the row |
+| `source_url` | text | Official or citable source for the row; `owner-confirmed YYYY-MM-DD` when the owner verified a row the sources disagree on |
 | `verified_at` | date | Date the owner approved the row (spot-check sign-off) |
 
 **Routing graph = rows where `status = 'operational' AND verified = true`** (Station, Connection, Interchange). Everything else is display-only on the Network Map (dashed/greyed).
@@ -50,7 +50,7 @@ import { pgTable, pgEnum, text, smallint, integer, boolean, date, jsonb,
   doublePrecision, timestamp, primaryKey, index, uniqueIndex, check } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 
-export const dataStatus = pgEnum('data_status', ['operational', 'under_construction', 'planned']);
+export const dataStatus = pgEnum('data_status', ['operational', 'under_construction', 'planned', 'closed']);
 export const stationStructure = pgEnum('station_structure', ['underground', 'elevated', 'at_grade']);
 export const landmarkCategory = pgEnum('landmark_category',
   ['transport_hub', 'hospital', 'college_university', 'tourist_sight', 'mall_market']);

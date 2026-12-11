@@ -16,7 +16,7 @@ import {
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 
-export const dataStatus = pgEnum("data_status", ["operational", "under_construction", "planned"]);
+export const dataStatus = pgEnum("data_status", ["operational", "under_construction", "planned", "closed"]);
 export const landmarkCategory = pgEnum("landmark_category", [
   "transport_hub",
   "hospital",

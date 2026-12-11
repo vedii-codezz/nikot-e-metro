@@ -54,7 +54,9 @@ describe("data/seed integrity", () => {
           seen.add(n);
           queue.push(n);
         }
-      expect([...seen].sort(), line).toEqual(rows.map((r) => r.station_id).sort());
+      // A station whose Connections are all non-operational (closed platforms) is out of the graph by decision.
+      const closed = new Set(connections.filter((c) => c.line_id === line).flatMap((c) => [c.from_station_id, c.to_station_id]).filter((id) => !adj.has(id)));
+      expect([...seen].sort(), line).toEqual(rows.map((r) => r.station_id).filter((id) => !closed.has(id)).sort());
     }
   });
 
@@ -74,7 +76,7 @@ describe("data/seed integrity", () => {
   it("gives every row a source, and verified rows a verified_at", () => {
     for (const [table, rows] of Object.entries(provenanced))
       for (const r of rows) {
-        expect(r.source_url, `${table} ${JSON.stringify(r)}`).toMatch(/^https:\/\//);
+        expect(r.source_url, `${table} ${JSON.stringify(r)}`).toMatch(/^(https:\/\/|owner-confirmed \d{4}-\d{2}-\d{2}$)/);
         if (r.verified === "true") expect(r.verified_at, `${table} ${JSON.stringify(r)}`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       }
   });
@@ -102,7 +104,9 @@ describe("buildGraph on the real seed", () => {
 
   it("would give every StationLine a node, and every Line two ends, once rows are verified", () => {
     const g = buildGraph(network(true));
-    expect(g.nodes.size).toBe(stationLines.length);
+    // A StationLine whose Connections are all non-operational (closed platforms, owner decision) gets no node.
+    const live = new Set(connections.filter((c) => c.status === "operational").flatMap((c) => [`${c.from_station_id}@${c.line_id}`, `${c.to_station_id}@${c.line_id}`]));
+    expect(g.nodes.size).toBe(stationLines.filter((r) => live.has(`${r.station_id}@${r.line_id}`)).length);
     expect([...g.lineEnds.keys()].sort()).toEqual([...lineIds].sort());
   });
 });

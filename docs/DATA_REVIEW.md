@@ -28,30 +28,30 @@ database and every seed row is `verified = false`.** The tables below the line "
 - MRK publishes **no Bengali names** and no Line codes on these pages, so Bengali names are OSM-only (shown for
   your review, never compared) and Line codes are OSM's route `ref` (`Blue`, `Green`, …).
 
-## Decisions needed from you
+## Decisions (owner, 2026-12-11)
 
-1. **Approve the candidates.** If the sample below looks right, I run `node scripts/generate-seed.ts
-   --approved=<date>`: rows where MRK and OSM agree become `verified = true` with that `verified_at`; the rest stay
-   unverified (not routable) until fixed.
-2. **Name conflicts:** Shobhabazar / *Shobhabazar Sutanuti*, Jai Hind Bimanbandar / *Jai Hind*, Majherhat /
-   *Majerhat* (MRK / *OSM*). The seed currently shows the OSM name. Which name should the app show (the other can
-   go in `aliases`)?
-3. **Orange Line names missing on MRK** for `KRWG`, `KBST`, `KBGA` (OSM: Ritwik Ghatak, Barun Sengupta,
-   Beleghata). Accept OSM names, or give me an official source?
-4. **Kavi Subhash:** Blue `KKVS` and Orange `KKSO` are separate OSM stations 119 m apart. MRK's Orange fare matrix
-   uses `KKSO` in its header but `KKVS` in its rows. No Interchange is seeded. Is it an Interchange (and is the
-   walk in-station or between buildings)?
-5. **Shahid Khudiram – Kavi Subhash (Blue):** MRK's Blue fare matrix includes it; the OSM Blue route stops at
-   Shahid Khudiram. The Connection is seeded but not a candidate. Approve it on MRK alone, or leave it unroutable?
-6. **Code mismatches** (6 Blue + Yellow `KJHD` + Orange `KRWG`, see "code" below): `station_code` uses the MRK
-   code everywhere. OK?
-7. **Bengali names:** all 56 come from OSM; please skim them (e.g. Sealdah's OSM Bengali name includes
-   "মেট্রো স্টেশন", "metro station"). Line Bengali names are empty for all 5 Lines (TODO: please supply or
-   point me to a source).
-8. **Station lat/lon:** OSM tags no entrance as main (`entrance=main`). Only Baranagar, Sealdah and Howrah have a
-   single entrance, so they use it; the other stations use the station node (`platform_lat/lon` is always the
-   node). Two Dakshineshwar entrances are *named* "Main Gate" but not tagged; I did not infer from names. Keep it
-   this way for now?
+Applied by `scripts/generate-seed.ts --approved=2026-12-11`: rows where MRK and OSM agree are `verified = true`
+(52/56 Stations, 50/53 Connections, 2/2 Interchanges, counts in the generated summary below); the rest stay
+unverified and unroutable.
+
+1. **Approval:** rows where MRK and OSM agree.
+2. **Display names = MRK spellings:** Shobhabazar, Jai Hind Bimanbandar, Majherhat. OSM spellings and OSM codes
+   (Shobhabazar Sutanuti, Jai Hind, KSBS, KJHB, Majerhat, …) are in `aliases`.
+3. **Owner-confirmed:** Shobhabazar, Jai Hind Bimanbandar, Majherhat (and the Connections that depended on them) are
+   `verified = true` with `source_url = owner-confirmed 2026-12-11`: MRK and OSM disagree only on spelling and code;
+   location and Line order agree. Blue and Yellow are no longer split.
+4. **Orange `KRWG`, `KBST`, `KBGA`:** OSM names (Ritwik Ghatak, Barun Sengupta, Beleghata), **unverified until an
+   official source confirms them**.
+5. **Kavi Subhash:** no Blue–Orange Interchange; Orange stays unlinked. Shahid Khudiram – Kavi Subhash (Blue) is
+   `status = closed` (platforms closed since July 2025), unverified, unroutable. `closed` added to `data_status`
+   inside migration `0001` (nothing migrated yet).
+6. **Station codes:** MRK codes; OSM codes where they differ are aliases.
+7. **Bengali names:** OSM only for Stations, **single source**, display only. Line Bengali names (নীল, সবুজ, বেগুনি,
+   কমলা, হলুদ লাইন) were supplied by the owner: **single source, check against MRK**.
+8. **Coordinates:** station node, or the only entrance; unchanged.
+
+Still open: current MRK signage spelling of the three renamed stations; the three Orange names; Kavi Subhash (Blue)
+unverified. Task 2 (Neon migrate) is run by the owner.
 
 ## Conflict table (short)
 
@@ -92,28 +92,28 @@ date, re-run the integrity tests and continue with task 10.
 <!-- generated:start (scripts/generate-seed.ts; do not edit by hand) -->
 ## Generated summary
 
-Sources: OSM snapshot 2026-12-10T21:05:22.409Z, MRK facts 2026-12-10. Approval: not yet: every row has verified = false.
+Sources: OSM snapshot 2026-12-10T21:05:22.409Z, MRK facts 2026-12-10. Approval: 2026-12-11.
 
 | Table | Rows | Candidates (MRK and OSM agree; entrances: OSM stop_area link) |
 |---|---|---|
 | lines | 5 | 5 |
-| stations | 56 | 49 |
+| stations | 56 | 52 |
 | station_lines | 58 | – |
-| connections | 53 | 47 |
+| connections | 53 | 50 |
 | interchanges | 2 | 2 |
 | station_entrances | 203 | 199 |
 
-## Conflicts and gaps (34)
+## Conflicts and gaps (35)
 
 ### line (5)
 
 | Subject | Detail |
 |---|---|
-| Blue Line | name_bn: TODO (neither MRK pages nor OSM routes have a Bengali Line name) |
-| Green Line | name_bn: TODO (neither MRK pages nor OSM routes have a Bengali Line name) |
-| Purple Line | name_bn: TODO (neither MRK pages nor OSM routes have a Bengali Line name) |
-| Yellow Line | name_bn: TODO (neither MRK pages nor OSM routes have a Bengali Line name) |
-| Orange Line | name_bn: TODO (neither MRK pages nor OSM routes have a Bengali Line name) |
+| Blue Line | name_bn: single source (owner-supplied); check against MRK |
+| Green Line | name_bn: single source (owner-supplied); check against MRK |
+| Purple Line | name_bn: single source (owner-supplied); check against MRK |
+| Yellow Line | name_bn: single source (owner-supplied); check against MRK |
+| Orange Line | name_bn: single source (owner-supplied); check against MRK |
 
 ### osm-join (4)
 
@@ -161,13 +161,14 @@ Sources: OSM snapshot 2026-12-10T21:05:22.409Z, MRK facts 2026-12-10. Approval: 
 |---|---|
 | Blue Line KSKD–KKVS | not adjacent on the OSM route |
 
-### name (3)
+### name (4)
 
 | Subject | Detail |
 |---|---|
 | Purple Line KMJH MAJHERHAT | MRK "MAJHERHAT", OSM "Majerhat" (https://www.openstreetmap.org/node/11699268226) |
 | Orange Line KBST | MRK name missing; OSM "Barun Sengupta" |
 | Orange Line KBGA | MRK name missing; OSM "Beleghata" |
+| Bengali names: single source | all name_bn come from OSM alone (MRK publishes none); display only, not cross-checked |
 
 ### entrance (2)
 
@@ -180,13 +181,13 @@ Sources: OSM snapshot 2026-12-10T21:05:22.409Z, MRK facts 2026-12-10. Approval: 
 
 | Subject | Detail |
 |---|---|
-| No OSM entrance | lat/lon = station node: kavi-subhash, howrah-maidan, dum-dum-cantonment, jessore-road, jai-hind, kavi-subhash-orange |
-| Several entrances, none marked main | lat/lon = station node: dakshineshwar, noapara, dum-dum, belgachia, shyambazar, shobhabazar-sutanuti, girish-park, mahatma-gandhi-road, central, chandni-chowk, esplanade, park-street, maidan, rabindra-sadan, netaji-bhavan, jatin-das-park, kalighat, rabindra-sarobar, mahanayak-uttam-kumar, netaji, masterda-surya-sen, gitanjali, kavi-nazrul, shahid-khudiram, salt-lake-sector-v, karunamoyee, central-park, city-centre, bengal-chemical, salt-lake-stadium, phoolbagan, mahakaran, joka, thakurpukur, sakher-bazar, behala-chowrasta, behala-bazar, taratala, majerhat, satyajit-ray, jyotirindra-nandi, kavi-sukanta, hemanta-mukhopadhyay, vip-bazar, ritwik-ghatak, barun-sengupta, beleghata |
+| No OSM entrance | lat/lon = station node: kavi-subhash, howrah-maidan, dum-dum-cantonment, jessore-road, jai-hind-bimanbandar, kavi-subhash-orange |
+| Several entrances, none marked main | lat/lon = station node: dakshineshwar, noapara, dum-dum, belgachia, shyambazar, shobhabazar, girish-park, mahatma-gandhi-road, central, chandni-chowk, esplanade, park-street, maidan, rabindra-sadan, netaji-bhavan, jatin-das-park, kalighat, rabindra-sarobar, mahanayak-uttam-kumar, netaji, masterda-surya-sen, gitanjali, kavi-nazrul, shahid-khudiram, salt-lake-sector-v, karunamoyee, central-park, city-centre, bengal-chemical, salt-lake-stadium, phoolbagan, mahakaran, joka, thakurpukur, sakher-bazar, behala-chowrasta, behala-bazar, taratala, majherhat, satyajit-ray, jyotirindra-nandi, kavi-sukanta, hemanta-mukhopadhyay, vip-bazar, ritwik-ghatak, barun-sengupta, beleghata |
 
 ### interchange (1)
 
 | Subject | Detail |
 |---|---|
-| Kavi Subhash (blue KKVS) / Kavi Subhash (orange KKSO) | same name, different MRK codes, 119 m apart; no Interchange seeded: owner to decide |
+| Kavi Subhash (blue KKVS) / Kavi Subhash (orange KKSO) | same name, different MRK codes, 119 m apart; no Interchange seeded: owner decision 2026-12-11: Orange stays unlinked (Blue platforms closed since July 2025) |
 
 <!-- generated:end -->

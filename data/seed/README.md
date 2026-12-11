@@ -19,6 +19,10 @@ other rows stay unverified.
 Rows are `verified = true` only when MRK and OpenStreetMap agree **and** the owner approved the set
 (`verified_at` = approval date). Disagreements and gaps are listed in `docs/DATA_REVIEW.md`.
 
+## Conventions
+
+- `stations.aliases` is one cell, spellings separated by `;` (old or source spellings, EN and BN). No name contains `;`.
+
 ## Licence and attribution
 
 - Coordinates, entrances and route data: © OpenStreetMap contributors, available under the

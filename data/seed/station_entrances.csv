@@ -1,204 +1,204 @@
 station_id,label,name_en,name_bn,is_main,lat,lon,osm_id,status,verified,source_url,verified_at
-dakshineshwar,11,Dakshineshwar Main Gate,দক্ষিণেশ্বর,false,22.6540495,88.3627114,node/10948950631,operational,false,https://www.openstreetmap.org/node/10948950631,
-dakshineshwar,12,Dakshineshwar,দক্ষিণেশ্বর,false,22.6537547,88.3621761,node/10948950632,operational,false,https://www.openstreetmap.org/node/10948950632,
-dakshineshwar,10,Dakshineshwar,দক্ষিণেশ্বর,false,22.6542621,88.3621654,node/10948950633,operational,false,https://www.openstreetmap.org/node/10948950633,
-dakshineshwar,,Dakshineshwar Gate A (Main Gate),,false,22.6541318,88.3633292,node/13759097386,operational,false,https://www.openstreetmap.org/node/13759097386,
-dakshineshwar,,Dakshineshwar Gate C (Exit Gate),,false,22.6541489,88.3634975,node/13759097388,operational,false,https://www.openstreetmap.org/node/13759097388,
-baranagar,1,Baranagar Gate 1,বরাহনগর,true,22.6534509,88.3796694,node/10948950630,operational,false,https://www.openstreetmap.org/node/10948950630,
-noapara,3,Noapara Gate 3,,false,22.64014,88.3939308,node/10948950628,operational,false,https://www.openstreetmap.org/node/10948950628,
-noapara,2,Noapara Gate 2,,false,22.6395855,88.3937779,node/10948950629,operational,false,https://www.openstreetmap.org/node/10948950629,
-noapara,,Noapara Gate 1 (Officers Gate),,false,22.639631,88.39424,node/13759097378,operational,false,https://www.openstreetmap.org/node/13759097378,
-dum-dum,,Dum Dum Gate 1,,false,22.6214874,88.3927244,node/10948950626,operational,false,https://www.openstreetmap.org/node/10948950626,
-dum-dum,,Dum Dum,,false,22.6204185,88.3928183,node/10948950627,operational,false,https://www.openstreetmap.org/node/10948950627,
-dum-dum,,Dum Dum Gate 2,,false,22.6213405,88.392728,node/13759097382,operational,false,https://www.openstreetmap.org/node/13759097382,
-dum-dum,,Dum Dum Gate 3,,false,22.6208752,88.392842,node/13759097383,operational,false,https://www.openstreetmap.org/node/13759097383,
-dum-dum,,Dum Dum Gate 4,,false,22.6207452,88.3927706,node/13759097389,operational,false,https://www.openstreetmap.org/node/13759097389,
-belgachia,,Belgachia Gate 3,,false,22.606142,88.3865359,node/10948950623,operational,false,https://www.openstreetmap.org/node/10948950623,
-belgachia,2,Belgachia Gate 2,,false,22.6057736,88.3860947,node/10948950624,operational,false,https://www.openstreetmap.org/node/10948950624,
-belgachia,,Belgachia Gate 1,,false,22.6058374,88.3863214,node/10948950625,operational,false,https://www.openstreetmap.org/node/10948950625,
-shyambazar,2,Shyambazar Gate 2,,false,22.6014645,88.3721861,node/10948950619,operational,false,https://www.openstreetmap.org/node/10948950619,
-shyambazar,3,Shyambazar Gate 3,,false,22.6009865,88.3706117,node/10948950620,operational,false,https://www.openstreetmap.org/node/10948950620,
-shyambazar,4,Shyambazar Gate 4,,false,22.6007104,88.3706063,node/10948950621,operational,false,https://www.openstreetmap.org/node/10948950621,
-shyambazar,,Shyambazar Gate 1,,false,22.6012948,88.372563,node/10948950622,operational,false,https://www.openstreetmap.org/node/10948950622,
-shobhabazar-sutanuti,1,Shobhabazar Sutanuti Gate 1,,false,22.5958792,88.3651748,node/10948937739,operational,false,https://www.openstreetmap.org/node/10948937739,
-shobhabazar-sutanuti,2,Shobhabazar Sutanuti Gate 2,,false,22.5963918,88.3653022,node/10948937740,operational,false,https://www.openstreetmap.org/node/10948937740,
-shobhabazar-sutanuti,3,Shobhabazar Sutanuti Gate 3,,false,22.596762,88.3651654,node/10948937741,operational,false,https://www.openstreetmap.org/node/10948937741,
-girish-park,2,Girish Park Gate 2,,false,22.5877356,88.3629701,node/10948911652,operational,false,https://www.openstreetmap.org/node/10948911652,
-girish-park,1,Girish Park Gate 1,,false,22.5867351,88.362667,node/10948911653,operational,false,https://www.openstreetmap.org/node/10948911653,
-girish-park,3,Girish Park Gate 3,,false,22.5870917,88.3629969,node/10948911654,operational,false,https://www.openstreetmap.org/node/10948911654,
-mahatma-gandhi-road,2,Mahatma Gandhi Road Gate 2,,false,22.580919,88.3611931,node/10949287280,operational,false,https://www.openstreetmap.org/node/10949287280,
-mahatma-gandhi-road,1,Mahatma Gandhi Road Gate 1,মহাত্মা গান্ধী রোড গেট ১,false,22.5807456,88.3613822,node/10949287281,operational,false,https://www.openstreetmap.org/node/10949287281,
-mahatma-gandhi-road,3,Mahatma Gandhi Road Gate 3,,false,22.5801488,88.3612387,node/10949287282,operational,false,https://www.openstreetmap.org/node/10949287282,
-central,3,Central,,false,22.5708402,88.3582239,node/10949287274,operational,false,https://www.openstreetmap.org/node/10949287274,
-central,2,Central,,false,22.5707436,88.3579557,node/10949287275,operational,false,https://www.openstreetmap.org/node/10949287275,
-central,1,Central,,false,22.57019,88.3578055,node/10949287276,operational,false,https://www.openstreetmap.org/node/10949287276,
-central,4,Central,,false,22.5701454,88.3580428,node/10949287277,operational,false,https://www.openstreetmap.org/node/10949287277,
-central,6,Central,,false,22.5725045,88.3588582,node/10949287278,operational,false,https://www.openstreetmap.org/node/10949287278,
-central,5,Central,,false,22.5725429,88.3586101,node/10949287279,operational,false,https://www.openstreetmap.org/node/10949287279,
-chandni-chowk,5,Chandni Chowk Gate 5,,false,22.5681184,88.3564155,node/10949287270,operational,false,https://www.openstreetmap.org/node/10949287270,
-chandni-chowk,3,Chandni Chowk Gate 3,,false,22.5676574,88.3562241,node/10949287271,operational,false,https://www.openstreetmap.org/node/10949287271,
-chandni-chowk,1,Chandni Chowk Gate 1,,false,22.5666445,88.353813,node/10949287272,operational,false,https://www.openstreetmap.org/node/10949287272,
-chandni-chowk,2,Chandni Chowk Gate 2,,false,22.5669305,88.3538733,node/10949287273,operational,false,https://www.openstreetmap.org/node/10949287273,
-chandni-chowk,,Chandni Chowk Gate 4,,false,22.5679885,88.3567485,node/13759097387,operational,false,https://www.openstreetmap.org/node/13759097387,
-esplanade,1,Esplanade Gate 1,এসপ্ল্যানেড গেট ১,false,22.5646314,88.3515355,node/2283710598,operational,false,https://www.openstreetmap.org/node/2283710598,
-esplanade,2,Esplanade Gate 2,এসপ্ল্যানেড গেট ২,false,22.5646165,88.3510283,node/2338930538,operational,false,https://www.openstreetmap.org/node/2338930538,
-esplanade,4,Esplanade Gate 4,এসপ্ল্যানেড গেট ৪,false,22.5633185,88.351364,node/5199517206,operational,false,https://www.openstreetmap.org/node/5199517206,
-esplanade,6,Esplanade Gate 6,এসপ্ল্যানেড গেট ৬,false,22.562374,88.3511089,node/6143233006,operational,false,https://www.openstreetmap.org/node/6143233006,
-esplanade,7,Esplanade Gate 7,এসপ্ল্যানেড গেট ৭,false,22.5626223,88.3505059,node/13291207173,operational,false,https://www.openstreetmap.org/node/13291207173,
-esplanade,5,Esplanade Gate 5,এসপ্ল্যানেড গেট ৫,false,22.5627769,88.3511719,node/13291207176,operational,false,https://www.openstreetmap.org/node/13291207176,
-park-street,,Park Street Gate 2,,false,22.5544288,88.3496621,node/2283710600,operational,false,https://www.openstreetmap.org/node/2283710600,
-park-street,,Park Street Gate 3,পার্ক স্ট্রীট,false,22.5546773,88.3501593,node/2283710601,operational,false,https://www.openstreetmap.org/node/2283710601,
-park-street,1,Park Street Gate 1,,false,22.5567375,88.3504629,node/6135363276,operational,false,https://www.openstreetmap.org/node/6135363276,
-maidan,,,,false,22.5498527,88.3489138,node/7055896005,operational,false,https://www.openstreetmap.org/node/7055896005,
-maidan,,Maidan Gate 1,ময়দান গেট ১,false,22.5492689,88.3484338,node/13755190864,operational,false,https://www.openstreetmap.org/node/13755190864,
-maidan,,Maidan Gate 3,,false,22.5494834,88.3488552,node/13755190872,operational,false,https://www.openstreetmap.org/node/13755190872,
-maidan,,Maidan Gate 2,,false,22.549411,88.3490608,node/13755190873,operational,false,https://www.openstreetmap.org/node/13755190873,
-rabindra-sadan,2,Rabindra Sadan Gate 2,রবীন্দ্র সদন,false,22.5413462,88.3470564,node/2338944721,operational,false,https://www.openstreetmap.org/node/2338944721,
-rabindra-sadan,1,Rabindra Sadan Gate 1,রবীন্দ্র সদন,false,22.5413443,88.3474005,node/2338944722,operational,false,https://www.openstreetmap.org/node/2338944722,
-rabindra-sadan,4,Rabindra Sadan Gate 4,,false,22.5393377,88.3466449,node/13752316435,operational,false,https://www.openstreetmap.org/node/13752316435,
-rabindra-sadan,3,Rabindra Sadan Gate 3,,false,22.5397219,88.3471327,node/13752316436,operational,false,https://www.openstreetmap.org/node/13752316436,
-netaji-bhavan,,Netaji Bhavan Gate 3,,false,22.5327358,88.3460797,node/13752316437,operational,false,https://www.openstreetmap.org/node/13752316437,
-netaji-bhavan,,Netaji Bhavan Gate 1,,false,22.5326239,88.3457325,node/13752316438,operational,false,https://www.openstreetmap.org/node/13752316438,
-netaji-bhavan,,Netaji Bhavan Gate 2,,false,22.5331983,88.345846,node/13752316439,operational,false,https://www.openstreetmap.org/node/13752316439,
-netaji-bhavan,,Netaji Bhavan Gate 4,,false,22.5330025,88.3460474,node/13755190869,operational,false,https://www.openstreetmap.org/node/13755190869,
-jatin-das-park,,Jatin Das Park Gate 1,,false,22.5244203,88.3462746,node/13752316440,operational,false,https://www.openstreetmap.org/node/13752316440,
-jatin-das-park,,Jatin Das Park Gate 3,,false,22.5241994,88.3466669,node/13752316441,operational,false,https://www.openstreetmap.org/node/13752316441,
-jatin-das-park,,Jatin Das Park Gate 3A,,false,22.5246974,88.346638,node/13752316442,operational,false,https://www.openstreetmap.org/node/13752316442,
-jatin-das-park,,Jatin Das Park Gate 2,,false,22.5249302,88.3462694,node/13755190862,operational,false,https://www.openstreetmap.org/node/13755190862,
-jatin-das-park,,Jatin Das Park Gate 5,,false,22.5223593,88.3468602,node/13755190863,operational,false,https://www.openstreetmap.org/node/13755190863,
-jatin-das-park,,Jatin Das Park Gate 6,,false,22.5221459,88.346409,node/13755190866,operational,false,https://www.openstreetmap.org/node/13755190866,
-jatin-das-park,,Jatin Das Park Gate 4,,false,22.5231276,88.3467299,node/13755190868,operational,false,https://www.openstreetmap.org/node/13755190868,
-kalighat,,Kalighat Gate 4,,false,22.5168106,88.3461856,node/13755190857,operational,false,https://www.openstreetmap.org/node/13755190857,
-kalighat,,Kalighat Gate 6,,false,22.5172283,88.3460553,node/13755190858,operational,false,https://www.openstreetmap.org/node/13755190858,
-kalighat,,Kalighat Gate 8,,false,22.5168684,88.3454548,node/13755190860,operational,false,https://www.openstreetmap.org/node/13755190860,
-kalighat,,Kalighat Gate 7,,false,22.5167292,88.3456218,node/13755190861,operational,false,https://www.openstreetmap.org/node/13755190861,
-kalighat,,Kalighat Gate 2,,false,22.5193903,88.3464789,node/13755190865,operational,false,https://www.openstreetmap.org/node/13755190865,
-kalighat,,Kalighat Gate 10,,false,22.517176,88.3454533,node/13755190867,operational,false,https://www.openstreetmap.org/node/13755190867,
-kalighat,,Kalighat Gate 3,,false,22.5167193,88.3460606,node/13755190870,operational,false,https://www.openstreetmap.org/node/13755190870,
-kalighat,,Kalighat Gate 5,,false,22.5171386,88.3460835,node/13755190871,operational,false,https://www.openstreetmap.org/node/13755190871,
-kalighat,,Kalighat Gate 9,,false,22.5171705,88.3456064,node/13755190874,operational,false,https://www.openstreetmap.org/node/13755190874,
-kalighat,,Kalighat Gate 1,,false,22.51894,88.3459767,node/13755190875,operational,false,https://www.openstreetmap.org/node/13755190875,
-rabindra-sarobar,,Rabindra Sarobar Metro Gate 6,,false,22.5057547,88.3454859,node/4069884795,operational,false,https://www.openstreetmap.org/node/4069884795,
-rabindra-sarobar,,Rabindra Sarobar Metro Gate 5,,false,22.505689,88.3451535,node/4069884796,operational,false,https://www.openstreetmap.org/node/4069884796,
-rabindra-sarobar,,Rabindra Sarobar Metro Gate 1,,false,22.5080331,88.3456088,node/4069884798,operational,false,https://www.openstreetmap.org/node/4069884798,
-rabindra-sarobar,,Rabindra Sarobar Metro Gate 3,,false,22.508173,88.3453539,node/4069884799,operational,false,https://www.openstreetmap.org/node/4069884799,
-rabindra-sarobar,,Rabindra Sarobar Metro Gate 2,,false,22.5079463,88.3457601,node/13736974240,operational,false,https://www.openstreetmap.org/node/13736974240,
-rabindra-sarobar,,Rabindra Sarobar Metro Gate 4,,false,22.5082078,88.3453961,node/13736974241,operational,false,https://www.openstreetmap.org/node/13736974241,
-mahanayak-uttam-kumar,Mahanayak Uttam Kumar Metro,Mahanayak Uttam Kumar Gate 3,,false,22.495058,88.3453223,node/13736953546,operational,false,https://www.openstreetmap.org/node/13736953546,
-mahanayak-uttam-kumar,Mahanayak Uttam Kumar Metro,Mahanayak Uttam Kumar Gate 1,,false,22.4942159,88.3452453,node/13736953547,operational,false,https://www.openstreetmap.org/node/13736953547,
-mahanayak-uttam-kumar,Mahanayak Uttam Kumar Metro,Mahanayak Uttam Kumar Gate 2,,false,22.4946515,88.3453276,node/13736953548,operational,false,https://www.openstreetmap.org/node/13736953548,
-netaji,,Netaji Gate 2,,false,22.4813402,88.3457691,node/13748847583,operational,false,https://www.openstreetmap.org/node/13748847583,
-netaji,,Netaji Gate 1,,false,22.4810885,88.3456114,node/13748847584,operational,false,https://www.openstreetmap.org/node/13748847584,
+dakshineshwar,11,Dakshineshwar Main Gate,দক্ষিণেশ্বর,false,22.6540495,88.3627114,node/10948950631,operational,true,https://www.openstreetmap.org/node/10948950631,2026-12-11
+dakshineshwar,12,Dakshineshwar,দক্ষিণেশ্বর,false,22.6537547,88.3621761,node/10948950632,operational,true,https://www.openstreetmap.org/node/10948950632,2026-12-11
+dakshineshwar,10,Dakshineshwar,দক্ষিণেশ্বর,false,22.6542621,88.3621654,node/10948950633,operational,true,https://www.openstreetmap.org/node/10948950633,2026-12-11
+dakshineshwar,,Dakshineshwar Gate A (Main Gate),,false,22.6541318,88.3633292,node/13759097386,operational,true,https://www.openstreetmap.org/node/13759097386,2026-12-11
+dakshineshwar,,Dakshineshwar Gate C (Exit Gate),,false,22.6541489,88.3634975,node/13759097388,operational,true,https://www.openstreetmap.org/node/13759097388,2026-12-11
+baranagar,1,Baranagar Gate 1,বরাহনগর,true,22.6534509,88.3796694,node/10948950630,operational,true,https://www.openstreetmap.org/node/10948950630,2026-12-11
+noapara,3,Noapara Gate 3,,false,22.64014,88.3939308,node/10948950628,operational,true,https://www.openstreetmap.org/node/10948950628,2026-12-11
+noapara,2,Noapara Gate 2,,false,22.6395855,88.3937779,node/10948950629,operational,true,https://www.openstreetmap.org/node/10948950629,2026-12-11
+noapara,,Noapara Gate 1 (Officers Gate),,false,22.639631,88.39424,node/13759097378,operational,true,https://www.openstreetmap.org/node/13759097378,2026-12-11
+dum-dum,,Dum Dum Gate 1,,false,22.6214874,88.3927244,node/10948950626,operational,true,https://www.openstreetmap.org/node/10948950626,2026-12-11
+dum-dum,,Dum Dum,,false,22.6204185,88.3928183,node/10948950627,operational,true,https://www.openstreetmap.org/node/10948950627,2026-12-11
+dum-dum,,Dum Dum Gate 2,,false,22.6213405,88.392728,node/13759097382,operational,true,https://www.openstreetmap.org/node/13759097382,2026-12-11
+dum-dum,,Dum Dum Gate 3,,false,22.6208752,88.392842,node/13759097383,operational,true,https://www.openstreetmap.org/node/13759097383,2026-12-11
+dum-dum,,Dum Dum Gate 4,,false,22.6207452,88.3927706,node/13759097389,operational,true,https://www.openstreetmap.org/node/13759097389,2026-12-11
+belgachia,,Belgachia Gate 3,,false,22.606142,88.3865359,node/10948950623,operational,true,https://www.openstreetmap.org/node/10948950623,2026-12-11
+belgachia,2,Belgachia Gate 2,,false,22.6057736,88.3860947,node/10948950624,operational,true,https://www.openstreetmap.org/node/10948950624,2026-12-11
+belgachia,,Belgachia Gate 1,,false,22.6058374,88.3863214,node/10948950625,operational,true,https://www.openstreetmap.org/node/10948950625,2026-12-11
+shyambazar,2,Shyambazar Gate 2,,false,22.6014645,88.3721861,node/10948950619,operational,true,https://www.openstreetmap.org/node/10948950619,2026-12-11
+shyambazar,3,Shyambazar Gate 3,,false,22.6009865,88.3706117,node/10948950620,operational,true,https://www.openstreetmap.org/node/10948950620,2026-12-11
+shyambazar,4,Shyambazar Gate 4,,false,22.6007104,88.3706063,node/10948950621,operational,true,https://www.openstreetmap.org/node/10948950621,2026-12-11
+shyambazar,,Shyambazar Gate 1,,false,22.6012948,88.372563,node/10948950622,operational,true,https://www.openstreetmap.org/node/10948950622,2026-12-11
+shobhabazar,1,Shobhabazar Sutanuti Gate 1,,false,22.5958792,88.3651748,node/10948937739,operational,true,https://www.openstreetmap.org/node/10948937739,2026-12-11
+shobhabazar,2,Shobhabazar Sutanuti Gate 2,,false,22.5963918,88.3653022,node/10948937740,operational,true,https://www.openstreetmap.org/node/10948937740,2026-12-11
+shobhabazar,3,Shobhabazar Sutanuti Gate 3,,false,22.596762,88.3651654,node/10948937741,operational,true,https://www.openstreetmap.org/node/10948937741,2026-12-11
+girish-park,2,Girish Park Gate 2,,false,22.5877356,88.3629701,node/10948911652,operational,true,https://www.openstreetmap.org/node/10948911652,2026-12-11
+girish-park,1,Girish Park Gate 1,,false,22.5867351,88.362667,node/10948911653,operational,true,https://www.openstreetmap.org/node/10948911653,2026-12-11
+girish-park,3,Girish Park Gate 3,,false,22.5870917,88.3629969,node/10948911654,operational,true,https://www.openstreetmap.org/node/10948911654,2026-12-11
+mahatma-gandhi-road,2,Mahatma Gandhi Road Gate 2,,false,22.580919,88.3611931,node/10949287280,operational,true,https://www.openstreetmap.org/node/10949287280,2026-12-11
+mahatma-gandhi-road,1,Mahatma Gandhi Road Gate 1,মহাত্মা গান্ধী রোড গেট ১,false,22.5807456,88.3613822,node/10949287281,operational,true,https://www.openstreetmap.org/node/10949287281,2026-12-11
+mahatma-gandhi-road,3,Mahatma Gandhi Road Gate 3,,false,22.5801488,88.3612387,node/10949287282,operational,true,https://www.openstreetmap.org/node/10949287282,2026-12-11
+central,3,Central,,false,22.5708402,88.3582239,node/10949287274,operational,true,https://www.openstreetmap.org/node/10949287274,2026-12-11
+central,2,Central,,false,22.5707436,88.3579557,node/10949287275,operational,true,https://www.openstreetmap.org/node/10949287275,2026-12-11
+central,1,Central,,false,22.57019,88.3578055,node/10949287276,operational,true,https://www.openstreetmap.org/node/10949287276,2026-12-11
+central,4,Central,,false,22.5701454,88.3580428,node/10949287277,operational,true,https://www.openstreetmap.org/node/10949287277,2026-12-11
+central,6,Central,,false,22.5725045,88.3588582,node/10949287278,operational,true,https://www.openstreetmap.org/node/10949287278,2026-12-11
+central,5,Central,,false,22.5725429,88.3586101,node/10949287279,operational,true,https://www.openstreetmap.org/node/10949287279,2026-12-11
+chandni-chowk,5,Chandni Chowk Gate 5,,false,22.5681184,88.3564155,node/10949287270,operational,true,https://www.openstreetmap.org/node/10949287270,2026-12-11
+chandni-chowk,3,Chandni Chowk Gate 3,,false,22.5676574,88.3562241,node/10949287271,operational,true,https://www.openstreetmap.org/node/10949287271,2026-12-11
+chandni-chowk,1,Chandni Chowk Gate 1,,false,22.5666445,88.353813,node/10949287272,operational,true,https://www.openstreetmap.org/node/10949287272,2026-12-11
+chandni-chowk,2,Chandni Chowk Gate 2,,false,22.5669305,88.3538733,node/10949287273,operational,true,https://www.openstreetmap.org/node/10949287273,2026-12-11
+chandni-chowk,,Chandni Chowk Gate 4,,false,22.5679885,88.3567485,node/13759097387,operational,true,https://www.openstreetmap.org/node/13759097387,2026-12-11
+esplanade,1,Esplanade Gate 1,এসপ্ল্যানেড গেট ১,false,22.5646314,88.3515355,node/2283710598,operational,true,https://www.openstreetmap.org/node/2283710598,2026-12-11
+esplanade,2,Esplanade Gate 2,এসপ্ল্যানেড গেট ২,false,22.5646165,88.3510283,node/2338930538,operational,true,https://www.openstreetmap.org/node/2338930538,2026-12-11
+esplanade,4,Esplanade Gate 4,এসপ্ল্যানেড গেট ৪,false,22.5633185,88.351364,node/5199517206,operational,true,https://www.openstreetmap.org/node/5199517206,2026-12-11
+esplanade,6,Esplanade Gate 6,এসপ্ল্যানেড গেট ৬,false,22.562374,88.3511089,node/6143233006,operational,true,https://www.openstreetmap.org/node/6143233006,2026-12-11
+esplanade,7,Esplanade Gate 7,এসপ্ল্যানেড গেট ৭,false,22.5626223,88.3505059,node/13291207173,operational,true,https://www.openstreetmap.org/node/13291207173,2026-12-11
+esplanade,5,Esplanade Gate 5,এসপ্ল্যানেড গেট ৫,false,22.5627769,88.3511719,node/13291207176,operational,true,https://www.openstreetmap.org/node/13291207176,2026-12-11
+park-street,,Park Street Gate 2,,false,22.5544288,88.3496621,node/2283710600,operational,true,https://www.openstreetmap.org/node/2283710600,2026-12-11
+park-street,,Park Street Gate 3,পার্ক স্ট্রীট,false,22.5546773,88.3501593,node/2283710601,operational,true,https://www.openstreetmap.org/node/2283710601,2026-12-11
+park-street,1,Park Street Gate 1,,false,22.5567375,88.3504629,node/6135363276,operational,true,https://www.openstreetmap.org/node/6135363276,2026-12-11
+maidan,,,,false,22.5498527,88.3489138,node/7055896005,operational,true,https://www.openstreetmap.org/node/7055896005,2026-12-11
+maidan,,Maidan Gate 1,ময়দান গেট ১,false,22.5492689,88.3484338,node/13755190864,operational,true,https://www.openstreetmap.org/node/13755190864,2026-12-11
+maidan,,Maidan Gate 3,,false,22.5494834,88.3488552,node/13755190872,operational,true,https://www.openstreetmap.org/node/13755190872,2026-12-11
+maidan,,Maidan Gate 2,,false,22.549411,88.3490608,node/13755190873,operational,true,https://www.openstreetmap.org/node/13755190873,2026-12-11
+rabindra-sadan,2,Rabindra Sadan Gate 2,রবীন্দ্র সদন,false,22.5413462,88.3470564,node/2338944721,operational,true,https://www.openstreetmap.org/node/2338944721,2026-12-11
+rabindra-sadan,1,Rabindra Sadan Gate 1,রবীন্দ্র সদন,false,22.5413443,88.3474005,node/2338944722,operational,true,https://www.openstreetmap.org/node/2338944722,2026-12-11
+rabindra-sadan,4,Rabindra Sadan Gate 4,,false,22.5393377,88.3466449,node/13752316435,operational,true,https://www.openstreetmap.org/node/13752316435,2026-12-11
+rabindra-sadan,3,Rabindra Sadan Gate 3,,false,22.5397219,88.3471327,node/13752316436,operational,true,https://www.openstreetmap.org/node/13752316436,2026-12-11
+netaji-bhavan,,Netaji Bhavan Gate 3,,false,22.5327358,88.3460797,node/13752316437,operational,true,https://www.openstreetmap.org/node/13752316437,2026-12-11
+netaji-bhavan,,Netaji Bhavan Gate 1,,false,22.5326239,88.3457325,node/13752316438,operational,true,https://www.openstreetmap.org/node/13752316438,2026-12-11
+netaji-bhavan,,Netaji Bhavan Gate 2,,false,22.5331983,88.345846,node/13752316439,operational,true,https://www.openstreetmap.org/node/13752316439,2026-12-11
+netaji-bhavan,,Netaji Bhavan Gate 4,,false,22.5330025,88.3460474,node/13755190869,operational,true,https://www.openstreetmap.org/node/13755190869,2026-12-11
+jatin-das-park,,Jatin Das Park Gate 1,,false,22.5244203,88.3462746,node/13752316440,operational,true,https://www.openstreetmap.org/node/13752316440,2026-12-11
+jatin-das-park,,Jatin Das Park Gate 3,,false,22.5241994,88.3466669,node/13752316441,operational,true,https://www.openstreetmap.org/node/13752316441,2026-12-11
+jatin-das-park,,Jatin Das Park Gate 3A,,false,22.5246974,88.346638,node/13752316442,operational,true,https://www.openstreetmap.org/node/13752316442,2026-12-11
+jatin-das-park,,Jatin Das Park Gate 2,,false,22.5249302,88.3462694,node/13755190862,operational,true,https://www.openstreetmap.org/node/13755190862,2026-12-11
+jatin-das-park,,Jatin Das Park Gate 5,,false,22.5223593,88.3468602,node/13755190863,operational,true,https://www.openstreetmap.org/node/13755190863,2026-12-11
+jatin-das-park,,Jatin Das Park Gate 6,,false,22.5221459,88.346409,node/13755190866,operational,true,https://www.openstreetmap.org/node/13755190866,2026-12-11
+jatin-das-park,,Jatin Das Park Gate 4,,false,22.5231276,88.3467299,node/13755190868,operational,true,https://www.openstreetmap.org/node/13755190868,2026-12-11
+kalighat,,Kalighat Gate 4,,false,22.5168106,88.3461856,node/13755190857,operational,true,https://www.openstreetmap.org/node/13755190857,2026-12-11
+kalighat,,Kalighat Gate 6,,false,22.5172283,88.3460553,node/13755190858,operational,true,https://www.openstreetmap.org/node/13755190858,2026-12-11
+kalighat,,Kalighat Gate 8,,false,22.5168684,88.3454548,node/13755190860,operational,true,https://www.openstreetmap.org/node/13755190860,2026-12-11
+kalighat,,Kalighat Gate 7,,false,22.5167292,88.3456218,node/13755190861,operational,true,https://www.openstreetmap.org/node/13755190861,2026-12-11
+kalighat,,Kalighat Gate 2,,false,22.5193903,88.3464789,node/13755190865,operational,true,https://www.openstreetmap.org/node/13755190865,2026-12-11
+kalighat,,Kalighat Gate 10,,false,22.517176,88.3454533,node/13755190867,operational,true,https://www.openstreetmap.org/node/13755190867,2026-12-11
+kalighat,,Kalighat Gate 3,,false,22.5167193,88.3460606,node/13755190870,operational,true,https://www.openstreetmap.org/node/13755190870,2026-12-11
+kalighat,,Kalighat Gate 5,,false,22.5171386,88.3460835,node/13755190871,operational,true,https://www.openstreetmap.org/node/13755190871,2026-12-11
+kalighat,,Kalighat Gate 9,,false,22.5171705,88.3456064,node/13755190874,operational,true,https://www.openstreetmap.org/node/13755190874,2026-12-11
+kalighat,,Kalighat Gate 1,,false,22.51894,88.3459767,node/13755190875,operational,true,https://www.openstreetmap.org/node/13755190875,2026-12-11
+rabindra-sarobar,,Rabindra Sarobar Metro Gate 6,,false,22.5057547,88.3454859,node/4069884795,operational,true,https://www.openstreetmap.org/node/4069884795,2026-12-11
+rabindra-sarobar,,Rabindra Sarobar Metro Gate 5,,false,22.505689,88.3451535,node/4069884796,operational,true,https://www.openstreetmap.org/node/4069884796,2026-12-11
+rabindra-sarobar,,Rabindra Sarobar Metro Gate 1,,false,22.5080331,88.3456088,node/4069884798,operational,true,https://www.openstreetmap.org/node/4069884798,2026-12-11
+rabindra-sarobar,,Rabindra Sarobar Metro Gate 3,,false,22.508173,88.3453539,node/4069884799,operational,true,https://www.openstreetmap.org/node/4069884799,2026-12-11
+rabindra-sarobar,,Rabindra Sarobar Metro Gate 2,,false,22.5079463,88.3457601,node/13736974240,operational,true,https://www.openstreetmap.org/node/13736974240,2026-12-11
+rabindra-sarobar,,Rabindra Sarobar Metro Gate 4,,false,22.5082078,88.3453961,node/13736974241,operational,true,https://www.openstreetmap.org/node/13736974241,2026-12-11
+mahanayak-uttam-kumar,Mahanayak Uttam Kumar Metro,Mahanayak Uttam Kumar Gate 3,,false,22.495058,88.3453223,node/13736953546,operational,true,https://www.openstreetmap.org/node/13736953546,2026-12-11
+mahanayak-uttam-kumar,Mahanayak Uttam Kumar Metro,Mahanayak Uttam Kumar Gate 1,,false,22.4942159,88.3452453,node/13736953547,operational,true,https://www.openstreetmap.org/node/13736953547,2026-12-11
+mahanayak-uttam-kumar,Mahanayak Uttam Kumar Metro,Mahanayak Uttam Kumar Gate 2,,false,22.4946515,88.3453276,node/13736953548,operational,true,https://www.openstreetmap.org/node/13736953548,2026-12-11
+netaji,,Netaji Gate 2,,false,22.4813402,88.3457691,node/13748847583,operational,true,https://www.openstreetmap.org/node/13748847583,2026-12-11
+netaji,,Netaji Gate 1,,false,22.4810885,88.3456114,node/13748847584,operational,true,https://www.openstreetmap.org/node/13748847584,2026-12-11
 masterda-surya-sen,,Masterda Surya Sen Gate 2,,false,22.4738164,88.3607021,node/13748847576,operational,false,https://www.openstreetmap.org/node/13748847576,
 masterda-surya-sen,,Masterda Surya Sen Gate 1,,false,22.4735771,88.3605217,node/13748847577,operational,false,https://www.openstreetmap.org/node/13748847577,
 gitanjali,,Gitanjali Gate 1,,false,22.4693187,88.3696784,node/13748847573,operational,false,https://www.openstreetmap.org/node/13748847573,
 gitanjali,,Gitanjali Gate 2,,false,22.4696071,88.3697475,node/13748847585,operational,false,https://www.openstreetmap.org/node/13748847585,
-kavi-nazrul,,Kavi Nazrul Gate 2,,false,22.4642883,88.3801023,node/13748847574,operational,false,https://www.openstreetmap.org/node/13748847574,
-kavi-nazrul,,Kavi Nazrul Gate 1,,false,22.464111,88.3803357,node/13748847579,operational,false,https://www.openstreetmap.org/node/13748847579,
-shahid-khudiram,,Shahid Khudiram Gate 2,,false,22.4659479,88.3908875,node/4069901879,operational,false,https://www.openstreetmap.org/node/4069901879,
-shahid-khudiram,,Shahid Khudiram Gate 1,,false,22.4657957,88.390961,node/5576925239,operational,false,https://www.openstreetmap.org/node/5576925239,
-salt-lake-sector-v,,Salt Lake Sector V Gate A,,false,22.5805792,88.4286596,node/13875696026,operational,false,https://www.openstreetmap.org/node/13875696026,
-salt-lake-sector-v,,Salt Lake Sector V Gate B,,false,22.581226,88.4290159,node/13875696027,operational,false,https://www.openstreetmap.org/node/13875696027,
-karunamoyee,,Karunamoyee Gate A,,false,22.5866368,88.4210532,node/13875696028,operational,false,https://www.openstreetmap.org/node/13875696028,
-karunamoyee,,Karunamoyee Gate D,,false,22.5857814,88.4216755,node/13875696029,operational,false,https://www.openstreetmap.org/node/13875696029,
-karunamoyee,,Karunamoyee Gate C,,false,22.5860498,88.4219392,node/13875696030,operational,false,https://www.openstreetmap.org/node/13875696030,
-karunamoyee,,Karunamoyee Gate B,,false,22.5870419,88.4212405,node/13875696031,operational,false,https://www.openstreetmap.org/node/13875696031,
-karunamoyee,,Karunamoyee Gate C,,false,22.5863631,88.4217323,node/13875696032,operational,false,https://www.openstreetmap.org/node/13875696032,
-central-park,,Central Park Gate B,,false,22.5905795,88.4161054,node/13875696033,operational,false,https://www.openstreetmap.org/node/13875696033,
-central-park,,Central Park Gate A,,false,22.5907234,88.4153385,node/13875696034,operational,false,https://www.openstreetmap.org/node/13875696034,
-city-centre,,City Centre Gate A,,false,22.5873392,88.408623,node/13875696035,operational,false,https://www.openstreetmap.org/node/13875696035,
-city-centre,,City Centre Gate A,,false,22.5870753,88.4081885,node/13875696036,operational,false,https://www.openstreetmap.org/node/13875696036,
-city-centre,,City Centre Gate C,,false,22.5874201,88.4082149,node/13875696037,operational,false,https://www.openstreetmap.org/node/13875696037,
-city-centre,,City Centre Gate B,,false,22.5870861,88.4075953,node/13875696038,operational,false,https://www.openstreetmap.org/node/13875696038,
-bengal-chemical,,Bengal Chemical Gate A,,false,22.5795377,88.4016374,node/13875696039,operational,false,https://www.openstreetmap.org/node/13875696039,
-bengal-chemical,,Bengal Chemical Gate B,,false,22.5796111,88.4011986,node/13875696040,operational,false,https://www.openstreetmap.org/node/13875696040,
-bengal-chemical,,Bengal Chemical Gate A,,false,22.5804519,88.4014155,node/13875696041,operational,false,https://www.openstreetmap.org/node/13875696041,
-salt-lake-stadium,,Salt Lake Statdium Gate A,,false,22.5727324,88.4034248,node/13875696042,operational,false,https://www.openstreetmap.org/node/13875696042,
-salt-lake-stadium,,Bengal Chemical Gate B,,false,22.5729485,88.4029796,node/13875696043,operational,false,https://www.openstreetmap.org/node/13875696043,
-phoolbagan,,Phoolbagan Gate C,,false,22.572048,88.3895795,node/13290284992,operational,false,https://www.openstreetmap.org/node/13290284992,
-phoolbagan,,Phoolbagan Gate A,,false,22.5721677,88.3889902,node/13875696044,operational,false,https://www.openstreetmap.org/node/13875696044,
-phoolbagan,,Phoolbagan Gate B,,false,22.5721741,88.3903816,node/13875696045,operational,false,https://www.openstreetmap.org/node/13875696045,
-sealdah,C,Sealdah,,true,22.5664138,88.3714259,node/13291177195,operational,false,https://www.openstreetmap.org/node/13291177195,
-mahakaran,B,Mahakaran,,false,22.5726445,88.3504161,node/14062169989,operational,false,https://www.openstreetmap.org/node/14062169989,
-mahakaran,C,Mahakaran,,false,22.5726079,88.3508606,node/14395678235,operational,false,https://www.openstreetmap.org/node/14395678235,
-mahakaran,D,Mahakaran,,false,22.5718649,88.3505964,node/14395678236,operational,false,https://www.openstreetmap.org/node/14395678236,
-mahakaran,A,Mahakaran,,false,22.5708575,88.3494168,node/14395678237,operational,false,https://www.openstreetmap.org/node/14395678237,
-howrah,,Howrah Metro Subway,,true,22.5830014,88.3419436,node/13290121118,operational,false,https://www.openstreetmap.org/node/13290121118,
-joka,A,Joka Gate A,,false,22.4519084,88.3014043,node/13805961446,operational,false,https://www.openstreetmap.org/node/13805961446,
-joka,B,Joka Gate B,,false,22.4523798,88.3017424,node/13805961447,operational,false,https://www.openstreetmap.org/node/13805961447,
-joka,C,Joka Gate C,,false,22.4528771,88.3020624,node/13805961448,operational,false,https://www.openstreetmap.org/node/13805961448,
-joka,D,Joka Gate D,,false,22.4526773,88.3021897,node/13805961449,operational,false,https://www.openstreetmap.org/node/13805961449,
-joka,E,Joka Gate E,,false,22.4518431,88.3016167,node/13805961450,operational,false,https://www.openstreetmap.org/node/13805961450,
-thakurpukur,,Thakurpukur Gate C,,false,22.4648683,88.3075785,node/13805961440,operational,false,https://www.openstreetmap.org/node/13805961440,
-thakurpukur,,Thakurpukur Gate D,,false,22.464802,88.307768,node/13805961441,operational,false,https://www.openstreetmap.org/node/13805961441,
-thakurpukur,,Thakurpukur Gate A,,false,22.4637406,88.3072366,node/13805961442,operational,false,https://www.openstreetmap.org/node/13805961442,
-thakurpukur,,Thakurpukur Gate B,,false,22.4645058,88.3074562,node/13805961443,operational,false,https://www.openstreetmap.org/node/13805961443,
-thakurpukur,,Thakurpukur Gate E,,false,22.4644063,88.3076503,node/13805961444,operational,false,https://www.openstreetmap.org/node/13805961444,
-thakurpukur,,Thakurpukur Gate E,,false,22.4635937,88.307409,node/13805961445,operational,false,https://www.openstreetmap.org/node/13805961445,
-sakher-bazar,,Sakher Bazar Gate D,,false,22.47563,88.3101167,node/13805961434,operational,false,https://www.openstreetmap.org/node/13805961434,
-sakher-bazar,,Sakher Bazar Gate C,,false,22.4756009,88.3098759,node/13805961435,operational,false,https://www.openstreetmap.org/node/13805961435,
-sakher-bazar,,Sakher Bazar Gate B,,false,22.4746763,88.309823,node/13805961436,operational,false,https://www.openstreetmap.org/node/13805961436,
-sakher-bazar,,Sakher Bazar Gate A,,false,22.4742438,88.3097606,node/13805961437,operational,false,https://www.openstreetmap.org/node/13805961437,
-sakher-bazar,,Sakher Bazar Gate E,,false,22.4748238,88.3100797,node/13805961438,operational,false,https://www.openstreetmap.org/node/13805961438,
-sakher-bazar,,Sakher Bazar Gate F,,false,22.4742793,88.3100033,node/13805961439,operational,false,https://www.openstreetmap.org/node/13805961439,
-behala-chowrasta,,Behala Chowrasta Gate C,,false,22.4881336,88.3135481,node/13805961428,operational,false,https://www.openstreetmap.org/node/13805961428,
-behala-chowrasta,,Behala Chowrasta Gate D,,false,22.4880365,88.3136803,node/13805961429,operational,false,https://www.openstreetmap.org/node/13805961429,
-behala-chowrasta,,Behala Chowrasta Gate A,,false,22.4867974,88.3130162,node/13805961430,operational,false,https://www.openstreetmap.org/node/13805961430,
-behala-chowrasta,,Behala Chowrasta Gate B,,false,22.4876009,88.313287,node/13805961431,operational,false,https://www.openstreetmap.org/node/13805961431,
-behala-chowrasta,,Behala Chowrasta Gate F,,false,22.4868122,88.3132742,node/13805961432,operational,false,https://www.openstreetmap.org/node/13805961432,
-behala-chowrasta,,Behala Chowrasta Gate E,,false,22.4870962,88.3133777,node/13805961433,operational,false,https://www.openstreetmap.org/node/13805961433,
-behala-bazar,,Behala Bazar Gate A,,false,22.4982302,88.3171577,node/13805961422,operational,false,https://www.openstreetmap.org/node/13805961422,
-behala-bazar,,Behala Bazar Gate E,,false,22.4987862,88.3174365,node/13805961423,operational,false,https://www.openstreetmap.org/node/13805961423,
-behala-bazar,,Behala Bazar Gate D,,false,22.4995233,88.317574,node/13805961424,operational,false,https://www.openstreetmap.org/node/13805961424,
-behala-bazar,,Behala Bazar Gate C,,false,22.4995478,88.3173974,node/13805961425,operational,false,https://www.openstreetmap.org/node/13805961425,
-behala-bazar,,Behala Bazar Gate B,,false,22.4987579,88.3172758,node/13805961426,operational,false,https://www.openstreetmap.org/node/13805961426,
-behala-bazar,,Behala Bazar Gate F,,false,22.49807,88.3173293,node/13805961427,operational,false,https://www.openstreetmap.org/node/13805961427,
-taratala,,Taratala Gate F,,false,22.5070633,88.3201872,node/13805961416,operational,false,https://www.openstreetmap.org/node/13805961416,
-taratala,,Taratala Gate A,,false,22.5071864,88.320014,node/13805961417,operational,false,https://www.openstreetmap.org/node/13805961417,
-taratala,,Taratala Gate B,,false,22.5077922,88.3202509,node/13805961418,operational,false,https://www.openstreetmap.org/node/13805961418,
-taratala,,Taratala Gate C,,false,22.5084158,88.3205296,node/13805961419,operational,false,https://www.openstreetmap.org/node/13805961419,
-taratala,,Taratala Gate D,,false,22.50834,88.3207306,node/13805961420,operational,false,https://www.openstreetmap.org/node/13805961420,
-taratala,,Taratala Gate E,,false,22.5076263,88.320399,node/13805961421,operational,false,https://www.openstreetmap.org/node/13805961421,
-majerhat,,Majherhat Gate C,,false,22.5194422,88.3231315,node/13805961412,operational,false,https://www.openstreetmap.org/node/13805961412,
-majerhat,,Majherhat Gate D,,false,22.5195136,88.3236392,node/13805961413,operational,false,https://www.openstreetmap.org/node/13805961413,
-majerhat,,Majherhat Gate B,,false,22.517897,88.3231749,node/13805961414,operational,false,https://www.openstreetmap.org/node/13805961414,
-majerhat,,Majherhat Gate A,,false,22.5183751,88.3228879,node/13805961415,operational,false,https://www.openstreetmap.org/node/13805961415,
-satyajit-ray,,Satyajit Ray Gate 1,,false,22.4845453,88.3922351,node/13769822058,operational,false,https://www.openstreetmap.org/node/13769822058,
-satyajit-ray,,Satyajit Ray Gate 2,,false,22.4852699,88.3926584,node/13769822059,operational,false,https://www.openstreetmap.org/node/13769822059,
-satyajit-ray,,Satyajit Ray Gate 3,,false,22.4850999,88.3931175,node/13769822060,operational,false,https://www.openstreetmap.org/node/13769822060,
-satyajit-ray,,Satyajit Ray Gate 4,,false,22.4843291,88.392745,node/13769822061,operational,false,https://www.openstreetmap.org/node/13769822061,
-jyotirindra-nandi,,Jyotirindra Nandi Gate 1,,false,22.4954152,88.3980103,node/13769822062,operational,false,https://www.openstreetmap.org/node/13769822062,
-jyotirindra-nandi,,Jyotirindra Nandi Gate 2,,false,22.4960474,88.3983201,node/13769822063,operational,false,https://www.openstreetmap.org/node/13769822063,
-jyotirindra-nandi,,Jyotirindra Nandi Gate 4,,false,22.4956864,88.3986933,node/13769822064,operational,false,https://www.openstreetmap.org/node/13769822064,
-jyotirindra-nandi,,Jyotirindra Nandi Gate 3,,false,22.4962802,88.3989625,node/13769822065,operational,false,https://www.openstreetmap.org/node/13769822065,
-kavi-sukanta,,Kavi Sukanta Gate 1,,false,22.505234,88.4006623,node/13769822066,operational,false,https://www.openstreetmap.org/node/13769822066,
-kavi-sukanta,,Kavi Sukanta Gate 2,,false,22.5065759,88.4009029,node/13769822067,operational,false,https://www.openstreetmap.org/node/13769822067,
-kavi-sukanta,,Kavi Sukanta Gate 3,,false,22.5059605,88.4014337,node/13769822068,operational,false,https://www.openstreetmap.org/node/13769822068,
-kavi-sukanta,,Kavi Sukanta Gate 4,,false,22.5052221,88.401251,node/13769822069,operational,false,https://www.openstreetmap.org/node/13769822069,
-hemanta-mukhopadhyay,,Hemanta Mukhopadhyay Gate 1,,false,22.5142943,88.4013218,node/13769822070,operational,false,https://www.openstreetmap.org/node/13769822070,
-hemanta-mukhopadhyay,,Hemanta Mukhopadhyay Gate 4,,false,22.5144559,88.4019202,node/13769822071,operational,false,https://www.openstreetmap.org/node/13769822071,
-hemanta-mukhopadhyay,,Hemanta Mukhopadhyay Gate 2,,false,22.5157753,88.4008785,node/13769822072,operational,false,https://www.openstreetmap.org/node/13769822072,
-hemanta-mukhopadhyay,,Hemanta Mukhopadhyay Gate 3,,false,22.5159497,88.4014929,node/13769822073,operational,false,https://www.openstreetmap.org/node/13769822073,
-vip-bazar,,VIP Bazar Gate 2,,false,22.5244926,88.3960238,node/13769822074,operational,false,https://www.openstreetmap.org/node/13769822074,
-vip-bazar,,VIP Bazar Gate 1,,false,22.5239055,88.396403,node/13769822075,operational,false,https://www.openstreetmap.org/node/13769822075,
-vip-bazar,,VIP Bazar Gate 4,,false,22.5248708,88.3965786,node/13769822076,operational,false,https://www.openstreetmap.org/node/13769822076,
-vip-bazar,,VIP Bazar Gate 3,,false,22.525585,88.3961415,node/13769822077,operational,false,https://www.openstreetmap.org/node/13769822077,
-ritwik-ghatak,,Ritwick Ghatak Gate 1,,false,22.5323626,88.3957254,node/13769822078,operational,false,https://www.openstreetmap.org/node/13769822078,
-ritwik-ghatak,,Ritwick Ghatak Gate 3,,false,22.5321191,88.3963231,node/13769822079,operational,false,https://www.openstreetmap.org/node/13769822079,
-ritwik-ghatak,,Ritwick Ghatak Gate 2,,false,22.5335265,88.396735,node/13769822080,operational,false,https://www.openstreetmap.org/node/13769822080,
-barun-sengupta,,Barun Sengupta Gate 2,,false,22.5441845,88.3993288,node/13769822081,operational,false,https://www.openstreetmap.org/node/13769822081,
-barun-sengupta,,Barun Sengupta Gate 3,,false,22.5442056,88.3993666,node/13769822082,operational,false,https://www.openstreetmap.org/node/13769822082,
-barun-sengupta,,Barun Sengupta Gate 1,,false,22.5438622,88.3992443,node/13769822083,operational,false,https://www.openstreetmap.org/node/13769822083,
-barun-sengupta,,Barun Sengupta Gate 7,,false,22.5436116,88.3991747,node/13769822084,operational,false,https://www.openstreetmap.org/node/13769822084,
-barun-sengupta,,Barun Sengupta Gate 6,,false,22.5435537,88.3991976,node/13769822085,operational,false,https://www.openstreetmap.org/node/13769822085,
-barun-sengupta,,Barun Sengupta Gate 5,,false,22.5429745,88.3992173,node/13769874107,operational,false,https://www.openstreetmap.org/node/13769874107,
-barun-sengupta,,Barun Sengupta Gate 4,,false,22.5445894,88.3996575,node/13769874108,operational,false,https://www.openstreetmap.org/node/13769874108,
-beleghata,,Beleghata Gate,,false,22.5507776,88.4030163,node/13769874140,operational,false,https://www.openstreetmap.org/node/13769874140,
-beleghata,,Beleghata Gate,,false,22.5504438,88.4034448,node/13769874141,operational,false,https://www.openstreetmap.org/node/13769874141,
-beleghata,,Beleghata Gate 3,,false,22.5510048,88.4042728,node/13769874142,operational,false,https://www.openstreetmap.org/node/13769874142,
-beleghata,,Beleghata Gate 2,,false,22.5509861,88.4042107,node/13769874143,operational,false,https://www.openstreetmap.org/node/13769874143,
-beleghata,,Beleghata Gate 1,,false,22.5507828,88.4039716,node/13769874144,operational,false,https://www.openstreetmap.org/node/13769874144,
-beleghata,,Beleghata Gate 7,,false,22.5506314,88.4037699,node/13769874145,operational,false,https://www.openstreetmap.org/node/13769874145,
-beleghata,,Beleghata Gate 6,,false,22.55058,88.4037501,node/13769874146,operational,false,https://www.openstreetmap.org/node/13769874146,
-beleghata,,Beleghat Gate,,false,22.5501625,88.4035729,node/13769874147,operational,false,https://www.openstreetmap.org/node/13769874147,
-beleghata,,Beleghat Gate,,false,22.5511282,88.4047678,node/13769874148,operational,false,https://www.openstreetmap.org/node/13769874148,
+kavi-nazrul,,Kavi Nazrul Gate 2,,false,22.4642883,88.3801023,node/13748847574,operational,true,https://www.openstreetmap.org/node/13748847574,2026-12-11
+kavi-nazrul,,Kavi Nazrul Gate 1,,false,22.464111,88.3803357,node/13748847579,operational,true,https://www.openstreetmap.org/node/13748847579,2026-12-11
+shahid-khudiram,,Shahid Khudiram Gate 2,,false,22.4659479,88.3908875,node/4069901879,operational,true,https://www.openstreetmap.org/node/4069901879,2026-12-11
+shahid-khudiram,,Shahid Khudiram Gate 1,,false,22.4657957,88.390961,node/5576925239,operational,true,https://www.openstreetmap.org/node/5576925239,2026-12-11
+salt-lake-sector-v,,Salt Lake Sector V Gate A,,false,22.5805792,88.4286596,node/13875696026,operational,true,https://www.openstreetmap.org/node/13875696026,2026-12-11
+salt-lake-sector-v,,Salt Lake Sector V Gate B,,false,22.581226,88.4290159,node/13875696027,operational,true,https://www.openstreetmap.org/node/13875696027,2026-12-11
+karunamoyee,,Karunamoyee Gate A,,false,22.5866368,88.4210532,node/13875696028,operational,true,https://www.openstreetmap.org/node/13875696028,2026-12-11
+karunamoyee,,Karunamoyee Gate D,,false,22.5857814,88.4216755,node/13875696029,operational,true,https://www.openstreetmap.org/node/13875696029,2026-12-11
+karunamoyee,,Karunamoyee Gate C,,false,22.5860498,88.4219392,node/13875696030,operational,true,https://www.openstreetmap.org/node/13875696030,2026-12-11
+karunamoyee,,Karunamoyee Gate B,,false,22.5870419,88.4212405,node/13875696031,operational,true,https://www.openstreetmap.org/node/13875696031,2026-12-11
+karunamoyee,,Karunamoyee Gate C,,false,22.5863631,88.4217323,node/13875696032,operational,true,https://www.openstreetmap.org/node/13875696032,2026-12-11
+central-park,,Central Park Gate B,,false,22.5905795,88.4161054,node/13875696033,operational,true,https://www.openstreetmap.org/node/13875696033,2026-12-11
+central-park,,Central Park Gate A,,false,22.5907234,88.4153385,node/13875696034,operational,true,https://www.openstreetmap.org/node/13875696034,2026-12-11
+city-centre,,City Centre Gate A,,false,22.5873392,88.408623,node/13875696035,operational,true,https://www.openstreetmap.org/node/13875696035,2026-12-11
+city-centre,,City Centre Gate A,,false,22.5870753,88.4081885,node/13875696036,operational,true,https://www.openstreetmap.org/node/13875696036,2026-12-11
+city-centre,,City Centre Gate C,,false,22.5874201,88.4082149,node/13875696037,operational,true,https://www.openstreetmap.org/node/13875696037,2026-12-11
+city-centre,,City Centre Gate B,,false,22.5870861,88.4075953,node/13875696038,operational,true,https://www.openstreetmap.org/node/13875696038,2026-12-11
+bengal-chemical,,Bengal Chemical Gate A,,false,22.5795377,88.4016374,node/13875696039,operational,true,https://www.openstreetmap.org/node/13875696039,2026-12-11
+bengal-chemical,,Bengal Chemical Gate B,,false,22.5796111,88.4011986,node/13875696040,operational,true,https://www.openstreetmap.org/node/13875696040,2026-12-11
+bengal-chemical,,Bengal Chemical Gate A,,false,22.5804519,88.4014155,node/13875696041,operational,true,https://www.openstreetmap.org/node/13875696041,2026-12-11
+salt-lake-stadium,,Salt Lake Statdium Gate A,,false,22.5727324,88.4034248,node/13875696042,operational,true,https://www.openstreetmap.org/node/13875696042,2026-12-11
+salt-lake-stadium,,Bengal Chemical Gate B,,false,22.5729485,88.4029796,node/13875696043,operational,true,https://www.openstreetmap.org/node/13875696043,2026-12-11
+phoolbagan,,Phoolbagan Gate C,,false,22.572048,88.3895795,node/13290284992,operational,true,https://www.openstreetmap.org/node/13290284992,2026-12-11
+phoolbagan,,Phoolbagan Gate A,,false,22.5721677,88.3889902,node/13875696044,operational,true,https://www.openstreetmap.org/node/13875696044,2026-12-11
+phoolbagan,,Phoolbagan Gate B,,false,22.5721741,88.3903816,node/13875696045,operational,true,https://www.openstreetmap.org/node/13875696045,2026-12-11
+sealdah,C,Sealdah,,true,22.5664138,88.3714259,node/13291177195,operational,true,https://www.openstreetmap.org/node/13291177195,2026-12-11
+mahakaran,B,Mahakaran,,false,22.5726445,88.3504161,node/14062169989,operational,true,https://www.openstreetmap.org/node/14062169989,2026-12-11
+mahakaran,C,Mahakaran,,false,22.5726079,88.3508606,node/14395678235,operational,true,https://www.openstreetmap.org/node/14395678235,2026-12-11
+mahakaran,D,Mahakaran,,false,22.5718649,88.3505964,node/14395678236,operational,true,https://www.openstreetmap.org/node/14395678236,2026-12-11
+mahakaran,A,Mahakaran,,false,22.5708575,88.3494168,node/14395678237,operational,true,https://www.openstreetmap.org/node/14395678237,2026-12-11
+howrah,,Howrah Metro Subway,,true,22.5830014,88.3419436,node/13290121118,operational,true,https://www.openstreetmap.org/node/13290121118,2026-12-11
+joka,A,Joka Gate A,,false,22.4519084,88.3014043,node/13805961446,operational,true,https://www.openstreetmap.org/node/13805961446,2026-12-11
+joka,B,Joka Gate B,,false,22.4523798,88.3017424,node/13805961447,operational,true,https://www.openstreetmap.org/node/13805961447,2026-12-11
+joka,C,Joka Gate C,,false,22.4528771,88.3020624,node/13805961448,operational,true,https://www.openstreetmap.org/node/13805961448,2026-12-11
+joka,D,Joka Gate D,,false,22.4526773,88.3021897,node/13805961449,operational,true,https://www.openstreetmap.org/node/13805961449,2026-12-11
+joka,E,Joka Gate E,,false,22.4518431,88.3016167,node/13805961450,operational,true,https://www.openstreetmap.org/node/13805961450,2026-12-11
+thakurpukur,,Thakurpukur Gate C,,false,22.4648683,88.3075785,node/13805961440,operational,true,https://www.openstreetmap.org/node/13805961440,2026-12-11
+thakurpukur,,Thakurpukur Gate D,,false,22.464802,88.307768,node/13805961441,operational,true,https://www.openstreetmap.org/node/13805961441,2026-12-11
+thakurpukur,,Thakurpukur Gate A,,false,22.4637406,88.3072366,node/13805961442,operational,true,https://www.openstreetmap.org/node/13805961442,2026-12-11
+thakurpukur,,Thakurpukur Gate B,,false,22.4645058,88.3074562,node/13805961443,operational,true,https://www.openstreetmap.org/node/13805961443,2026-12-11
+thakurpukur,,Thakurpukur Gate E,,false,22.4644063,88.3076503,node/13805961444,operational,true,https://www.openstreetmap.org/node/13805961444,2026-12-11
+thakurpukur,,Thakurpukur Gate E,,false,22.4635937,88.307409,node/13805961445,operational,true,https://www.openstreetmap.org/node/13805961445,2026-12-11
+sakher-bazar,,Sakher Bazar Gate D,,false,22.47563,88.3101167,node/13805961434,operational,true,https://www.openstreetmap.org/node/13805961434,2026-12-11
+sakher-bazar,,Sakher Bazar Gate C,,false,22.4756009,88.3098759,node/13805961435,operational,true,https://www.openstreetmap.org/node/13805961435,2026-12-11
+sakher-bazar,,Sakher Bazar Gate B,,false,22.4746763,88.309823,node/13805961436,operational,true,https://www.openstreetmap.org/node/13805961436,2026-12-11
+sakher-bazar,,Sakher Bazar Gate A,,false,22.4742438,88.3097606,node/13805961437,operational,true,https://www.openstreetmap.org/node/13805961437,2026-12-11
+sakher-bazar,,Sakher Bazar Gate E,,false,22.4748238,88.3100797,node/13805961438,operational,true,https://www.openstreetmap.org/node/13805961438,2026-12-11
+sakher-bazar,,Sakher Bazar Gate F,,false,22.4742793,88.3100033,node/13805961439,operational,true,https://www.openstreetmap.org/node/13805961439,2026-12-11
+behala-chowrasta,,Behala Chowrasta Gate C,,false,22.4881336,88.3135481,node/13805961428,operational,true,https://www.openstreetmap.org/node/13805961428,2026-12-11
+behala-chowrasta,,Behala Chowrasta Gate D,,false,22.4880365,88.3136803,node/13805961429,operational,true,https://www.openstreetmap.org/node/13805961429,2026-12-11
+behala-chowrasta,,Behala Chowrasta Gate A,,false,22.4867974,88.3130162,node/13805961430,operational,true,https://www.openstreetmap.org/node/13805961430,2026-12-11
+behala-chowrasta,,Behala Chowrasta Gate B,,false,22.4876009,88.313287,node/13805961431,operational,true,https://www.openstreetmap.org/node/13805961431,2026-12-11
+behala-chowrasta,,Behala Chowrasta Gate F,,false,22.4868122,88.3132742,node/13805961432,operational,true,https://www.openstreetmap.org/node/13805961432,2026-12-11
+behala-chowrasta,,Behala Chowrasta Gate E,,false,22.4870962,88.3133777,node/13805961433,operational,true,https://www.openstreetmap.org/node/13805961433,2026-12-11
+behala-bazar,,Behala Bazar Gate A,,false,22.4982302,88.3171577,node/13805961422,operational,true,https://www.openstreetmap.org/node/13805961422,2026-12-11
+behala-bazar,,Behala Bazar Gate E,,false,22.4987862,88.3174365,node/13805961423,operational,true,https://www.openstreetmap.org/node/13805961423,2026-12-11
+behala-bazar,,Behala Bazar Gate D,,false,22.4995233,88.317574,node/13805961424,operational,true,https://www.openstreetmap.org/node/13805961424,2026-12-11
+behala-bazar,,Behala Bazar Gate C,,false,22.4995478,88.3173974,node/13805961425,operational,true,https://www.openstreetmap.org/node/13805961425,2026-12-11
+behala-bazar,,Behala Bazar Gate B,,false,22.4987579,88.3172758,node/13805961426,operational,true,https://www.openstreetmap.org/node/13805961426,2026-12-11
+behala-bazar,,Behala Bazar Gate F,,false,22.49807,88.3173293,node/13805961427,operational,true,https://www.openstreetmap.org/node/13805961427,2026-12-11
+taratala,,Taratala Gate F,,false,22.5070633,88.3201872,node/13805961416,operational,true,https://www.openstreetmap.org/node/13805961416,2026-12-11
+taratala,,Taratala Gate A,,false,22.5071864,88.320014,node/13805961417,operational,true,https://www.openstreetmap.org/node/13805961417,2026-12-11
+taratala,,Taratala Gate B,,false,22.5077922,88.3202509,node/13805961418,operational,true,https://www.openstreetmap.org/node/13805961418,2026-12-11
+taratala,,Taratala Gate C,,false,22.5084158,88.3205296,node/13805961419,operational,true,https://www.openstreetmap.org/node/13805961419,2026-12-11
+taratala,,Taratala Gate D,,false,22.50834,88.3207306,node/13805961420,operational,true,https://www.openstreetmap.org/node/13805961420,2026-12-11
+taratala,,Taratala Gate E,,false,22.5076263,88.320399,node/13805961421,operational,true,https://www.openstreetmap.org/node/13805961421,2026-12-11
+majherhat,,Majherhat Gate C,,false,22.5194422,88.3231315,node/13805961412,operational,true,https://www.openstreetmap.org/node/13805961412,2026-12-11
+majherhat,,Majherhat Gate D,,false,22.5195136,88.3236392,node/13805961413,operational,true,https://www.openstreetmap.org/node/13805961413,2026-12-11
+majherhat,,Majherhat Gate B,,false,22.517897,88.3231749,node/13805961414,operational,true,https://www.openstreetmap.org/node/13805961414,2026-12-11
+majherhat,,Majherhat Gate A,,false,22.5183751,88.3228879,node/13805961415,operational,true,https://www.openstreetmap.org/node/13805961415,2026-12-11
+satyajit-ray,,Satyajit Ray Gate 1,,false,22.4845453,88.3922351,node/13769822058,operational,true,https://www.openstreetmap.org/node/13769822058,2026-12-11
+satyajit-ray,,Satyajit Ray Gate 2,,false,22.4852699,88.3926584,node/13769822059,operational,true,https://www.openstreetmap.org/node/13769822059,2026-12-11
+satyajit-ray,,Satyajit Ray Gate 3,,false,22.4850999,88.3931175,node/13769822060,operational,true,https://www.openstreetmap.org/node/13769822060,2026-12-11
+satyajit-ray,,Satyajit Ray Gate 4,,false,22.4843291,88.392745,node/13769822061,operational,true,https://www.openstreetmap.org/node/13769822061,2026-12-11
+jyotirindra-nandi,,Jyotirindra Nandi Gate 1,,false,22.4954152,88.3980103,node/13769822062,operational,true,https://www.openstreetmap.org/node/13769822062,2026-12-11
+jyotirindra-nandi,,Jyotirindra Nandi Gate 2,,false,22.4960474,88.3983201,node/13769822063,operational,true,https://www.openstreetmap.org/node/13769822063,2026-12-11
+jyotirindra-nandi,,Jyotirindra Nandi Gate 4,,false,22.4956864,88.3986933,node/13769822064,operational,true,https://www.openstreetmap.org/node/13769822064,2026-12-11
+jyotirindra-nandi,,Jyotirindra Nandi Gate 3,,false,22.4962802,88.3989625,node/13769822065,operational,true,https://www.openstreetmap.org/node/13769822065,2026-12-11
+kavi-sukanta,,Kavi Sukanta Gate 1,,false,22.505234,88.4006623,node/13769822066,operational,true,https://www.openstreetmap.org/node/13769822066,2026-12-11
+kavi-sukanta,,Kavi Sukanta Gate 2,,false,22.5065759,88.4009029,node/13769822067,operational,true,https://www.openstreetmap.org/node/13769822067,2026-12-11
+kavi-sukanta,,Kavi Sukanta Gate 3,,false,22.5059605,88.4014337,node/13769822068,operational,true,https://www.openstreetmap.org/node/13769822068,2026-12-11
+kavi-sukanta,,Kavi Sukanta Gate 4,,false,22.5052221,88.401251,node/13769822069,operational,true,https://www.openstreetmap.org/node/13769822069,2026-12-11
+hemanta-mukhopadhyay,,Hemanta Mukhopadhyay Gate 1,,false,22.5142943,88.4013218,node/13769822070,operational,true,https://www.openstreetmap.org/node/13769822070,2026-12-11
+hemanta-mukhopadhyay,,Hemanta Mukhopadhyay Gate 4,,false,22.5144559,88.4019202,node/13769822071,operational,true,https://www.openstreetmap.org/node/13769822071,2026-12-11
+hemanta-mukhopadhyay,,Hemanta Mukhopadhyay Gate 2,,false,22.5157753,88.4008785,node/13769822072,operational,true,https://www.openstreetmap.org/node/13769822072,2026-12-11
+hemanta-mukhopadhyay,,Hemanta Mukhopadhyay Gate 3,,false,22.5159497,88.4014929,node/13769822073,operational,true,https://www.openstreetmap.org/node/13769822073,2026-12-11
+vip-bazar,,VIP Bazar Gate 2,,false,22.5244926,88.3960238,node/13769822074,operational,true,https://www.openstreetmap.org/node/13769822074,2026-12-11
+vip-bazar,,VIP Bazar Gate 1,,false,22.5239055,88.396403,node/13769822075,operational,true,https://www.openstreetmap.org/node/13769822075,2026-12-11
+vip-bazar,,VIP Bazar Gate 4,,false,22.5248708,88.3965786,node/13769822076,operational,true,https://www.openstreetmap.org/node/13769822076,2026-12-11
+vip-bazar,,VIP Bazar Gate 3,,false,22.525585,88.3961415,node/13769822077,operational,true,https://www.openstreetmap.org/node/13769822077,2026-12-11
+ritwik-ghatak,,Ritwick Ghatak Gate 1,,false,22.5323626,88.3957254,node/13769822078,operational,true,https://www.openstreetmap.org/node/13769822078,2026-12-11
+ritwik-ghatak,,Ritwick Ghatak Gate 3,,false,22.5321191,88.3963231,node/13769822079,operational,true,https://www.openstreetmap.org/node/13769822079,2026-12-11
+ritwik-ghatak,,Ritwick Ghatak Gate 2,,false,22.5335265,88.396735,node/13769822080,operational,true,https://www.openstreetmap.org/node/13769822080,2026-12-11
+barun-sengupta,,Barun Sengupta Gate 2,,false,22.5441845,88.3993288,node/13769822081,operational,true,https://www.openstreetmap.org/node/13769822081,2026-12-11
+barun-sengupta,,Barun Sengupta Gate 3,,false,22.5442056,88.3993666,node/13769822082,operational,true,https://www.openstreetmap.org/node/13769822082,2026-12-11
+barun-sengupta,,Barun Sengupta Gate 1,,false,22.5438622,88.3992443,node/13769822083,operational,true,https://www.openstreetmap.org/node/13769822083,2026-12-11
+barun-sengupta,,Barun Sengupta Gate 7,,false,22.5436116,88.3991747,node/13769822084,operational,true,https://www.openstreetmap.org/node/13769822084,2026-12-11
+barun-sengupta,,Barun Sengupta Gate 6,,false,22.5435537,88.3991976,node/13769822085,operational,true,https://www.openstreetmap.org/node/13769822085,2026-12-11
+barun-sengupta,,Barun Sengupta Gate 5,,false,22.5429745,88.3992173,node/13769874107,operational,true,https://www.openstreetmap.org/node/13769874107,2026-12-11
+barun-sengupta,,Barun Sengupta Gate 4,,false,22.5445894,88.3996575,node/13769874108,operational,true,https://www.openstreetmap.org/node/13769874108,2026-12-11
+beleghata,,Beleghata Gate,,false,22.5507776,88.4030163,node/13769874140,operational,true,https://www.openstreetmap.org/node/13769874140,2026-12-11
+beleghata,,Beleghata Gate,,false,22.5504438,88.4034448,node/13769874141,operational,true,https://www.openstreetmap.org/node/13769874141,2026-12-11
+beleghata,,Beleghata Gate 3,,false,22.5510048,88.4042728,node/13769874142,operational,true,https://www.openstreetmap.org/node/13769874142,2026-12-11
+beleghata,,Beleghata Gate 2,,false,22.5509861,88.4042107,node/13769874143,operational,true,https://www.openstreetmap.org/node/13769874143,2026-12-11
+beleghata,,Beleghata Gate 1,,false,22.5507828,88.4039716,node/13769874144,operational,true,https://www.openstreetmap.org/node/13769874144,2026-12-11
+beleghata,,Beleghata Gate 7,,false,22.5506314,88.4037699,node/13769874145,operational,true,https://www.openstreetmap.org/node/13769874145,2026-12-11
+beleghata,,Beleghata Gate 6,,false,22.55058,88.4037501,node/13769874146,operational,true,https://www.openstreetmap.org/node/13769874146,2026-12-11
+beleghata,,Beleghat Gate,,false,22.5501625,88.4035729,node/13769874147,operational,true,https://www.openstreetmap.org/node/13769874147,2026-12-11
+beleghata,,Beleghat Gate,,false,22.5511282,88.4047678,node/13769874148,operational,true,https://www.openstreetmap.org/node/13769874148,2026-12-11

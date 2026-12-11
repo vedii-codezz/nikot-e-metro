@@ -2,7 +2,7 @@
 
 export type Point = { lat: number; lon: number };
 
-export type DataStatus = "operational" | "under_construction" | "planned";
+export type DataStatus = "operational" | "under_construction" | "planned" | "closed";
 type Provenance = { status: DataStatus; verified: boolean };
 
 // Inputs: plain copies of DB rows (DATA_MODEL §3), only the fields routing needs.

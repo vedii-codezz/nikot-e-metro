@@ -1,3 +1,3 @@
 from_station_id,from_line_id,to_station_id,to_line_id,walk_distance_m,notes_en,notes_bn,status,verified,source_url,verified_at
-noapara,blue,noapara,yellow,,,,operational,false,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
-esplanade,blue,esplanade,green,,,,operational,false,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",
+noapara,blue,noapara,yellow,,,,operational,true,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",2026-12-11
+esplanade,blue,esplanade,green,,,,operational,true,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",2026-12-11

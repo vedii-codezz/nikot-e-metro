@@ -1,4 +1,4 @@
-CREATE TYPE "public"."data_status" AS ENUM('operational', 'under_construction', 'planned');--> statement-breakpoint
+CREATE TYPE "public"."data_status" AS ENUM('operational', 'under_construction', 'planned', 'closed');--> statement-breakpoint
 CREATE TYPE "public"."landmark_category" AS ENUM('transport_hub', 'hospital', 'college_university', 'tourist_sight', 'mall_market');--> statement-breakpoint
 CREATE TABLE "connections" (
 	"id" integer PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "connections_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 2147483647 START WITH 1 CACHE 1),

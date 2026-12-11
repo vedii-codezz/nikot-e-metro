@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { generateSeed, normName, type MrkLine, type Osm, type OsmEl } from "./seed-gen.ts";
+import { generateSeed, type Decisions, normName, type MrkLine, type Osm, type OsmEl } from "./seed-gen.ts";
 
 // Fictional network. Red: Alpha, Beta (OSM ref differs), Gamma Junction (shared with Teal), Delta (no MRK name,
 // OSM ref differs → position only). Teal: Gamma Junction, Epsilon (names differ), a second "Alpha" (other code).
@@ -37,10 +37,11 @@ const mrk = [
   line("red", [["AAA1", "ALPHA"], ["BBB1", "Beta"], ["CCC1", "Gamma Junction Metro Station"], ["DDD1", null]]),
   line("teal", [["CCC1", "Gamma Junction"], ["EEE1", "Epsilonn"], ["FFF1", "Alpha"]]),
 ];
+const none: Decisions = { stationNames: {}, connectionStatus: {}, noInterchange: {}, bnSingleSource: false, lineNamesBn: {}, ownerConfirmed: {} };
 const colours = { red: "#AA0000", teal: "#00AAAA" };
 
 describe("generateSeed", () => {
-  const out = generateSeed(osm, mrk, colours, "2026-12-12");
+  const out = generateSeed(osm, mrk, colours, "2026-12-12", none);
   const byId = Object.fromEntries(out.stations.map((s) => [s.id, s]));
   const reviewed = (kind: string, text: string) => out.review.some((r) => r.kind === kind && `${r.subject} ${r.detail}`.includes(text));
 
@@ -79,14 +80,14 @@ describe("generateSeed", () => {
   });
 
   it("verifies nothing before the owner approves", () => {
-    const pending = generateSeed(osm, mrk, colours, null);
+    const pending = generateSeed(osm, mrk, colours, null, none);
     const rows = [...pending.lines, ...pending.stations, ...pending.connections, ...pending.interchanges, ...pending.station_entrances];
     expect(rows.every((r) => r.verified === false && r.verified_at === null)).toBe(true);
   });
 
   it("does not verify Connections whose order OSM contradicts", () => {
     const swapped = [line("red", [["BBB1", "Beta"], ["AAA1", "Alpha"], ["CCC1", "Gamma Junction"], ["DDD1", null]]), mrk[1]];
-    const res = generateSeed(osm, swapped, colours, "2026-12-12");
+    const res = generateSeed(osm, swapped, colours, "2026-12-12", none);
     const red = res.connections.filter((c) => c.line_id === "red").map((c) => [c.from_station_id, c.to_station_id, c.verified]);
     expect(red).toEqual([["beta", "alpha", true], ["alpha", "gamma-junction", false], ["gamma-junction", "delta", false]]);
     expect(res.review.some((r) => r.kind === "order" && r.subject === "Red Line")).toBe(true);
@@ -96,7 +97,7 @@ describe("generateSeed", () => {
 describe("generateSeed gaps", () => {
   it("never bridges a station it cannot match, and keeps MRK seq", () => {
     const withGap = [line("red", [["AAA1", "Alpha"], ["ZZZ1", "Zeta"], ["BBB1", "Beta"], ["CCC1", "Gamma Junction"]]), mrk[1]];
-    const res = generateSeed(osm, withGap, colours, null);
+    const res = generateSeed(osm, withGap, colours, null, none);
     const red = res.station_lines.filter((r) => r.line_id === "red").map((r) => [r.station_id, r.seq]);
     expect(red).toEqual([["alpha", 1], ["beta", 3], ["gamma-junction", 4]]);
     expect(res.connections.filter((c) => c.line_id === "red").map((c) => c.from_station_id)).toEqual(["beta"]);
@@ -106,10 +107,35 @@ describe("generateSeed gaps", () => {
   it("finds a station that is not on the OSM route by code among all station nodes, flagged and not a candidate", () => {
     const offRoute: Osm = { ...osm, stations: [...osm.stations, st(7, "Omega", "OOO1", 22.62)] };
     const teal = line("teal", [["CCC1", "Gamma Junction"], ["EEE1", "Epsilonn"], ["FFF1", "Alpha"], ["OOO1", "Omega"]]);
-    const res = generateSeed(offRoute, [mrk[0], teal], colours, "2026-12-12");
+    const res = generateSeed(offRoute, [mrk[0], teal], colours, "2026-12-12", none);
     expect(res.stations.find((s) => s.id === "omega")).toMatchObject({ osm_id: "node/7", verified: false });
     expect(res.connections.find((c) => c.to_station_id === "omega")).toMatchObject({ verified: false });
     expect(res.review.some((r) => r.detail.includes("Omega") && r.detail.includes("not on the OSM route"))).toBe(true);
+  });
+});
+
+describe("owner decisions", () => {
+  const decided: Decisions = { stationNames: { BBB1: "Beta Prime" }, connectionStatus: { "AAA1>BBB1": "closed" }, noInterchange: {}, bnSingleSource: true, lineNamesBn: { red: "লাল" }, ownerConfirmed: { DDD1: "2026-12-11" } };
+  const out = generateSeed(osm, mrk, colours, "2026-12-12", decided);
+
+  it("shows the owner's name, keeps the source spellings as aliases and the id follows the name", () => {
+    expect(out.stations.find((s) => s.id === "beta-prime")).toMatchObject({ name_en: "Beta Prime", aliases: "Beta;BBBX" });
+    expect(out.stations.find((s) => s.id === "alpha")?.aliases).toBe("");
+  });
+
+  it("gives a decided Connection its status, which is never verified-and-operational", () => {
+    expect(out.connections.find((c) => c.from_station_id === "alpha" && c.to_station_id === "beta-prime")).toMatchObject({ status: "closed" });
+    expect(out.connections.find((c) => c.line_id === "red" && c.to_station_id === "gamma-junction")).toMatchObject({ status: "operational" });
+  });
+
+  it("verifies an owner-confirmed Station and its Connections with a traceable source; the Bengali Line name is used", () => {
+    expect(out.stations.find((s) => s.id === "delta")).toMatchObject({ verified: true, source_url: "owner-confirmed 2026-12-11", verified_at: "2026-12-12" });
+    expect(out.connections.find((c) => c.to_station_id === "delta")).toMatchObject({ verified: true, source_url: "owner-confirmed 2026-12-11" });
+    expect(out.lines.find((l) => l.id === "red")?.name_bn).toBe("লাল");
+  });
+
+  it("flags Bengali names as single-source", () => {
+    expect(out.review.some((r) => r.subject.startsWith("Bengali names: single source"))).toBe(true);
   });
 });
 
