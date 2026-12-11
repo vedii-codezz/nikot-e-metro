@@ -81,7 +81,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 - [x] Nearest Stations screen (list first, mini map later)
 - [x] Journey Result screen (legs, labels `estimated`/`routed`, ride time with `approximate` label, walk-only suggestion)
 - [x] Station Details screen
-- [ ] Empty, loading and error states for each screen
+- [x] Empty, loading and error states for each screen + accessibility-only Lighthouse gate on the 4 screens, EN and BN (`npm run a11y` against a running server; 2026-12-11: all 100, target ≥ 95)
 
 ## M7 · Network Map + MVP release
 

@@ -14,7 +14,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "a11y": "node scripts/a11y-lighthouse.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.2",

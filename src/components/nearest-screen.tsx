@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo } from "react";
 import { postJson, errorMessageKey } from "@/lib/api-client";
 import { useGeolocation } from "@/lib/geo/use-geolocation";
-import { formatDistance, formatMinutes } from "@/lib/i18n/format";
+import { formatCount, formatDistance, formatMinutes } from "@/lib/i18n/format";
 import { localizedName } from "@/lib/i18n/names";
 import { decodePlace, encodePlace } from "@/lib/places";
 import { useApiRequest } from "@/lib/use-api-request";
@@ -49,7 +49,7 @@ export function NearestScreen({ from }: { from: string | undefined }) {
             return (
               <li key={s.id} className="rounded-lg bg-surface p-4">
                 <h2 lang={name.lang} className="text-lg font-bold">
-                  <span className="numeric" aria-hidden="true">{i + 1} </span>
+                  <span className="numeric" aria-hidden="true">{formatCount(lang, i + 1)} </span>
                   {name.text}
                 </h2>
                 <p className="mt-1 flex flex-wrap gap-1">{s.lines.map((l) => <LineChip key={l.id} line={l} />)}</p>
