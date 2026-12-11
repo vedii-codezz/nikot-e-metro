@@ -115,10 +115,12 @@ export const en = {
     miniLabel: "Map of the route",
     approxPath: "Approximate path",
   },
+  sheet: { close: "Close", fullDetails: "Full details", label: "Station details" },
   shell: {
     skipToContent: "Skip to content",
     mainNav: "Main",
     home: "Home",
+    map: "Map",
     nearest: "Nearest",
   },
   footer: {

@@ -51,10 +51,10 @@ describe("AppShell", () => {
 });
 
 describe("bottom navigation", () => {
-  it("has Home and Nearest only (Map arrives in M7), each a link with a text label", () => {
+  it("has Home, Nearest and Map, each a link with a text label", () => {
     shell();
     const nav = screen.getByRole("navigation", { name: "Main" });
-    expect(within(nav).getAllByRole("link").map((a) => [a.textContent, a.getAttribute("href")])).toEqual([["Home", "/"], ["Nearest", "/nearest"]]);
+    expect(within(nav).getAllByRole("link").map((a) => [a.textContent, a.getAttribute("href")])).toEqual([["Home", "/"], ["Nearest", "/nearest"], ["Map", "/map"]]);
   });
 
   it("marks the current page with aria-current and a text-weight cue, not colour alone", () => {

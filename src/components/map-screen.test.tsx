@@ -1,0 +1,104 @@
+// @vitest-environment jsdom
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import type { NetworkFC } from "@/lib/map/network-data";
+import { LanguageProvider } from "./language-provider";
+
+// The real map needs WebGL; this stand-in shows what it was given and lets a test "tap" a Station.
+vi.mock("./network-map-lazy", () => ({
+  NetworkMapLazy: ({ data, showPlanned, onSelectStation }: { data: NetworkFC; showPlanned: boolean; onSelectStation: (id: string) => void }) => (
+    <div data-testid="map" data-planned={String(showPlanned)} data-features={data.features.length}>
+      <button onClick={() => onSelectStation("a")}>tap Station A</button>
+    </div>
+  ),
+}));
+vi.mock("./station-sheet", () => ({ StationSheet: ({ id, onClose }: { id: string; onClose: () => void }) => <div role="dialog">sheet {id}<button onClick={onClose}>Close</button></div> }));
+
+const { MapScreen } = await import("./map-screen");
+
+const st = (id: string, nameEn: string, lineIds: string[], status = "operational") => ({
+  type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [88.3, 22.5] as [number, number] },
+  properties: { kind: "station" as const, id, nameEn, nameBn: `${nameEn}-bn`, lineIds, status, verified: true },
+});
+const net: NetworkFC = {
+  type: "FeatureCollection",
+  features: [st("b", "Beta", ["x"]), st("a", "Alpha", ["x", "y"]), st("p", "Planned P", ["z"], "planned")],
+  lines: [
+    { id: "x", nameEn: "X Line", nameBn: "এক্স লাইন", colorHex: "#1D4ED8", status: "operational", verified: true },
+    { id: "y", nameEn: "Y Line", nameBn: "ওয়াই লাইন", colorHex: "#15803D", status: "operational", verified: true },
+    { id: "z", nameEn: "Z Line", nameBn: "জেড লাইন", colorHex: "#7E22CE", status: "planned", verified: true },
+  ],
+};
+const fetchMock = vi.fn();
+const setup = (lang: "en" | "bn" = "en") => render(<LanguageProvider initialLang={lang}><MapScreen /></LanguageProvider>);
+beforeEach(() => { fetchMock.mockReset().mockResolvedValue(new Response(JSON.stringify(net))); vi.stubGlobal("fetch", fetchMock); });
+afterEach(() => vi.unstubAllGlobals());
+
+describe("MapScreen", () => {
+  it("loads the whole network once and hides planned items by default", async () => {
+    setup();
+    const map = await screen.findByTestId("map");
+    expect(fetchMock.mock.calls[0][0]).toBe("/api/network?include=all");
+    expect(map.getAttribute("data-planned")).toBe("false");
+  });
+
+  it("'Show planned lines' is a labelled checkbox that updates the map and adds the Line to the legend with a text status", async () => {
+    setup();
+    await screen.findByTestId("map");
+    const legend = screen.getByRole("region", { name: "Legend" });
+    expect(within(legend).queryByText("Z Line")).toBeNull();
+    await userEvent.click(screen.getByRole("checkbox", { name: "Show planned lines" }));
+    expect(screen.getByTestId("map").getAttribute("data-planned")).toBe("true");
+    expect(within(legend).getByText("Z Line")).toBeTruthy();
+    expect(within(legend).getByText("Planned")).toBeTruthy();
+  });
+
+  it("legend shows every open Line with its name, never colour alone", async () => {
+    setup();
+    await screen.findByTestId("map");
+    const legend = screen.getByRole("region", { name: "Legend" });
+    expect(within(legend).getByText("X Line")).toBeTruthy();
+    expect(within(legend).getByText("Y Line")).toBeTruthy();
+  });
+
+  it("tapping a Station opens its sheet; closing it removes it", async () => {
+    setup();
+    await userEvent.click(await screen.findByRole("button", { name: "tap Station A" }));
+    expect(screen.getByRole("dialog").textContent).toContain("sheet a");
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("list view: Stations per Line, sorted by name, each a button that opens the sheet; planned ones only when shown", async () => {
+    setup();
+    await screen.findByTestId("map");
+    await userEvent.click(screen.getByRole("button", { name: "List view" }));
+    expect(screen.queryByTestId("map")).toBeNull();
+    const x = screen.getByRole("heading", { name: "Stations on X Line" }).parentElement!;
+    expect(within(x).getAllByRole("button").map((b) => b.textContent)).toEqual(["Alpha", "Beta"]);
+    expect(screen.getByRole("heading", { name: "Stations on Y Line" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Stations on Z Line" })).toBeNull();
+    await userEvent.click(within(x).getByRole("button", { name: "Alpha" }));
+    expect(screen.getByRole("dialog").textContent).toContain("sheet a");
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    await userEvent.click(screen.getByRole("checkbox", { name: "Show planned lines" }));
+    expect(screen.getByRole("heading", { name: "Stations on Z Line" })).toBeTruthy();
+    await userEvent.click(screen.getByRole("button", { name: "Map view" }));
+    expect(screen.getByTestId("map")).toBeTruthy();
+  });
+
+  it("shows an error with Try again when the network cannot be loaded", async () => {
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({ error: { code: "INTERNAL" } }), { status: 500 }));
+    setup();
+    expect((await screen.findByRole("alert")).textContent).toContain("Something went wrong");
+    expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
+  });
+
+  it("is in Bengali", async () => {
+    setup("bn");
+    expect(await screen.findByRole("heading", { level: 1, name: "নেটওয়ার্ক মানচিত্র" })).toBeTruthy();
+    expect(screen.getByRole("checkbox", { name: "পরিকল্পিত লাইন দেখান" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "তালিকা" })).toBeTruthy();
+  });
+});

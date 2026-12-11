@@ -91,11 +91,11 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 - [x] OpenFreeMap styles via env `NEXT_PUBLIC_MAP_STYLE_LIGHT_URL` / `NEXT_PUBLIC_MAP_STYLE_DARK_URL` (`liberty` / `dark`)
 - [x] MapLibre component (client-only, lazy) with attribution
 - [x] Render `/api/network` Lines + Stations; Yellow Line casing (light), all-Line casing (dark)
-- [ ] "Show planned" toggle, dashed/faded styling
-- [ ] Station tap → Station Details sheet
-- [ ] List view alternative
+- [x] "Show planned" toggle, dashed/faded styling
+- [x] Station tap → Station Details sheet
+- [x] List view alternative
 - [ ] Mini map on Nearest Stations and Journey Result
-- [ ] Map in the bottom nav + `/map` page
+- [x] Map in the bottom nav + `/map` page
 - [ ] Accessibility pass (axe + keyboard, EN and BN, light and dark) and TalkBack checklist in `docs/A11Y-TALKBACK.md` (owner runs it)
 - [ ] Lighthouse mobile performance run: DevTools "Fast 4G" + 4× CPU, < 2 s (SPEC §8), fix issues. **Push after this task for a phone preview.**
 - [ ] About page: OSM/ODbL, OpenFreeMap, MRK attribution

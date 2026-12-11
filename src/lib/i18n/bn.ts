@@ -117,10 +117,12 @@ export const bn: typeof en = {
     miniLabel: "পথের মানচিত্র",
     approxPath: "আনুমানিক পথ",
   },
+  sheet: { close: "বন্ধ করুন", fullDetails: "পুরো বিবরণ", label: "স্টেশনের বিবরণ" },
   shell: {
     skipToContent: "মূল অংশে যান",
     mainNav: "প্রধান মেনু",
     home: "হোম",
+    map: "মানচিত্র",
     nearest: "নিকটতম",
   },
   footer: {

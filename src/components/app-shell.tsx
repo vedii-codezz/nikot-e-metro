@@ -7,13 +7,14 @@ import { ISSUES_URL } from "@/lib/site";
 import { useLanguage } from "./language-provider";
 import { LanguageToggle } from "./language-toggle";
 
-/** Header, main landmark, footer and bottom nav shared by every screen. Map joins the nav in M7. */
+/** Header, main landmark, footer and bottom nav shared by every screen.  */
 export function AppShell({ children }: { children: ReactNode }) {
   const { t } = useLanguage();
   const path = usePathname();
   const items = [
     { href: "/", label: t.shell.home },
     { href: "/nearest", label: t.shell.nearest },
+    { href: "/map", label: t.shell.map },
   ];
   const current = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
   return (
