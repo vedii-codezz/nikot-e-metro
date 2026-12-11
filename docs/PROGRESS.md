@@ -10,10 +10,13 @@ Branch `m7-finish`. Not merged to main. Rules: one commit per task, lint/typeche
 - Favicon (icon.svg, icon.png 32 px, favicon.ico; served and linked, verified locally)
 - Footer padding + fixed nav (measured: last footer link clear of the nav at scroll end, 360×640, EN/BN)
 - Stations ordered along each Line: `orderAlongLine` (pure, tested) + `lines[].stationIds` in /api/network + ordered list view; checked on real data (Blue 26 stations Dakshineshwar → … ; Green, Purple, Yellow, Orange also contiguous)
-
 - Progressive walking: Nearest and Journey ask for `walk: "estimated"` (instant), then upgrade each Walking Leg via `POST /api/walk`, one at a time (server keeps FOSSGIS at 1 req/s); polite sr-only live region, no layout shift; fallback notice if a leg falls back
-All four M7-finish tasks are done. Remaining M7: MRK terms review (owner), production deploy of this branch (needs owner OK to merge).
+- Lighthouse accessibility re-run (local production build): 100 on Home, Nearest, Journey, Station, Map in EN and BN (Bengali Journey was 96)
+
+## Next
+Nothing queued on this branch. Waiting on the owner: merge `m7-finish` to main (production deploy), MRK terms review, TalkBack run, mini-map check on a phone. Do not start M8 yet.
 
 ## Open questions
-- Fresh routed Nearest takes ~4.5 s (see above). Options: route only the nearest 1 Station and estimate the rest (labelled), or show the estimated list first and upgrade to routed. Owner decision (scope).
-- MRK terms review is still the owner's (docs/MRK-TERMS-NOTES.md). The About page uses the plain attribution and "independent project" wording only.
+- Resolved: fresh routed Nearest was ~4.5 s; now the estimated list shows at once and walks upgrade one by one (owner's decision, 2026-12-12). Not measured on production yet.
+- MRK terms review is still the owner's (docs/MRK-TERMS-NOTES.md). The About page keeps the "independent project, not run by Metro Railway Kolkata" sentence (owner confirmed).
+- Mini map on the owner's phone: owner will report.
