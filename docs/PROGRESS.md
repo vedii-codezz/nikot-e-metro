@@ -7,9 +7,10 @@ Branch `m7-finish`. Not merged to main. Rules: one commit per task, lint/typeche
 
 ## Done
 - About page (`/about`, EN+BN, footer link) — tests, lint, typecheck green
+- Favicon (icon.svg, icon.png 32 px, favicon.ico; served and linked, verified locally)
 
 ## Next
-2. Favicon · 3. Footer bottom padding · 4. Stations ordered along each Line
+3. Footer bottom padding · 4. Stations ordered along each Line
 
 ## Open questions
 - Fresh routed Nearest takes ~4.5 s (see above). Options: route only the nearest 1 Station and estimate the rest (labelled), or show the estimated list first and upgrade to routed. Owner decision (scope).
