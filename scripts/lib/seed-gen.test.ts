@@ -134,6 +134,12 @@ describe("owner decisions", () => {
     expect(out.lines.find((l) => l.id === "red")?.name_bn).toBe("লাল");
   });
 
+  it("strips a trailing Bengali 'metro station' from the display name and keeps the full OSM name as an alias", () => {
+    const withSuffix: Osm = { ...osm, stations: osm.stations.map((e) => (e.id === 1 ? { ...e, tags: { ...e.tags!, "name:bn": "আলফা মেট্রো স্টেশন" } } : e)) };
+    const res = generateSeed(withSuffix, mrk, colours, null, none);
+    expect(res.stations.find((x) => x.id === "alpha")).toMatchObject({ name_bn: "আলফা", aliases: "আলফা মেট্রো স্টেশন" });
+  });
+
   it("flags Bengali names as single-source", () => {
     expect(out.review.some((r) => r.subject.startsWith("Bengali names: single source"))).toBe(true);
   });

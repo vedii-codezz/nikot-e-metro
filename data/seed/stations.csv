@@ -32,7 +32,7 @@ city-centre,City Centre,সিটি সেন্টার,,22.5870993,88.407890
 bengal-chemical,Bengal Chemical,বেঙ্গল কেমিক্যালস,,22.5800666,88.4012962,22.5800666,88.4012962,node/7976140066,operational,true,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",2026-12-11
 salt-lake-stadium,Salt Lake Stadium,সল্ট লেক স্টেডিয়াম,,22.5731115,88.4030891,22.5731115,88.4030891,node/7976140069,operational,true,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",2026-12-11
 phoolbagan,Phoolbagan,ফুলবাগান,,22.5721268,88.3902408,22.5721268,88.3902408,node/7976140072,operational,true,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",2026-12-11
-sealdah,Sealdah,শিয়ালদহ মেট্রো স্টেশন,,22.5664138,88.3714259,22.5666059,88.3697815,node/9884790401,operational,true,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",2026-12-11
+sealdah,Sealdah,শিয়ালদহ,শিয়ালদহ মেট্রো স্টেশন,22.5664138,88.3714259,22.5666059,88.3697815,node/9884790401,operational,true,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",2026-12-11
 mahakaran,Mahakaran,মহাকরণ,New Mahakaran,22.5720495,88.3505502,22.5720495,88.3505502,node/11699268223,operational,true,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",2026-12-11
 howrah,Howrah,হাওড়া,,22.5830014,88.3419436,22.5830476,88.3407284,node/11699268224,operational,true,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,661",2026-12-11
 howrah-maidan,Howrah Maidan,হাওড়া ময়দান,,22.5838737,88.3340252,22.5838737,88.3340252,node/11699268225,operational,true,"https://oldmtp.indianrailways.gov.in/view_section.jsp?lang=0&id=0,2,630,658",2026-12-11

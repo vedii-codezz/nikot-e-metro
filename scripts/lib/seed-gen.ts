@@ -42,6 +42,7 @@ const point = (e: OsmEl) => (e.lat !== undefined ? { lat: e.lat, lon: e.lon! } :
 export const normName = (s: string) =>
   s.toLowerCase().replace(/\(.*?\)/g, "").replace(/\bmetro( station)?\s*$/, "").replace(/[^a-z]/g, "");
 const slug = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const BN_METRO_SUFFIX = /\s*মেট্রো(\s*স্টেশন)?\s*$/;
 const displayName = (s: string) => s.replace(/\s*\(.*?\)\s*/g, " ").trim();
 
 export function generateSeed(osm: Osm, mrk: MrkLine[], colours: Record<string, string>, approvedOn: string | null, decided: Decisions) {
@@ -278,7 +279,12 @@ export function generateSeed(osm: Osm, mrk: MrkLine[], colours: Record<string, s
     const main = ents.filter((e) => e.tags?.entrance === "main");
     const at = main.length === 1 ? main[0] : ents.length === 1 ? ents[0] : null;
     if (!at) (ents.length ? manyEntrances : noEntrance).push(ids.get(st.code)!);
-    const nameBn = el.tags?.["name:bn"] ?? "";
+    const rawBn = el.tags?.["name:bn"] ?? "";
+    const nameBn = rawBn.replace(BN_METRO_SUFFIX, ""); // display name without "metro station"; the full OSM name stays searchable
+    if (nameBn !== rawBn) {
+      st.seen.add(rawBn);
+      note("name", `${st.nameEn} name_bn`, `OSM "${rawBn}" shown as "${nameBn}" (suffix "মেট্রো স্টেশন" stripped; full name kept as alias)`);
+    }
     if (!nameBn) noBn.push(ids.get(st.code)!);
     if (!platform) note("station", st.nameEn, `OSM element ${st.osmKey} has no coordinates; not seeded`);
     const id = ids.get(st.code)!;

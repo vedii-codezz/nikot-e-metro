@@ -103,7 +103,7 @@ Sources: OSM snapshot 2026-12-10T21:05:22.409Z, MRK facts 2026-12-10. Approval: 
 | interchanges | 2 | 2 |
 | station_entrances | 203 | 199 |
 
-## Conflicts and gaps (35)
+## Conflicts and gaps (36)
 
 ### line (5)
 
@@ -161,13 +161,14 @@ Sources: OSM snapshot 2026-12-10T21:05:22.409Z, MRK facts 2026-12-10. Approval: 
 |---|---|
 | Blue Line KSKD–KKVS | not adjacent on the OSM route |
 
-### name (4)
+### name (5)
 
 | Subject | Detail |
 |---|---|
 | Purple Line KMJH MAJHERHAT | MRK "MAJHERHAT", OSM "Majerhat" (https://www.openstreetmap.org/node/11699268226) |
 | Orange Line KBST | MRK name missing; OSM "Barun Sengupta" |
 | Orange Line KBGA | MRK name missing; OSM "Beleghata" |
+| Sealdah name_bn | OSM "শিয়ালদহ মেট্রো স্টেশন" shown as "শিয়ালদহ" (suffix "মেট্রো স্টেশন" stripped; full name kept as alias) |
 | Bengali names: single source | all name_bn come from OSM alone (MRK publishes none); display only, not cross-checked |
 
 ### entrance (2)
