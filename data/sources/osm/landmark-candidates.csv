@@ -1,0 +1,160 @@
+pick,id,category,name_en,name_bn,lat,lon,osm_id,wikidata
+,agarpara,transport_hub,Agarpara,,22.6828782,88.3853645,node/1935597017,Q15178296
+,ahiritola-ghat,transport_hub,Ahiritola Ghat,,22.5963972,88.3532985,node/1189457648,Q7984450
+,akra,transport_hub,Akra,,22.5147366,88.2492787,node/2430738645,Q57232129
+,andul,transport_hub,Andul,,22.5757025,88.2394462,node/3704174675,Q59858133
+,bagbazar,transport_hub,Bagbazar,বাগবাজার,22.6054909,88.3655057,way/359292625,Q25549505
+,baghajatin,transport_hub,Baghajatin,বাঘাযতীন,22.4827391,88.3866708,node/651800191,Q57237402
+,bally,transport_hub,Bally,,22.6550647,88.3403033,node/664467737,Q25549108
+,bally-ghat,transport_hub,Bally Ghat,,22.6524304,88.3479091,node/7717075781,Q59213813
+,bally-halt,transport_hub,Bally Halt,,22.6523276,88.3385375,node/8507085275,Q59213925
+,ballygunge-junction,transport_hub,Ballygunge Junction,বালিগঞ্জ জংশন,22.5193414,88.3719778,node/651805730,Q55639257
+,bamangachi,transport_hub,Bamangachi,বামনগাছি,22.749007,88.5099763,node/8999697060,Q25549113
+,banka-nayabaz,transport_hub,Banka Nayabaz,,22.5954208,88.2775579,node/3846421890,Q60061779
+,baranagar-road,transport_hub,Baranagar Road,,22.6534856,88.3788583,node/1074604698,Q25549176
+,barasat-junction,transport_hub,Barasat Junction,,22.7241945,88.4837829,node/1765884856,Q4858453
+,barra-bazar,transport_hub,Barra Bazar,,22.590157,88.3511761,node/9001302716,Q25549503
+,bbd-bagh,transport_hub,BBD Bagh,,22.5768421,88.3466282,node/1187133856,Q25549498
+,begampur,transport_hub,Begampur,,22.7384088,88.2551099,node/3818719563,Q59918094
+,behala-airport,transport_hub,Behala Airport,,22.5058429,88.2934109,way/429051750,Q1654647
+,belanagar,transport_hub,Belanagar,,22.6612335,88.3170788,node/6954276376,Q59215453
+,belgharia,transport_hub,Belgharia,,22.6613608,88.3892144,node/1765884993,Q25549258
+,belur,transport_hub,Belur,,22.6357323,88.3398223,node/664468001,Q19882285
+,belur-math,transport_hub,Belur Math,,22.6313023,88.3505828,node/11584548979,Q25549504
+,beniatola-ghat,transport_hub,Beniatola Ghat,,22.5984575,88.3555843,node/1189457732,Q7984450
+,bhattanagar,transport_hub,Bhattanagar,,22.6327475,88.3054766,node/6814083487,Q60061831
+,bidhannagar-road,transport_hub,Bidhannagar Road,বিধাননগর রোড,22.5912601,88.3909641,node/2323761292,Q4904158
+,bidyadharpur,transport_hub,Bidyadharpur,,22.4246986,88.4540125,node/2365704683,Q60165222
+,birati,transport_hub,Birati,,22.6643198,88.4274959,node/2378510543,Q25549495
+,bisharpara-kodalia,transport_hub,Bisharpara Kodalia,,22.676678,88.4349544,node/2378514765,Q25549506
+,brace-bridge,transport_hub,Brace Bridge,,22.5179206,88.3011366,node/2430771841,Q57205979
+,champahati,transport_hub,Champahati,,22.4018828,88.4936425,node/2365714186,Q60165319
+,dakshineshwar,transport_hub,Dakshineshwar,,22.6538476,88.3637563,node/663839267,Q31292630
+,dankuni,transport_hub,Dankuni,,22.6779609,88.2907626,node/252584717,Q15212753
+,dashnagar,transport_hub,Dashnagar,,22.5979973,88.3084038,node/664455551,Q59171425
+,dhakuria,transport_hub,Dhakuria,ঢাকুরিয়া,22.5091067,88.3711314,node/1341614569,Q57237359
+,domjur,transport_hub,Domjur,,22.6431635,88.2095491,node/1420381935,Q60061860
+,dum-dum-cantonment,transport_hub,Dum Dum Cantonment,,22.6364899,88.4120228,node/1074606326,Q31294236
+,dum-dum-junction,transport_hub,Dum Dum Junction,,22.6219314,88.3931878,way/218996115,Q15215337
+,durganagar,transport_hub,Durganagar,,22.6504966,88.4192153,node/2378503814,Q55610150
+,eden-gardens,transport_hub,Eden Gardens,,22.5639153,88.3383211,node/1187083591,Q5336850
+,garia,transport_hub,Garia,গড়িয়া,22.4656393,88.4055149,node/2339753229,Q5523277
+,gobra,transport_hub,Gobra,,22.6961161,88.2793898,node/7717383980,Q59918205
+,hind-motor,transport_hub,Hind Motor,,22.6836507,88.3417989,node/664468968,Q31296524
+,howrah-goods,transport_hub,Howrah Goods,,22.5900953,88.334688,node/8999700675,Q63371469
+,howrah-junction,transport_hub,Howrah Junction,,22.5828709,88.3428112,node/3321321335,Q986105
+,hridaypur,transport_hub,Hridaypur,,22.7109969,88.4699989,node/2378547439,Q5923664
+,jadavpur,transport_hub,Jadavpur,যাদবপুর,22.4950798,88.3750145,node/14302325827,Q55614817
+,janai-road,transport_hub,Janai Road,,22.7214367,88.2653001,node/6954347302,Q17058689
+,kalikapur,transport_hub,Kalikapur,,22.412052,88.4760309,node/2365711966,Q60165294
+,kalikapur-railway-station,transport_hub,Kalikapur Railway Station,,22.4119432,88.4760043,node/11259469248,Q60165294
+,karea-kadambagachhi,transport_hub,Karea Kadambagachhi,,22.7046413,88.534992,node/3884538872,Q56278574
+,kazipara,transport_hub,Kazipara,,22.7226496,88.5083659,node/310996032,Q56278576
+,khardaha,transport_hub,Khardaha,,22.7248499,88.3777096,node/1691423701,Q56280768
+,khidirpur,transport_hub,Khidirpur,,22.5376181,88.3158211,node/4284367432,Q56277834
+,kolkata,transport_hub,Kolkata,,22.6012775,88.3841474,node/7630434398,Q6427323
+,konnagar,transport_hub,Konnagar,,22.70126,88.3425107,node/664469183,Q59915126
+,lake-gardens,transport_hub,Lake Gardens,,22.5080547,88.3533289,node/6955697648,Q56278563
+,liluah,transport_hub,Liluah,,22.6209027,88.3394035,node/664468000,Q15242355
+,madhyamgram,transport_hub,Madhyamgram,,22.6947839,88.4530183,node/2378546217,Q6727641
+,majherhat,transport_hub,Majherhat,,22.5190536,88.3221307,node/6186215510,Q20718005
+,mourigram,transport_hub,Mourigram,,22.5802652,88.2560296,node/1499489039,Q59858179
+,nangi,transport_hub,Nangi,,22.5002134,88.2233537,node/2430737240,Q57232636
+,narendrapur,transport_hub,Narendrapur,নরেন্দ্রপুর,22.4539009,88.4184898,node/5873264670,Q57237461
+,netaji-subhash-chandra-bose-international-airport,transport_hub,Netaji Subhash Chandra Bose International Airport,নেতাজি সুভাষচন্দ্র বসু আন্তর্জাতিক বিমানবন্দর,22.6563647,88.4448077,way/64689452,Q388535
+,new-alipore,transport_hub,New Alipore,,22.5105326,88.3354264,node/6955697629,Q7005286
+,new-barrackpore,transport_hub,New Barrackpore,,22.6867642,88.444617,node/2378518670,Q55888217
+,new-garia,transport_hub,New Garia,নিউ গড়িয়া,22.4726577,88.3977506,node/5768054702,Q24947850
+,park-circus,transport_hub,Park Circus,পার্ক সার্কাস,22.5407799,88.3738814,node/1274128857,Q56278569
+,patipukur,transport_hub,Patipukur,,22.6065505,88.3952451,node/8999697038,Q56277048
+,prinsep-ghat,transport_hub,Prinsep Ghat,,22.5565925,88.3314074,node/1074604649,Q56277831
+,rajchandrapur,transport_hub,Rajchandrapur,,22.6529137,88.3213135,node/8999697061,Q59214356
+,ramrajatala,transport_hub,Ramrajatala,,22.5886606,88.2966655,node/664455694,Q59858375
+,remount-road,transport_hub,Remount Road,,22.5259855,88.3167075,node/6186215071,Q56277835
+,rishra,transport_hub,Rishra,,22.7247059,88.3434353,node/664469184,Q59915071
+,rishra-railway-station,transport_hub,Rishra Railway Station,,22.7251859,88.3433628,node/11425570800,Q59915071
+,salt-lake-bus-depot,transport_hub,Salt Lake Bus Depot,,22.5800791,88.4295849,way/157926086,Q7984450
+,sankrail,transport_hub,Sankrail,,22.5623444,88.2104459,node/665115755,Q59858007
+,santoshpur,transport_hub,Santoshpur,,22.5240566,88.2710655,node/2430763548,Q57206023
+,santragachi-junction,transport_hub,Santragachi Junction,,22.5846995,88.2830722,node/600756813,Q7420706
+,sealdah,transport_hub,Sealdah,শিয়ালদহ,22.5679661,88.3711047,node/252584722,Q3347406
+,shalimar,transport_hub,Shalimar,,22.5551538,88.3153898,node/3322735363,Q7487222
+,shobha-bazar-ghat,transport_hub,Shobha Bazar Ghat,,22.5992994,88.356603,node/1189457885,Q7984450
+,sir-gurudas-banerjee-halt,transport_hub,Sir Gurudas Banerjee Halt,,22.5741753,88.3850451,node/5253354261,Q56278572
+,sodpur,transport_hub,Sodpur,,22.6996398,88.3822968,node/1691412915,Q56280762
+,sonarpur-junction,transport_hub,Sonarpur Junction,সোনারপুর জংশন,22.443192,88.4303414,node/10146620696,Q55641786
+,sovabazar-ahiritola,transport_hub,Sovabazar Ahiritola,,22.5975289,88.3549336,node/1177499034,Q56277826
+,subhas-gram,transport_hub,Subhas Gram,সুভাষ গ্রাম,22.4131817,88.4341636,node/2339803458,Q57233766
+,tala,transport_hub,Tala,,22.6063508,88.3784257,node/5244225850,Q56277052
+,tikiapara,transport_hub,Tikiapara,,22.598577,88.324035,node/3860624901,Q16901643
+,titagarh,transport_hub,Titagarh,,22.7411261,88.3745843,node/310988176,Q56280776
+,tollygunge,transport_hub,Tollygunge,টালিগঞ্জ,22.5077549,88.3477217,node/6955697644,Q56278562
+,uttarpara,transport_hub,Uttarpara,,22.6670459,88.3411458,node/310993110,Q59915178
+,anandalok-hospital-salt-lake-city,hospital,"Anandalok Hospital, Salt Lake City",,22.5847892,88.4231722,node/7069051103,Q4751335
+,baghajatin-state-general-hospital,hospital,Baghajatin State General Hospital,,22.4830661,88.3749845,node/7071466514,Q61453792
+,bangur-institute-of-neurosciences,hospital,Bangur Institute Of Neurosciences,,22.5380206,88.3404643,way/122756318,Q14956830
+,belle-vue-clinic,hospital,Belle Vue Clinic,,22.5424989,88.3550525,way/197120148,Q65521258
+,calcutta-medical-college-hospital,hospital,Calcutta Medical College & Hospital,,22.5722242,88.3614363,node/1189036837,Q3348933
+,chittaranjan-national-cancer-institute-hospital,hospital,Chittaranjan National Cancer Institute Hospital,,22.5252694,88.3466423,node/2471894143,Q5102433
+,desun-hospital-and-heart-research-institute,hospital,Desun Hospital And Heart Research Institute,,22.5145798,88.403259,way/363252848,Q5265459
+,dr-rafi-ahmed-dental-college-hospital,hospital,Dr Rafi Ahmed Dental College & Hospital,,22.5627691,88.3679312,node/5832603185,Q5304333
+,dr-b-c-roy-post-graduate-institute-of-paediatric-sciences,hospital,Dr. B. C. Roy Post Graduate Institute of Paediatric Sciences,,22.5742933,88.3875618,way/539609612,Q105044529
+,fortis-hospitals,hospital,Fortis Hospitals,,22.5203111,88.4009514,way/358178023,Q52856537
+,institute-of-child-health,hospital,Institute Of Child Health,,22.5386694,88.3723074,node/7059017540,Q28154828
+,kpc-medical-college-and-hospital,hospital,KPC Medical College And Hospital,,22.4939819,88.3733198,way/120981212,Q12061039
+,manipal-hospitals-mukundapur,hospital,Manipal Hospitals - Mukundapur,,22.4942793,88.400994,way/224927481,Q24949045
+,mr-bangur-hospital,hospital,MR Bangur Hospital,,22.4992307,88.3464541,way/118667313,Q61454023
+,nightingale-hospital,hospital,Nightingale Hospital,,22.546022,88.3515425,node/7050974464,Q30270145
+,nil-ratan-sircar-medical-college-and-hospital,hospital,Nil Ratan Sircar Medical College and Hospital,নীলরতন সরকার মেডিকেল কলেজ ও হাসপাতাল,22.5638683,88.3705715,way/1234548390,Q14957107
+,peerless-hospital-and-b-k-roy-research-center,hospital,Peerless Hospital and B.K.Roy Research Center,,22.4809641,88.3938205,node/2192928421,Q30263004
+,r-g-kar-medical-college-hospital,hospital,R.G. Kar Medical College & Hospital,,22.6044087,88.3783807,way/116334765,Q7152833
+,sambhunath-pandit-hospital,hospital,Sambhunath Pandit Hospital,,22.5386347,88.3481379,way/122192000,Q68954277
+,tata-medical-centre,hospital,Tata Medical Centre,,22.5772869,88.4805401,way/514421523,Q25714780
+,vidyasagar-state-general-hospital,hospital,Vidyasagar State General Hospital,,22.4987178,88.3163322,node/1272967205,Q61453790
+,aliah-university,college_university,Aliah University,আলিয়া বিশ্ববিদ্যালয়,22.5904748,88.485872,way/511546893,Q3351574
+,armenian-college,college_university,Armenian College,,22.5549291,88.3535532,way/111509193,Q4069721
+,army-institute-of-management,college_university,Army Institute of Management,,22.5277549,88.3275519,way/188777554,Q4794157
+,asutosh-college,college_university,Asutosh College,,22.5254231,88.3461958,node/2471894146,Q4811950
+,barasat-government-college,college_university,Barasat Government College,,22.7171233,88.4808792,way/904574707,Q4858451
+,bethune-college,college_university,Bethune College,,22.5883055,88.3678784,way/102015156,Q13059056
+,bidhannagar-college,college_university,Bidhannagar College,,22.5844543,88.4055181,way/192447500,Q4904155
+,brainware-university,college_university,Brainware University,,22.7317737,88.4992791,way/1198438495,Q26258536
+,calcutta-institute-of-engineering-and-management,college_university,Calcutta Institute of Engineering and Management,,22.4847114,88.3444252,way/121328847,Q5018933
+,east-calcutta-girls-college,college_university,East Calcutta Girls' College,,22.6018676,88.4048918,way/190810616,Q5327976
+,iim-calcutta,college_university,IIM Calcutta,,22.4440931,88.3020345,way/287418429,Q3150084
+,indian-institute-of-engineering-science-and-technology-shibpur,college_university,"Indian Institute of Engineering Science and Technology, Shibpur","ইন্ডিয়ান ইনস্টিটিউট অফ ইঞ্জিনিয়ারিং সাইন্স এন্ড টেকনোলজি, শিবপুর",22.5552038,88.3059081,way/52097578,Q3348743
+,international-management-institute,college_university,International Management Institute,,22.5259815,88.3267323,way/188777556,Q17055840
+,jadavpur-university,college_university,Jadavpur University,,22.4996512,88.3713202,way/119068217,Q2579702
+,jadavpur-university-new-town-campus,college_university,Jadavpur University New Town Campus,,22.5975484,88.4847713,way/1472196880,Q2579702
+,jnan-chandra-ghosh-polytechnic,college_university,Jnan Chandra Ghosh Polytechnic,,22.5281217,88.3209976,way/142703110,Q17059654
+,jodhpur-park-girls-high-school,college_university,Jodhpur Park Girls High School,,22.5072095,88.3666061,way/118521861,Q17059773
+,jogomaya-devi-college,college_university,Jogomaya Devi College,,22.5253148,88.346205,node/2471894149,Q6214685
+,maulana-abul-kalam-azad-university-of-technology,college_university,Maulana Abul Kalam Azad University of Technology,,22.5964916,88.4174395,node/249363447,Q3347298
+,rabindra-bharati-university,college_university,Rabindra Bharati University,,22.6270819,88.3805223,way/440244175,Q3350524
+,raja-peary-mohon-college,college_university,Raja Peary Mohon College,রাজা প্যারীমোহন কলেজ,22.6561608,88.3493132,way/114817812,Q7285511
+,saint-xavier-s-college-autonomous,college_university,Saint Xavier's College (Autonomous),,22.5486048,88.356237,way/177708288,Q7592175
+,sammilani-mahavidyalaya,college_university,Sammilani Mahavidyalaya,,22.4828028,88.3904786,node/2467764975,Q7409681
+,scottish-church-college,college_university,Scottish Church College,,22.5880959,88.3699985,way/574103729,Q849950
+,st-thomas-college-of-engineering-and-technology,college_university,St Thomas College of Engineering and Technology,,22.5387797,88.3286083,way/123491602,Q16963436
+,st-xavier-s-university,college_university,St. Xavier's University,,22.5607349,88.488005,way/511546889,Q29025923
+,west-bengal-national-university-of-juridical-sciences-wbnujs,college_university,West Bengal National University of Juridical Sciences (WBNUJS),,22.5610531,88.4104579,way/192929964,Q3348916
+,womens-polytechnic,college_university,Womens Polytechnic,,22.5075542,88.3660817,way/118521860,Q39054405
+,abanindranath-tagore-s-baganbari,tourist_sight,Abanindranath Tagore's Baganbari,,22.6966439,88.359933,node/10175842484,Q115165870
+,birla-industrial-technological-museum,tourist_sight,Birla Industrial & Technological Museum,,22.534711,88.3637555,way/137958777,Q3532605
+,centre-for-international-modern-art,tourist_sight,Centre for International Modern Art,,22.5315809,88.3646939,node/4738184821,Q107208118
+,howrah-bridge,tourist_sight,Howrah Bridge,হাওড়া সেতু,22.5850528,88.3469761,way/204283631,Q739641
+,indian-museum,tourist_sight,Indian Museum,ভারতীয় জাদুঘর,22.5576194,88.3509607,relation/2900062,Q1364900
+,job-charnock-s-mausoleum,tourist_sight,Job Charnock’s Mausoleum,,22.5706827,88.3460495,node/5295797621,Q44143387
+,jorasanko-thakur-bari,tourist_sight,Jorasanko Thakur Bari,,22.5850026,88.3590491,node/7029094686,Q3347163
+,kolkata-police-museum,tourist_sight,Kolkata Police Museum,,22.5827227,88.3738362,node/7029094685,Q68007872
+,lascar-war-memorial,tourist_sight,Lascar War Memorial,,22.553012,88.3287987,way/469678553,Q15241748
+,mother-s-wax-museum,tourist_sight,Mother's Wax Museum,,22.5994556,88.4722454,node/11127999741,Q22079942
+,museum-of-bengal-modern-arts,tourist_sight,Museum of Bengal Modern Arts,,22.5502064,88.5216124,node/9907266275,Q111461856
+,netaji-bhavan,tourist_sight,Netaji Bhavan,,22.5375253,88.3510122,way/358782035,Q11325387
+,raja-rammohun-roy-memorial-museum,tourist_sight,Raja Rammohun Roy Memorial Museum,,22.5832127,88.3712475,node/7029094688,Q56682483
+,science-city,tourist_sight,Science City,,22.5400437,88.3960089,way/187721429,Q7433497
+,shaheed-minar,tourist_sight,Shaheed Minar,শহীদ মিনার,22.5628721,88.3492379,way/584818793,Q7461557
+,the-great-banyan-tree,tourist_sight,The Great Banyan Tree,,22.560825,88.2866641,node/13915062452,Q2509765
+,victoria-memorial,tourist_sight,Victoria Memorial,,22.5449596,88.3425529,way/36165294,Q1356352
+,kolkata-new-market,mall_market,Kolkata New market,,22.5602376,88.3529659,way/213852696,Q7010004
+,south-city-mall,mall_market,South City Mall,,22.5013987,88.3617538,way/120180056,Q7566832
