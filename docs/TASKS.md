@@ -59,7 +59,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 - [x] `GET /api/stations/nearest` (estimated only) + tests
 - [x] `GET /api/search` + tests
 - [x] `POST /api/journey` (estimated walking) + tests
-- [ ] `GET /api/stations/[id]` + tests
+- [x] `GET /api/stations/[id]` + tests
 - [ ] `GET /api/network` GeoJSON + cache headers
 
 ## M5 · Walking Legs (routed + fallback)
