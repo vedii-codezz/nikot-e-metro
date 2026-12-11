@@ -39,7 +39,7 @@ Names follow [SPEC.md](SPEC.md). MVP = M0–M7.
 Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both agree + owner sign-off).
 
 - [x] Drizzle schema per DATA_MODEL §3; generate first migration
-- [ ] Apply migrations to Neon (tables only, no data); Neon project created by owner
+- [x] Apply migrations to Neon (tables only, no data); Neon project created by owner
 - [x] Write `data/seed/README.md` with ODbL + MRK source attribution (+ `data/sources/README.md`)
 - [x] CSV reader/writer for `data/seed` + tests
 - [x] `scripts/fetch-osm.ts`: Overpass snapshot of stations, entrances, subway route relations → `data/sources/osm/`
