@@ -78,7 +78,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 - [x] Layout + bottom nav + footer/about with the repo issues URL as contact and the OSM/ODbL, MRK and FOSSGIS attributions (no email)
 - [x] Home / Search screen with Landmark Search suggestions (show the top 5 results only)
 - [x] Geolocation hook with denied/unavailable states
-- [ ] Nearest Stations screen (list first, mini map later)
+- [x] Nearest Stations screen (list first, mini map later)
 - [ ] Journey Result screen (legs, labels `estimated`/`routed`, ride time with `approximate` label, walk-only suggestion)
 - [ ] Station Details screen
 - [ ] Empty, loading and error states for each screen
