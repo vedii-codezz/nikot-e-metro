@@ -53,7 +53,7 @@ describe("POST /api/journey", () => {
     expect(legs.map((l: { kind: string }) => l.kind)).toEqual(["metro", "interchange", "metro"]);
     expect(summary).toMatchObject({ stops: 2, interchanges: 1, walkingM: 0, walkingMode: null, rideTimeS: 240, rideTimeQuality: "approximate" });
     expect(legs[0]).toMatchObject({ lineId: "x", colorHex: "#111111", geometrySource: "straight", directionEn: "towards B", directionBn: "b-bn অভিমুখে" });
-    expect(legs[1]).toMatchObject({ atStationId: "b", walkDistanceM: 40 });
+    expect(legs[1]).toMatchObject({ atStationId: "b", walkDistanceM: 40, walkQuality: "verified" });
   });
 
   it("adds estimated Walking Legs for points and Landmarks", async () => {

@@ -56,12 +56,14 @@ export function toApiJourney(journey: Journey, ctx: JourneyContext) {
         rideTimeQuality: leg.rideTimeQuality,
       };
     }
+    const walkDistanceM = ctx.interchangeWalkM(leg.atStationId, leg.fromLineId, leg.toLineId);
     return {
       kind: "interchange" as const,
       atStationId: leg.atStationId,
       fromLineId: leg.fromLineId,
       toLineId: leg.toLineId,
-      walkDistanceM: ctx.interchangeWalkM(leg.atStationId, leg.fromLineId, leg.toLineId),
+      walkDistanceM,
+      walkQuality: walkDistanceM === null ? ("approximate" as const) : ("verified" as const), // no verified distance → the UI labels the walk approximate
     };
   });
   return { summary: journey.summary, legs };

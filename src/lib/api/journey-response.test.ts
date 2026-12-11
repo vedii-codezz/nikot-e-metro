@@ -53,8 +53,8 @@ describe("toApiJourney", () => {
   });
 
   it("maps an Interchange with its walk distance, or null when unknown", () => {
-    expect(out.legs[2]).toEqual({ kind: "interchange", atStationId: "b", fromLineId: "x", toLineId: "y", walkDistanceM: 40 });
+    expect(out.legs[2]).toEqual({ kind: "interchange", atStationId: "b", fromLineId: "x", toLineId: "y", walkDistanceM: 40, walkQuality: "verified" });
     const other = toApiJourney({ ...journey, legs: [{ kind: "interchange", atStationId: "c", toStationId: "c", fromLineId: "x", toLineId: "y" }] }, ctx);
-    expect(other.legs[0]).toMatchObject({ walkDistanceM: null });
+    expect(other.legs[0]).toMatchObject({ walkDistanceM: null, walkQuality: "approximate" }); // no verified distance: the default penalty is a weight only
   });
 });

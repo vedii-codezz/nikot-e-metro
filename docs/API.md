@@ -119,7 +119,7 @@ z.object({
           "mode": "estimated", "distanceM": 210, "durationS": 168, "geometry": { "type": "LineString", "coordinates": [] } },
         { "kind": "metro", "lineId": "line-x", "colorHex": "#1D4ED8", "fromStationId": "stn-a", "toStationId": "stn-c",
           "stops": 4, "stationIds": ["stn-a", "stn-b", "stn-c"], "geometry": { "type": "LineString", "coordinates": [] }, "geometrySource": "line", "directionEn": "towards Station Z", "directionBn": "স্টেশন জেড অভিমুখে", "rideTimeS": 480, "rideTimeQuality": "approximate" },
-        { "kind": "interchange", "atStationId": "stn-c", "fromLineId": "line-x", "toLineId": "line-y", "walkDistanceM": null },
+        { "kind": "interchange", "atStationId": "stn-c", "fromLineId": "line-x", "toLineId": "line-y", "walkDistanceM": null, "walkQuality": "approximate" },
         { "kind": "metro", "lineId": "line-y", "colorHex": "#15803D", "fromStationId": "stn-c", "toStationId": "stn-e",
           "stops": 2, "stationIds": ["stn-c", "stn-d", "stn-e"], "directionEn": "towards Station Q", "directionBn": "স্টেশন কিউ অভিমুখে", "rideTimeS": 240, "rideTimeQuality": "approximate" },
         { "kind": "walk", "from": { "type": "station", "id": "stn-e" }, "to": { "type": "point", "lat": 22.52, "lon": 88.35 },
@@ -131,6 +131,7 @@ z.object({
 }
 ```
 
+- Interchange leg `walkQuality` is `"verified"` when `walkDistanceM` is a verified number, else `"approximate"` (distance `null`); the routing weight is the default Interchange penalty either way and is not shown as walking time.
 - `rideTimeS` sums Connection times (verified, else 120 s); the Interchange penalty is a routing weight only and is **not** added to `rideTimeS` (SPEC F7).
 - Metro Leg `geometry` is sliced from LineGeometry (`geometrySource: "line"`) or, if none is verified, straight segments between Stations (`"straight"`, shown as "approximate path"). Used for drawing and the Journey Preview only (M10; before M10 always `"straight"`).
 - Until M8, `optimize` accepts only `fewest_stops`; `fewest_interchanges` and `least_walking` return `INVALID_INPUT`.
