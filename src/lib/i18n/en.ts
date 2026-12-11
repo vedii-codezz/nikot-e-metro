@@ -141,6 +141,7 @@ export const en = {
     contactLink: "GitHub issues page",
     open: "Opens in a new tab",
   },
+  walkUpgrade: { updated: (place: string) => `Walking route to ${place} found` },
   shell: {
     skipToContent: "Skip to content",
     mainNav: "Main",

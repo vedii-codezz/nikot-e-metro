@@ -17,10 +17,18 @@ vi.mock("./mini-map", () => ({ MiniMap: (p: { overlay: unknown }) => <div data-t
 const fetchMock = vi.fn();
 const geolocate = (result: "ok" | 1 | 2 | 3, at = { latitude: 22.5, longitude: 88.3 }) =>
   vi.stubGlobal("navigator", { geolocation: { getCurrentPosition: (s: PositionCallback, e: PositionErrorCallback) => (result === "ok" ? s({ coords: at } as GeolocationPosition) : e({ code: result } as GeolocationPositionError)) } });
-const reply = (status: number, json: unknown) => fetchMock.mockResolvedValue(new Response(JSON.stringify(json), { status }));
+// /api/stations/nearest answers `reply`; /api/walk answers from `walkReplies` in order (default: routing off, so the upgrade loop stops at once).
+const routedLeg = (distanceM: number) => ({ leg: { mode: "routed", distanceM, durationS: 240, geometry: { coordinates: [[88.3, 22.5], [88.3005, 22.5005]] } }, fellBack: false });
+let walkReplies: unknown[] = [];
+const reply = (status: number, json: unknown) =>
+  fetchMock.mockImplementation(async (url: string) =>
+    url === "/api/walk"
+      ? new Response(JSON.stringify(walkReplies.shift() ?? { leg: { mode: "estimated", distanceM: 1, durationS: 1, geometry: { coordinates: [] } }, fellBack: false }))
+      : new Response(JSON.stringify(json), { status }),
+  );
 const setup = (from: string | undefined, lang: "en" | "bn" = "en") => render(<LanguageProvider initialLang={lang}><NearestScreen from={from} /></LanguageProvider>);
 
-beforeEach(() => { fetchMock.mockReset(); vi.stubGlobal("fetch", fetchMock); });
+beforeEach(() => { walkReplies = []; fetchMock.mockReset(); vi.stubGlobal("fetch", fetchMock); });
 afterEach(() => vi.unstubAllGlobals());
 
 describe("NearestScreen from My location", () => {
@@ -32,7 +40,7 @@ describe("NearestScreen from My location", () => {
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("/api/stations/nearest");
     expect(init.method).toBe("POST");
-    expect(JSON.parse(init.body as string)).toEqual({ lat: 22.5, lon: 88.3 });
+    expect(JSON.parse(init.body as string)).toEqual({ lat: 22.5, lon: 88.3, walk: "estimated" }); // estimates first; no router wait
     expect(screen.getAllByText("X Line")).toHaveLength(2);
     expect(screen.getByText("190 m · 3 min walk")).toBeTruthy();
     expect(screen.getByText("Routed")).toBeTruthy();
@@ -46,6 +54,33 @@ describe("NearestScreen from My location", () => {
     const overlay = JSON.parse((await screen.findByTestId("mini")).getAttribute("data-overlay")!);
     expect(overlay.lines).toEqual([{ coordinates: [[88.3, 22.5], [88.301, 22.501]], dashed: true }]);
     expect(overlay.you).toEqual({ lat: 22.5, lon: 88.3 });
+  });
+
+  it("shows estimates at once, then swaps each routed walk in as it arrives, announcing it politely", async () => {
+    geolocate("ok");
+    walkReplies = [routedLeg(300), routedLeg(500)];
+    reply(200, body([station("a", "estimated", 190), station("b", "estimated", 420)]));
+    setup("me");
+    await screen.findByRole("heading", { name: "Station a" });
+    expect(await screen.findByText("300 m · 4 min walk")).toBeTruthy(); // station a upgraded
+    expect(await screen.findByText("500 m · 4 min walk")).toBeTruthy(); // then b
+    expect(screen.getAllByText("Routed")).toHaveLength(2);
+    expect(screen.queryByText("Estimated (straight line)")).toBeNull();
+    const live = screen.getByText("Walking route to Station b found");
+    expect(live.getAttribute("aria-live")).toBe("polite");
+    expect(live.className).toMatch(/sr-only/); // nothing visible is added, so nothing shifts
+    const walkCalls = fetchMock.mock.calls.filter((c) => c[0] === "/api/walk");
+    expect(walkCalls).toHaveLength(2);
+    expect(JSON.parse((walkCalls[0][1] as RequestInit).body as string)).toEqual({ from: { lat: 22.5, lon: 88.3 }, to: { lat: 22.5, lon: 88.3 } });
+  });
+
+  it("leaves a leg estimated, with the fallback notice, when its upgrade falls back", async () => {
+    geolocate("ok");
+    walkReplies = [{ leg: { mode: "estimated", distanceM: 190, durationS: 152, geometry: { coordinates: [] } }, fellBack: true }];
+    reply(200, body([station("a", "estimated")]));
+    setup("me");
+    expect(await screen.findByText(/Walking routes are unavailable/)).toBeTruthy();
+    expect(screen.getByText("Estimated (straight line)")).toBeTruthy();
   });
 
   it("shows the fallback notice only when the API says walking fell back", async () => {
@@ -131,7 +166,7 @@ describe("NearestScreen from a chosen place", () => {
     reply(200, body([station("a", "routed")]));
     setup(encodePlace({ kind: "landmark", id: "l", nameEn: "Landmark L", nameBn: "ল্যান্ডমার্ক", lat: 22.51, lon: 88.31 }));
     await screen.findByRole("heading", { name: "Station a" });
-    expect(JSON.parse((fetchMock.mock.calls[0][1] as RequestInit).body as string)).toEqual({ lat: 22.51, lon: 88.31 });
+    expect(JSON.parse((fetchMock.mock.calls[0][1] as RequestInit).body as string)).toEqual({ lat: 22.51, lon: 88.31, walk: "estimated" });
     expect(asked).not.toHaveBeenCalled();
     expect(screen.getByText("Near Landmark L")).toBeTruthy();
   });

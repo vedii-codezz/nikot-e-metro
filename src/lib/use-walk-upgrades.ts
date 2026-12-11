@@ -27,10 +27,12 @@ export function useWalkUpgrades(id: string | null, targets: WalkTarget[]) {
         } catch {
           return; // estimates stay; no retry storm against the router
         }
-        if (!live) return;
+        if (!live || !r?.leg) return; // a malformed answer is treated like an error: keep the estimates
         setState((prev) => {
           const same = prev.id === id;
-          return { id, done: { ...(same ? prev.done : {}), [t.key]: r.leg }, fellBack: (same && prev.fellBack) || r.fellBack, last: t.key };
+          const base = same ? prev : { ...EMPTY, id };
+          // Only a routed leg replaces what is on screen; an estimate from the server is what the screen already shows.
+          return { ...base, fellBack: base.fellBack || r.fellBack, ...(r.leg.mode === "routed" ? { done: { ...base.done, [t.key]: r.leg }, last: t.key } : {}) };
         });
         if (r.leg.mode === "estimated" && !r.fellBack) return; // routing is off on this deployment: the rest would answer the same
       }

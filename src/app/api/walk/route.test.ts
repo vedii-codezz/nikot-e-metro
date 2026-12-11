@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const walkLegs = vi.fn();
 vi.mock("@/lib/walking/instance", () => ({ walkLegs: (...a: unknown[]) => walkLegs(...a), walkingHeaders: () => ({ "x-walking": "routed-enabled" }) }));
-const { POST, GET } = await import("./route");
+const routeModule = await import("./route");
+const { POST } = routeModule;
 const post = (body: unknown) => POST(new Request("http://t/api/walk", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body) }));
 const leg = { mode: "routed", distanceM: 77, durationS: 62, geometry: { type: "LineString", coordinates: [[88.3, 22.5], [88.31, 22.51]] } };
 const ok = { from: { lat: 22.5, lon: 88.3 }, to: { lat: 22.51, lon: 88.31 } };
@@ -41,6 +42,6 @@ describe("POST /api/walk", () => {
   });
 
   it("is POST only, so coordinates never sit in a URL", () => {
-    expect(GET).toBeUndefined();
+    expect((routeModule as Record<string, unknown>).GET).toBeUndefined();
   });
 });

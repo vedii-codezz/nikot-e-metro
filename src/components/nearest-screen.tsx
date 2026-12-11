@@ -8,6 +8,7 @@ import { formatCount, formatDistance, formatMinutes } from "@/lib/i18n/format";
 import { localizedName } from "@/lib/i18n/names";
 import { decodePlace, encodePlace } from "@/lib/places";
 import { useApiRequest } from "@/lib/use-api-request";
+import { useWalkUpgrades } from "@/lib/use-walk-upgrades";
 import { useLanguage } from "./language-provider";
 import { GeoProblem } from "./geo-problem";
 import { MiniMap } from "./mini-map";
@@ -31,7 +32,18 @@ export function NearestScreen({ from }: { from: string | undefined }) {
   }, [needsGps, request]);
 
   const point = !place ? null : place.kind === "me" ? (geo.state.status === "ready" ? { lat: geo.state.lat, lon: geo.state.lon } : null) : { lat: place.lat, lon: place.lon };
-  const api = useApiRequest<NearestResponse>(point && `${point.lat},${point.lon}`, () => postJson("/api/stations/nearest", point));
+  const api = useApiRequest<NearestResponse>(point && `${point.lat},${point.lon}`, // Estimates first (instant, no router); the routed walks are swapped in below as they arrive.
+    () => postJson("/api/stations/nearest", { ...point, walk: "estimated" }),
+  );
+  const upgrades = useWalkUpgrades(
+    api.status === "done" && point ? `${point.lat},${point.lon}` : null,
+    (api.data?.stations ?? []).map((s) => ({ key: s.id, from: point!, to: { lat: s.lat, lon: s.lon } })),
+  );
+  const walkOf = (s: NearestStation) => upgrades.done[s.id] ?? s.walk;
+  const nameOf = (id: string) => {
+    const s = api.data?.stations.find((x) => x.id === id);
+    return s ? localizedName(lang, s).text : "";
+  };
 
   let body;
   if (!place) body = <StateMessage kind="error" text={t.errors.INVALID_INPUT} />;
@@ -44,11 +56,13 @@ export function NearestScreen({ from }: { from: string | undefined }) {
       <>
         <MiniMap
           overlay={{
-            lines: api.data.stations.map((s) => ({ coordinates: s.walk.geometry.coordinates, dashed: s.walk.mode === "estimated" })),
+            lines: api.data.stations.map((s) => ({ coordinates: walkOf(s).geometry.coordinates, dashed: walkOf(s).mode === "estimated" })),
             you: place.kind === "me" ? api.data.origin : undefined, // a pin only for the user's own location, never for a chosen place
           }}
         />
-        {api.data.walkingFallback && <p className="mb-3 text-warn">{t.nearest.fallback}</p>}
+        {(api.data.walkingFallback || upgrades.fellBack) && <p className="mb-3 text-warn">{t.nearest.fallback}</p>}
+        {/* Announces each routed walk when it replaces its estimate; visually hidden, so nothing moves on screen. */}
+        <p aria-live="polite" className="sr-only">{upgrades.last && t.walkUpgrade.updated(nameOf(upgrades.last))}</p>
         <ol className="flex flex-col gap-3">
           {api.data.stations.map((s, i) => {
             const name = localizedName(lang, s);
@@ -60,8 +74,8 @@ export function NearestScreen({ from }: { from: string | undefined }) {
                   {name.text}
                 </h2>
                 <p className="mt-1 flex flex-wrap gap-1">{s.lines.map((l) => <LineChip key={l.id} line={l} />)}</p>
-                <p className="numeric mt-2">{t.nearest.walkMinutes(formatDistance(lang, s.walk.distanceM), formatMinutes(lang, s.walk.durationS))}</p>
-                <WalkModeLabel mode={s.walk.mode} />
+                <p className="numeric mt-2">{t.nearest.walkMinutes(formatDistance(lang, walkOf(s).distanceM), formatMinutes(lang, walkOf(s).durationS))}</p>
+                <WalkModeLabel mode={walkOf(s).mode} />
                 <p className="mt-3 flex gap-2">
                   <Link href={`/journey?${new URLSearchParams({ from: place.kind === "me" ? "me" : encodePlace(place), to })}`} className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-on-primary hover:bg-primary-hover">{t.nearest.directions}</Link>
                   <Link href={`/stations/${encodeURIComponent(s.id)}`} className="inline-flex min-h-11 items-center rounded-lg border border-primary px-4 text-primary hover:bg-bg">{t.nearest.details}</Link>

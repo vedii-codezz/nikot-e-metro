@@ -143,6 +143,7 @@ export const bn: typeof en = {
     contactLink: "GitHub-এ issues পাতা",
     open: "নতুন ট্যাবে খোলে",
   },
+  walkUpgrade: { updated: (place) => `${place}-এ হাঁটার পথ পাওয়া গেছে` },
   shell: {
     skipToContent: "মূল অংশে যান",
     mainNav: "প্রধান মেনু",
