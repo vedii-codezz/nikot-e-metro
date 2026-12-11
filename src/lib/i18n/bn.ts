@@ -82,6 +82,16 @@ export const bn: typeof en = {
     rideTimeNote: "যেখানে মাপা সময় জানা নেই, সেখানে প্রতি স্টেশনে ২ মিনিট ধরা হয়েছে।",
     noPlace: "হোম স্ক্রিনে কোথা থেকে শুরু ও কোথায় যাবেন বাছুন।",
   },
+  station: {
+    interchanges: "বদলের স্টেশন",
+    changeTo: "বদলে যান",
+    walkBetween: (distance) => `প্ল্যাটফর্মের মধ্যে প্রায় ${distance} হাঁটা`,
+    entrances: "প্রবেশপথ",
+    nearby: "কাছাকাছি",
+    straightLine: (distance) => `সরলরেখায় ${distance}`,
+    planTo: "এখানে যাওয়ার পরিকল্পনা",
+    notOpen: "এই স্টেশন এখনও যাত্রার জন্য খোলেনি।",
+  },
   shell: {
     skipToContent: "মূল অংশে যান",
     mainNav: "প্রধান মেনু",

@@ -1,0 +1,87 @@
+// @vitest-environment jsdom
+import { render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { LanguageProvider } from "./language-provider";
+import { StationDetails } from "./station-details";
+
+const base = {
+  id: "stn-a", nameEn: "Station A", nameBn: "স্টেশন এ", aliases: [], lat: 22.5, lon: 88.3, status: "operational", verified: true, structure: null,
+  lines: [{ id: "x", nameEn: "X Line", nameBn: "এক্স লাইন", colorHex: "#1D4ED8" }, { id: "y", nameEn: "Y Line", nameBn: "ওয়াই লাইন", colorHex: "#15803D" }],
+  interchanges: [{ toStationId: "stn-b", toLineId: "y", walkDistanceM: 90, notesEn: null, notesBn: null }],
+  nearbyLandmarks: [{ id: "l1", nameEn: "Landmark One", nameBn: "ল্যান্ডমার্ক ১", category: "hospital", lat: 22.5, lon: 88.3, straightLineM: 350 }],
+  entrances: [{ id: 7, label: "1", nameEn: "North gate", nameBn: "উত্তর গেট", lat: 22.5, lon: 88.3 }],
+};
+const fetchMock = vi.fn();
+const reply = (status: number, json: unknown) => fetchMock.mockResolvedValue(new Response(JSON.stringify(json), { status }));
+const setup = (lang: "en" | "bn" = "en") => render(<LanguageProvider initialLang={lang}><StationDetails id="stn-a" /></LanguageProvider>);
+beforeEach(() => { fetchMock.mockReset(); vi.stubGlobal("fetch", fetchMock); });
+afterEach(() => vi.unstubAllGlobals());
+
+describe("StationDetails", () => {
+  it("shows names in both languages, Line chips, Interchange, Entrances and nearby Landmarks", async () => {
+    reply(200, base);
+    setup();
+    expect(await screen.findByRole("heading", { level: 1, name: "Station A" })).toBeTruthy();
+    expect(screen.getByText("স্টেশন এ").getAttribute("lang")).toBe("bn");
+    expect(screen.getAllByText("X Line").length).toBeGreaterThan(0);
+    const inter = screen.getByRole("heading", { name: "Interchange" }).parentElement!;
+    expect(within(inter).getByText("Y Line")).toBeTruthy();
+    expect(inter.textContent).toContain("Walk about 90 m between platforms");
+    expect(screen.getByText("1 · North gate")).toBeTruthy();
+    const nearby = screen.getByRole("heading", { name: "Nearby" }).parentElement!;
+    expect(nearby.textContent).toContain("Landmark One");
+    expect(nearby.textContent).toContain("350 m in a straight line");
+  });
+
+  it("calls the Station Details endpoint with the id encoded", async () => {
+    reply(200, base);
+    setup();
+    await screen.findByRole("heading", { level: 1 });
+    expect(fetchMock.mock.calls[0][0]).toBe("/api/stations/stn-a");
+  });
+
+  it("hides empty sections instead of saying 'unknown'", async () => {
+    reply(200, { ...base, interchanges: [], entrances: [], nearbyLandmarks: [] });
+    setup();
+    await screen.findByRole("heading", { level: 1 });
+    for (const h of ["Interchange", "Entrances", "Nearby"]) expect(screen.queryByRole("heading", { name: h })).toBeNull();
+  });
+
+  it("an Interchange with no verified walk distance is labelled approximate, not given a number", async () => {
+    reply(200, { ...base, interchanges: [{ ...base.interchanges[0], walkDistanceM: null }] });
+    setup();
+    const inter = (await screen.findByRole("heading", { name: "Interchange" })).parentElement!;
+    expect(within(inter).getByText("Approximate")).toBeTruthy();
+    expect(inter.textContent).not.toContain("Walk about");
+  });
+
+  it("links to Plan to here, with no user coordinates", async () => {
+    reply(200, base);
+    setup();
+    const href = (await screen.findByRole("link", { name: "Plan to here" })).getAttribute("href")!;
+    const q = new URL(href, "http://x").searchParams;
+    expect(new URL(href, "http://x").pathname).toBe("/journey");
+    expect(q.get("from")).toBe("me");
+    expect(q.get("to")).toMatch(/^station:stn-a\|Station A\|/);
+  });
+
+  it("warns when the Station is not operational or not verified", async () => {
+    reply(200, { ...base, status: "planned" });
+    setup();
+    expect(await screen.findByText("This station is not open for journeys yet.")).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Plan to here" })).toBeNull();
+  });
+
+  it("maps NOT_FOUND to a message", async () => {
+    reply(404, { error: { code: "NOT_FOUND" } });
+    setup();
+    expect((await screen.findByRole("alert")).textContent).toContain("could not find");
+  });
+
+  it("is in Bengali with Bengali digits", async () => {
+    reply(200, base);
+    setup("bn");
+    expect(await screen.findByRole("heading", { level: 1, name: "স্টেশন এ" })).toBeTruthy();
+    expect(screen.getByText(/সরলরেখায় ৩৫০ মি/)).toBeTruthy();
+  });
+});

@@ -80,6 +80,16 @@ export const en = {
     rideTimeNote: "Ride time uses a standard 2 minutes per stop where no measured time is known.",
     noPlace: "Choose where to start and where to go on the home screen.",
   },
+  station: {
+    interchanges: "Interchange",
+    changeTo: "Change to",
+    walkBetween: (distance: string) => `Walk about ${distance} between platforms`,
+    entrances: "Entrances",
+    nearby: "Nearby",
+    straightLine: (distance: string) => `${distance} in a straight line`,
+    planTo: "Plan to here",
+    notOpen: "This station is not open for journeys yet.",
+  },
   shell: {
     skipToContent: "Skip to content",
     mainNav: "Main",
