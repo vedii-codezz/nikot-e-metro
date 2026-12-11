@@ -1,0 +1,67 @@
+// Routing Journey → docs/API.md Journey. Pure. Metro geometry is straight Station-to-Station until LineGeometry (M10).
+import type { Journey, Point } from "../routing/types";
+import { bn } from "../i18n/bn";
+import { en } from "../i18n/en";
+import { estimatedWalk } from "../walking/estimated";
+import type { Place } from "../validation";
+
+type Located = { id: string; nameEn: string; nameBn: string; lat: number; lon: number };
+export type JourneyContext = {
+  origin: { place: Place; point: Point };
+  destination: { place: Place; point: Point };
+  stations: Map<string, Located>;
+  lines: Map<string, { colorHex: string }>;
+  interchangeWalkM: (stationId: string, fromLineId: string, toLineId: string) => number | null;
+};
+
+const lonLat = (p: Point): [number, number] => [p.lon, p.lat];
+const stationOf = (ctx: JourneyContext, id: string) => {
+  const s = ctx.stations.get(id);
+  if (!s) throw new Error(`Station ${id} missing from the snapshot`);
+  return s;
+};
+
+export function toApiJourney(journey: Journey, ctx: JourneyContext) {
+  const legs = journey.legs.map((leg) => {
+    if (leg.kind === "walk") {
+      const station = stationOf(ctx, leg.stationId);
+      const toStation = leg.direction === "to_station";
+      const end = toStation ? ctx.origin : ctx.destination;
+      // Same estimate the Walk was built from, so the geometry matches distanceM and durationS.
+      const geometry = estimatedWalk(toStation ? end.point : station, toStation ? station : end.point).geometry;
+      const stationPlace = { type: "station" as const, id: station.id };
+      return {
+        kind: "walk" as const,
+        from: toStation ? end.place : stationPlace,
+        to: toStation ? stationPlace : end.place,
+        mode: leg.mode, distanceM: leg.distanceM, durationS: leg.durationS, geometry,
+      };
+    }
+    if (leg.kind === "metro") {
+      const towards = stationOf(ctx, leg.towardsStationId);
+      return {
+        kind: "metro" as const,
+        lineId: leg.lineId,
+        colorHex: ctx.lines.get(leg.lineId)?.colorHex ?? "",
+        fromStationId: leg.fromStationId,
+        toStationId: leg.toStationId,
+        stops: leg.stops,
+        stationIds: leg.stationIds,
+        geometry: { type: "LineString" as const, coordinates: leg.stationIds.map((id) => lonLat(stationOf(ctx, id))) },
+        geometrySource: "straight" as const, // shortcut: no verified LineGeometry before M10; the UI labels it "approximate path"
+        directionEn: en.direction.towards(towards.nameEn),
+        directionBn: bn.direction.towards(towards.nameBn),
+        rideTimeS: leg.rideTimeS,
+        rideTimeQuality: leg.rideTimeQuality,
+      };
+    }
+    return {
+      kind: "interchange" as const,
+      atStationId: leg.atStationId,
+      fromLineId: leg.fromLineId,
+      toLineId: leg.toLineId,
+      walkDistanceM: ctx.interchangeWalkM(leg.atStationId, leg.fromLineId, leg.toLineId),
+    };
+  });
+  return { summary: journey.summary, legs };
+}
