@@ -91,6 +91,11 @@ describe("footer", () => {
     for (const part of ["OpenStreetMap", "ODbL", "Metro Railway Kolkata", "FOSSGIS"]) expect(footer.textContent).toContain(part);
   });
 
+  it("links to the About page", () => {
+    shell();
+    expect(within(screen.getByRole("contentinfo")).getByRole("link", { name: "About and credits" }).getAttribute("href")).toBe("/about");
+  });
+
   it("is available in Bengali too", () => {
     shell("bn");
     const footer = screen.getByRole("contentinfo");

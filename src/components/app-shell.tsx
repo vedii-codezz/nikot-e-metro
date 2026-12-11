@@ -30,6 +30,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       <footer className="px-4 py-4 text-sm text-muted">
         <p>{t.footer.attribution}</p>
         <p>
+          <Link href="/about" className="inline-flex min-h-11 items-center text-primary underline">{t.footer.about}</Link>
+        </p>
+        <p>
           <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-primary underline">
             {t.footer.contact}
           </a>

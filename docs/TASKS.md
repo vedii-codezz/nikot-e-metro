@@ -98,7 +98,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 - [x] Map in the bottom nav + `/map` page
 - [x] Accessibility pass (axe + keyboard, EN and BN, light and dark) and TalkBack checklist in `docs/A11Y-TALKBACK.md` (owner runs it)
 - [x] Lighthouse mobile performance run (`npm run perf`): DevTools "Fast 4G" + 4× CPU, < 2 s (SPEC §8). 2026-12-11 local `next start`: LCP 247–340 ms, content on screen 0.4–1.2 s on all 5 screens; TBT 3.7–5.6 s on map screens is software WebGL in headless Chrome, to confirm on a real phone. **Push after this task for a phone preview.**
-- [ ] About page: OSM/ODbL, OpenFreeMap, MRK attribution
+- [x] About page: OSM/ODbL, OpenFreeMap, MRK, FOSSGIS attribution + issues URL (`/about`, linked from the footer)
 - [ ] Revisit MRK terms of use before public launch (DRAFT notes written; owner review pending; draft notes in `docs/MRK-TERMS-NOTES.md` for the owner)
 - [ ] MVP deploy on Vercel (**ask the owner before the production deploy**)
 
