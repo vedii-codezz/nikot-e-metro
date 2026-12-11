@@ -77,7 +77,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 - [x] Fonts (Noto Sans + Noto Sans Bengali) from DESIGN §3 (colour tokens done in M1)
 - [x] Layout + bottom nav + footer/about with the repo issues URL as contact and the OSM/ODbL, MRK and FOSSGIS attributions (no email)
 - [ ] Home / Search screen with Landmark Search suggestions (show the top 5 results only)
-- [ ] Geolocation hook with denied/unavailable states
+- [x] Geolocation hook with denied/unavailable states
 - [ ] Nearest Stations screen (list first, mini map later)
 - [ ] Journey Result screen (legs, labels `estimated`/`routed`, ride time with `approximate` label, walk-only suggestion)
 - [ ] Station Details screen
