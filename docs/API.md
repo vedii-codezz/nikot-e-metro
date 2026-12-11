@@ -23,6 +23,7 @@ Examples use **placeholder** ids and coordinates (`stn-a`, `line-x`); they are n
 | `OUT_OF_SERVICE_AREA` | 422 | Point outside service-area bbox |
 | `NOT_FOUND` | 404 | Unknown Station / Landmark id |
 | `NO_ROUTE` | 404 | No path over verified operational graph |
+| `RATE_LIMITED` | 429 | Too many requests from one caller (`POST /api/walk`: 10 per minute; `Retry-After` header in seconds) |
 | `INTERNAL` | 500 | Unexpected error (DB down etc.) |
 
 Walking-router failure is **not** an error: the response falls back to `estimated` and sets `walkingFallback: true`.
@@ -177,7 +178,7 @@ Errors: `INVALID_INPUT`, `INTERNAL`.
 
 Body: `{ "from": { "lat", "lon" }, "to": { "lat", "lon" } }` (both inside the service area; POST so the location is never in a URL).
 200: `{ "leg": { "mode", "distanceM", "durationS", "geometry" }, "fellBack": false }`. `fellBack: true` means the router failed or had no route and `leg` is the estimate. With routing not configured, `leg` is estimated and `fellBack` is `false` (see `x-walking`).
-Used by the screens to **upgrade** walks: Nearest and Journey are first requested with `walk: "estimated"` (instant), then the client calls this once per leg, one after another. The walking service keeps FOSSGIS at one request per second and caches results. Errors: `INVALID_INPUT`, `OUT_OF_SERVICE_AREA`, `INTERNAL`.
+Used by the screens to **upgrade** walks: Nearest and Journey are first requested with `walk: "estimated"` (instant), then the client calls this once per leg, one after another. The walking service keeps FOSSGIS at one request per second and caches results. Limit: 10 calls per minute per caller (sliding window, in memory per server instance). The caller is the first `x-forwarded-for` address, hashed with a per-process random salt at once; it is never stored, logged or returned. Invalid calls count too. Errors: `INVALID_INPUT`, `OUT_OF_SERVICE_AREA`, `RATE_LIMITED`, `INTERNAL`.
 
 ## Walking fallback (all endpoints that return Walking Legs)
 

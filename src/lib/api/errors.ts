@@ -3,7 +3,7 @@
 import { ZodError } from "zod";
 import { OUT_OF_SERVICE_AREA } from "../validation";
 
-const STATUS = { INVALID_INPUT: 400, OUT_OF_SERVICE_AREA: 422, NOT_FOUND: 404, NO_ROUTE: 404, INTERNAL: 500 } as const;
+const STATUS = { INVALID_INPUT: 400, OUT_OF_SERVICE_AREA: 422, NOT_FOUND: 404, NO_ROUTE: 404, RATE_LIMITED: 429, INTERNAL: 500 } as const;
 export type ErrorCode = keyof typeof STATUS;
 
 export class ApiError extends Error {
