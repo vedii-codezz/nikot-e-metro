@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toCandidates } from "./landmark-candidates.ts";
+import { toCandidates, toLandmarkRows } from "./landmark-candidates.ts";
 
 const el = (id: number, tags: Record<string, string>, extra = {}) => ({ type: "node" as const, id, lat: 22.5, lon: 88.3, tags, ...extra });
 
@@ -14,5 +14,20 @@ describe("toCandidates", () => {
 
   it("skips nameless, non-Latin-named and repeated-name objects", () => {
     expect(toCandidates("x", [el(1, {}), el(2, { name: "আলফা" }), el(3, { name: "Gamma" }), el(4, { name: "Gamma" })]).map((c) => c.osm_id)).toEqual(["node/3"]);
+  });
+});
+
+describe("toLandmarkRows", () => {
+  const c = (osm_id: string, name_en: string, extra = {}) => ({ osm_id, name_en, name_bn: "", category: "hospital", lat: "22.5", lon: "88.3", ...extra });
+
+  it("builds an id and OSM source_url, and keeps the OSM name as an alias when the display name is fixed", () => {
+    expect(toLandmarkRows([c("node/1", "eco park"), c("node/2", "Alpha")], { "node/1": "Eco Park" })).toEqual([
+      { id: "eco-park", name_en: "Eco Park", name_bn: "", aliases: "eco park", category: "hospital", lat: "22.5", lon: "88.3", osm_id: "node/1", source_url: "https://www.openstreetmap.org/node/1" },
+      { id: "alpha", name_en: "Alpha", name_bn: "", aliases: "", category: "hospital", lat: "22.5", lon: "88.3", osm_id: "node/2", source_url: "https://www.openstreetmap.org/node/2" },
+    ]);
+  });
+
+  it("refuses two picks with the same id", () => {
+    expect(() => toLandmarkRows([c("node/1", "Alpha"), c("node/2", "alpha")], {})).toThrow(/share the id alpha/);
   });
 });

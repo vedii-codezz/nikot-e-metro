@@ -17,7 +17,7 @@ const CATEGORIES: Record<string, string> = {
   transport_hub: `nwr["railway"="station"]["station"!="subway"]${N};nwr["amenity"="bus_station"]${N};nwr["aeroway"="aerodrome"]${N};nwr["amenity"="ferry_terminal"]${N};node["name"~"Babu ?ghat",i];way["name"~"Babu ?ghat",i];nwr["amenity"="bus_station"]["name"~"Esplanade|Dharmatala",i];`,
   hospital: `nwr["amenity"="hospital"]${N};`,
   college_university: `nwr["amenity"~"^(university|college)$"]${N};`,
-  tourist_sight: `nwr["tourism"~"^(attraction|museum|zoo)$"]${N};nwr["historic"~"^(monument|castle|memorial)$"]${N};`,
+  tourist_sight: `nwr["tourism"~"^(attraction|museum|zoo)$"]${N};nwr["historic"~"^(monument|castle|memorial)$"]${N};nwr["amenity"="place_of_worship"]["name"~"Dakshine?sh?war|Kalighat|Kali Temple|(St\\.?|Saint) Paul|Marble Palace|Belur Math|Eco ?Park",i];nwr["historic"]["name"~"Dakshine?sh?war|Kalighat|Kali Temple|(St\\.?|Saint) Paul|Marble Palace|Belur Math|Eco ?Park",i];nwr["tourism"~"^(attraction|museum)$"]["name"~"Dakshine?sh?war|Kalighat|Kali Temple|(St\\.?|Saint) Paul|Marble Palace|Belur Math|Eco ?Park",i];nwr["leisure"="park"]["name"~"Dakshine?sh?war|Kalighat|Kali Temple|(St\\.?|Saint) Paul|Marble Palace|Belur Math|Eco ?Park",i];`,
   mall_market: `nwr["shop"="mall"]${N};nwr["amenity"="marketplace"]${N};nwr["shop"="mall"]["name"];nwr["amenity"="marketplace"]["name"~"New Market|Gariahat|Hatibagan|Burra ?bazar|Bara ?bazar|Posta",i];nwr["landuse"="retail"]["name"~"New Market|Gariahat|Hatibagan|Burra ?bazar|Bara ?bazar|Posta",i];nwr["shop"]["name"~"New Market|Gariahat|Hatibagan|Burra ?bazar|Bara ?bazar|Posta",i];`,
 };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

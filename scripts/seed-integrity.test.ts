@@ -82,6 +82,17 @@ describe("data/seed integrity", () => {
   });
 });
 
+describe("data/seed landmarks", () => {
+  const landmarks = read("landmarks");
+  it("has unique ids, an OSM source, and sits inside the service area", () => {
+    expect(new Set(landmarks.map((l) => l.id)).size).toBe(landmarks.length);
+    for (const l of landmarks) {
+      expect(l.source_url, l.id).toBe(`https://www.openstreetmap.org/${l.osm_id}`);
+      expect(+l.lat >= B.minLat && +l.lat <= B.maxLat && +l.lon >= B.minLon && +l.lon <= B.maxLon, l.id).toBe(true);
+    }
+  });
+});
+
 describe("buildGraph on the real seed", () => {
   const network = (allVerified: boolean): NetworkInput => {
     const prov = (r: Record<string, string>) => ({ status: r.status as "operational", verified: allVerified || r.verified === "true" });

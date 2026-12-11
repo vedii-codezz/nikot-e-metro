@@ -192,3 +192,63 @@ Sources: OSM snapshot 2026-12-10T21:05:22.409Z, MRK facts 2026-12-10. Approval: 
 | Kavi Subhash (blue KKVS) / Kavi Subhash (orange KKSO) | same name, different MRK codes, 119 m apart; no Interchange seeded: owner decision 2026-12-11: Orange stays unlinked (Blue platforms closed since July 2025) |
 
 <!-- generated:end -->
+
+<!-- landmarks:start (scripts/build-landmarks.ts; do not edit by hand) -->
+## Landmarks (53), Bengali names
+
+| Landmark | Category | name_bn | Source |
+|---|---|---|---|
+| Babu Ghat | transport_hub | TODO | TODO; no wikidata |
+| Esplanade Bus Terminus | transport_hub | TODO | TODO; no wikidata |
+| Howrah Junction | transport_hub | হাওড়া জংশন রেলওয়ে স্টেশন | wikidata Q986105 |
+| Kolkata Railway Station (Chitpur) | transport_hub | কলকাতা রেলওয়ে স্টেশন | wikidata Q6427323 |
+| Netaji Subhash Chandra Bose International Airport | transport_hub | নেতাজি সুভাষচন্দ্র বসু আন্তর্জাতিক বিমানবন্দর | osm name:bn |
+| Santragachi Junction | transport_hub | সাঁতরাগাছি জংশন রেলওয়ে স্টেশন | wikidata Q7420706 |
+| Sealdah | transport_hub | শিয়ালদহ | osm name:bn |
+| Shalimar | transport_hub | শালিমার রেলওয়ে স্টেশন | wikidata Q7487222 |
+| Calcutta Medical College & Hospital | hospital | মেডিকেল কলেজ ও হাসপাতাল, কলকাতা | wikidata Q3348933 |
+| Chittaranjan National Cancer Institute Hospital | hospital | চিত্তরঞ্জন জাতীয় ক্যান্সার ইনস্টিটিউট | wikidata Q5102433 |
+| Desun Hospital And Heart Research Institute | hospital | ডিসান হস্পিটাল ও হার্ট ইনস্টিটিউট | wikidata Q5265459 |
+| Fortis Hospitals | hospital | ফোর্টিস হসপিটাল | wikidata Q52856537 |
+| Manipal Hospitals - Mukundapur | hospital | TODO | TODO |
+| MR Bangur Hospital | hospital | TODO | TODO |
+| Nil Ratan Sircar Medical College and Hospital | hospital | নীলরতন সরকার মেডিকেল কলেজ ও হাসপাতাল | osm name:bn |
+| Peerless Hospital and B.K.Roy Research Center | hospital | TODO | TODO |
+| R.G. Kar Medical College & Hospital | hospital | রাধাগোবিন্দ কর মেডিক্যাল কলেজ ও হাসপাতাল | wikidata Q7152833 |
+| Sambhunath Pandit Hospital | hospital | TODO | TODO |
+| Asutosh College | college_university | আশুতোষ কলেজ | wikidata Q4811950 |
+| Bethune College | college_university | বেথুন কলেজ | wikidata Q13059056 |
+| IIM Calcutta | college_university | ইন্ডিয়ান ইনস্টিটিউট অফ ম্যানেজমেন্ট ক্যালকাটা | wikidata Q3150084 |
+| Jadavpur University | college_university | যাদবপুর বিশ্ববিদ্যালয় | wikidata Q2579702 |
+| Jogomaya Devi College | college_university | যোগমায়া দেবী কলেজ | wikidata Q6214685 |
+| Maulana Abul Kalam Azad University of Technology | college_university | মৌলানা আবুল কালাম আজাদ প্রযুক্তি বিশ্ববিদ্যালয়, পশ্চিমবঙ্গ | wikidata Q3347298 |
+| Rabindra Bharati University | college_university | রবীন্দ্রভারতী বিশ্ববিদ্যালয় | wikidata Q3350524 |
+| Raja Peary Mohon College | college_university | রাজা প্যারীমোহন কলেজ | osm name:bn |
+| Saint Xavier's College (Autonomous) | college_university | সেন্ট জেভিয়ার'স কলেজ | wikidata Q7592175 |
+| Scottish Church College | college_university | স্কটিশ চার্চ কলেজ | wikidata Q849950 |
+| Belur Math | tourist_sight | TODO | TODO; no wikidata |
+| Birla Industrial & Technological Museum | tourist_sight | বিড়লা শিল্প ও কারিগরি সংগ্রহশালা | wikidata Q3532605 |
+| Centre for International Modern Art | tourist_sight | সেন্টার অব ইন্টারন্যাশনাল মডার্ন আর্ট | wikidata Q107208118 |
+| Dakshineswar Kali Hindu Temple | tourist_sight | দক্ষিণেশ্বর কালীবাড়ি | wikidata Q1157765 |
+| Eco Park | tourist_sight | TODO | TODO; no wikidata |
+| Howrah Bridge | tourist_sight | হাওড়া সেতু | osm name:bn |
+| Indian Museum | tourist_sight | ভারতীয় জাদুঘর | osm name:bn |
+| Job Charnock’s Mausoleum | tourist_sight | TODO | TODO |
+| Jorasanko Thakur Bari | tourist_sight | জোড়াসাঁকো ঠাকুরবাড়ি | wikidata Q3347163 |
+| Kalighat Kali Temple | tourist_sight | কালীঘাট মন্দির | wikidata Q535970 |
+| Kolkata Police Museum | tourist_sight | কলকাতা পুলিশ যাদুঘর | wikidata Q68007872 |
+| Marble Palace | tourist_sight | TODO | TODO; no wikidata |
+| Netaji Bhavan | tourist_sight | নেতাজি ভবন | wikidata Q11325387 |
+| Science City | tourist_sight | সায়েন্স সিটি | wikidata Q7433497 |
+| Shaheed Minar | tourist_sight | শহীদ মিনার | osm name:bn |
+| Victoria Memorial | tourist_sight | ভিক্টোরিয়া মেমোরিয়াল হল | wikidata Q1356352 |
+| Burrabazar Wholesale Market | mall_market | TODO | TODO; no wikidata |
+| City Centre 1, Salt Lake | mall_market | TODO | TODO; no wikidata |
+| Gariahat Market | mall_market | TODO | TODO; no wikidata |
+| Hatibagan | mall_market | TODO | TODO; no wikidata |
+| Kolkata New market | mall_market | নিউ মার্কেট, কলকাতা | wikidata Q7010004 |
+| Mani Square Mall | mall_market | TODO | TODO; no wikidata |
+| Quest Mall | mall_market | TODO | TODO; no wikidata |
+| South City Mall | mall_market | TODO | TODO |
+| Saint Paul's Anglican Cathedral | tourist_sight | সেন্ট পলের অ্যাংলিকান ক্যাথিড্রাল | osm name:bn; no wikidata |
+<!-- landmarks:end -->

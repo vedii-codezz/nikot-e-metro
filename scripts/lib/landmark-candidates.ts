@@ -35,3 +35,24 @@ export function toCandidates(category: string, elements: OsmEl[]): Candidate[] {
   }
   return out.sort((a, b) => a.name_en.localeCompare(b.name_en, "en"));
 }
+
+/** Owner-approved display names where OSM's own name would be ambiguous or oddly cased; the OSM name becomes an alias. */
+export const NAME_FIX: Record<string, string> = {
+  "node/7630434398": "Kolkata Railway Station (Chitpur)", // OSM "Kolkata": too easily confused with the city
+  "node/4178800814": "Esplanade Bus Terminus", // OSM "Esplanade": same name as the metro Station
+  "way/1180089670": "Eco Park", // OSM "eco park"
+};
+
+/** Picked candidates → landmarks.csv rows (data/seed). source_url = the OSM object; empty name_bn stays empty (TODO). */
+export function toLandmarkRows(picked: Record<string, string>[], fix: Record<string, string> = NAME_FIX) {
+  const rows = picked.map((c) => {
+    const name = fix[c.osm_id] ?? c.name_en;
+    return {
+      id: slug(name), name_en: name, name_bn: c.name_bn, aliases: name === c.name_en ? "" : c.name_en,
+      category: c.category, lat: c.lat, lon: c.lon, osm_id: c.osm_id, source_url: `https://www.openstreetmap.org/${c.osm_id}`,
+    };
+  });
+  const dup = rows.find((r, i) => rows.findIndex((x) => x.id === r.id) !== i);
+  if (dup) throw new Error(`two picks share the id ${dup.id}`);
+  return rows;
+}

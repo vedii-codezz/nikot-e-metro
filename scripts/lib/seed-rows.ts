@@ -39,7 +39,7 @@ export const schemas = {
     station_id: text, label: orNull(text), name_en: orNull(text), name_bn: orNull(text), is_main: bool, lat: num, lon: num, osm_id: orNull(text),
   }),
   landmarks: z.object({
-    id: text, name_en: text, name_bn: text, aliases,
+    id: text, name_en: text, name_bn: z.string(), aliases, // name_bn may be empty: TODO until the owner supplies it
     category: z.enum(["transport_hub", "hospital", "college_university", "tourist_sight", "mall_market"]),
     lat: num, lon: num, osm_id: orNull(text), source_url: text,
   }),

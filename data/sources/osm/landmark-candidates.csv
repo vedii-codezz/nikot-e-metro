@@ -144,22 +144,39 @@ x,scottish-church-college,college_university,Scottish Church College,স্ক�
 ,west-bengal-national-university-of-juridical-sciences-wbnujs,college_university,West Bengal National University of Juridical Sciences (WBNUJS),,,22.5610531,88.4104579,way/192929964,Q3348916,
 ,womens-polytechnic,college_university,Womens Polytechnic,,,22.5075542,88.3660817,way/118521860,Q39054405,
 ,abanindranath-tagore-s-baganbari,tourist_sight,Abanindranath Tagore's Baganbari,,,22.6966439,88.359933,node/10175842484,Q115165870,
+,amra-sabai-kali-temple,tourist_sight,Amra Sabai Kali temple,,,22.4732566,88.3669448,way/359031052,,no wikidata
+x,belur-math,tourist_sight,Belur Math,,,22.6328293,88.3562805,relation/20034291,,no wikidata
 x,birla-industrial-technological-museum,tourist_sight,Birla Industrial & Technological Museum,বিড়লা শিল্প ও কারিগরি সংগ্রহশালা,wikidata Q3532605,22.534711,88.3637555,way/137958777,Q3532605,
 x,centre-for-international-modern-art,tourist_sight,Centre for International Modern Art,সেন্টার অব ইন্টারন্যাশনাল মডার্ন আর্ট,wikidata Q107208118,22.5315809,88.3646939,node/4738184821,Q107208118,
+,chinese-kali-temple,tourist_sight,Chinese Kali Temple,,,22.547643,88.3912573,node/4866109121,,no wikidata
+x,dakshineswar-kali-hindu-temple,tourist_sight,Dakshineswar Kali Hindu Temple,দক্ষিণেশ্বর কালীবাড়ি,wikidata Q1157765,22.6548547,88.357541,way/291865633,Q1157765,
+,dumurjola-eco-park,tourist_sight,Dumurjola Eco Park,,,22.5887324,88.3086982,way/741694174,,no wikidata
+x,eco-park,tourist_sight,eco park,,,22.5904115,88.4717289,way/1180089670,,no wikidata
+,hazra-kali-temple,tourist_sight,Hazra Kali Temple,,,22.5583469,88.4927001,way/516774488,,no wikidata
 x,howrah-bridge,tourist_sight,Howrah Bridge,হাওড়া সেতু,osm name:bn,22.5850528,88.3469761,way/204283631,Q739641,
 x,indian-museum,tourist_sight,Indian Museum,ভারতীয় জাদুঘর,osm name:bn,22.5576194,88.3509607,relation/2900062,Q1364900,
 x,job-charnock-s-mausoleum,tourist_sight,Job Charnock’s Mausoleum,,,22.5706827,88.3460495,node/5295797621,Q44143387,
 x,jorasanko-thakur-bari,tourist_sight,Jorasanko Thakur Bari,জোড়াসাঁকো ঠাকুরবাড়ি,wikidata Q3347163,22.5850026,88.3590491,node/7029094686,Q3347163,
+,kali-temple,tourist_sight,Kali Temple,,,22.4992321,88.3177518,node/1274128862,,no wikidata
+x,kalighat-kali-temple,tourist_sight,Kalighat Kali Temple,কালীঘাট মন্দির,wikidata Q535970,22.5202778,88.3420307,way/146081534,Q535970,
+,kalighat-milan-sangha,tourist_sight,Kalighat Milan Sangha,,,22.5245094,88.3410755,node/10082374501,,no wikidata
+,kalighat-park,tourist_sight,Kalighat Park,,,22.5191163,88.3468793,way/145587963,,no wikidata
 x,kolkata-police-museum,tourist_sight,Kolkata Police Museum,কলকাতা পুলিশ যাদুঘর,wikidata Q68007872,22.5827227,88.3738362,node/7029094685,Q68007872,
-x,lascar-war-memorial,tourist_sight,Lascar War Memorial,লস্কর যুদ্ধ স্মৃতিস্তম্ভ,wikidata Q15241748,22.553012,88.3287987,way/469678553,Q15241748,
+,lascar-war-memorial,tourist_sight,Lascar War Memorial,লস্কর যুদ্ধ স্মৃতিস্তম্ভ,wikidata Q15241748,22.553012,88.3287987,way/469678553,Q15241748,
+,maa-kali-temple,tourist_sight,Maa kali temple,,,22.5040183,88.3949783,node/6739889010,,no wikidata
+,maa-kali-temple-garia-dhalua,tourist_sight,maa kali temple garia dhalua,,,22.4674278,88.4089122,node/4644379674,,no wikidata
+x,marble-palace,tourist_sight,Marble Palace,,,22.5821228,88.3601707,node/1171065436,,no wikidata
 ,mother-s-wax-museum,tourist_sight,Mother's Wax Museum,,,22.5994556,88.4722454,node/11127999741,Q22079942,
 ,museum-of-bengal-modern-arts,tourist_sight,Museum of Bengal Modern Arts,,,22.5502064,88.5216124,node/9907266275,Q111461856,
 x,netaji-bhavan,tourist_sight,Netaji Bhavan,নেতাজি ভবন,wikidata Q11325387,22.5375253,88.3510122,way/358782035,Q11325387,
-x,raja-rammohun-roy-memorial-museum,tourist_sight,Raja Rammohun Roy Memorial Museum,রাজা রামমোহন রায় স্মৃতি জাদুঘর,wikidata Q56682483,22.5832127,88.3712475,node/7029094688,Q56682483,
+,raja-rammohun-roy-memorial-museum,tourist_sight,Raja Rammohun Roy Memorial Museum,রাজা রামমোহন রায় স্মৃতি জাদুঘর,wikidata Q56682483,22.5832127,88.3712475,node/7029094688,Q56682483,
+,rajarhat-police-station-kali-temple,tourist_sight,Rajarhat Police Station Kali Temple,,,22.6314042,88.4849883,node/6911150328,,no wikidata
+,rajarhat-shitala-kali-temple,tourist_sight,Rajarhat Shitala Kali Temple,,,22.6242762,88.4878243,node/6912053333,,no wikidata
 x,science-city,tourist_sight,Science City,সায়েন্স সিটি,wikidata Q7433497,22.5400437,88.3960089,way/187721429,Q7433497,
 x,shaheed-minar,tourist_sight,Shaheed Minar,শহীদ মিনার,osm name:bn,22.5628721,88.3492379,way/584818793,Q7461557,
 ,the-great-banyan-tree,tourist_sight,The Great Banyan Tree,,,22.560825,88.2866641,node/13915062452,Q2509765,
 x,victoria-memorial,tourist_sight,Victoria Memorial,ভিক্টোরিয়া মেমোরিয়াল হল,wikidata Q1356352,22.5449596,88.3425529,way/36165294,Q1356352,
+,yogoda-satsanga-math-dakshineswar,tourist_sight,"Yogoda Satsanga Math, Dakshineswar",,,22.663396,88.3572896,node/11270909654,,no wikidata
 ,acropolis,mall_market,Acropolis,,,22.5151274,88.3932547,way/359501868,,no wikidata
 ,alcove-triveni-mall,mall_market,Alcove Triveni Mall,,,22.7373561,88.3519493,way/1528993862,,no wikidata
 ,amp-baishakhi,mall_market,AMP Baishakhi,,,22.5992715,88.4234021,way/357519171,,no wikidata
@@ -202,3 +219,4 @@ x,south-city-mall,mall_market,South City Mall,,,22.5013987,88.3617538,way/120180
 ,the-chambers,mall_market,The Chambers,,,22.5137377,88.3942576,way/359125370,,no wikidata
 ,uttarapan-shopping-complex,mall_market,Uttarapan Shopping Complex,,,22.5881941,88.3918554,way/362883491,,no wikidata
 ,vardan,mall_market,Vardan,,,22.5482205,88.3537676,way/205117175,,no wikidata
+x,saint-paul-s-anglican-cathedral,tourist_sight,Saint Paul's Anglican Cathedral,সেন্ট পলের অ্যাংলিকান ক্যাথিড্রাল,osm name:bn,22.5442417,88.3466072,way/112025097,,no wikidata

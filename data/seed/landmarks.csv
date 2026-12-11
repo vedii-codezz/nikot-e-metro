@@ -1,0 +1,54 @@
+id,name_en,name_bn,aliases,category,lat,lon,osm_id,source_url
+babu-ghat,Babu Ghat,,,transport_hub,22.5662481,88.3397046,node/1187083359,https://www.openstreetmap.org/node/1187083359
+esplanade-bus-terminus,Esplanade Bus Terminus,,Esplanade,transport_hub,22.564821,88.3514471,node/4178800814,https://www.openstreetmap.org/node/4178800814
+howrah-junction,Howrah Junction,হাওড়া জংশন রেলওয়ে স্টেশন,,transport_hub,22.5828709,88.3428112,node/3321321335,https://www.openstreetmap.org/node/3321321335
+kolkata-railway-station-chitpur,Kolkata Railway Station (Chitpur),কলকাতা রেলওয়ে স্টেশন,Kolkata,transport_hub,22.6012775,88.3841474,node/7630434398,https://www.openstreetmap.org/node/7630434398
+netaji-subhash-chandra-bose-international-airport,Netaji Subhash Chandra Bose International Airport,নেতাজি সুভাষচন্দ্র বসু আন্তর্জাতিক বিমানবন্দর,,transport_hub,22.6563647,88.4448077,way/64689452,https://www.openstreetmap.org/way/64689452
+santragachi-junction,Santragachi Junction,সাঁতরাগাছি জংশন রেলওয়ে স্টেশন,,transport_hub,22.5846995,88.2830722,node/600756813,https://www.openstreetmap.org/node/600756813
+sealdah,Sealdah,শিয়ালদহ,,transport_hub,22.5679661,88.3711047,node/252584722,https://www.openstreetmap.org/node/252584722
+shalimar,Shalimar,শালিমার রেলওয়ে স্টেশন,,transport_hub,22.5551538,88.3153898,node/3322735363,https://www.openstreetmap.org/node/3322735363
+calcutta-medical-college-hospital,Calcutta Medical College & Hospital,"মেডিকেল কলেজ ও হাসপাতাল, কলকাতা",,hospital,22.5722242,88.3614363,node/1189036837,https://www.openstreetmap.org/node/1189036837
+chittaranjan-national-cancer-institute-hospital,Chittaranjan National Cancer Institute Hospital,চিত্তরঞ্জন জাতীয় ক্যান্সার ইনস্টিটিউট,,hospital,22.5252694,88.3466423,node/2471894143,https://www.openstreetmap.org/node/2471894143
+desun-hospital-and-heart-research-institute,Desun Hospital And Heart Research Institute,ডিসান হস্পিটাল ও হার্ট ইনস্টিটিউট,,hospital,22.5145798,88.403259,way/363252848,https://www.openstreetmap.org/way/363252848
+fortis-hospitals,Fortis Hospitals,ফোর্টিস হসপিটাল,,hospital,22.5203111,88.4009514,way/358178023,https://www.openstreetmap.org/way/358178023
+manipal-hospitals-mukundapur,Manipal Hospitals - Mukundapur,,,hospital,22.4942793,88.400994,way/224927481,https://www.openstreetmap.org/way/224927481
+mr-bangur-hospital,MR Bangur Hospital,,,hospital,22.4992307,88.3464541,way/118667313,https://www.openstreetmap.org/way/118667313
+nil-ratan-sircar-medical-college-and-hospital,Nil Ratan Sircar Medical College and Hospital,নীলরতন সরকার মেডিকেল কলেজ ও হাসপাতাল,,hospital,22.5638683,88.3705715,way/1234548390,https://www.openstreetmap.org/way/1234548390
+peerless-hospital-and-b-k-roy-research-center,Peerless Hospital and B.K.Roy Research Center,,,hospital,22.4809641,88.3938205,node/2192928421,https://www.openstreetmap.org/node/2192928421
+r-g-kar-medical-college-hospital,R.G. Kar Medical College & Hospital,রাধাগোবিন্দ কর মেডিক্যাল কলেজ ও হাসপাতাল,,hospital,22.6044087,88.3783807,way/116334765,https://www.openstreetmap.org/way/116334765
+sambhunath-pandit-hospital,Sambhunath Pandit Hospital,,,hospital,22.5386347,88.3481379,way/122192000,https://www.openstreetmap.org/way/122192000
+asutosh-college,Asutosh College,আশুতোষ কলেজ,,college_university,22.5254231,88.3461958,node/2471894146,https://www.openstreetmap.org/node/2471894146
+bethune-college,Bethune College,বেথুন কলেজ,,college_university,22.5883055,88.3678784,way/102015156,https://www.openstreetmap.org/way/102015156
+iim-calcutta,IIM Calcutta,ইন্ডিয়ান ইনস্টিটিউট অফ ম্যানেজমেন্ট ক্যালকাটা,,college_university,22.4440931,88.3020345,way/287418429,https://www.openstreetmap.org/way/287418429
+jadavpur-university,Jadavpur University,যাদবপুর বিশ্ববিদ্যালয়,,college_university,22.4996512,88.3713202,way/119068217,https://www.openstreetmap.org/way/119068217
+jogomaya-devi-college,Jogomaya Devi College,যোগমায়া দেবী কলেজ,,college_university,22.5253148,88.346205,node/2471894149,https://www.openstreetmap.org/node/2471894149
+maulana-abul-kalam-azad-university-of-technology,Maulana Abul Kalam Azad University of Technology,"মৌলানা আবুল কালাম আজাদ প্রযুক্তি বিশ্ববিদ্যালয়, পশ্চিমবঙ্গ",,college_university,22.5964916,88.4174395,node/249363447,https://www.openstreetmap.org/node/249363447
+rabindra-bharati-university,Rabindra Bharati University,রবীন্দ্রভারতী বিশ্ববিদ্যালয়,,college_university,22.6270819,88.3805223,way/440244175,https://www.openstreetmap.org/way/440244175
+raja-peary-mohon-college,Raja Peary Mohon College,রাজা প্যারীমোহন কলেজ,,college_university,22.6561608,88.3493132,way/114817812,https://www.openstreetmap.org/way/114817812
+saint-xavier-s-college-autonomous,Saint Xavier's College (Autonomous),সেন্ট জেভিয়ার'স কলেজ,,college_university,22.5486048,88.356237,way/177708288,https://www.openstreetmap.org/way/177708288
+scottish-church-college,Scottish Church College,স্কটিশ চার্চ কলেজ,,college_university,22.5880959,88.3699985,way/574103729,https://www.openstreetmap.org/way/574103729
+belur-math,Belur Math,,,tourist_sight,22.6328293,88.3562805,relation/20034291,https://www.openstreetmap.org/relation/20034291
+birla-industrial-technological-museum,Birla Industrial & Technological Museum,বিড়লা শিল্প ও কারিগরি সংগ্রহশালা,,tourist_sight,22.534711,88.3637555,way/137958777,https://www.openstreetmap.org/way/137958777
+centre-for-international-modern-art,Centre for International Modern Art,সেন্টার অব ইন্টারন্যাশনাল মডার্ন আর্ট,,tourist_sight,22.5315809,88.3646939,node/4738184821,https://www.openstreetmap.org/node/4738184821
+dakshineswar-kali-hindu-temple,Dakshineswar Kali Hindu Temple,দক্ষিণেশ্বর কালীবাড়ি,,tourist_sight,22.6548547,88.357541,way/291865633,https://www.openstreetmap.org/way/291865633
+eco-park,Eco Park,,eco park,tourist_sight,22.5904115,88.4717289,way/1180089670,https://www.openstreetmap.org/way/1180089670
+howrah-bridge,Howrah Bridge,হাওড়া সেতু,,tourist_sight,22.5850528,88.3469761,way/204283631,https://www.openstreetmap.org/way/204283631
+indian-museum,Indian Museum,ভারতীয় জাদুঘর,,tourist_sight,22.5576194,88.3509607,relation/2900062,https://www.openstreetmap.org/relation/2900062
+job-charnock-s-mausoleum,Job Charnock’s Mausoleum,,,tourist_sight,22.5706827,88.3460495,node/5295797621,https://www.openstreetmap.org/node/5295797621
+jorasanko-thakur-bari,Jorasanko Thakur Bari,জোড়াসাঁকো ঠাকুরবাড়ি,,tourist_sight,22.5850026,88.3590491,node/7029094686,https://www.openstreetmap.org/node/7029094686
+kalighat-kali-temple,Kalighat Kali Temple,কালীঘাট মন্দির,,tourist_sight,22.5202778,88.3420307,way/146081534,https://www.openstreetmap.org/way/146081534
+kolkata-police-museum,Kolkata Police Museum,কলকাতা পুলিশ যাদুঘর,,tourist_sight,22.5827227,88.3738362,node/7029094685,https://www.openstreetmap.org/node/7029094685
+marble-palace,Marble Palace,,,tourist_sight,22.5821228,88.3601707,node/1171065436,https://www.openstreetmap.org/node/1171065436
+netaji-bhavan,Netaji Bhavan,নেতাজি ভবন,,tourist_sight,22.5375253,88.3510122,way/358782035,https://www.openstreetmap.org/way/358782035
+science-city,Science City,সায়েন্স সিটি,,tourist_sight,22.5400437,88.3960089,way/187721429,https://www.openstreetmap.org/way/187721429
+shaheed-minar,Shaheed Minar,শহীদ মিনার,,tourist_sight,22.5628721,88.3492379,way/584818793,https://www.openstreetmap.org/way/584818793
+victoria-memorial,Victoria Memorial,ভিক্টোরিয়া মেমোরিয়াল হল,,tourist_sight,22.5449596,88.3425529,way/36165294,https://www.openstreetmap.org/way/36165294
+burrabazar-wholesale-market,Burrabazar Wholesale Market,,,mall_market,22.5819912,88.3541695,node/7029122186,https://www.openstreetmap.org/node/7029122186
+city-centre-1-salt-lake,"City Centre 1, Salt Lake",,,mall_market,22.5882088,88.4084341,node/2148922355,https://www.openstreetmap.org/node/2148922355
+gariahat-market,Gariahat Market,,,mall_market,22.5195115,88.3661025,relation/5403555,https://www.openstreetmap.org/relation/5403555
+hatibagan,Hatibagan,,,mall_market,22.5949572,88.3709282,node/8510219354,https://www.openstreetmap.org/node/8510219354
+kolkata-new-market,Kolkata New market,"নিউ মার্কেট, কলকাতা",,mall_market,22.5602376,88.3529659,way/213852696,https://www.openstreetmap.org/way/213852696
+mani-square-mall,Mani Square Mall,,,mall_market,22.5777856,88.4005491,way/191129904,https://www.openstreetmap.org/way/191129904
+quest-mall,Quest Mall,,,mall_market,22.5390503,88.3657298,way/637085324,https://www.openstreetmap.org/way/637085324
+south-city-mall,South City Mall,,,mall_market,22.5013987,88.3617538,way/120180056,https://www.openstreetmap.org/way/120180056
+saint-paul-s-anglican-cathedral,Saint Paul's Anglican Cathedral,সেন্ট পলের অ্যাংলিকান ক্যাথিড্রাল,,tourist_sight,22.5442417,88.3466072,way/112025097,https://www.openstreetmap.org/way/112025097

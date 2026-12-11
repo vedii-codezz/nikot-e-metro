@@ -49,7 +49,7 @@ Owner-approved plan (sources: OSM via Overpass + MRK website; verified = both ag
 - [x] Owner spot-check: conflict table + 10 sample stations (approved 2026-12-11)
 - [x] `scripts/seed.ts` with Zod row validation; rejects verified rows without source / verified_at; one transaction
 - [x] Spike: `pg_trgm` quality for Bengali search; record result (DATA_MODEL §3, "Indexes and search")
-- [ ] Landmarks: Overpass candidates in 5 categories → owner picks ~50 → `landmarks.csv` → seed (candidates ready: `data/sources/osm/landmark-candidates.csv`, 159 rows; waiting for the owner's picks)
+- [x] Landmarks: Overpass candidates in 5 categories → owner picks ~50 → `landmarks.csv` → seed (53 rows; Bengali names TODO for 12 in DATA_REVIEW)
 
 ## M4 · API (Route Handlers)
 
