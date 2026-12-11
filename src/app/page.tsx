@@ -1,4 +1,5 @@
-// Blank until the Home / Search task (UI strings must come from src/lib/i18n).
+import { HomeScreen } from "@/components/home-screen";
+
 export default function Home() {
-  return <div />;
+  return <HomeScreen />;
 }
