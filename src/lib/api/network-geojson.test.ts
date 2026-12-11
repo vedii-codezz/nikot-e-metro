@@ -46,4 +46,8 @@ describe("networkGeoJson", () => {
     expect(c.geometry).toEqual({ type: "LineString", coordinates: [[88.3, 22.5], [88.3, 22.51]] });
     expect(c.properties).toEqual({ kind: "connection", lineId: "x", colorHex: "#111111", status: "operational", verified: true, geometrySource: "straight" });
   });
+
+  it("lists the Lines with names and status for the legend", () => {
+    expect(networkGeoJson(snap, "operational").lines).toEqual([{ id: "x", nameEn: "X", nameBn: "x", colorHex: "#111111", status: "operational", verified: true }]);
+  });
 });

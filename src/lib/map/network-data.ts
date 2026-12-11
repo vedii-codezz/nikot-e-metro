@@ -1,0 +1,63 @@
+// Pure: the /api/network FeatureCollection -> what the map draws (DESIGN §2 and §6). No maplibre import at runtime.
+import type { LayerSpecification } from "maplibre-gl";
+import { needsLightCasing } from "../ui/line-color";
+import type { Scheme } from "./style";
+
+export type StatusGroup = "open" | "under_construction" | "planned" | "closed" | "unverified";
+export type NetLine = { id: string; nameEn: string; nameBn: string; colorHex: string; status: string; verified: boolean };
+type Geometry = { type: "Point"; coordinates: [number, number] } | { type: "LineString"; coordinates: [number, number][] };
+type Raw = { type: "Feature"; geometry: Geometry; properties: Record<string, unknown> & { kind: "station" | "connection"; status: string; verified: boolean } };
+export type NetworkFC = { type: "FeatureCollection"; features: Raw[]; lines: NetLine[] };
+
+export const statusGroup = (status: string, verified: boolean): StatusGroup =>
+  status === "under_construction" || status === "planned" || status === "closed" ? status : verified ? "open" : "unverified";
+
+type Out = { type: "Feature"; geometry: Geometry; properties: Record<string, unknown> };
+const fc = (features: Out[]) => ({ type: "FeatureCollection" as const, features });
+
+export function prepareNetwork(data: NetworkFC, showPlanned: boolean) {
+  const groupOf = (f: Raw) => statusGroup(f.properties.status, f.properties.verified);
+  const keep = (f: Raw) => showPlanned || groupOf(f) === "open";
+  const colorOf = new Map(data.lines.map((l) => [l.id, l.colorHex]));
+  const present = new Set<StatusGroup>();
+  const stations: Out[] = [];
+  const connections: Out[] = [];
+  for (const f of data.features.filter(keep)) {
+    const group = groupOf(f);
+    if (group !== "open") present.add(group);
+    if (f.properties.kind === "station") {
+      const lineIds = f.properties.lineIds as string[];
+      stations.push({ ...f, properties: { id: f.properties.id, nameEn: f.properties.nameEn, nameBn: f.properties.nameBn, group, interchange: lineIds.length > 1, ringColor: colorOf.get(lineIds[0]) ?? "#162019" } });
+    } else {
+      const colorHex = String(f.properties.colorHex);
+      connections.push({ ...f, properties: { lineId: f.properties.lineId, colorHex, group, lightCasing: needsLightCasing(colorHex) } });
+    }
+  }
+  const lines = data.lines.map((l) => ({ ...l, group: statusGroup(l.status, l.verified) })).filter((l) => showPlanned || l.group === "open");
+  return { stations: fc(stations), connections: fc(connections), lines, groupsPresent: [...present] };
+}
+
+const OPEN = ["==", ["get", "group"], "open"] as const;
+const width = (extra: number) => ["interpolate", ["linear"], ["zoom"], 10, 4 + extra, 14, 6 + extra] as never; // 4 px, 6 px from zoom 14
+
+/** Layers over sources "net-lines" and "net-stations". Casing: Yellow-like only in light mode, every Line in dark mode. */
+export function networkLayers(scheme: Scheme): LayerSpecification[] {
+  const casingColor = scheme === "dark" ? "#e6ece8" : (["case", ["get", "lightCasing"], "#162019", "rgba(0,0,0,0)"] as never);
+  const round = { "line-cap": "round", "line-join": "round" } as const;
+  return [
+    { id: "line-casing", type: "line", source: "net-lines", filter: OPEN as never, layout: round, paint: { "line-color": casingColor, "line-width": width(2) } },
+    { id: "line-open", type: "line", source: "net-lines", filter: OPEN as never, layout: round, paint: { "line-color": ["get", "colorHex"], "line-width": width(0) } },
+    { id: "line-notopen", type: "line", source: "net-lines", filter: ["!=", ["get", "group"], "open"], layout: { "line-join": "round" }, paint: { "line-color": ["get", "colorHex"], "line-width": width(0), "line-dasharray": [2, 2], "line-opacity": 0.5 } },
+    {
+      id: "stations", type: "circle", source: "net-stations",
+      paint: {
+        "circle-radius": ["case", ["get", "interchange"], 8, 5],
+        "circle-color": "#ffffff",
+        "circle-stroke-width": 2,
+        "circle-stroke-color": ["case", ["get", "interchange"], scheme === "dark" ? "#e6ece8" : "#162019", ["get", "ringColor"]],
+        "circle-opacity": ["case", OPEN as never, 1, 0.5],
+        "circle-stroke-opacity": ["case", OPEN as never, 1, 0.5],
+      },
+    },
+  ];
+}

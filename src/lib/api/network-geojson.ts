@@ -24,5 +24,7 @@ export function networkGeoJson(net: Snapshot, include: "operational" | "all") {
       properties: { kind: "connection", lineId: c.lineId, colorHex: net.lines.get(c.lineId)?.colorHex ?? "", status: c.status, verified: c.verified, geometrySource: "straight" },
     });
   }
-  return { type: "FeatureCollection" as const, features };
+  // Foreign member (allowed by GeoJSON): Line names for the legend, since Connection features only carry the Line id.
+  const lines = net.data.lines.filter((l) => shown(include, l)).map((l) => ({ id: l.id, nameEn: l.nameEn, nameBn: l.nameBn, colorHex: l.colorHex, status: l.status, verified: l.verified }));
+  return { type: "FeatureCollection" as const, features, lines };
 }

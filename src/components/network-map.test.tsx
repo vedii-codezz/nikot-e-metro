@@ -1,0 +1,86 @@
+// @vitest-environment jsdom
+import { render, screen, waitFor } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { NetworkFC } from "@/lib/map/network-data";
+import { LanguageProvider } from "./language-provider";
+
+// MapLibre needs WebGL, which jsdom lacks, so the library is replaced by a recorder.
+const state = vi.hoisted(() => ({ maps: [] as FakeMap[], fail: false }));
+class FakeMap {
+  handlers: Record<string, (e?: unknown) => void> = {};
+  layerHandlers: Record<string, (e: unknown) => void> = {};
+  sources = new Map<string, { setData: ReturnType<typeof vi.fn> }>();
+  layers: string[] = [];
+  opts: Record<string, unknown>;
+  style: unknown;
+  constructor(opts: Record<string, unknown>) {
+    this.opts = opts;
+    this.style = opts.style;
+    state.maps.push(this);
+  }
+  on(type: string, a: unknown, b?: unknown) { if (typeof a === "string") this.layerHandlers[`${type}:${a}`] = b as (e: unknown) => void; else this.handlers[type] = a as () => void; }
+  addControl = vi.fn();
+  addSource(id: string) { this.sources.set(id, { setData: vi.fn() }); }
+  getSource(id: string) { return this.sources.get(id); }
+  addLayer(l: { id: string }) { this.layers.push(l.id); }
+  getLayer(id: string) { return this.layers.includes(id) ? {} : undefined; }
+  isStyleLoaded() { return true; }
+  setStyle(s: unknown) { this.style = s; this.sources.clear(); this.layers = []; }
+  fitBounds = vi.fn();
+  getCanvas() { return { style: {} as CSSStyleDeclaration }; }
+  queryRenderedFeatures = vi.fn(() => [{ properties: { id: "stn-a" } }]);
+  remove = vi.fn();
+}
+vi.mock("maplibre-gl", () => ({ Map: FakeMap, NavigationControl: class {}, GeoJSONSource: class {} }));
+vi.mock("maplibre-gl/dist/maplibre-gl.css", () => ({}));
+vi.mock("@/lib/map/webgl", () => ({ webglAvailable: () => !state.fail }));
+
+const { NetworkMap } = await import("./network-map");
+const data: NetworkFC = {
+  type: "FeatureCollection",
+  features: [
+    { type: "Feature", geometry: { type: "Point", coordinates: [88.3, 22.5] }, properties: { kind: "station", id: "stn-a", nameEn: "A", nameBn: "এ", lineIds: ["x"], status: "operational", verified: true } },
+    { type: "Feature", geometry: { type: "LineString", coordinates: [[88.3, 22.5], [88.31, 22.51]] }, properties: { kind: "connection", lineId: "x", colorHex: "#1D4ED8", status: "operational", verified: true, geometrySource: "straight" } },
+  ],
+  lines: [{ id: "x", nameEn: "X", nameBn: "এক্স", colorHex: "#1D4ED8", status: "operational", verified: true }],
+};
+const setup = (props: Partial<React.ComponentProps<typeof NetworkMap>> = {}) =>
+  render(<LanguageProvider initialLang="en"><NetworkMap data={data} showPlanned={false} {...props} /></LanguageProvider>);
+
+beforeEach(() => { state.maps.length = 0; state.fail = false; });
+
+describe("NetworkMap", () => {
+  it("creates one map with a visible OpenStreetMap attribution and labels the region", () => {
+    setup();
+    expect(state.maps).toHaveLength(1);
+    expect(screen.getByRole("region", { name: "Network map" })).toBeTruthy();
+    expect(JSON.stringify(state.maps[0].opts.attributionControl)).toContain("OpenStreetMap contributors");
+    expect(JSON.stringify(state.maps[0].opts.attributionControl)).toContain('"compact":false');
+  });
+
+  it("adds sources and layers once the style has loaded, and puts the data in them", async () => {
+    setup();
+    state.maps[0].handlers["style.load"]();
+    await waitFor(() => expect(state.maps[0].layers).toEqual(["line-casing", "line-open", "line-notopen", "stations"]));
+    expect([...state.maps[0].sources.keys()].sort()).toEqual(["net-lines", "net-stations"]);
+  });
+
+  it("reports a tapped Station", () => {
+    const onSelect = vi.fn();
+    setup({ onSelectStation: onSelect });
+    state.maps[0].layerHandlers["click:stations"]({ point: { x: 1, y: 1 } });
+    expect(onSelect).toHaveBeenCalledWith("stn-a");
+  });
+
+  it("shows a message instead of crashing when WebGL is unavailable", () => {
+    state.fail = true;
+    setup();
+    expect(screen.getByRole("status").textContent).toContain("map cannot be shown");
+  });
+
+  it("removes the map on unmount", () => {
+    const { unmount } = setup();
+    unmount();
+    expect(state.maps[0].remove).toHaveBeenCalled();
+  });
+});

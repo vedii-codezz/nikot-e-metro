@@ -1,0 +1,80 @@
+"use client";
+
+import { GeoJSONSource, Map as MapLibreMap, NavigationControl } from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { SERVICE_AREA_BBOX as B } from "@/lib/routing/config";
+import { networkLayers, prepareNetwork, type NetworkFC } from "@/lib/map/network-data";
+import { mapStyleUrl, type Scheme } from "@/lib/map/style";
+import { webglAvailable } from "@/lib/map/webgl";
+import { useLanguage } from "./language-provider";
+import { StateMessage } from "./ui-pieces";
+
+// process.env.NEXT_PUBLIC_* must be written out in full for Next to inline it into the browser bundle.
+const env = { NEXT_PUBLIC_MAP_STYLE_LIGHT_URL: process.env.NEXT_PUBLIC_MAP_STYLE_LIGHT_URL, NEXT_PUBLIC_MAP_STYLE_DARK_URL: process.env.NEXT_PUBLIC_MAP_STYLE_DARK_URL };
+const currentScheme = (): Scheme => (typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+type Props = { data: NetworkFC; showPlanned: boolean; onSelectStation?: (id: string) => void; className?: string; interactive?: boolean };
+
+/** MapLibre network map. Client-only; load it through network-map-lazy so the library stays out of other screens. */
+export function NetworkMap({ data, showPlanned, onSelectStation, className = "h-80", interactive = true }: Props) {
+  const { t } = useLanguage();
+  const box = useRef<HTMLDivElement>(null);
+  const map = useRef<MapLibreMap | null>(null);
+  const [supported] = useState(webglAvailable); // SSR is off for this component, so the browser check is safe
+  const prepared = useMemo(() => prepareNetwork(data, showPlanned), [data, showPlanned]);
+  const latest = useRef({ prepared, onSelectStation });
+  useEffect(() => {
+    latest.current = { prepared, onSelectStation };
+  });
+
+  useEffect(() => {
+    if (!box.current || !supported) return;
+    const m = new MapLibreMap({
+        container: box.current,
+        style: mapStyleUrl(currentScheme(), env),
+        bounds: [[B.minLon, B.minLat], [B.maxLon, B.maxLat]],
+        interactive,
+        attributionControl: { compact: false, customAttribution: "© OpenStreetMap contributors" },
+      });
+    map.current = m;
+    const draw = () => {
+      const { prepared: p } = latest.current;
+      const scheme = currentScheme();
+      m.addSource("net-lines", { type: "geojson", data: p.connections as never });
+      m.addSource("net-stations", { type: "geojson", data: p.stations as never });
+      for (const layer of networkLayers(scheme)) m.addLayer(layer);
+      const coords = p.stations.features.flatMap((f) => (f.geometry.type === "Point" ? [f.geometry.coordinates] : []));
+      if (coords.length) {
+        const [lons, lats] = [coords.map((c) => c[0]), coords.map((c) => c[1])];
+        m.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: 32, duration: 0 });
+      }
+    };
+    m.on("style.load", draw);
+    if (interactive) {
+      m.addControl(new NavigationControl({ showCompass: false }));
+      m.on("click", "stations", (e: { point: unknown }) => {
+        const id = m.queryRenderedFeatures(e.point as never, { layers: ["stations"] })[0]?.properties?.id;
+        if (typeof id === "string") latest.current.onSelectStation?.(id);
+      });
+    }
+    const dark = matchMedia("(prefers-color-scheme: dark)");
+    const onScheme = () => m.setStyle(mapStyleUrl(currentScheme(), env)); // style.load fires again and draw() re-adds the layers
+    dark.addEventListener("change", onScheme);
+    return () => {
+      dark.removeEventListener("change", onScheme);
+      m.remove();
+      map.current = null;
+    };
+  }, [interactive, supported]);
+
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !m.getSource("net-lines")) return;
+    (m.getSource("net-lines") as GeoJSONSource).setData(prepared.connections as never);
+    (m.getSource("net-stations") as GeoJSONSource).setData(prepared.stations as never);
+  }, [prepared]);
+
+  if (!supported) return <StateMessage kind="empty" text={t.map.unavailable} />;
+  return <div ref={box} role="region" aria-label={t.map.regionLabel} className={`w-full overflow-hidden rounded-lg ${className}`} />;
+}

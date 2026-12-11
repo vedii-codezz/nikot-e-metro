@@ -1,0 +1,85 @@
+import { describe, expect, it } from "vitest";
+import { networkLayers, prepareNetwork, statusGroup, type NetworkFC } from "./network-data";
+
+// Fictional fixture. x: a-b-c (open, Yellow-like colour). y: b-d, d is under construction. z: planned.
+const st = (id: string, lineIds: string[], status = "operational", verified = true) => ({
+  type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [88.3, 22.5] as [number, number] },
+  properties: { kind: "station" as const, id, nameEn: id.toUpperCase(), nameBn: `${id}-bn`, lineIds, status, verified },
+});
+const cn = (lineId: string, colorHex: string, status = "operational", verified = true) => ({
+  type: "Feature" as const, geometry: { type: "LineString" as const, coordinates: [[88.3, 22.5], [88.31, 22.51]] as [number, number][] },
+  properties: { kind: "connection" as const, lineId, colorHex, status, verified, geometrySource: "straight" },
+});
+const fc: NetworkFC = {
+  type: "FeatureCollection",
+  features: [st("a", ["x"]), st("b", ["x", "y"]), st("d", ["y"], "under_construction"), st("p", ["z"], "planned"), st("u", ["x"], "operational", false), cn("x", "#FACC15"), cn("y", "#1D4ED8", "under_construction"), cn("z", "#7E22CE", "planned")],
+  lines: [
+    { id: "x", nameEn: "X Line", nameBn: "এক্স", colorHex: "#FACC15", status: "operational", verified: true },
+    { id: "y", nameEn: "Y Line", nameBn: "ওয়াই", colorHex: "#1D4ED8", status: "operational", verified: true },
+    { id: "z", nameEn: "Z Line", nameBn: "জেড", colorHex: "#7E22CE", status: "planned", verified: true },
+  ],
+};
+
+describe("statusGroup", () => {
+  it("separates open, under construction, planned, closed and not-yet-verified", () => {
+    expect(statusGroup("operational", true)).toBe("open");
+    expect(statusGroup("under_construction", true)).toBe("under_construction");
+    expect(statusGroup("planned", true)).toBe("planned");
+    expect(statusGroup("closed", true)).toBe("closed");
+    expect(statusGroup("operational", false)).toBe("unverified");
+    expect(statusGroup("planned", false)).toBe("planned"); // the status says more than the flag
+  });
+});
+
+describe("prepareNetwork", () => {
+  it("hides everything that is not open by default", () => {
+    const n = prepareNetwork(fc, false);
+    expect(n.stations.features.map((f) => f.properties.id)).toEqual(["a", "b"]);
+    expect(n.connections.features.map((f) => f.properties.lineId)).toEqual(["x"]);
+    expect(n.groupsPresent).toEqual([]);
+  });
+
+  it("with Show planned adds the rest, each marked with its group, and reports which groups exist for the legend", () => {
+    const n = prepareNetwork(fc, true);
+    expect(n.stations.features.map((f) => [f.properties.id, f.properties.group])).toEqual([["a", "open"], ["b", "open"], ["d", "under_construction"], ["p", "planned"], ["u", "unverified"]]);
+    expect(n.groupsPresent.sort()).toEqual(["planned", "under_construction", "unverified"]);
+  });
+
+  it("flags Interchange Stations (more than one Line) and colours each Station ring from its first Line", () => {
+    const [a, b] = prepareNetwork(fc, false).stations.features;
+    expect(a.properties).toMatchObject({ interchange: false, ringColor: "#FACC15" });
+    expect(b.properties).toMatchObject({ interchange: true });
+  });
+
+  it("flags light-mode casing only for colours that fail 3:1 on the page (Yellow)", () => {
+    const n = prepareNetwork(fc, true);
+    const by = (id: string) => n.connections.features.find((f) => f.properties.lineId === id)!.properties;
+    expect(by("x").lightCasing).toBe(true);
+    expect(by("y").lightCasing).toBe(false);
+  });
+
+  it("lists legend Lines: open ones always, others only with Show planned", () => {
+    expect(prepareNetwork(fc, false).lines.map((l) => l.id)).toEqual(["x", "y"]);
+    expect(prepareNetwork(fc, true).lines.map((l) => [l.id, l.group])).toEqual([["x", "open"], ["y", "open"], ["z", "planned"]]);
+  });
+});
+
+describe("networkLayers", () => {
+  const ids = (s: "light" | "dark") => networkLayers(s).map((l) => l.id);
+  it("draws casing under the Lines, and Stations on top", () => {
+    const order = ids("light");
+    expect(order.indexOf("line-casing")).toBeLessThan(order.indexOf("line-open"));
+    expect(order.indexOf("line-open")).toBeLessThan(order.indexOf("stations"));
+  });
+  it("draws not-open Lines dashed at 50% opacity", () => {
+    const l = networkLayers("light").find((x) => x.id === "line-notopen")!;
+    expect(l.paint).toMatchObject({ "line-dasharray": [2, 2], "line-opacity": 0.5 });
+  });
+  it("casing: Yellow-like only in light mode, every Line in dark mode (DESIGN §2)", () => {
+    const light = networkLayers("light").find((x) => x.id === "line-casing")!;
+    const dark = networkLayers("dark").find((x) => x.id === "line-casing")!;
+    expect(JSON.stringify(light.paint)).toContain("lightCasing");
+    expect(JSON.stringify(dark.paint)).not.toContain("lightCasing");
+    expect((dark.paint as Record<string, unknown>)["line-color"]).toBe("#e6ece8");
+  });
+});
