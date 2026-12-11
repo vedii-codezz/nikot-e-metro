@@ -29,8 +29,8 @@ Repo: public GitHub, MIT licence for code. Seed data keeps ODbL / source attribu
 | Typecheck | `npm run typecheck` (runs `next typegen` first) |
 | Test | `npm test` (Vitest, single run) |
 | Build | `npm run build` |
-| DB migrate | TODO (M3) |
-| Seed | TODO (M3) |
+| DB migrate | `npm run db:migrate` (needs `DATABASE_URL`, e.g. in `.env.local`) |
+| Seed | `node scripts/seed.ts` (full replace of the seed tables, one transaction) |
 
 Run lint, typecheck and test before every commit; CI runs the same three.
 

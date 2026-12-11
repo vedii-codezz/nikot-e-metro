@@ -88,7 +88,7 @@ Query: `z.object({ q: z.string().trim().min(1).max(80), lang: z.enum(['en','bn']
 }
 ```
 
-Empty result is `200` with `results: []`. Errors: `INVALID_INPUT`, `INTERNAL`.
+Stations are matched on `nameEn`, `nameBn` and `aliases` (trigram word similarity ≥ 0.4) and only routable Stations are searched. Empty result is `200` with `results: []`. Errors: `INVALID_INPUT`, `INTERNAL`.
 
 ---
 
@@ -133,6 +133,7 @@ z.object({
 
 - `rideTimeS` sums Connection times (verified, else 120 s); the Interchange penalty is a routing weight only and is **not** added to `rideTimeS` (SPEC F7).
 - Metro Leg `geometry` is sliced from LineGeometry (`geometrySource: "line"`) or, if none is verified, straight segments between Stations (`"straight"`, shown as "approximate path"). Used for drawing and the Journey Preview only (M10; before M10 always `"straight"`).
+- Until M8, `optimize` accepts only `fewest_stops`; `fewest_interchanges` and `least_walking` return `INVALID_INPUT`.
 - `suggestWalkOnly` is `true` when origin → destination straight-line distance < 1 km (SPEC F8).
 - `walkingMode` in summary is `routed` only if all Walking Legs are routed; otherwise `estimated`.
 
@@ -166,6 +167,8 @@ Errors: `INVALID_INPUT`, `INTERNAL`.
 ---
 
 ## Walking fallback (all endpoints that return Walking Legs)
+
+> **Until M5** every request is served as `estimated` (`walk=routed` is accepted but treated as `estimated`) and `walkingFallback` is always `false`.
 
 | Step | Behaviour |
 |---|---|
