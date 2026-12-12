@@ -1,0 +1,102 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+// Runs the real public/sw.js against a fake cache and network.
+const ORIGIN = "https://app.test";
+const abs = (r: string | { url: string }) => new URL(typeof r === "string" ? r : r.url, ORIGIN).href;
+
+function load() {
+  const net = { online: true, html: '<link href="/_next/static/a.css"><script src="/_next/static/b.js"></script>' };
+  const stores = new Map<string, Map<string, Response>>([["nikot-old", new Map()]]);
+  const open = async (name: string) => {
+    const s = stores.get(name) ?? stores.set(name, new Map()).get(name)!;
+    return {
+      put: async (r: string | { url: string }, res: Response) => void s.set(abs(r), res),
+      match: async (r: string | { url: string }) => s.get(abs(r))?.clone(),
+      keys: async () => [...s.keys()].map((url) => ({ url })),
+      delete: async (r: { url: string }) => s.delete(abs(r)),
+    };
+  };
+  const caches = { open, keys: async () => [...stores.keys()], delete: async (n: string) => stores.delete(n) };
+  const on: Record<string, (e: unknown) => void> = {};
+  const self = { location: new URL(`${ORIGIN}/sw.js`), addEventListener: (type: string, f: (e: unknown) => void) => (on[type] = f), skipWaiting: () => {}, clients: { claim: async () => {} } };
+  const fetch = async (r: string | { url: string }) => {
+    if (!net.online) throw new TypeError("offline");
+    return new Response(`${abs(r)}\n${net.html}`);
+  };
+  new Function("self", "caches", "fetch", readFileSync("public/sw.js", "utf8"))(self, caches, fetch);
+
+  const lifecycle = async (type: string, extra = {}) => {
+    let done: Promise<unknown> = Promise.resolve();
+    on[type]({ ...extra, waitUntil: (p: Promise<unknown>) => (done = p) });
+    await done;
+  };
+  /** Returns the response the worker chose, or undefined when it left the request to the browser. */
+  const request = async (path: string, { method = "GET", mode = "cors", origin = ORIGIN } = {}) => {
+    let answer: Promise<Response> | undefined;
+    on.fetch({ request: { url: origin + path, method, mode }, respondWith: (p: Promise<Response>) => (answer = p), waitUntil: () => {} });
+    const res = await answer;
+    await new Promise((r) => setTimeout(r)); // let a background put finish
+    return res;
+  };
+  const cached = () => [...stores.values()].flatMap((s) => [...s.keys()]).map((u) => u.replace(ORIGIN, "")).sort();
+  return { net, stores, request, lifecycle, cached };
+}
+
+describe("service worker", () => {
+  it("precaches the app shell, its assets and the network data, and drops old caches", async () => {
+    const sw = load();
+    await sw.lifecycle("install");
+    await sw.lifecycle("activate");
+    expect(sw.cached()).toEqual(["/", "/_next/static/a.css", "/_next/static/b.js", "/about", "/api/network", "/api/network?include=all", "/map", "/offline", "/privacy"]);
+    expect([...sw.stores.keys()]).toEqual(["nikot-v1"]);
+  });
+
+  it.each([
+    ["POST journey", "/api/journey", { method: "POST" }],
+    ["POST walk", "/api/walk", { method: "POST" }],
+    ["POST nearest", "/api/stations/nearest", { method: "POST" }],
+    ["search", "/api/search?q=park&lang=en", {}],
+    ["station details API", "/api/stations/a", {}],
+    ["an RSC request", "/journey?_rsc=1", {}],
+    ["another site", "/styles/liberty", { origin: "https://tiles.openfreemap.org" }],
+  ])("leaves %s to the browser and stores nothing", async (_name, path, init) => {
+    const sw = load();
+    expect(await sw.request(path, init)).toBeUndefined();
+    expect(sw.cached()).toEqual([]);
+  });
+
+  it.each(["/journey?from=me&to=x", "/nearest?from=me", "/?from=station:a", "/journey", "/nearest"])("never stores the page %s, and shows the offline page without a connection", async (path) => {
+    const sw = load();
+    await sw.lifecycle("install");
+    const before = sw.cached();
+    expect((await sw.request(path, { mode: "navigate" }))?.ok).toBe(true);
+    expect(sw.cached()).toEqual(before);
+    sw.net.online = false;
+    expect(await (await sw.request(path, { mode: "navigate" }))!.text()).toContain(`${ORIGIN}/offline`);
+  });
+
+  it.each(["/api/network", "/api/network?include=all", "/map", "/stations/a"])("stores %s and serves it offline, fresh whenever online", async (path) => {
+    const sw = load();
+    const mode = path.startsWith("/api") ? "cors" : "navigate";
+    await sw.request(path, { mode });
+    expect(sw.cached()).toContain(path);
+    sw.net.html = "newer";
+    expect(await (await sw.request(path, { mode }))!.text()).toContain("newer");
+    sw.net.online = false;
+    expect(await (await sw.request(path, { mode }))!.text()).toContain("newer");
+  });
+
+  it("serves a hashed asset from the cache without asking again", async () => {
+    const sw = load();
+    await sw.request("/_next/static/c.js");
+    sw.net.online = false;
+    expect((await sw.request("/_next/static/c.js"))?.ok).toBe(true);
+  });
+
+  it("caches the already-loaded assets the page reports, and nothing else from that list", async () => {
+    const sw = load();
+    await sw.lifecycle("message", { data: { type: "cache-assets", urls: [`${ORIGIN}/_next/static/map.js`, `${ORIGIN}/maplibre/worker.mjs`, `${ORIGIN}/api/search?q=x`, "https://tiles.openfreemap.org/1.pbf"] } });
+    expect(sw.cached()).toEqual(["/_next/static/map.js", "/maplibre/worker.mjs"]);
+  });
+});

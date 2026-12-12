@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { ISSUES_URL } from "@/lib/site";
 import { useLanguage } from "./language-provider";
 import { LanguageToggle } from "./language-toggle";
+import { OfflineStatus } from "./offline-status";
 
 /** Header, main landmark, footer and bottom nav shared by every screen.  */
 export function AppShell({ children }: { children: ReactNode }) {
@@ -26,6 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <span className="text-lg font-bold">{t.app.name}</span>
         <LanguageToggle />
       </header>
+      <OfflineStatus />
       <main id="main" className="flex-1 px-4 py-2">{children}</main>
       {/* pb-24 = room for the fixed bottom nav (about 68 px) plus the phone's bottom safe area, so the nav never covers the last line */}
       <footer className="px-4 pb-24 pt-4 text-sm text-muted">

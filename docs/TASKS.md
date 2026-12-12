@@ -120,7 +120,7 @@ Plan (owner approved the milestone; order matters):
 ## M9 · Polish
 
 - [ ] Self-hosted OSRM or Valhalla (swap via env)
-- [ ] PWA / offline mode
+- [x] PWA / offline mode: app shell and `/api/network` only (`public/sw.js`)
 - [ ] Fares (only from a verified MRK source)
 - [x] Transitions (reduced-motion aware): done with CSS transitions on sheet open and option switch; Framer Motion skipped (owner, 2026-12-12)
 - [x] Shareable Journey URL (query params only, no storage): Share button on Journey Result

@@ -5,7 +5,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SERVICE_AREA_BBOX as B } from "@/lib/routing/config";
 import { networkLayers, overlayCollection, overlayLayers, prepareNetwork, type NetworkFC, type Overlay } from "@/lib/map/network-data";
-import { mapStyleUrl, type Scheme } from "@/lib/map/style";
+import { blankStyle, mapStyleUrl, type Scheme } from "@/lib/map/style";
 import { webglAvailable } from "@/lib/map/webgl";
 import { useLanguage } from "./language-provider";
 import { StateMessage } from "./ui-pieces";
@@ -13,6 +13,8 @@ import { StateMessage } from "./ui-pieces";
 // process.env.NEXT_PUBLIC_* must be written out in full for Next to inline it into the browser bundle.
 const env = { NEXT_PUBLIC_MAP_STYLE_LIGHT_URL: process.env.NEXT_PUBLIC_MAP_STYLE_LIGHT_URL, NEXT_PUBLIC_MAP_STYLE_DARK_URL: process.env.NEXT_PUBLIC_MAP_STYLE_DARK_URL };
 const currentScheme = (): Scheme => (typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+const currentStyle = () => (navigator.onLine ? mapStyleUrl(currentScheme(), env) : blankStyle(currentScheme()));
 
 // The worker files are copied to /public/maplibre by scripts/copy-maplibre-worker.mjs (runs before dev and build).
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
@@ -36,7 +38,7 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
     if (!box.current || !supported) return;
     const m = new MapLibreMap({
         container: box.current,
-        style: mapStyleUrl(currentScheme(), env),
+        style: currentStyle(),
         bounds: [[B.minLon, B.minLat], [B.maxLon, B.maxLat]],
         interactive,
         attributionControl: { compact: false, customAttribution: "© OpenStreetMap contributors" },
@@ -79,11 +81,13 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
     }
     const dark = matchMedia("(prefers-color-scheme: dark)");
     // diff:false forces a full reload, so style.load fires again and draw() re-adds our layers (a diffed update would silently drop them)
-    const onScheme = () => m.setStyle(mapStyleUrl(currentScheme(), env), { diff: false });
-    dark.addEventListener("change", onScheme);
+    const restyle = () => m.setStyle(currentStyle(), { diff: false });
+    dark.addEventListener("change", restyle);
+    window.addEventListener("online", restyle); // brings the basemap back
     return () => {
       window.clearTimeout(watchdog);
-      dark.removeEventListener("change", onScheme);
+      dark.removeEventListener("change", restyle);
+      window.removeEventListener("online", restyle);
       m.remove();
       map.current = null;
     };

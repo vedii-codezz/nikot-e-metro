@@ -17,6 +17,36 @@ const setup = (lang: "en" | "bn" = "en") => render(<LanguageProvider initialLang
 beforeEach(() => { fetchMock.mockReset(); vi.stubGlobal("fetch", fetchMock); });
 afterEach(() => vi.unstubAllGlobals());
 
+describe("StationDetails offline", () => {
+  const net = {
+    type: "FeatureCollection",
+    features: [{ type: "Feature", geometry: { type: "Point", coordinates: [88.3, 22.5] }, properties: { kind: "station", id: "stn-a", nameEn: "Station A", nameBn: "স্টেশন এ", lineIds: ["x"], status: "planned", verified: true } }],
+    lines: [{ id: "x", nameEn: "X Line", nameBn: "এক্স লাইন", colorHex: "#1D4ED8" }],
+  };
+  const offline = (cached: unknown) =>
+    fetchMock.mockImplementation(async (url: string) => {
+      if (url === "/api/network?include=all" && cached) return new Response(JSON.stringify(cached));
+      throw new TypeError("offline");
+    });
+
+  it("shows the names, Lines and status from the saved network and says what is missing", async () => {
+    offline(net);
+    setup();
+    expect(await screen.findByRole("heading", { level: 1, name: "Station A" })).toBeTruthy();
+    expect(screen.getByText("X Line")).toBeTruthy();
+    expect(screen.getByText(/not open for journeys/)).toBeTruthy();
+    expect(screen.getByText(/need a connection/)).toBeTruthy();
+    expect(screen.queryByRole("link")).toBeNull(); // no journey planning without a connection
+  });
+
+  it("shows the connection error when nothing was saved", async () => {
+    offline(null);
+    setup();
+    expect(await screen.findByRole("alert")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
+  });
+});
+
 describe("StationDetails", () => {
   it("shows names in both languages, Line chips, Interchange, Entrances and nearby Landmarks", async () => {
     reply(200, base);

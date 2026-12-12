@@ -213,3 +213,7 @@ nikot-e-metro/
 | Avatar 3D code lazy-loaded | MVP pages stay light on low-end phones |
 | One custom layer for all 3D | One WebGL context, one render loop, avoids GPU memory duplication |
 | LineGeometry display-only | Routing correctness stays in verified Connections; geometry gaps only affect drawing |
+
+## Offline (M9)
+
+`public/sw.js` is an allowlist: the app shell (`/`, `/map`, `/about`, `/privacy`, `/offline`, visited `/stations/[id]` pages, hashed assets, the map worker) and `GET /api/network`. Nothing else is intercepted for storage, so Nearest, Walk, Journey and search never reach disk. Pages and data are network-first; hashed assets are cache-first. Offline, Station Details are rebuilt from the saved network (names, Lines, status), and the map draws over a plain background because tiles are not cached. The map library is saved once it has been loaded online.

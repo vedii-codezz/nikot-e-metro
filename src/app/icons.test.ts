@@ -14,6 +14,15 @@ describe("favicon", () => {
     expect(png.subarray(1, 4).toString()).toBe("PNG");
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([32, 32]);
   });
+  it.each([192, 512])("the install icon is %i px", (size) => {
+    const png = readFileSync(`public/icon-${size}.png`);
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([size, size]);
+  });
+  it("the manifest starts at / and lists both install icons", async () => {
+    const m = (await import("./manifest")).default();
+    expect(m).toMatchObject({ start_url: "/", display: "standalone" });
+    expect(m.icons?.map((i) => i.src)).toEqual(["/icon-192.png", "/icon-512.png"]);
+  });
   it("favicon.ico exists so /favicon.ico stops answering 404", () => {
     const ico = readFileSync("src/app/favicon.ico");
     expect([ico[0], ico[1], ico[2], ico[3]]).toEqual([0, 0, 1, 0]);

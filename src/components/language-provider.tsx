@@ -1,7 +1,7 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import { dictionaries, languageCookie, type Dictionary, type Lang } from "@/lib/i18n";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { dictionaries, LANG_COOKIE, languageCookie, parseLang, type Dictionary, type Lang } from "@/lib/i18n";
 
 type Value = { lang: Lang; setLang: (lang: Lang) => void; t: Dictionary };
 const Context = createContext<Value | null>(null);
@@ -14,6 +14,11 @@ export function LanguageProvider({ initialLang, children }: { initialLang: Lang;
     document.documentElement.lang = next;
     setLangState(next);
   }, []);
+  // A page served from the offline cache carries the language it was saved in; the cookie holds the current choice.
+  useEffect(() => {
+    const saved = document.cookie.match(new RegExp(`(?:^|; )${LANG_COOKIE}=([^;]*)`))?.[1];
+    if (saved && parseLang(saved) !== initialLang) queueMicrotask(() => setLang(parseLang(saved)));
+  }, [initialLang, setLang]);
   const value = useMemo(() => ({ lang, setLang, t: dictionaries[lang] }), [lang, setLang]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }

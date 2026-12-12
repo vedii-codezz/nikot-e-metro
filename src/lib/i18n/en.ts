@@ -130,6 +130,12 @@ export const en = {
     approxPath: "Approximate path",
   },
   sheet: { close: "Close", fullDetails: "Full details", label: "Station details" },
+  offline: {
+    banner: "You're offline. The map and station details use saved data. Nearest stations, journeys and search need a connection.",
+    title: "You're offline",
+    page: "This page needs a connection. The network map still works with saved data.",
+    station: "Interchanges, entrances and nearby places need a connection.",
+  },
   privacy: {
     title: "Privacy",
     sections: [
@@ -153,6 +159,7 @@ export const en = {
         heading: "What stays on your device",
         items: [
           "One cookie remembers your language.",
+          "For offline use, the app saves its own files and the network map on your device. Nearest stations, journeys and searches are never saved.",
           "There are no accounts, no adverts and no analytics trackers.",
           "A shared journey link holds the places you chose, never your location.",
         ],

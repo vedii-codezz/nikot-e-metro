@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_STYLES, mapStyleUrl } from "./style";
+import { blankStyle, DEFAULT_STYLES, mapStyleUrl } from "./style";
 
 describe("mapStyleUrl", () => {
   it("defaults to OpenFreeMap liberty (light) and dark", () => {
@@ -15,5 +15,16 @@ describe("mapStyleUrl", () => {
   it("ignores empty or non-http values", () => {
     expect(mapStyleUrl("light", { NEXT_PUBLIC_MAP_STYLE_LIGHT_URL: "" })).toBe(DEFAULT_STYLES.light);
     expect(mapStyleUrl("dark", { NEXT_PUBLIC_MAP_STYLE_DARK_URL: "javascript:alert(1)" })).toBe(DEFAULT_STYLES.dark);
+  });
+});
+
+describe("blankStyle", () => {
+  it("is a self-contained background, so the saved network can be drawn with no connection", () => {
+    for (const scheme of ["light", "dark"] as const) {
+      const style = blankStyle(scheme);
+      expect(style.sources).toEqual({});
+      expect(style.layers.map((l) => l.type)).toEqual(["background"]);
+      expect(JSON.stringify(style)).not.toContain("http");
+    }
   });
 });
