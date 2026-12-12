@@ -1,0 +1,35 @@
+import { describe, expect, it } from "vitest";
+import { decideView, trackFps } from "./fallback";
+
+const fine = { wants3d: true, manual: false, webgl: true, reducedMotion: false, tooSlow: false };
+
+describe("decideView", () => {
+  it("stays on the 2D map until 3D is asked for", () => {
+    expect(decideView({ ...fine, wants3d: false })).toEqual({ view: "2d", autoCamera: false, reason: null });
+  });
+  it("shows 3D with camera motion when nothing stands in the way", () => {
+    expect(decideView(fine)).toEqual({ view: "3d", autoCamera: true, reason: null });
+  });
+  it.each([["no_webgl", { webgl: false }], ["reduced_motion", { reducedMotion: true }], ["slow", { tooSlow: true }]] as const)("falls back to 2D: %s", (reason, over) => {
+    expect(decideView({ ...fine, ...over })).toEqual({ view: "2d", autoCamera: false, reason });
+  });
+  it("lets the user switch to 3D anyway, without camera motion under reduced motion", () => {
+    expect(decideView({ ...fine, manual: true, reducedMotion: true })).toEqual({ view: "3d", autoCamera: false, reason: null });
+    expect(decideView({ ...fine, manual: true, tooSlow: true }).view).toBe("3d");
+  });
+  it("never shows 3D without WebGL, even by hand", () => {
+    expect(decideView({ ...fine, manual: true, webgl: false })).toMatchObject({ view: "2d", reason: "no_webgl" });
+  });
+});
+
+describe("trackFps", () => {
+  const run = (samples: [fps: number, atMs: number][]) => samples.reduce((s, [fps, at]) => trackFps(s.slowSinceMs, fps, at), trackFps(null, 60, 0));
+
+  it("is too slow only after 2 s below 30 fps without a break", () => {
+    expect(run([[20, 1000], [20, 2999]]).tooSlow).toBe(false);
+    expect(run([[20, 1000], [20, 3000]]).tooSlow).toBe(true);
+  });
+  it("starts again after one good sample", () => {
+    expect(run([[20, 1000], [30, 2000], [20, 2500], [20, 4000]]).tooSlow).toBe(false);
+  });
+});

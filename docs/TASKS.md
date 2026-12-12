@@ -137,7 +137,7 @@ Logic and tests first:
 - [x] `src/lib/routing/slice-line.ts` + tests (forward, reverse, branch, missing geometry → straight); the snap distance is a parameter, TODO owner
 - [ ] API: Metro Leg `geometry` + `geometrySource`; Station Details `entrances[]`; network geometry + tests
 - [x] `src/lib/three-d/timeline.ts`: Journey → preview segments, `t` → position/heading + tests (Interchanges, scrub to any `t`, capped at 20 s, one scale for walk + train, `estimated` legs skipped); the playback rate is a parameter, TODO owner
-- [ ] `src/lib/three-d/fallback.ts`: WebGL / fps / reduced-motion decision + tests
+- [x] `src/lib/three-d/fallback.ts`: WebGL / fps / reduced-motion decision + tests
 
 Assets:
 - [ ] Generic Station Model, Interchange Model, Preview Train: low-poly meshes built in three.js, Monsoon Green and Line colours, LOD levels; no external models (owner, 2026-12-12)
