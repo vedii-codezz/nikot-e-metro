@@ -108,7 +108,7 @@ Both features share the libraries below, one WebGL context, and the lazy-loading
 |---|---|
 | Avatar assets (models + textures, compressed) | ≤ ~300 KB |
 | 3D Metro View assets (compressed) | ≤ ~1.5 MB (separate from avatar; ≤ ~1.8 MB if both load) |
-| 3D JS chunk (three + R3F + drei, gzipped) | target < ~250 KB; TODO: measure in first M10 task |
+| 3D JS chunk (gzipped) | target < ~250 KB. Measured 2026-12-12 with `three` 0.187.0 (esbuild, minified, gzip -9): about 135 KB for the classes the map layer needs, 190 KB for all of `three`. R3F and drei (M11) not measured |
 | 2D MVP bundle | unchanged: 3D code never imported by 2D routes |
 
 ### Libraries
@@ -116,11 +116,11 @@ Both features share the libraries below, one WebGL context, and the lazy-loading
 | Library | Why |
 |---|---|
 | `three` | 3D engine; draws Station Models, Preview Train and avatar inside MapLibre's own WebGL context via one custom layer |
-| `three` `GLTFLoader` + `MeshoptDecoder` (part of three) | Loads compressed `.glb` models with no extra dependency |
+| `three` `GLTFLoader` + `MeshoptDecoder` (part of three) | Loads compressed `.glb` avatar parts (M11). The 3D Metro View loads no model files: its meshes are built in code |
 | `@react-three/fiber` | Avatar Builder preview as React components (not used inside the map layer, which stays imperative three.js for control over the shared GL context) |
 | `@react-three/drei` | Ready-made glTF loading and camera controls for the Avatar Builder preview |
 | MapLibre `fill-extrusion` (already installed) | Building context from tile data; no 3D library needed |
-| `@gltf-transform/cli` (dev only) | Compresses `.glb` files (meshopt, texture resize) to stay within the asset budgets |
+| `@gltf-transform/cli` (dev only, not installed) | Would compress `.glb` files. Not needed for M10 (owner, 2026-12-12); decide again for M11 |
 
 ### 3D Metro View on the map (M10)
 

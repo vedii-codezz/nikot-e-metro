@@ -129,7 +129,7 @@ Plan (owner approved the milestone; order matters):
 ## M10 · 3D Metro View (post-MVP, after M9, before M11)
 
 Logic and tests first:
-- [ ] Install approved deps (`three`, dev `@gltf-transform/cli`; R3F/drei wait for M11); measure gzipped 3D chunk vs < ~250 KB target
+- [x] Install `three` (R3F/drei wait for M11; `@gltf-transform/cli` skipped, owner 2026-12-12); 3D chunk about 135 KB gzipped vs < ~250 KB target
 - [ ] Drizzle: `line_geometries`, `station_entrances` + migration
 - [ ] Collect LineGeometry from OSM per Line, cite refs, one Line per sitting
 - [ ] Collect StationEntrances (optional, verified only)
@@ -140,8 +140,8 @@ Logic and tests first:
 - [ ] `src/lib/three-d/fallback.ts`: WebGL / fps / reduced-motion decision + tests
 
 Assets:
-- [ ] Generic Station Model, Interchange Model, Preview Train `.glb` (Blender or CC0), LOD levels; `public/three-d/LICENSES.md`
-- [ ] Asset size test: 3D Metro View assets ≤ ~1.5 MB compressed (fails CI)
+- [ ] Generic Station Model, Interchange Model, Preview Train: low-poly meshes built in three.js, Monsoon Green and Line colours, LOD levels; no external models (owner, 2026-12-12)
+- [ ] Size test: 3D JS chunk < ~250 KB gzipped (fails CI)
 
 UI:
 - [ ] Station Card component (2D first, from Station Details data)
