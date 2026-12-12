@@ -8,6 +8,7 @@
     "stations": "[out:json][timeout:90][bbox:22.4,88.2,22.75,88.55];\n(\n  nwr[\"railway\"=\"station\"][\"station\"=\"subway\"];\n  nwr[\"public_transport\"=\"station\"][\"subway\"=\"yes\"];\n  nwr[\"railway\"=\"station\"][\"network\"~\"Kolkata Metro\",i];\n);\nout center tags;",
     "entrances": "[out:json][timeout:90][bbox:22.4,88.2,22.75,88.55];\nnode[\"railway\"=\"subway_entrance\"];\nout body;",
     "routes": "[out:json][timeout:120][bbox:22.4,88.2,22.75,88.55];\nrel[\"route\"=\"subway\"]->.r;\n.r out body;\nnode(r.r);\nout body;\nway(r.r:\"platform\");\nout center tags;\nrel[\"route_master\"=\"subway\"];\nout body;",
+    "lineGeometry": "[out:json][timeout:120][bbox:22.4,88.2,22.75,88.55];\nrel[\"route\"~\"^(subway|light_rail)$\"];\nout geom;",
     "stopAreas": "[out:json][timeout:90][bbox:22.4,88.2,22.75,88.55];\nnode[\"railway\"=\"station\"][\"station\"=\"subway\"]->.s;\nrel(bn.s)[\"public_transport\"=\"stop_area\"];\nout body;"
   },
   "results": {
@@ -26,6 +27,11 @@
     "stopAreas": {
       "count": 57,
       "osmBase": "2026-12-10T21:03:37Z"
+    },
+    "lineGeometry": {
+      "count": 10,
+      "osmBase": "2026-12-12T14:50:50Z",
+      "fetchedAt": "2026-12-12T14:52:43.578Z"
     }
   }
 }

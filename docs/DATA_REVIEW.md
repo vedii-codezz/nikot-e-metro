@@ -101,6 +101,7 @@ Sources: OSM snapshot 2026-12-10T21:05:22.409Z, MRK facts 2026-12-10. Approval: 
 | station_lines | 58 | – |
 | connections | 53 | 50 |
 | interchanges | 2 | 2 |
+| line_geometries | 5 | – |
 | station_entrances | 203 | 199 |
 
 ## Conflicts and gaps (36)

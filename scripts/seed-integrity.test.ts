@@ -15,6 +15,22 @@ const stationIds = new Set(stations.map((s) => s.id));
 const lineIds = new Set(lines.map((l) => l.id));
 const provenanced = { lines, stations, connections, interchanges, entrances };
 
+describe("LineGeometry", () => {
+  const geometry = read("line_geometries");
+
+  it("has numbered parts of known Lines, each at least two points inside the service area, with its OSM ids", () => {
+    expect(new Set(geometry.map((g) => `${g.line_id}#${g.part}`)).size).toBe(geometry.length);
+    for (const g of geometry) {
+      expect(lineIds.has(g.line_id), g.line_id).toBe(true);
+      expect(g.osm_ref, g.line_id).toMatch(/^relation\/\d+: way\/\d+/);
+      expect([g.verified, g.source_url.startsWith("https://www.openstreetmap.org/relation/")]).toEqual(["true", true]);
+      const coordinates = JSON.parse(g.coordinates) as [number, number][];
+      expect(coordinates.length, g.line_id).toBeGreaterThanOrEqual(2);
+      for (const [lon, lat] of coordinates) expect(lat >= B.minLat && lat <= B.maxLat && lon >= B.minLon && lon <= B.maxLon, `${g.line_id} ${lat},${lon}`).toBe(true);
+    }
+  });
+});
+
 describe("data/seed integrity", () => {
   it("has unique keys and valid references", () => {
     expect(stationIds.size).toBe(stations.length);

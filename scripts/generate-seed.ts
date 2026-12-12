@@ -2,6 +2,7 @@
 // Run: node scripts/generate-seed.ts [--approved=YYYY-MM-DD]  (the flag marks agreeing rows verified, after owner review)
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { toCsv } from "./lib/csv.ts";
+import { lineGeometries, type Relation } from "./lib/line-geometry.ts";
 import { generateSeed, type Decisions, type MrkLine, type Osm, type Review, type Row } from "./lib/seed-gen.ts";
 
 const LINES = ["blue", "green", "purple", "yellow", "orange"]; // MRK Lines with data; order = DESIGN §2 table
@@ -17,6 +18,7 @@ const DECIDED: Decisions = {
   // MRK and OSM disagree on spelling and code only; position and Line order agree (owner, 2026-12-11).
   ownerConfirmed: { KSHO: "2026-12-11", KJHD: "2026-12-11", KMJH: "2026-12-11" },
 };
+const GEOMETRY_VERIFIED_AT = "2026-12-12"; // owner's matching rule for LineGeometry, decided on this date
 const PROV = ["status", "verified", "source_url", "verified_at"];
 const COLUMNS: Record<string, string[]> = {
   lines: ["id", "code", "name_en", "name_bn", "color_hex", ...PROV],
@@ -24,6 +26,7 @@ const COLUMNS: Record<string, string[]> = {
   station_lines: ["station_id", "line_id", "seq", "station_code"],
   connections: ["line_id", "from_station_id", "to_station_id", "bidirectional", "travel_time_s", ...PROV],
   interchanges: ["from_station_id", "from_line_id", "to_station_id", "to_line_id", "walk_distance_m", "notes_en", "notes_bn", ...PROV],
+  line_geometries: ["line_id", "part", "coordinates", "osm_ref", ...PROV],
   station_entrances: ["station_id", "label", "name_en", "name_bn", "is_main", "lat", "lon", "osm_id", ...PROV],
 };
 const REVIEW = "docs/DATA_REVIEW.md";
@@ -39,7 +42,10 @@ const osm: Osm = { stations: els("stations"), entrances: els("entrances"), route
 const mrk = LINES.map((l) => json<MrkLine>(`data/sources/mrk/${l}.json`));
 
 const out = generateSeed(osm, mrk, COLOURS, approvedArg, DECIDED);
-const tables: Record<string, Row[]> = out;
+const geometry = lineGeometries(json<{ elements: Relation[] }>("data/sources/osm/lineGeometry.json").elements, out.lines as Parameters<typeof lineGeometries>[1], GEOMETRY_VERIFIED_AT);
+for (const id of geometry.unmatched.lines) out.review.push({ kind: "geometry", subject: id, detail: "no OSM route relation matches this Line; no LineGeometry" });
+for (const id of geometry.unmatched.relations) out.review.push({ kind: "geometry", subject: `relation/${id}`, detail: "matches no seeded Line; left out" });
+const tables: Record<string, Row[]> = { ...out, line_geometries: geometry.rows } as unknown as Record<string, Row[]>;
 for (const [table, columns] of Object.entries(COLUMNS)) {
   const rows = tables[table];
   writeFileSync(`data/seed/${table}.csv`, toCsv(columns, rows));

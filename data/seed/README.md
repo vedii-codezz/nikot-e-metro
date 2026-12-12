@@ -15,6 +15,7 @@ other rows stay unverified.
 | `connections.csv` | `connections` |
 | `interchanges.csv` | `interchanges` |
 | `station_entrances.csv` | `station_entrances` |
+| `line_geometries.csv` | `line_geometries` (M10; table not created yet, so `scripts/seed.ts` does not load it) |
 
 Rows are `verified = true` only when MRK and OpenStreetMap agree **and** the owner approved the set
 (`verified_at` = approval date). Disagreements and gaps are listed in `docs/DATA_REVIEW.md`.

@@ -1,6 +1,6 @@
 // Snapshots Kolkata Metro data from OpenStreetMap (Overpass API) into data/sources/osm/.
-// Data © OpenStreetMap contributors, ODbL. Run: node scripts/fetch-osm.ts
-import { mkdirSync, writeFileSync } from "node:fs";
+// Data © OpenStreetMap contributors, ODbL. Run: node scripts/fetch-osm.ts [query name ...] (no name = all)
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { SERVICE_AREA_BBOX as B } from "../src/lib/routing/config.ts";
 
 const ENDPOINT = "https://overpass-api.de/api/interpreter";
@@ -28,6 +28,10 @@ way(r.r:"platform");
 out center tags;
 rel["route_master"="subway"];
 out body;`,
+  // Line geometry: every metro route relation with its member ways' coordinates.
+  lineGeometry: `[out:json][timeout:120][bbox:${bbox}];
+rel["route"~"^(subway|light_rail)$"];
+out geom;`,
   // stop_area relations group a station with its stop positions and entrances: the OSM-native join key.
   stopAreas: `[out:json][timeout:90][bbox:${bbox}];
 node["railway"="station"]["station"="subway"]->.s;
@@ -73,9 +77,15 @@ async function run(name: string, query: string) {
 }
 
 mkdirSync(OUT_DIR, { recursive: true });
-const results: Record<string, { count: number; osmBase: string | null }> = {};
-for (const [name, query] of Object.entries(QUERIES)) {
+// A named query refreshes only its own file, so the other snapshots (and the seed made from them) stay as they were.
+const only = process.argv.slice(2);
+const unknown = only.filter((n) => !(n in QUERIES));
+if (unknown.length) throw new Error(`Unknown query: ${unknown.join(", ")}`);
+const previous = only.length && existsSync(`${OUT_DIR}/meta.json`) ? JSON.parse(readFileSync(`${OUT_DIR}/meta.json`, "utf8")) : null;
+const results: Record<string, { count: number; osmBase: string | null; fetchedAt?: string }> = { ...previous?.results };
+for (const [name, query] of Object.entries(QUERIES).filter(([n]) => !only.length || only.includes(n))) {
   results[name] = await run(name, query); // sequential: one request at a time (Overpass usage policy)
+  if (previous) results[name].fetchedAt = new Date().toISOString();
   console.log(`${name}: ${results[name].count} elements`);
 }
 writeFileSync(
@@ -85,7 +95,7 @@ writeFileSync(
       source: "OpenStreetMap via Overpass API",
       licence: "© OpenStreetMap contributors, ODbL 1.0",
       endpoint: ENDPOINT,
-      fetchedAt: new Date().toISOString(),
+      fetchedAt: previous?.fetchedAt ?? new Date().toISOString(),
       bbox,
       queries: QUERIES,
       results,
