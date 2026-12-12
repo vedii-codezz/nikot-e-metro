@@ -130,7 +130,7 @@ Plan (owner approved the milestone; order matters):
 
 Logic and tests first:
 - [x] Install `three` (R3F/drei wait for M11; `@gltf-transform/cli` skipped, owner 2026-12-12); 3D chunk about 135 KB gzipped vs < ~250 KB target
-- [ ] Drizzle: `line_geometries`, `station_entrances` + migration
+- [ ] Drizzle: `line_geometries` + migration (`drizzle/0002`; `station_entrances` exists since M3). Code done; owner still to run `db:migrate` and the seed
 - [x] Collect LineGeometry from OSM per Line, cite refs: `data/seed/line_geometries.csv` (all 5 Lines; loading it needs the `line_geometries` table)
 - [x] Collect StationEntrances (optional, verified only): `subway_entrance` within 300 m, OSM ids recorded (203 kept)
 - [x] `src/lib/routing/bearing.ts`: `bearingDeg`, `pointAlong` + tests

@@ -142,7 +142,7 @@ export const landmarks = pgTable('landmarks', {
 });
 ```
 
-#### Added in M10 (3D Metro View): `line_geometries` only; `station_entrances` moved to M3 (now in `src/lib/db/schema.ts`, with an `is_main` flag)
+#### Added in M10 (3D Metro View): `line_geometries` (implemented, `drizzle/0002`); `station_entrances` moved to M3. `src/lib/db/schema.ts` is authoritative; the block below is the original draft
 
 ```ts
 // One row per polyline part; a Line with branches has several parts.

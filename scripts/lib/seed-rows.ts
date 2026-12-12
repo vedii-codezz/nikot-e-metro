@@ -8,6 +8,19 @@ const num = z.string().regex(/^-?\d+(\.\d+)?$/).transform(Number);
 const int = z.string().regex(/^\d+$/).transform(Number);
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
+// A polyline as written by generate-seed: JSON [[lon, lat], ...], at least two points.
+const polyline = z
+  .string()
+  .transform((s, ctx) => {
+    try {
+      return JSON.parse(s) as unknown;
+    } catch {
+      ctx.addIssue("not JSON");
+      return z.NEVER;
+    }
+  })
+  .pipe(z.array(z.tuple([z.number(), z.number()])).min(2));
+
 // DATA_MODEL §1: verified ⇒ source_url and verified_at. Also checked here so the failure names the row, not a DB constraint.
 const provenance = {
   status: z.enum(["operational", "under_construction", "planned", "closed"]),
@@ -35,6 +48,7 @@ export const schemas = {
     from_station_id: text, from_line_id: text, to_station_id: text, to_line_id: text,
     walk_distance_m: orNull(int), notes_en: orNull(text), notes_bn: orNull(text),
   }),
+  line_geometries: withProvenance({ line_id: text, part: int, coordinates: polyline, osm_ref: orNull(text) }),
   station_entrances: withProvenance({
     station_id: text, label: orNull(text), name_en: orNull(text), name_bn: orNull(text), is_main: bool, lat: num, lon: num, osm_id: orNull(text),
   }),

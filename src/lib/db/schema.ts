@@ -7,6 +7,7 @@ import {
   doublePrecision,
   index,
   integer,
+  jsonb,
   pgEnum,
   pgTable,
   primaryKey,
@@ -160,6 +161,22 @@ export const stationEntrances = pgTable(
     uniqueIndex("station_entrances_osm_uq").on(t.osmId),
     verifiedHasSource("entrance_verified_has_source", t),
   ],
+);
+
+// The track of a Line, one row per polyline part (a Line with branches has several). Drawing only, never routing.
+export const lineGeometries = pgTable(
+  "line_geometries",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    lineId: text("line_id")
+      .notNull()
+      .references(() => lines.id),
+    part: smallint("part").notNull(),
+    coordinates: jsonb("coordinates").$type<[number, number][]>().notNull(), // GeoJSON order [lon, lat]
+    osmRef: text("osm_ref"),
+    ...provenance,
+  },
+  (t) => [uniqueIndex("line_geometries_uq").on(t.lineId, t.part), verifiedHasSource("line_geometry_verified_has_source", t)],
 );
 
 export const landmarks = pgTable(

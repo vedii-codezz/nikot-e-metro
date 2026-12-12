@@ -15,7 +15,7 @@ other rows stay unverified.
 | `connections.csv` | `connections` |
 | `interchanges.csv` | `interchanges` |
 | `station_entrances.csv` | `station_entrances` |
-| `line_geometries.csv` | `line_geometries` (M10; table not created yet, so `scripts/seed.ts` does not load it) |
+| `line_geometries.csv` | `line_geometries` (`coordinates`: JSON `[[lon, lat], ...]`) |
 
 Rows are `verified = true` only when MRK and OpenStreetMap agree **and** the owner approved the set
 (`verified_at` = approval date). Entrances and Line geometry come from OSM alone, under the owner's rules of

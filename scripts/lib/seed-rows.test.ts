@@ -6,6 +6,17 @@ const station = {
   status: "operational", verified: "true", source_url: "https://x.test", verified_at: "2026-12-11",
 };
 
+describe("parseRows line_geometries", () => {
+  const row = { line_id: "x", part: "0", coordinates: "[[88.3,22.5],[88.3,22.51]]", osm_ref: "relation/1: way/2", status: "operational", verified: "true", source_url: "https://x.test", verified_at: "2026-12-12" };
+
+  it("reads the coordinates as [lon, lat] pairs and the part as a number", () => {
+    expect(parseRows("line_geometries", [row])[0]).toMatchObject({ part: 0, coordinates: [[88.3, 22.5], [88.3, 22.51]] });
+  });
+  it.each(["", "not json", "[[88.3,22.5]]", "[[88.3,22.5],[88.3]]", '[[88.3,22.5],[88.3,"22.51"]]'])("rejects coordinates %j", (coordinates) => {
+    expect(() => parseRows("line_geometries", [{ ...row, coordinates }])).toThrow(/line_geometries row 2.*coordinates/);
+  });
+});
+
 describe("parseRows", () => {
   it("types numbers, booleans, nulls and the ';' alias list", () => {
     expect(parseRows("stations", [station])[0]).toMatchObject({ lat: 22.5, verified: true, aliases: ["A", "B"], osm_id: null, platform_lat: null });

@@ -21,7 +21,7 @@ const rows = <T extends Table>(table: T) => load(table).map(camel);
 // Validate everything first (throws with table + row), then write.
 const data = {
   lines: rows("lines"), stations: rows("stations"), stationLines: rows("station_lines"), connections: rows("connections"),
-  interchanges: rows("interchanges"), stationEntrances: rows("station_entrances"), landmarks: rows("landmarks"),
+  interchanges: rows("interchanges"), stationEntrances: rows("station_entrances"), lineGeometries: rows("line_geometries"), landmarks: rows("landmarks"),
 };
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
@@ -29,12 +29,13 @@ const db = drizzle(pool, { schema: t });
 try {
   await db.transaction(async (tx) => {
     // children first
-    for (const table of [t.stationEntrances, t.interchanges, t.connections, t.stationLines, t.landmarks, t.stations, t.lines]) await tx.delete(table);
+    for (const table of [t.lineGeometries, t.stationEntrances, t.interchanges, t.connections, t.stationLines, t.landmarks, t.stations, t.lines]) await tx.delete(table);
     // parents first; chunked to stay under the parameter limit
     const insert = async (table: Parameters<typeof tx.insert>[0], values: object[]) => {
       for (let i = 0; i < values.length; i += 200) await tx.insert(table).values(values.slice(i, i + 200) as never); // never: rows validated by Zod, shapes match the table
     };
     await insert(t.lines, data.lines);
+    await insert(t.lineGeometries, data.lineGeometries);
     await insert(t.stations, data.stations);
     await insert(t.stationLines, data.stationLines);
     await insert(t.connections, data.connections);
