@@ -133,7 +133,7 @@ Logic and tests first:
 - [ ] Drizzle: `line_geometries`, `station_entrances` + migration
 - [ ] Collect LineGeometry from OSM per Line, cite refs, one Line per sitting
 - [ ] Collect StationEntrances (optional, verified only)
-- [ ] `src/lib/routing/bearing.ts`: `bearingDeg`, `pointAlong` + tests
+- [x] `src/lib/routing/bearing.ts`: `bearingDeg`, `pointAlong` + tests
 - [ ] `src/lib/routing/slice-line.ts` + tests (forward, reverse, branch, missing geometry → straight)
 - [ ] API: Metro Leg `geometry` + `geometrySource`; Station Details `entrances[]`; network geometry + tests
 - [ ] `src/lib/three-d/timeline.ts`: Journey → preview segments, `t` → position/heading + tests (Interchanges, scrub to any `t`, length-scaled ≤ 20 s, one scale for walk + train, `estimated` legs skipped)
