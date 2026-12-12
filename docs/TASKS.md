@@ -134,7 +134,7 @@ Logic and tests first:
 - [ ] Collect LineGeometry from OSM per Line, cite refs, one Line per sitting
 - [ ] Collect StationEntrances (optional, verified only)
 - [x] `src/lib/routing/bearing.ts`: `bearingDeg`, `pointAlong` + tests
-- [ ] `src/lib/routing/slice-line.ts` + tests (forward, reverse, branch, missing geometry → straight)
+- [x] `src/lib/routing/slice-line.ts` + tests (forward, reverse, branch, missing geometry → straight); the snap distance is a parameter, TODO owner
 - [ ] API: Metro Leg `geometry` + `geometrySource`; Station Details `entrances[]`; network geometry + tests
 - [ ] `src/lib/three-d/timeline.ts`: Journey → preview segments, `t` → position/heading + tests (Interchanges, scrub to any `t`, length-scaled ≤ 20 s, one scale for walk + train, `estimated` legs skipped)
 - [ ] `src/lib/three-d/fallback.ts`: WebGL / fps / reduced-motion decision + tests
