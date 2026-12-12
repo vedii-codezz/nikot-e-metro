@@ -16,7 +16,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
+    "db:migrate": "node scripts/check-db-host.ts && drizzle-kit migrate",
     "a11y": "node scripts/a11y-lighthouse.mjs",
     "perf": "node scripts/lighthouse-perf.mjs"
   },

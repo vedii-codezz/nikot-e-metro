@@ -2,14 +2,12 @@
 // Full replace in ONE transaction: the seed tables hold no user data, so delete + insert is simpler and safer than
 // upserts (renamed ids leave no orphans). Any invalid row aborts before the database is touched.
 import { existsSync, readFileSync } from "node:fs";
+import "./check-db-host.ts"; // loads .env.local and stops with a readable reason when the database cannot be reached by name
 import { Pool } from "@neondatabase/serverless";
 import { drizzle } from "drizzle-orm/neon-serverless";
 import * as t from "../src/lib/db/schema.ts";
 import { parseCsv } from "./lib/csv.ts";
 import { parseRows, type Table } from "./lib/seed-rows.ts";
-
-if (!process.env.DATABASE_URL && existsSync(".env.local")) process.loadEnvFile(".env.local");
-if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set");
 
 const load = <T extends Table>(table: T) => {
   const path = `data/seed/${table}.csv`;
