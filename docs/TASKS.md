@@ -154,7 +154,7 @@ UI:
 - [ ] Moving 2D pin on `routed` walking legs in preview (Avatar Walker hook in M11)
 - [ ] Auto-fallback to 2D + notice; manual 3D toggle
 - [ ] EN/BN strings; check "যাত্রার প্রিভিউ – লাইভ নয়" renders correctly in Noto Sans Bengali in the browser (not the terminal)
-- [x] Accessibility pass (keyboard, screen reader, reduced motion, dark mode)
+- [ ] Accessibility pass (keyboard, screen reader, reduced motion, dark mode)
 - [ ] Performance pass on the reference device class (SPEC §8): DevTools 4× CPU + Fast 4G, and a real ~₹8–10k Android if available
 
 ## M11 · Avatar Builder (after M10)
@@ -178,7 +178,7 @@ UI:
 - [ ] Avatar Walker on `routed` legs: distance-scaled, ≤ ~6 s, plays once, pause + replay
 - [ ] One-time dismissible card after first Journey Result + Settings entry
 - [ ] Bundle check: three.js absent from 2D routes' initial JS
-- [x] Accessibility pass (keyboard-only build, screen reader, reduced motion, dark mode)
+- [ ] Accessibility pass (keyboard-only build, screen reader, reduced motion, dark mode)
 
 ## Backlog (later, needs verified data first)
 
