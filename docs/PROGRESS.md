@@ -1,9 +1,14 @@
 # PROGRESS (resume notes)
 
-## M8 (branch `m8`, not merged; started 2026-12-12)
-Plan is in docs/TASKS.md (M8). Done: task 1 (optimize objectives in routing), task 2 (`pareto.ts`, `paretoPaths`). task 3 (`planJourneys` returns up to 3 `JourneyOption { journey, best[] }`). task 4 (`POST /api/journey`: optimize values + `alternatives`, `journeys[].best`). task 5 (Other options UI: radio group, labelled by `best`, only the shown option is upgraded to routed). task 6 (Fastest: time-weight candidate, tagged `fastest` on displayed rideTimeS, labelled Approximate unless verified). Checked: real data gives up to 3 options between points (e.g. 5 stops/0 changes/3.7 km walk vs 9/1/3.0 km); Lighthouse accessibility 100 on all screens EN+BN after the change. All M8 tasks done except deferred `astar.ts`. Next: owner review of m8 (not merged); answer the open questions below. One commit per task, push after each.
+## M8 (merged to main 2026-12-12, `76e0acb`)
+Plan is in docs/TASKS.md (M8). Done: task 1 (optimize objectives in routing), task 2 (`pareto.ts`, `paretoPaths`). task 3 (`planJourneys` returns up to 3 `JourneyOption { journey, best[] }`). task 4 (`POST /api/journey`: optimize values + `alternatives`, `journeys[].best`). task 5 (Other options UI: radio group, labelled by `best`, only the shown option is upgraded to routed). task 6 (Fastest: time-weight candidate, tagged `fastest` on displayed rideTimeS, labelled Approximate unless verified). Checked: real data gives up to 3 options between points (e.g. 5 stops/0 changes/3.7 km walk vs 9/1/3.0 km); Lighthouse accessibility 100 on all screens EN+BN after the change. All M8 tasks done except deferred `astar.ts`. Owner tested the m8 preview, then asked for worded option labels: an option that wins nothing is named by what it improves on the first one ("Fewer changes · Less walking"), else "Balanced"; never a number.
 
-Branch `m7-finish`. Not merged to main. Rules: one commit per task, lint/typecheck/tests green, push after each commit, do not start M8.
+After the merge: CI green, Vercel deploy succeeded, production serves the new labels, `POST /api/journey` on a fixed test point returned `x-walking: routed-enabled`.
+
+Next: answer the open questions below.
+
+## M7 (merged)
+Rules: one commit per task, lint/typecheck/tests green, push after each commit.
 
 ## Production walking check (2026-12-12)
 `x-walking: routed-enabled`. Nearest returned `routed` for all 3 Stations. Timing: cached point 0.9 s; fresh point 4.5–5.3 s (3 router calls one second apart, FOSSGIS policy). SPEC acceptance says Nearest < 2 s on 4G, so a fresh routed Nearest misses it.
@@ -20,7 +25,7 @@ Branch `m7-finish`. Not merged to main. Rules: one commit per task, lint/typeche
 - m7-finish merged to main (beee62a) and deployed; production check: `x-walking: routed-enabled`, one `/api/walk` call returned `routed`, /about and /favicon.ico 200
 
 ## Next
-Nothing queued on this branch. Waiting on the owner: MRK terms review, TalkBack run, mini-map check on a phone. Do not start M8 yet.
+Nothing queued. Waiting on the owner: MRK terms review, TalkBack run, mini-map check on a phone.
 
 ## Open questions
 - M8: `astar.ts` deferred (see TASKS). Build it anyway? Needs station coordinates in the Graph; no speed need today.
