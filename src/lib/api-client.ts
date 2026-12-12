@@ -8,10 +8,13 @@ export class ApiFailure extends Error {
   }
 }
 
+/** Signal but no data: a request can hang for minutes, so give up and say there is no connection. */
+export const CLIENT_TIMEOUT_MS = 8000;
+
 export async function callApi<T>(url: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
-    res = await fetch(url, init);
+    res = await fetch(url, { signal: AbortSignal.timeout(CLIENT_TIMEOUT_MS), ...init });
   } catch {
     throw new ApiFailure("NETWORK");
   }
@@ -19,7 +22,11 @@ export async function callApi<T>(url: string, init?: RequestInit): Promise<T> {
     const body = (await res.json().catch(() => null)) as { error?: { code?: string } } | null;
     throw new ApiFailure(body?.error?.code ?? "INTERNAL");
   }
-  return (await res.json()) as T;
+  try {
+    return (await res.json()) as T;
+  } catch {
+    throw new ApiFailure("NETWORK"); // the body stalled or was cut off
+  }
 }
 
 export const postJson = <T>(url: string, body: unknown) =>

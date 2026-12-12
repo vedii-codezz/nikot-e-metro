@@ -39,7 +39,11 @@ function load() {
     on.fetch({ request: { url: origin + path, method, mode }, respondWith: (p: Promise<Response>) => (answer = p), waitUntil: () => {} });
     if (net.hang) {
       await new Promise((r) => setTimeout(r)); // let the worker start waiting
-      timers.splice(0).forEach((f) => f()); // its time limit runs out
+      // each time limit runs out in turn
+      for (let i = 0; i < 3; i++) {
+        timers.splice(0).forEach((f) => f());
+        await new Promise((r) => setTimeout(r));
+      }
     }
     const res = await answer;
     await new Promise((r) => setTimeout(r)); // let a background put finish
@@ -64,7 +68,6 @@ describe("service worker", () => {
     ["POST nearest", "/api/stations/nearest", { method: "POST" }],
     ["search", "/api/search?q=park&lang=en", {}],
     ["station details API", "/api/stations/a", {}],
-    ["an RSC request", "/journey?_rsc=1", {}],
     ["another site", "/styles/liberty", { origin: "https://tiles.openfreemap.org" }],
   ])("leaves %s to the browser and stores nothing", async (_name, path, init) => {
     const sw = load();
@@ -99,6 +102,25 @@ describe("service worker", () => {
     await sw.request(path, { mode });
     sw.net.hang = true;
     expect(await (await sw.request(path, { mode }))!.text()).toContain(path);
+  });
+
+  it("passes an in-app navigation request through, storing nothing", async () => {
+    const sw = load();
+    expect((await sw.request("/journey?_rsc=1"))?.ok).toBe(true);
+    expect(sw.cached()).toEqual([]);
+  });
+
+  it("fails an in-app navigation request that never answers, so Next loads the page instead", async () => {
+    const sw = load();
+    sw.net.hang = true;
+    expect((await sw.request("/map?_rsc=1"))?.type).toBe("error");
+  });
+
+  it.each(["/journey?from=me&to=x", "/nearest?from=me", "/stations/never-seen"])("shows the offline page when %s never answers", async (path) => {
+    const sw = load();
+    await sw.lifecycle("install");
+    sw.net.hang = true;
+    expect(await (await sw.request(path, { mode: "navigate" }))!.text()).toContain(`${ORIGIN}/offline`);
   });
 
   it("serves a hashed asset from the cache without asking again", async () => {

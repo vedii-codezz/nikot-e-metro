@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { PlaceRef } from "@/lib/places";
 import { localizedName } from "@/lib/i18n/names";
+import { CLIENT_TIMEOUT_MS } from "@/lib/api-client";
 import { useLanguage } from "./language-provider";
 import { StateMessage } from "./ui-pieces";
 
@@ -31,8 +32,11 @@ export function PlaceSearch({ label, onSelect }: { label: string; onSelect: (pla
     const q = text.trim();
     if (q.length < MIN_CHARS) return;
     const ctl = new AbortController();
+    let giveUp = 0;
     const timer = setTimeout(async () => {
       setStatus("loading");
+      // not AbortError, so a search that never answers shows as failed
+      giveUp = window.setTimeout(() => ctl.abort(new DOMException("search timed out", "TimeoutError")), CLIENT_TIMEOUT_MS);
       try {
         const res = await fetch(`/api/search?${new URLSearchParams({ q, lang, limit: String(MAX_RESULTS) })}`, { signal: ctl.signal });
         if (!res.ok) throw new Error("search failed");
@@ -43,10 +47,13 @@ export function PlaceSearch({ label, onSelect }: { label: string; onSelect: (pla
         setStatus("done");
       } catch (e) {
         if ((e as Error).name !== "AbortError") setStatus("error");
+      } finally {
+        clearTimeout(giveUp);
       }
     }, DEBOUNCE_MS);
     return () => {
       clearTimeout(timer);
+      clearTimeout(giveUp);
       ctl.abort();
     };
   }, [text, lang, retry]);

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PlaceRef } from "@/lib/places";
@@ -91,6 +91,19 @@ describe("PlaceSearch", () => {
     release(new Response(JSON.stringify({ results: [hit(1)] })));
     expect(await screen.findAllByRole("option")).toHaveLength(1);
     expect(screen.queryByText("Searching…")).toBeNull();
+  });
+
+  it("gives up on a search that never answers, after 8 s", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      vi.stubGlobal("fetch", vi.fn((_url: string, init: RequestInit) => new Promise((_ok, fail) => init.signal!.addEventListener("abort", () => fail(init.signal!.reason)))));
+      render(<LanguageProvider initialLang="en"><PlaceSearch label="From" onSelect={() => {}} /></LanguageProvider>);
+      fireEvent.change(screen.getByRole("combobox"), { target: { value: "park" } });
+      await act(() => vi.advanceTimersByTimeAsync(9000));
+      expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("says when nothing matches, and when the search fails (with a way to retry)", async () => {
