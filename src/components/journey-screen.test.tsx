@@ -219,6 +219,17 @@ describe("JourneyScreen", () => {
       expect(walks.at(-1)).toEqual({ from: { lat: 22.6, lon: 88.4 }, to: { lat: 22.61, lon: 88.41 } }); // the second option's first walk, nothing batched
     });
 
+    it("fades the legs in after a switch, not on first show, and only when motion is allowed", async () => {
+      reply(200, withOptions());
+      setup();
+      await screen.findByRole("group", { name: "Other options" });
+      const legs = () => screen.getAllByText("Show stops")[0].closest("li")!.parentElement!;
+      expect(legs().className).not.toContain("starting:opacity-0");
+      await userEvent.click(screen.getByRole("radio", { name: /Fewest changes/ }));
+      expect(legs().className).toContain("starting:opacity-0");
+      expect(legs().className).toContain("motion-safe:transition-opacity");
+    });
+
     it("marks a Fastest option as approximate while its ride time is not measured", async () => {
       reply(200, withOptions(["fewest_interchanges", "least_walking", "fastest"]));
       setup();

@@ -116,7 +116,7 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
               const o = optionSummary(i);
               const name = optionName(i);
               return (
-                <label key={i} className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border p-3 ${i === index ? "border-primary bg-surface" : "border-border"}`}>
+                <label key={i} className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border p-3 motion-safe:transition-colors ${i === index ? "border-primary bg-surface" : "border-border"}`}>
                   <input type="radio" name="journey-option" className="mt-1" checked={i === index} onChange={() => setPick({ key: reqKey, index: i })} />
                   <span>
                     <span className="block font-medium">{name.text}</span>
@@ -145,7 +145,8 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
       {/* Announces a routed walk when it replaces its estimate; visually hidden, so nothing moves on screen. */}
       <p aria-live="polite" className="sr-only">{upgrades.last !== null && t.walkUpgrade.updated(placeName((journey.legs[Number(upgrades.last)] as Extract<Leg, { kind: "walk" }>).to))}</p>
       {api.data!.suggestWalkOnly && <p className="mt-3 rounded-lg border border-primary p-3">{t.journey.walkOnly}</p>}
-      <ol className="mt-4 flex flex-col gap-3">
+      {/* re-keyed per option so @starting-style fades the new legs in; not on first show */}
+      <ol key={index} className={`mt-4 flex flex-col gap-3 ${pick.key === reqKey ? "motion-safe:transition-opacity motion-safe:duration-200 starting:opacity-0" : ""}`}>
         {journey.legs.map((leg, i) => (
           <li key={i} data-leg={leg.kind} className="rounded-lg bg-surface p-4">
             {leg.kind === "walk" && (

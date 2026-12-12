@@ -7,7 +7,7 @@ Feature and entity names: [SPEC.md](SPEC.md). Mobile-first (360 px baseline), WC
 - One primary action per screen; thumb-reachable bottom area for main buttons.
 - Colour never carries meaning alone: every Line shows colour **+ name**; `estimated`/`routed` shows text label + icon.
 - Bengali is first-class: layouts tested with BN strings (often longer/taller than EN).
-- Motion (Framer Motion) only for state changes (sheet open, leg expand); respects `prefers-reduced-motion`.
+- Motion is CSS transitions only, for state changes (sheet open, option switch), and only under `motion-safe:` (`prefers-reduced-motion`). No animation library.
 
 ## 2. Palette: "Monsoon Green"
 

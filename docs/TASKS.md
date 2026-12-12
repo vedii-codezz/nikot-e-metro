@@ -122,7 +122,7 @@ Plan (owner approved the milestone; order matters):
 - [ ] Self-hosted OSRM or Valhalla (swap via env)
 - [ ] PWA / offline mode
 - [ ] Fares (only from a verified MRK source)
-- [ ] Framer Motion transitions (reduced-motion aware)
+- [x] Transitions (reduced-motion aware): done with CSS transitions on sheet open and option switch; Framer Motion skipped (owner, 2026-12-12)
 - [x] Shareable Journey URL (query params only, no storage): Share button on Journey Result
 - [x] Privacy note page (location not stored): `/privacy`, linked from the footer
 

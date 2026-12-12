@@ -19,6 +19,16 @@ const setup = (onClose = vi.fn()) => {
   return { onClose, ...r };
 };
 
+describe("StationSheet motion", () => {
+  it("slides up only when motion is allowed", () => {
+    render(<LanguageProvider initialLang="en"><StationSheet id="a" onClose={() => {}} /></LanguageProvider>);
+    const sheet = screen.getByRole("dialog");
+    expect(sheet.className).toContain("motion-safe:transition-transform");
+    expect(sheet.className).toContain("starting:translate-y-full");
+    expect(sheet.className).not.toMatch(/(^| )transition/);
+  });
+});
+
 describe("StationSheet", () => {
   it("is a modal dialog with a name, showing the Station Details, and moves focus to Close", async () => {
     setup();
