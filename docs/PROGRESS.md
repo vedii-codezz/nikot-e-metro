@@ -1,11 +1,12 @@
 # PROGRESS (resume notes)
 
-## M9 (branch `m9`, not merged; 2026-12-12)
+## M9 (merged to main 2026-12-12)
 Done: BN "সবচেয়ে কম লাইন বদল"; Share button (query params only, the selected option is not in the link); `/privacy` note; CSS transitions under `motion-safe:` (Framer Motion skipped); PWA (`public/sw.js`, see ARCHITECTURE "Offline"). M10/M11 "Accessibility pass" unticked (ticked by mistake in `33695bd`). Skipped by the owner: self-hosted walking router, fares.
 Checked: offline in headless Chromium against a local production build with the server stopped (map, station sheet, unvisited station page, offline page, language switch; cache listed, no location-bearing entries). Local database host did not resolve, so `/api/network` was served from production's public response. Not checked: a real phone, install prompt.
 Offline limits: no basemap; the map needs one online load first; a new deploy is picked up on the next online visit.
-Next: owner reviews the m9 preview, BN strings and privacy wording.
-Open: privacy note says walking routes stay in server memory up to an hour (About still says location is "not stored"); AGENTS.md and README still list Framer Motion in the stack.
+Owner review fixes: About and the privacy note now share one location sentence (walking routes are dropped from memory after 1 h); Framer Motion removed from AGENTS.md and README; with signal but no data the saved network still draws (checked in headless Chromium with a server and tile host that never answer).
+Known limit: in that state, moving between screens inside the app can still wait on the network; a reload uses the saved copy.
+Next: owner reviews the Bengali strings. M10 is not started.
 
 ## M8 (merged to main 2026-12-12, `76e0acb`)
 Plan is in docs/TASKS.md (M8). Done: task 1 (optimize objectives in routing), task 2 (`pareto.ts`, `paretoPaths`). task 3 (`planJourneys` returns up to 3 `JourneyOption { journey, best[] }`). task 4 (`POST /api/journey`: optimize values + `alternatives`, `journeys[].best`). task 5 (Other options UI: radio group, labelled by `best`, only the shown option is upgraded to routed). task 6 (Fastest: time-weight candidate, tagged `fastest` on displayed rideTimeS, labelled Approximate unless verified). Checked: real data gives up to 3 options between points (e.g. 5 stops/0 changes/3.7 km walk vs 9/1/3.0 km); Lighthouse accessibility 100 on all screens EN+BN after the change. All M8 tasks done except deferred `astar.ts`. Owner tested the m8 preview, then asked for worded option labels: an option that wins nothing is named by what it improves on the first one ("Fewer changes · Less walking"), else "Balanced"; never a number, and a second "Balanced" is named by its difference ("More stops · More walking").
