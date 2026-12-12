@@ -1,4 +1,7 @@
 // Every user-facing string, English. bn.ts must have the same keys (enforced by its type and by i18n.test.ts).
+// Said word for word on both the About page and the privacy note.
+const locationNote = "Your location is never saved to disk or logged by our code. Walking routes are kept in server memory for up to 1 hour, so repeat requests are faster.";
+
 export const en = {
   app: { name: "Nikot-e-Metro" },
   units: { m: "m", km: "km", min: "min" },
@@ -144,7 +147,7 @@ export const en = {
         items: [
           "Your location is asked for only when you use it. It is sent to our server inside the request, never in a web address.",
           "To draw a walking route, the start and end points are sent to the routing service run by FOSSGIS.",
-          "The server keeps recent walking routes in memory to reuse for up to an hour. A route begins and ends on the paths nearest the points given. Routes are never written to a database or a file, and our code never logs them.",
+          locationNote,
         ],
       },
       {
@@ -175,7 +178,7 @@ export const en = {
       "Journey times are not live. Where no measured time is known, each stop is counted as 2 minutes and labelled Approximate.",
       "Walking distances are labelled Routed (along real footpaths) or Estimated (straight line with an allowance for turns).",
       "There are no train times, timetables or live train positions.",
-      "Your location is used only to answer your request. It is not stored or logged.",
+      locationNote,
     ],
     sourcesTitle: "Sources and credits",
     osm: "Map data and place coordinates: © OpenStreetMap contributors, available under the Open Database Licence (ODbL).",

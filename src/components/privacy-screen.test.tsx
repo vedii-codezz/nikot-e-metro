@@ -10,7 +10,7 @@ describe("PrivacyScreen", () => {
   it("says what happens to the location, including the router it is sent to and the in-memory copy", () => {
     setup();
     const text = document.body.textContent!;
-    for (const part of [/never written to a database/i, /FOSSGIS/, /memory/i, /OpenFreeMap/, /Vercel/, /language/i, /no accounts/i]) expect(text).toMatch(part);
+    for (const part of [/never saved to disk or logged/i, /FOSSGIS/, /memory/i, /OpenFreeMap/, /Vercel/, /language/i, /no accounts/i]) expect(text).toMatch(part);
   });
 
   it("has a main heading and section headings", () => {

@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { bn } from "@/lib/i18n/bn";
+import { en } from "@/lib/i18n/en";
 import { ISSUES_URL } from "@/lib/site";
 import { AboutScreen } from "./about-screen";
 import { LanguageProvider } from "./language-provider";
@@ -39,7 +41,14 @@ describe("AboutScreen", () => {
     const text = document.body.textContent!;
     expect(text).toMatch(/independent project/i);
     expect(text).toMatch(/not.*live/i);
-    expect(text).toMatch(/not (stored|saved)/i);
+    expect(text).toContain(en.privacy.sections[0].items[2]);
+  });
+
+  it.each([["en", en], ["bn", bn]] as const)("says the same about location as the privacy page (%s)", (lang, d) => {
+    setup(lang);
+    const note = d.privacy.sections[0].items[2];
+    expect(note).toMatch(lang === "en" ? /never saved to disk or logged.*up to 1 hour/ : /ডিস্কে.*১ ঘণ্টা/);
+    expect(document.body.textContent).toContain(note);
   });
 
   it("has a main heading and section headings", () => {

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { LruCache } from "./lru";
 
 describe("LruCache", () => {
@@ -17,6 +17,20 @@ describe("LruCache", () => {
     c.set("c", 3);
     expect([c.get("a"), c.get("b"), c.get("c")]).toEqual([1, undefined, 3]);
     expect(c.size).toBe(2);
+  });
+
+  it("drops an entry when its TTL ends even if nobody asks for it again", () => {
+    vi.useFakeTimers();
+    try {
+      const c = new LruCache<string, number>({ max: 5, ttlMs: 1000, now: Date.now });
+      c.set("a", 1);
+      vi.advanceTimersByTime(999);
+      expect(c.size).toBe(1);
+      vi.advanceTimersByTime(1);
+      expect(c.size).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("expires entries after the TTL, exactly at the boundary", () => {

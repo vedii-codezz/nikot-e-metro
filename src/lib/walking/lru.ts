@@ -24,7 +24,10 @@ export class LruCache<K, V> {
 
   set(key: K, value: V): void {
     this.map.delete(key);
-    this.map.set(key, { value, expires: this.opts.now() + this.opts.ttlMs });
+    const entry = { value, expires: this.opts.now() + this.opts.ttlMs };
+    this.map.set(key, entry);
+    // The privacy note promises "up to 1 hour": drop it then, not only when it is next read. unref: never keeps the process alive.
+    setTimeout(() => this.map.get(key) === entry && this.map.delete(key), this.opts.ttlMs).unref?.();
     if (this.map.size > this.opts.max) this.map.delete(this.map.keys().next().value as K);
   }
 }
