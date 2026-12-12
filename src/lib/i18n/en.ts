@@ -144,7 +144,7 @@ export const en = {
         items: [
           "Your location is asked for only when you use it. It is sent to our server inside the request, never in a web address.",
           "To draw a walking route, the start and end points are sent to the routing service run by FOSSGIS.",
-          "The server keeps recent walking routes, with points rounded to about 11 metres, in memory to reuse for up to an hour. They are never written to a database or a file, and our code never logs them.",
+          "The server keeps recent walking routes in memory to reuse for up to an hour. A route begins and ends on the paths nearest the points given. Routes are never written to a database or a file, and our code never logs them.",
         ],
       },
       {
@@ -152,7 +152,7 @@ export const en = {
         items: [
           "Vercel hosts the app. Like any web host, it receives your IP address and the addresses you request, including what you type into search.",
           "Map tiles load directly from OpenFreeMap, which sees your IP address and the area of the map you view.",
-          "To limit misuse, the server keeps a scrambled form of your IP address in memory for a short time.",
+          "To limit misuse, the server keeps a scrambled form of your IP address in memory until that server restarts or needs the room. It cannot be turned back into your IP address.",
         ],
       },
       {
