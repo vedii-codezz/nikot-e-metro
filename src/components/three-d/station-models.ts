@@ -1,0 +1,37 @@
+// Generic Station Model and Interchange Model (SPEC TD2, TD3): stylised, the same everywhere, never a real station's layout.
+// Each returns detail levels, nearest first, for InstancedMesh + LOD.
+import type { BufferGeometry } from "three";
+import { box, merge, roof } from "./meshes";
+
+export type Scheme = "light" | "dark";
+// Monsoon Green tokens (DESIGN §2): base = muted, wall = surface/text, roof = primary, trim = text/bg.
+const PALETTE = {
+  light: { base: "#5b6b62", wall: "#ffffff", roof: "#2f5d50", trim: "#162019" },
+  dark: { base: "#a8b5ae", wall: "#e6ece8", roof: "#6fb3a0", trim: "#101714" },
+};
+
+export function stationModel(scheme: Scheme): BufferGeometry[] {
+  const c = PALETTE[scheme];
+  const hall = () => [box(c.base, [20, 36, 1.5], [0, 0, 0]), box(c.wall, [16, 30, 8], [0, 0, 1.5]), roof(c.roof, 18, 5, 32, 9.5)];
+  return [
+    merge(...hall(), box(c.trim, [16.4, 26, 2.5], [0, 0, 4.5]), box(c.trim, [6, 0.4, 5], [0, -15, 1.5]), box(c.roof, [10, 4, 0.8], [0, -17, 6.5])),
+    merge(...hall()),
+    merge(box(c.roof, [18, 32, 11], [0, 0, 0])),
+  ];
+}
+
+/** Two crossing halls under a taller centre: reads as "Lines meet here" from any side. */
+export function interchangeModel(scheme: Scheme): BufferGeometry[] {
+  const c = PALETTE[scheme];
+  const halls = () => [
+    box(c.base, [40, 40, 1.5], [0, 0, 0]),
+    box(c.wall, [14, 36, 8], [0, 0, 1.5]),
+    box(c.wall, [36, 14, 8], [0, 0, 1.5]),
+    box(c.roof, [16, 16, 7], [0, 0, 9.5]),
+  ];
+  return [
+    merge(...halls(), roof(c.roof, 14, 4, 37, 9.5), box(c.trim, [14.4, 30, 2.5], [0, 0, 4.5]), box(c.trim, [30, 14.4, 2.5], [0, 0, 4.5]), box(c.wall, [8, 8, 2], [0, 0, 16.5])),
+    merge(...halls()),
+    merge(box(c.roof, [36, 36, 12], [0, 0, 0])),
+  ];
+}

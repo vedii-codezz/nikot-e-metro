@@ -140,7 +140,7 @@ Logic and tests first:
 - [x] `src/lib/three-d/fallback.ts`: WebGL / fps / reduced-motion decision + tests
 
 Assets:
-- [ ] Generic Station Model, Interchange Model, Preview Train: low-poly meshes built in three.js, Monsoon Green and Line colours, LOD levels; no external models (owner, 2026-12-12)
+- [x] Generic Station Model, Interchange Model, Preview Train: low-poly meshes built in three.js, Monsoon Green and Line colours, LOD levels; no external models (owner, 2026-12-12)
 - [ ] Size test: 3D JS chunk < ~250 KB gzipped (fails CI)
 
 UI:

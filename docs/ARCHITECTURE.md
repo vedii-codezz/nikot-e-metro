@@ -27,7 +27,7 @@ One Next.js app on Vercel. No other backend, queue, cache service, auth or LLM.
 | `src/lib/validation` | Zod schemas shared by API and client | `zod` |
 | `src/lib/i18n` | EN/BN string dictionaries, name picker | Nothing |
 | `src/lib/avatar` (M11) | AvatarConfig schema, storage, Avatar Code, alt text | `zod`, `i18n` (no React, no three) |
-| `src/lib/three-d` (M10) | Preview timeline, camera/fallback decisions, model registry (plain data) | `routing` (no React, no three) |
+| `src/lib/three-d` (M10) | Preview timeline, camera/fallback decisions (plain data) | `routing` (no React, no three) |
 | `src/components/three-d` (M10) | 3D Metro View: shared MapLibre custom layer, Station Models, Preview Train, Station Card, 2D/3D toggle | `three`, `maplibre-gl`, `lib/three-d`, `lib/routing` |
 | `src/components/avatar` (M11) | Avatar Builder UI, 3D preview, map layer, Pin Fallback | `three`, `@react-three/fiber`, `@react-three/drei`, `maplibre-gl`, `lib/avatar`, `lib/routing` |
 | `src/app/api/*` | Route Handlers: validate → call libs → JSON | all `lib` |
@@ -107,7 +107,7 @@ Both features share the libraries below, one WebGL context, and the lazy-loading
 | Budget | Limit |
 |---|---|
 | Avatar assets (models + textures, compressed) | ≤ ~300 KB |
-| 3D Metro View assets (compressed) | ≤ ~1.5 MB (separate from avatar; ≤ ~1.8 MB if both load) |
+| 3D Metro View assets | none: meshes are built in code (owner, 2026-12-12) |
 | 3D JS chunk (gzipped) | target < ~250 KB. Measured 2026-12-12 with `three` 0.187.0 (esbuild, minified, gzip -9): about 135 KB for the classes the map layer needs, 190 KB for all of `three`. R3F and drei (M11) not measured |
 | 2D MVP bundle | unchanged: 3D code never imported by 2D routes |
 
@@ -127,13 +127,13 @@ Both features share the libraries below, one WebGL context, and the lazy-loading
 | Concern | Approach |
 |---|---|
 | One WebGL context | A single MapLibre `CustomLayerInterface` (`three-d-layer`) owns one `THREE.WebGLRenderer` on the map's GL context; Station Models, Preview Train and avatar are objects in that one scene |
-| Station Models | `InstancedMesh` per model type (generic, Interchange; structure variants later); `THREE.LOD` with 2–3 levels; hidden below zoom 15; pitch default 50°, clamped 45–60° in 3D |
+| Station Models | Procedural meshes, `InstancedMesh` per model type (generic, Interchange; structure variants later); `THREE.LOD` with 3 levels; hidden below zoom 15; pitch default 50°, clamped 45–60° in 3D |
 | Picking | Raycast on tap/click → Station Card; same Station also selectable from a keyboard list |
 | Line highlight | MapLibre `feature-state` on the Line layer (2D layer, no three.js) |
 | Camera | `map.flyTo` with pitch; `map.jumpTo` when reduced motion is on |
 | Buildings | MapLibre `fill-extrusion` from the tile `building` layer, only in 3D view; skipped if the tiles have no height data |
 | Journey Preview | Pure timeline in `src/lib/three-d/timeline.ts`: ordered segments (walk / metro / Interchange) with geometry + illustrative duration; `t ∈ [0,1]` → position + heading via `pointAlong`/`bearingDeg`. Scrubbing sets `t` |
-| Loading | Models fetched only when 3D view is first opened; cached by the browser |
+| Loading | The 3D JS chunk is loaded only when 3D view is first opened; no model files |
 | Fallback | WebGL missing, < 30 fps for 2 s, or reduced motion → 2D map with a short notice; manual 3D toggle stays available |
 
 ### Rendering the avatar on the map (M11)
@@ -160,7 +160,6 @@ nikot-e-metro/
 ├── drizzle/                   generated migrations
 ├── scripts/seed.ts
 ├── public/
-│   ├── three-d/               (M10) models/*.glb  LICENSES.md
 │   └── avatar/                (M11) parts/*.glb  LICENSES.md
 └── src/
     ├── app/
@@ -177,14 +176,14 @@ nikot-e-metro/
     │       ├── journey/route.ts
     │       └── network/route.ts
     ├── components/                           UI components
-    │   ├── three-d/                          (M10) three-d-layer.ts station-models.ts preview-train.ts StationCard.tsx ViewToggle.tsx JourneyPreviewControls.tsx
+    │   ├── three-d/                          (M10) three-d-layer.ts meshes.ts station-models.ts preview-train.ts StationCard.tsx ViewToggle.tsx JourneyPreviewControls.tsx
     │   └── avatar/                           (M11) AvatarBuilder.tsx AvatarPreview.tsx avatar-layer.ts avatar-sprite.ts PinFallback.tsx
     └── lib/
         ├── routing/                          PURE (+ *.test.ts)
         ├── walking/
         ├── db/                               schema.ts client.ts queries.ts graph.ts
         ├── validation/
-        ├── three-d/                          (M10) timeline.ts fallback.ts models.ts (+ *.test.ts)
+        ├── three-d/                          (M10) timeline.ts fallback.ts (+ *.test.ts)
         ├── avatar/                           (M11) config.ts storage.ts code.ts alt-text.ts (+ *.test.ts)
         └── i18n/                             en.ts bn.ts
 ```

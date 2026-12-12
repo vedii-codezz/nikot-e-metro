@@ -231,5 +231,5 @@ export type AvatarConfig = z.infer<typeof AvatarConfig>;
 | Format | Low-poly glTF binary (`.glb`) per part in `public/avatar/parts/` |
 | Licence | Self-made (Blender) or CC0 (e.g. Kenney, Quaternius); one row per file in `public/avatar/LICENSES.md` (file, author, licence, source URL) |
 | Budget | Avatar assets ≤ ~300 KB compressed (models + textures only; JS budget is separate, see SPEC AV9); checked by a test in CI |
-| 3D Metro View assets | ≤ ~1.5 MB compressed, separate from avatar (≤ ~1.8 MB if both load), folder `public/three-d/` (Station Model, Interchange Model, Preview Train, LOD levels); licences in `public/three-d/LICENSES.md` |
+| 3D Metro View assets | None: Station Model, Interchange Model and Preview Train (with LOD levels) are built in code in `src/components/three-d/` |
 

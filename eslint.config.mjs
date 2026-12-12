@@ -31,6 +31,8 @@ const eslintConfig = defineConfig([
   // One folder deeper (e.g. fixtures/): "../../" leaves the folder.
   // shortcut: two-level-deep routing folders would get false positives on "../../"; add a third block if ever needed.
   { files: ["src/lib/routing/*/**/*.ts"], rules: routingPurity("../../*") },
+  // Preview logic stays testable without a renderer (ARCHITECTURE §2).
+  { files: ["src/lib/three-d/**/*.ts"], rules: { "no-restricted-imports": ["error", { patterns: [{ group: ["three", "three/*", "react", "react/*", "maplibre-gl"], message: "src/lib/three-d holds plain logic: no three, React or MapLibre." }] }] } },
   // Override default ignores of eslint-config-next.
   globalIgnores(["public/maplibre/**", 
     // Default ignores of eslint-config-next:

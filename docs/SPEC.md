@@ -137,7 +137,7 @@ See the list at the end of TASKS.md (single list, kept in one place).
 | Feature | Milestone | Summary |
 |---|---|---|
 | Alternative Journeys | M8 | Pareto set of up to 3 Journeys |
-| 3D Metro View | M10 | Pitched 3D map with Station Models, Station Card, Journey Preview. Asset budget ≤ ~1.5 MB compressed |
+| 3D Metro View | M10 | Pitched 3D map with Station Models, Station Card, Journey Preview. Procedural meshes; 3D JS chunk < 250 KB gzipped |
 | Avatar Builder | M11 | Optional 3D avatar for Avatar Marker / Avatar Walker |
 | Fares, PWA / offline, self-hosted walking router | M9 | See TASKS.md |
 
@@ -156,8 +156,8 @@ See the list at the end of TASKS.md (single list, kept in one place).
 | TD9 | Journey Preview shows no clock times, no train frequencies and no positions of real trains; duration is illustrative: scaled to route length, capped at ~20 s, same scale for walking and train so proportions stay honest |
 | TD10 | Auto-fallback to 2D when WebGL is unavailable, 3D < 30 fps for 2 s, or `prefers-reduced-motion` is on; the user may still switch to 3D manually (no auto camera motion then) |
 | TD11 | Everything in the 3D view is reachable without 3D: Station Card = Station Details page, Journey steps list, keyboard Station list |
-| TD12 | 3D Metro View assets ≤ ~1.5 MB compressed, separate from the avatar's ~300 KB (≤ ~1.8 MB if both load), both lazy-loaded; models loaded lazily, only in 3D view; instancing + LOD for Station Models |
-| TD13 | Every model is CC0 or self-made, licence recorded per asset |
+| TD12 | 3D Metro View meshes are built in code, so it downloads no model files; its JS chunk is under 250 KB gzipped, lazy-loaded only in 3D view (the avatar keeps its own ~300 KB of assets); instancing + LOD for Station Models |
+| TD13 | No external models in the 3D Metro View. Any model file added later is CC0 or self-made, licence recorded per asset |
 | TD14 | If a Line has no verified LineGeometry, the Preview Train follows straight segments between Stations and the leg is marked "approximate path" |
 
 ### 3D Metro View: user stories

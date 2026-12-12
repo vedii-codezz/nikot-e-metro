@@ -15,7 +15,7 @@ Read this first. Then read the doc for the area you are touching.
 
 Next.js · React · TypeScript (strict) · Tailwind CSS · MapLibre GL JS · OpenStreetMap · OpenFreeMap tiles · Next.js Route Handlers · Neon PostgreSQL · Drizzle ORM · Zod · OSRM via FOSSGIS routed-foot (self-host later) · Vitest · Vercel.
 
-Later (M10–M11, approved; sizes confirmed in first M10 task): `three`, `@react-three/fiber`, `@react-three/drei`, dev-only `@gltf-transform/cli`. Code-split, loaded only when the 3D Metro View or Avatar Builder is opened.
+M10: `three` (dev-only `@types/three`); no model files, the meshes are built in code. M11 (approved): `@react-three/fiber`, `@react-three/drei`, and dev-only `@gltf-transform/cli` if decided then. 3D code is code-split, loaded only when the 3D Metro View or Avatar Builder is opened.
 
 Repo: public GitHub, MIT licence for code. Seed data keeps ODbL / source attribution.
 
@@ -59,7 +59,7 @@ Run lint, typecheck and test before every commit; CI runs the same three.
 9. Do not edit `docs/` vocabulary (feature/entity names) without the owner's approval.
 10. When unsure, ask. Mark gaps as `TODO` rather than guessing.
 11. Avatar Builder: no photo upload, camera or face-scanning APIs; no social/multiplayer features; 3D code only under `avatar` / `three-d` folders and lazy-loaded; every `.glb` gets a row in `public/avatar/LICENSES.md`.
-12. 3D Metro View: the Preview Train never shows or implies real train positions, times or frequencies, and always carries the "Journey preview – not live" label. Station Models are generic; never model a real station's layout from memory. One shared `three-d-layer`; every `.glb` gets a row in `public/three-d/LICENSES.md`.
+12. 3D Metro View: the Preview Train never shows or implies real train positions, times or frequencies, and always carries the "Journey preview – not live" label. Station Models are generic; never model a real station's layout from memory. One shared `three-d-layer`. Its meshes are procedural; a model file, if one is ever added, gets a row in `public/three-d/LICENSES.md`.
 13. Respect the FOSSGIS routing usage policy: identify the app (generic app name + repo URL, no personal data), cache results, never batch or prefetch walking routes.
 
 ## Definition of done (per task)
