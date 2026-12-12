@@ -1,10 +1,15 @@
 # PROGRESS (resume notes)
 
 ## M10 (branch `m10`, not merged; 2026-12-12)
-Done: shorter offline fallback (tap resolves in 8.5–11.2 s against a server that never answers); `three` added (map-layer chunk about 135 KB gzipped); `bearing.ts`, `slice-line.ts`, `three-d/timeline.ts`, `three-d/fallback.ts`; LineGeometry for all 5 Lines; entrances limited to 300 m (203, all verified). Stopped after task 4 (owner).
-Owner decisions: no external models (procedural meshes; task 11 checks the JS chunk size); no `@gltf-transform`.
-Not loaded anywhere yet: `line_geometries` needs task 2 (table + migration) and a seed run; the 4 newly verified entrances need a seed run.
-Open: preview playback rate (seconds per km) and `sliceLine` snap distance are parameters with no value; `@types/three` needed when mesh code starts; AGENTS.md "Later" stack line still names `@gltf-transform/cli`.
+Done: tasks 1–11 of the M10 list (all "logic and tests first" and "assets"). Stopped before the UI tasks (owner).
+- Logic: `bearing.ts`, `slice-line.ts`, `three-d/timeline.ts` (1.5 s per km, 6–20 s), `three-d/fallback.ts`.
+- Data: LineGeometry for all 5 Lines; entrances limited to 300 m (203, all verified).
+- DB/API: `line_geometries` (`drizzle/0002`), seed loading; Journey and network follow verified geometry (snap 50 m).
+- Assets: procedural Station, Interchange and Preview Train meshes; 3D chunk 142 KB gzipped, checked in CI.
+- Offline fallback fix is also on `main` (cherry-picked, deployed).
+
+**Pending (owner): `npm run db:migrate`, then `node scripts/seed.ts`.** This machine cannot resolve the database host. Until the migration runs, `/api/*` fails for any m10 build using that database, so run it before merging.
+Next: UI tasks, starting with the Station Card.
 
 ## M9 (merged to main 2026-12-12)
 Done: BN "সবচেয়ে কম লাইন বদল"; Share button (query params only, the selected option is not in the link); `/privacy` note; CSS transitions under `motion-safe:` (Framer Motion skipped); PWA (`public/sw.js`, see ARCHITECTURE "Offline"). M10/M11 "Accessibility pass" unticked (ticked by mistake in `33695bd`). Skipped by the owner: self-hosted walking router, fares.

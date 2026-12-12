@@ -108,7 +108,7 @@ Both features share the libraries below, one WebGL context, and the lazy-loading
 |---|---|
 | Avatar assets (models + textures, compressed) | ≤ ~300 KB |
 | 3D Metro View assets | none: meshes are built in code (owner, 2026-12-12) |
-| 3D JS chunk (gzipped) | target < ~250 KB. Measured 2026-12-12 with `three` 0.187.0 (esbuild, minified, gzip -9): about 135 KB for the classes the map layer needs, 190 KB for all of `three`. R3F and drei (M11) not measured |
+| 3D JS chunk (gzipped) | < 250 KB, checked in CI by `src/components/three-d/chunk-size.test.ts` (Vite build of the meshes plus the `three` classes the map layer needs): 142 KB on 2026-12-12 with `three` 0.187.0. R3F and drei (M11) not measured |
 | 2D MVP bundle | unchanged: 3D code never imported by 2D routes |
 
 ### Libraries

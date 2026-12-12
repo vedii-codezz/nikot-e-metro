@@ -129,7 +129,7 @@ Plan (owner approved the milestone; order matters):
 ## M10 · 3D Metro View (post-MVP, after M9, before M11)
 
 Logic and tests first:
-- [x] Install `three` (R3F/drei wait for M11; `@gltf-transform/cli` skipped, owner 2026-12-12); 3D chunk about 135 KB gzipped vs < ~250 KB target
+- [x] Install `three` (R3F/drei wait for M11; `@gltf-transform/cli` skipped, owner 2026-12-12); 3D chunk 142 KB gzipped vs < ~250 KB target
 - [ ] Drizzle: `line_geometries` + migration (`drizzle/0002`; `station_entrances` exists since M3). Code done; owner still to run `db:migrate` and the seed
 - [x] Collect LineGeometry from OSM per Line, cite refs: `data/seed/line_geometries.csv` (all 5 Lines; loading it needs the `line_geometries` table)
 - [x] Collect StationEntrances (optional, verified only): `subway_entrance` within 300 m, OSM ids recorded (203 kept)
@@ -141,7 +141,7 @@ Logic and tests first:
 
 Assets:
 - [x] Generic Station Model, Interchange Model, Preview Train: low-poly meshes built in three.js, Monsoon Green and Line colours, LOD levels; no external models (owner, 2026-12-12)
-- [ ] Size test: 3D JS chunk < ~250 KB gzipped (fails CI)
+- [x] Size test: 3D JS chunk < ~250 KB gzipped (fails CI): 142 KB; repoint its entry at `three-d-layer.ts` when written
 
 UI:
 - [ ] Station Card component (2D first, from Station Details data)
