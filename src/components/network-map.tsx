@@ -14,6 +14,7 @@ import { StateMessage } from "./ui-pieces";
 const env = { NEXT_PUBLIC_MAP_STYLE_LIGHT_URL: process.env.NEXT_PUBLIC_MAP_STYLE_LIGHT_URL, NEXT_PUBLIC_MAP_STYLE_DARK_URL: process.env.NEXT_PUBLIC_MAP_STYLE_DARK_URL };
 const currentScheme = (): Scheme => (typeof matchMedia === "function" && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 
+const STYLE_WAIT_MS = 5000; // no base style by then: draw the saved network on a plain background
 const currentStyle = () => (navigator.onLine ? mapStyleUrl(currentScheme(), env) : blankStyle(currentScheme()));
 
 // The worker files are copied to /public/maplibre by scripts/copy-maplibre-worker.mjs (runs before dev and build).
@@ -59,14 +60,35 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
         m.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: 32, duration: 0 });
       }
     };
-    m.on("style.load", draw);
+    let styled = false;
+    let fellBack = !navigator.onLine; // already on the plain background
+    let styleTimer = 0;
+    const fallBack = () => {
+      if (styled || fellBack) return;
+      fellBack = true;
+      m.setStyle(blankStyle(currentScheme()), { diff: false });
+    };
+    const awaitStyle = () => {
+      styled = false;
+      fellBack = !navigator.onLine;
+      window.clearTimeout(styleTimer);
+      styleTimer = window.setTimeout(fallBack, STYLE_WAIT_MS);
+    };
+    awaitStyle();
+    m.on("style.load", () => {
+      styled = true;
+      window.clearTimeout(styleTimer);
+      draw();
+    });
     // A phone whose map stays blank gives no clue why. If the map has not finished loading after 10 s, say so and keep the last error text.
     let lastError = "";
     m.on("error", (e: { error?: { message?: string } }) => {
       lastError = String(e.error?.message ?? "").slice(0, 120);
+      fallBack(); // only before the style arrives: tile errors later keep the base map
     });
     const watchdog = window.setTimeout(() => {
-      if (!m.loaded()) setProblem(lastError || "timeout");
+      // Lines on screen are enough, even while base tiles hang.
+      if (!m.loaded() && !(m.getSource("net-lines") && m.isSourceLoaded("net-lines"))) setProblem(lastError || "timeout");
     }, 10_000);
     m.on("load", () => {
       window.clearTimeout(watchdog);
@@ -81,11 +103,15 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
     }
     const dark = matchMedia("(prefers-color-scheme: dark)");
     // diff:false forces a full reload, so style.load fires again and draw() re-adds our layers (a diffed update would silently drop them)
-    const restyle = () => m.setStyle(currentStyle(), { diff: false });
+    const restyle = () => {
+      awaitStyle();
+      m.setStyle(currentStyle(), { diff: false });
+    };
     dark.addEventListener("change", restyle);
     window.addEventListener("online", restyle); // brings the basemap back
     return () => {
       window.clearTimeout(watchdog);
+      window.clearTimeout(styleTimer);
       dark.removeEventListener("change", restyle);
       window.removeEventListener("online", restyle);
       m.remove();

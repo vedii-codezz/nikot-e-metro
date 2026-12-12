@@ -6,7 +6,8 @@ const ORIGIN = "https://app.test";
 const abs = (r: string | { url: string }) => new URL(typeof r === "string" ? r : r.url, ORIGIN).href;
 
 function load() {
-  const net = { online: true, html: '<link href="/_next/static/a.css"><script src="/_next/static/b.js"></script>' };
+  const timers: (() => void)[] = [];
+  const net = { online: true, hang: false, html: '<link href="/_next/static/a.css"><script src="/_next/static/b.js"></script>' };
   const stores = new Map<string, Map<string, Response>>([["nikot-old", new Map()]]);
   const open = async (name: string) => {
     const s = stores.get(name) ?? stores.set(name, new Map()).get(name)!;
@@ -21,10 +22,11 @@ function load() {
   const on: Record<string, (e: unknown) => void> = {};
   const self = { location: new URL(`${ORIGIN}/sw.js`), addEventListener: (type: string, f: (e: unknown) => void) => (on[type] = f), skipWaiting: () => {}, clients: { claim: async () => {} } };
   const fetch = async (r: string | { url: string }) => {
+    if (net.hang) return new Promise<Response>(() => {});
     if (!net.online) throw new TypeError("offline");
     return new Response(`${abs(r)}\n${net.html}`);
   };
-  new Function("self", "caches", "fetch", readFileSync("public/sw.js", "utf8"))(self, caches, fetch);
+  new Function("self", "caches", "fetch", "setTimeout", readFileSync("public/sw.js", "utf8"))(self, caches, fetch, (f: () => void) => timers.push(f));
 
   const lifecycle = async (type: string, extra = {}) => {
     let done: Promise<unknown> = Promise.resolve();
@@ -35,6 +37,10 @@ function load() {
   const request = async (path: string, { method = "GET", mode = "cors", origin = ORIGIN } = {}) => {
     let answer: Promise<Response> | undefined;
     on.fetch({ request: { url: origin + path, method, mode }, respondWith: (p: Promise<Response>) => (answer = p), waitUntil: () => {} });
+    if (net.hang) {
+      await new Promise((r) => setTimeout(r)); // let the worker start waiting
+      timers.splice(0).forEach((f) => f()); // its time limit runs out
+    }
     const res = await answer;
     await new Promise((r) => setTimeout(r)); // let a background put finish
     return res;
@@ -85,6 +91,14 @@ describe("service worker", () => {
     expect(await (await sw.request(path, { mode }))!.text()).toContain("newer");
     sw.net.online = false;
     expect(await (await sw.request(path, { mode }))!.text()).toContain("newer");
+  });
+
+  it.each(["/api/network", "/api/network?include=all", "/map", "/maplibre/maplibre-gl-worker.mjs"])("serves the saved %s when the network is up but never answers", async (path) => {
+    const sw = load();
+    const mode = path === "/map" ? "navigate" : "cors";
+    await sw.request(path, { mode });
+    sw.net.hang = true;
+    expect(await (await sw.request(path, { mode }))!.text()).toContain(path);
   });
 
   it("serves a hashed asset from the cache without asking again", async () => {

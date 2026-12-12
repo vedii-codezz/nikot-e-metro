@@ -26,6 +26,7 @@ class FakeMap {
   getLayer(id: string) { return this.layers.includes(id) ? {} : undefined; }
   isStyleLoaded() { return true; }
   loaded() { return false; }
+  isSourceLoaded(id: string) { return this.sources.has(id); }
   setStyle(s: unknown) { this.style = s; this.sources.clear(); this.layers = []; }
   fitBounds = vi.fn();
   getCanvas() { return { style: {} as CSSStyleDeclaration }; }
@@ -101,6 +102,55 @@ describe("NetworkMap", () => {
     listener();
     expect(spy).toHaveBeenCalledWith(expect.any(String), { diff: false });
     vi.unstubAllGlobals();
+  });
+
+  describe("when the base map does not arrive", () => {
+    const blank = expect.objectContaining({ sources: {} });
+    const run = (act_: (m: FakeMap) => void) => {
+      vi.useFakeTimers();
+      const spy = vi.spyOn(FakeMap.prototype, "setStyle");
+      try {
+        setup();
+        const m = state.maps[0];
+        act(() => act_(m));
+        return { m, spy };
+      } finally {
+        vi.useRealTimers();
+        spy.mockRestore();
+      }
+    };
+
+    it("switches to a plain background after 5 s of silence, draws the network, and shows no error", () => {
+      run((m) => {
+        vi.advanceTimersByTime(5_000);
+        expect(m.style).toEqual(blank);
+        m.handlers["style.load"]();
+        vi.advanceTimersByTime(10_000);
+        expect(m.layers).toContain("line-open");
+      });
+      expect(screen.queryByRole("status")).toBeNull();
+    });
+
+    it("switches at once when the style request fails, and only once", () => {
+      const calls: unknown[] = [];
+      run((m) => {
+        m.setStyle = (s: unknown) => { calls.push(s); m.style = s; };
+        m.handlers["error"]({ error: { message: "Failed to fetch" } });
+        m.handlers["error"]({ error: { message: "Failed to fetch" } });
+        vi.advanceTimersByTime(5_000);
+      });
+      expect(calls).toEqual([blank]);
+    });
+
+    it("keeps a base map whose style arrived, even while its tiles are still loading", () => {
+      const { m } = run((m) => {
+        m.handlers["style.load"]();
+        m.handlers["error"]({ error: { message: "tile failed" } });
+        vi.advanceTimersByTime(10_000);
+      });
+      expect(typeof m.style).toBe("string");
+      expect(screen.queryByRole("status")).toBeNull();
+    });
   });
 
   it("removes the map on unmount", () => {

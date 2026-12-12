@@ -39,6 +39,16 @@ describe("StationDetails offline", () => {
     expect(screen.queryByRole("link")).toBeNull(); // no journey planning without a connection
   });
 
+  it("gives up on a request that never answers, so the saved Station can show", async () => {
+    reply(200, base);
+    const timeout = vi.spyOn(AbortSignal, "timeout");
+    setup();
+    await screen.findByRole("heading", { level: 1 });
+    expect(timeout).toHaveBeenCalledWith(5000);
+    expect((fetchMock.mock.calls[0][1] as RequestInit).signal).toBeInstanceOf(AbortSignal);
+    timeout.mockRestore();
+  });
+
   it("shows the connection error when nothing was saved", async () => {
     offline(null);
     setup();

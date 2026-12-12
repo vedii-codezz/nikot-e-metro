@@ -3,6 +3,7 @@
 const CACHE = "nikot-v1"; // bump when the rules below change: activate drops every other cache
 const PAGES = ["/", "/map", "/about", "/privacy", "/offline"];
 const DATA = ["/api/network", "/api/network?include=all"];
+const WAIT_MS = 3000; // signal but no data: requests hang instead of failing, so the saved copy steps in
 const MAX_ASSETS = 200; // shortcut: old deploys' chunks are dropped oldest first; a build-time precache list would be exact
 
 const isAsset = (path) => path.startsWith("/_next/static/") || path.startsWith("/maplibre/");
@@ -26,9 +27,13 @@ async function fetchAndSave(key) {
   return response;
 }
 
-async function networkFirst(request, fallback) {
+async function networkFirst(event, fallback) {
+  const { request } = event;
+  const network = fetchAndSave(request);
+  event.waitUntil(network.catch(() => {})); // a late answer still refreshes the cache
+  const late = new Promise((resolve) => setTimeout(resolve, WAIT_MS)).then(() => saved(request));
   try {
-    return await fetchAndSave(request);
+    return (await Promise.race([network, late])) ?? (await network); // nothing saved: keep waiting
   } catch (error) {
     const hit = (await saved(request)) ?? (fallback && (await saved(absolute(fallback))));
     if (hit) return hit;
@@ -78,8 +83,8 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/_next/static/")) {
     event.respondWith(saved(request).then((hit) => hit ?? fetchAndSave(request))); // hashed names never change
   } else if (isAsset(url.pathname) || isData(url)) {
-    event.respondWith(networkFirst(request));
+    event.respondWith(networkFirst(event));
   } else if (request.mode === "navigate") {
-    event.respondWith(isPage(url) ? networkFirst(request, "/offline") : fetch(request).catch(async (error) => (await saved(absolute("/offline"))) ?? Promise.reject(error)));
+    event.respondWith(isPage(url) ? networkFirst(event, "/offline") : fetch(request).catch(async (error) => (await saved(absolute("/offline"))) ?? Promise.reject(error)));
   }
 });

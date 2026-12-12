@@ -21,7 +21,7 @@ type Details = {
 
 export function StationDetails({ id }: { id: string }) {
   const { lang, t } = useLanguage();
-  const api = useApiRequest<Details>(id, () => callApi(`/api/stations/${encodeURIComponent(id)}`));
+  const api = useApiRequest<Details>(id, () => callApi(`/api/stations/${encodeURIComponent(id)}`, { signal: AbortSignal.timeout(5000) }));
 
   if (api.status === "loading") return <StateMessage kind="loading" text={t.states.loading} />;
   if (api.code === "NETWORK") return <SavedStation id={id} retry={api.retry} />;
