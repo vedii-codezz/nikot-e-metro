@@ -77,6 +77,7 @@ export const POST = (request: Request) =>
         stations: net.stations,
         lines: net.lines,
         walkGeometry: (direction, stationId) => walkOf.get(`${direction}:${stationId}`)!.leg.geometry,
+        track: net.track,
         interchangeWalkM: interchange,
       }),
       best,

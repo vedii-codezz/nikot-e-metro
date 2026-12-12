@@ -47,6 +47,14 @@ describe("networkGeoJson", () => {
     expect(c.properties).toEqual({ kind: "connection", lineId: "x", colorHex: "#111111", status: "operational", verified: true, geometrySource: "straight" });
   });
 
+  it("follows the Line's verified geometry where it has one, labelled line", () => {
+    const coordinates: [number, number][] = [[88.3, 22.5], [88.3002, 22.505], [88.3, 22.51]];
+    const tracked = buildSnapshot({ ...snap.data, lineGeometries: [{ lineId: "x", part: 0, coordinates, ...prov }] });
+    const c = kinds(networkGeoJson(tracked, "operational"), "connection")[0];
+    expect(c.geometry).toEqual({ type: "LineString", coordinates });
+    expect(c.properties.geometrySource).toBe("line");
+  });
+
   it("lists the Lines with names and status for the legend", () => {
     expect(networkGeoJson(snap, "operational").lines).toEqual([{ id: "x", nameEn: "X", nameBn: "x", colorHex: "#111111", status: "operational", verified: true, stationIds: ["a", "b"] }]);
   });

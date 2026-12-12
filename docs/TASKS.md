@@ -135,7 +135,7 @@ Logic and tests first:
 - [x] Collect StationEntrances (optional, verified only): `subway_entrance` within 300 m, OSM ids recorded (203 kept)
 - [x] `src/lib/routing/bearing.ts`: `bearingDeg`, `pointAlong` + tests
 - [x] `src/lib/routing/slice-line.ts` + tests (forward, reverse, branch, missing geometry → straight); snap distance 50 m
-- [ ] API: Metro Leg `geometry` + `geometrySource`; Station Details `entrances[]`; network geometry + tests
+- [x] API: Metro Leg `geometry` + `geometrySource`; Station Details `entrances[]` (shipped in M3, tested); network geometry + tests
 - [x] `src/lib/three-d/timeline.ts`: Journey → preview segments, `t` → position/heading + tests (Interchanges, scrub to any `t`, capped at 20 s, one scale for walk + train, `estimated` legs skipped); 1.5 s per km, 6–20 s
 - [x] `src/lib/three-d/fallback.ts`: WebGL / fps / reduced-motion decision + tests
 

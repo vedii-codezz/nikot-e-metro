@@ -1,4 +1,4 @@
-// Network Map data as one GeoJSON FeatureCollection (docs/API.md). Pure. Connections are straight lines until LineGeometry (M10).
+// Network Map data as one GeoJSON FeatureCollection (docs/API.md). Pure. Connections follow LineGeometry, else straight lines.
 import type { Snapshot } from "../db/snapshot";
 import { orderAlongLine } from "./line-order";
 
@@ -19,10 +19,11 @@ export function networkGeoJson(net: Snapshot, include: "operational" | "all") {
   for (const c of net.data.connections) {
     const [a, b] = [net.stations.get(c.fromStationId), net.stations.get(c.toStationId)];
     if (!a || !b || !shown(include, c) || !visible.has(a.id) || !visible.has(b.id)) continue;
+    const track = net.track(c.lineId, a.id, b.id);
     features.push({
       type: "Feature",
-      geometry: { type: "LineString", coordinates: [[a.lon, a.lat], [b.lon, b.lat]] },
-      properties: { kind: "connection", lineId: c.lineId, colorHex: net.lines.get(c.lineId)?.colorHex ?? "", status: c.status, verified: c.verified, geometrySource: "straight" },
+      geometry: { type: "LineString", coordinates: track ?? [[a.lon, a.lat], [b.lon, b.lat]] },
+      properties: { kind: "connection", lineId: c.lineId, colorHex: net.lines.get(c.lineId)?.colorHex ?? "", status: c.status, verified: c.verified, geometrySource: track ? "line" : "straight" },
     });
   }
   // Foreign member (allowed by GeoJSON): Line names for the legend, since Connection features only carry the Line id.

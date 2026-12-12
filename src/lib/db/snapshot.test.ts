@@ -61,3 +61,26 @@ describe("cachedLoader", () => {
     expect(fetchData).toHaveBeenCalledTimes(2);
   });
 });
+
+describe("track", () => {
+  // Y line's track bends east between c and d (both at lon 88.3).
+  const bend: [number, number][] = [[88.3, 22.52], [88.3001, 22.525], [88.3, 22.53]];
+  const row = (over = {}) => ({ lineId: "y", part: 0, coordinates: bend, ...prov, ...over });
+  const track = (rows: ReturnType<typeof row>[], stations = data.stations) => buildSnapshot({ ...data, stations, lineGeometries: rows }).track("y", "c", "d");
+
+  it("returns the verified geometry between two Stations, in the direction asked", () => {
+    expect(track([row()])).toEqual(bend);
+    expect(buildSnapshot({ ...data, lineGeometries: [row()] }).track("y", "d", "c")).toEqual([...bend].reverse());
+  });
+  it("is null without verified operational geometry for that Line", () => {
+    expect(track([])).toBeNull();
+    expect(track([row({ verified: false })])).toBeNull();
+    expect(track([row({ status: "planned" })])).toBeNull();
+    expect(track([row({ lineId: "x" })])).toBeNull();
+  });
+  it("measures from the platform, not the entrance used as the Station's lat/lon", () => {
+    const moved = (extra: object) => data.stations.map((s) => (s.id === "c" ? { ...s, lon: 88.301, ...extra } : s)); // entrance about 100 m off the track
+    expect(track([row()], moved({}))).toBeNull();
+    expect(track([row()], moved({ platformLat: 22.52, platformLon: 88.3 }))).toEqual(bend);
+  });
+});

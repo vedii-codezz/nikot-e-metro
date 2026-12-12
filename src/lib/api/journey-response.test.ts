@@ -15,6 +15,7 @@ const ctx: JourneyContext = {
   stations: new Map([station("a", 22.5), station("b", 22.52), station("c", 22.54)]),
   lines: new Map([["x", { colorHex: "#111111" }], ["y", { colorHex: "#222222" }]]),
   walkGeometry: (direction, stationId) => walkLines[`${direction}:${stationId}`],
+  track: () => null,
   interchangeWalkM: (at, from, to) => (at === "b" && from === "x" && to === "y" ? 40 : null),
 };
 const journey: Journey = {
@@ -50,6 +51,13 @@ describe("toApiJourney", () => {
       geometry: { type: "LineString", coordinates: [[88.3, 22.5], [88.3, 22.52]] }, geometrySource: "straight",
       directionEn: "towards B", directionBn: "b-bn অভিমুখে", rideTimeS: 120, rideTimeQuality: "approximate",
     });
+  });
+
+  it("draws a Metro Leg along the Line's track when there is one", () => {
+    const coordinates: [number, number][] = [[88.3, 22.5], [88.301, 22.51], [88.3, 22.52]];
+    const tracked = toApiJourney(journey, { ...ctx, track: (lineId, from, to) => (lineId === "x" && from === "a" && to === "b" ? coordinates : null) });
+    expect(tracked.legs[1]).toMatchObject({ geometry: { type: "LineString", coordinates }, geometrySource: "line" });
+    expect(tracked.legs[3]).toMatchObject({ geometrySource: "straight" });
   });
 
   it("maps an Interchange with its walk distance, or null when unknown", () => {

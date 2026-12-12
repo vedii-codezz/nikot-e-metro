@@ -139,7 +139,7 @@ z.object({
 
 - Interchange leg `walkQuality` is `"verified"` when `walkDistanceM` is a verified number, else `"approximate"` (distance `null`); the routing weight is the default Interchange penalty either way and is not shown as walking time.
 - `rideTimeS` sums Connection times (verified, else 120 s); the Interchange penalty is a routing weight only and is **not** added to `rideTimeS` (SPEC F7).
-- Metro Leg `geometry` is sliced from LineGeometry (`geometrySource: "line"`) or, if none is verified, straight segments between Stations (`"straight"`, shown as "approximate path"). Used for drawing and the Journey Preview only (M10; before M10 always `"straight"`).
+- Metro Leg `geometry` is sliced from LineGeometry (`geometrySource: "line"`) or, if none is verified, straight segments between Stations (`"straight"`, shown as "approximate path"). Used for drawing and the Journey Preview only. A Station more than 50 m from the track (measured at its platform point) is drawn straight.
 - `optimize` puts one thing first and only breaks ties with the rest: `fewest_stops` (stops with the Interchange penalty of SPEC §8, the default), `fewest_interchanges` (Interchanges, then stops), `least_walking` (start and end walking time, then Interchanges, then stops). Interchange walks are not counted as walking (their distances are mostly unknown).
 - `alternatives: true` returns up to 3 different Journeys, the `optimize` optimum first, then the best for each other objective and for the shortest ride (the `time` weight, so the Interchange penalty counts as 300 s while routing, but is not shown), then the rest of the Pareto set over (stops, Interchanges, walking time); none is dominated by another. Without it the response holds one Journey. Alternatives are built from the same Walking Legs the first request already fetched (nearest 3 Stations per free end), so they cause **no extra walking route requests**.
 - `fastest` is judged on the displayed `rideTimeS`; it is `approximate` unless every Connection time on the Journey is verified (the Journey's `rideTimeQuality`, and the UI labels it).
@@ -170,7 +170,7 @@ Query: `z.object({ include: z.enum(['operational', 'all']).default('operational'
 
 - `Point` features for Stations: `{ kind: 'station', id, nameEn, nameBn, lineIds, status, verified }`
 - Top-level `lines[]` (GeoJSON foreign member): `{ id, nameEn, nameBn, colorHex, status, verified, stationIds }` per Line, for the legend and the list view (added in M7). `stationIds` are the Line's included Stations in running order, found by walking its included Connections from a terminus.
-- `LineString` features per Connection: `{ kind: 'connection', lineId, colorHex, status, geometrySource }`, geometry sliced from LineGeometry when available (M10), else straight
+- `LineString` features per Connection: `{ kind: 'connection', lineId, colorHex, status, geometrySource }`, geometry sliced from verified LineGeometry (`geometrySource: "line"`), else straight
 
 Cacheable: `Cache-Control: public, s-maxage=86400, stale-while-revalidate=604800` (data changes only on seed/deploy).
 

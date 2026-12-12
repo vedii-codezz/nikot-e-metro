@@ -1,4 +1,4 @@
-// Routing Journey → docs/API.md Journey. Pure. Metro geometry is straight Station-to-Station until LineGeometry (M10).
+// Routing Journey → docs/API.md Journey. Pure. Metro geometry follows LineGeometry, else straight Station-to-Station.
 import type { Journey, Point } from "../routing/types";
 import { bn } from "../i18n/bn";
 import { en } from "../i18n/en";
@@ -13,6 +13,8 @@ export type JourneyContext = {
   lines: Map<string, { colorHex: string }>;
   /** Geometry of the Walking Leg the planner chose, so a routed path is drawn as routed. */
   walkGeometry: (direction: "to_station" | "from_station", stationId: string) => LineString;
+  /** LineGeometry between two Stations of a Line; null when there is none to draw. */
+  track: (lineId: string, fromStationId: string, toStationId: string) => [number, number][] | null;
   interchangeWalkM: (stationId: string, fromLineId: string, toLineId: string) => number | null;
 };
 
@@ -40,6 +42,7 @@ export function toApiJourney(journey: Journey, ctx: JourneyContext) {
     }
     if (leg.kind === "metro") {
       const towards = stationOf(ctx, leg.towardsStationId);
+      const track = ctx.track(leg.lineId, leg.fromStationId, leg.toStationId);
       return {
         kind: "metro" as const,
         lineId: leg.lineId,
@@ -48,8 +51,8 @@ export function toApiJourney(journey: Journey, ctx: JourneyContext) {
         toStationId: leg.toStationId,
         stops: leg.stops,
         stationIds: leg.stationIds,
-        geometry: { type: "LineString" as const, coordinates: leg.stationIds.map((id) => lonLat(stationOf(ctx, id))) },
-        geometrySource: "straight" as const, // shortcut: no verified LineGeometry before M10; the UI labels it "approximate path"
+        geometry: { type: "LineString" as const, coordinates: track ?? leg.stationIds.map((id) => lonLat(stationOf(ctx, id))) },
+        geometrySource: track ? ("line" as const) : ("straight" as const), // the UI labels straight as "approximate path"
         directionEn: en.direction.towards(towards.nameEn),
         directionBn: bn.direction.towards(towards.nameBn),
         rideTimeS: leg.rideTimeS,

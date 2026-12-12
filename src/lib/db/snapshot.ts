@@ -1,12 +1,16 @@
 // Network data → routing graph + lookups, cached per server instance (DATA_MODEL "Routing graph": read once, invalidated
 // on deploy). `buildSnapshot` and `cachedLoader` are pure so tests use fictional rows; only `loadSnapshot` touches the DB.
+import type { Coord } from "../routing/bearing";
+import { SLICE_SNAP_M } from "../routing/config";
 import { buildGraph } from "../routing/graph";
+import { sliceLine } from "../routing/slice-line";
 import type { ConnectionInput, InterchangeInput, StationInput, StationLineInput } from "../routing/types";
 import { fetchNetworkData } from "./network-data";
 
 type Prov = { status: StationInput["status"]; verified: boolean };
 export type LineRow = Prov & { id: string; code: string; nameEn: string; nameBn: string; colorHex: string };
-export type StationRow = StationInput & { nameEn: string; nameBn: string; aliases: string[] };
+export type StationRow = StationInput & { nameEn: string; nameBn: string; aliases: string[]; platformLat?: number | null; platformLon?: number | null };
+export type GeometryRow = Prov & { lineId: string; part: number; coordinates: Coord[] };
 export type InterchangeRow = InterchangeInput & { walkDistanceM: number | null; notesEn: string | null; notesBn: string | null };
 export type NetworkData = {
   lines: LineRow[];
@@ -14,6 +18,7 @@ export type NetworkData = {
   stationLines: StationLineInput[];
   connections: ConnectionInput[];
   interchanges: InterchangeRow[];
+  lineGeometries?: GeometryRow[];
 };
 
 export function buildSnapshot(data: NetworkData) {
@@ -21,10 +26,23 @@ export function buildSnapshot(data: NetworkData) {
   const lineIds = new Map<string, string[]>();
   for (const sl of [...data.stationLines].sort((a, b) => a.lineId.localeCompare(b.lineId, "en")))
     lineIds.set(sl.stationId, [...(lineIds.get(sl.stationId) ?? []), sl.lineId]);
+  const stations = new Map(data.stations.map((s) => [s.id, s]));
+  const parts = new Map<string, Coord[][]>();
+  for (const g of [...(data.lineGeometries ?? [])].sort((a, b) => a.part - b.part))
+    if (g.status === "operational" && g.verified) parts.set(g.lineId, [...(parts.get(g.lineId) ?? []), g.coordinates]);
+  // The track runs past the platforms; lat/lon may be a street entrance.
+  const platform = (s: StationRow) => ({ lat: s.platformLat ?? s.lat, lon: s.platformLon ?? s.lon });
   return {
     data,
     graph,
-    stations: new Map(data.stations.map((s) => [s.id, s])),
+    stations,
+    /** The Line's track between two Stations, or null when it must be drawn straight. */
+    track(lineId: string, fromStationId: string, toStationId: string): Coord[] | null {
+      const [from, to] = [stations.get(fromStationId), stations.get(toStationId)];
+      if (!from || !to) return null;
+      const slice = sliceLine(parts.get(lineId) ?? [], platform(from), platform(to), SLICE_SNAP_M);
+      return slice.source === "line" ? slice.coordinates : null;
+    },
     lines: new Map(data.lines.map((l) => [l.id, l])),
     routableStationIds: new Set([...graph.nodes.values()].map((n) => n.stationId)),
     lineIdsOf: (stationId: string) => lineIds.get(stationId) ?? [],

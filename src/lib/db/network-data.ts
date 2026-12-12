@@ -1,25 +1,27 @@
 // Reads every Line/Station/Connection/Interchange row (all statuses: the Network Map can show them; routing filters later).
 import { getDb } from "./client";
-import { connections, interchanges, lines, stationLines, stations } from "./schema";
+import { connections, interchanges, lineGeometries, lines, stationLines, stations } from "./schema";
 import type { NetworkData } from "./snapshot";
 
 export async function fetchNetworkData(): Promise<NetworkData> {
   const db = getDb();
-  const [l, s, sl, c, x] = await Promise.all([
+  const [l, s, sl, c, x, g] = await Promise.all([
     db.select().from(lines),
     db.select().from(stations),
     db.select().from(stationLines),
     db.select().from(connections),
     db.select().from(interchanges),
+    db.select().from(lineGeometries),
   ]);
   return {
     lines: l.map((r) => ({ id: r.id, code: r.code, nameEn: r.nameEn, nameBn: r.nameBn, colorHex: r.colorHex, status: r.status, verified: r.verified })),
-    stations: s.map((r) => ({ id: r.id, nameEn: r.nameEn, nameBn: r.nameBn, aliases: r.aliases, lat: r.lat, lon: r.lon, status: r.status, verified: r.verified })),
+    stations: s.map((r) => ({ id: r.id, nameEn: r.nameEn, nameBn: r.nameBn, aliases: r.aliases, lat: r.lat, lon: r.lon, platformLat: r.platformLat, platformLon: r.platformLon, status: r.status, verified: r.verified })),
     stationLines: sl.map((r) => ({ stationId: r.stationId, lineId: r.lineId, seq: r.seq })),
     connections: c.map((r) => ({
       lineId: r.lineId, fromStationId: r.fromStationId, toStationId: r.toStationId, bidirectional: r.bidirectional,
       travelTimeS: r.travelTimeS, status: r.status, verified: r.verified,
     })),
+    lineGeometries: g.map((r) => ({ lineId: r.lineId, part: r.part, coordinates: r.coordinates, status: r.status, verified: r.verified })),
     interchanges: x.map((r) => ({
       fromStationId: r.fromStationId, fromLineId: r.fromLineId, toStationId: r.toStationId, toLineId: r.toLineId,
       walkDistanceM: r.walkDistanceM, notesEn: r.notesEn, notesBn: r.notesBn, status: r.status, verified: r.verified,
