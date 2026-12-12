@@ -87,6 +87,12 @@ export const en = {
       worse: { fewest_stops: "More stops", fewest_interchanges: "More changes", least_walking: "More walking", fastest: "Slower" },
       balanced: "Balanced",
     },
+    share: {
+      button: "Share this journey",
+      copied: "Link copied",
+      failed: "Could not copy the link. Copy the address from your browser instead.",
+      noLocation: "The link does not include your location. Whoever opens it starts from their own.",
+    },
     noPlace: "Choose where to start and where to go on the home screen.",
   },
   station: {

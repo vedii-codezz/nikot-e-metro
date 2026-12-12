@@ -261,6 +261,47 @@ describe("JourneyScreen", () => {
     });
   });
 
+  describe("share", () => {
+    const at = { latitude: 22.5, longitude: 88.3 };
+    const geolocation = { getCurrentPosition: (s: PositionCallback) => s({ coords: at } as GeolocationPosition) };
+    const link = `${location.origin}/journey?${new URLSearchParams({ from: "me", to: encodePlace(dest) })}`;
+    const press = async (extra: object, name = "Share this journey") => {
+      const user = userEvent.setup(); // installs its own clipboard, so stub navigator after it
+      vi.stubGlobal("navigator", { geolocation, ...extra });
+      reply(200, ok());
+      const view = setup("me", encodePlace(dest), name === "Share this journey" ? "en" : "bn");
+      await user.click(await screen.findByRole("button", { name }));
+      return view;
+    };
+
+    it("copies a link made of the query params only, never the user's location, and says so", async () => {
+      const writeText = vi.fn().mockResolvedValue(undefined);
+      await press({ clipboard: { writeText } });
+      expect(writeText).toHaveBeenCalledWith(link);
+      expect(link).not.toMatch(/22\.5&|22\.5$|88\.3$/);
+      expect(screen.getByText("Link copied").getAttribute("role")).toBe("status");
+      expect(screen.getByText(/does not include your location/)).toBeTruthy();
+    });
+
+    it("uses the share sheet when the device has one", async () => {
+      const share = vi.fn().mockResolvedValue(undefined);
+      const writeText = vi.fn();
+      await press({ share, clipboard: { writeText } });
+      expect(share).toHaveBeenCalledWith({ url: link });
+      expect(writeText).not.toHaveBeenCalled();
+    });
+
+    it("says so when the link cannot be copied", async () => {
+      await press({});
+      expect(screen.getByRole("status").textContent).toContain("Could not copy");
+    });
+
+    it("is in Bengali", async () => {
+      await press({ clipboard: { writeText: vi.fn().mockResolvedValue(undefined) } }, "এই যাত্রা শেয়ার করুন");
+      expect(screen.getByText("লিংক কপি হয়েছে")).toBeTruthy();
+    });
+  });
+
   it("maps NO_ROUTE and other API errors to a message, with Try again", async () => {
     reply(404, { error: { code: "NO_ROUTE" } });
     setup();

@@ -107,6 +107,7 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
           </p>
         )}
       </div>
+      <Share from={from!} to={to!} mine={origin.kind === "me"} />
       {journeys.length > 1 && (
         <fieldset className="mt-3">
           <legend className="mb-1 font-medium">{t.journey.options.heading}</legend>
@@ -181,6 +182,35 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
         ))}
       </ol>
     </Wrap>
+  );
+}
+
+/** The link is this screen's own query params, nothing stored; "me" stays "me", so no location travels with it. */
+function Share({ from, to, mine }: { from: string; to: string; mine: boolean }) {
+  const { t } = useLanguage();
+  const [result, setResult] = useState<"copied" | "failed" | null>(null);
+  async function share() {
+    const url = `${location.origin}/journey?${new URLSearchParams({ from, to })}`;
+    try {
+      if (navigator.share) return await navigator.share({ url });
+    } catch (e) {
+      if ((e as Error).name === "AbortError") return; // the user closed the share sheet
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setResult("copied");
+    } catch {
+      setResult("failed");
+    }
+  }
+  return (
+    <div className="mt-3">
+      <button type="button" onClick={share} className="inline-flex min-h-11 items-center rounded-lg border border-primary px-4 text-primary hover:bg-bg">
+        {t.journey.share.button}
+      </button>
+      <p role="status" className="text-sm">{result && t.journey.share[result]}</p>
+      {mine && <p className="text-sm text-muted">{t.journey.share.noLocation}</p>}
+    </div>
   );
 }
 

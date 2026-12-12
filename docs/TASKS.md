@@ -123,7 +123,7 @@ Plan (owner approved the milestone; order matters):
 - [ ] PWA / offline mode
 - [ ] Fares (only from a verified MRK source)
 - [ ] Framer Motion transitions (reduced-motion aware)
-- [ ] Shareable Journey URL (query params only, no storage)
+- [x] Shareable Journey URL (query params only, no storage): Share button on Journey Result
 - [ ] Privacy note page (location not stored)
 
 ## M10 · 3D Metro View (post-MVP, after M9, before M11)
