@@ -6,8 +6,9 @@ const ORIGIN = "https://app.test";
 const abs = (r: string | { url: string }) => new URL(typeof r === "string" ? r : r.url, ORIGIN).href;
 
 function load() {
-  const timers: (() => void)[] = [];
-  const net = { online: true, hang: false, html: '<link href="/_next/static/a.css"><script src="/_next/static/b.js"></script>' };
+  const timers: [() => void, number][] = [];
+  const delays: number[] = []; // every time limit the worker asked for
+  const net = { online: true, hang: false, now: 1_000_000, html: '<link href="/_next/static/a.css"><script src="/_next/static/b.js"></script>' };
   const stores = new Map<string, Map<string, Response>>([["nikot-old", new Map()]]);
   const open = async (name: string) => {
     const s = stores.get(name) ?? stores.set(name, new Map()).get(name)!;
@@ -26,7 +27,7 @@ function load() {
     if (!net.online) throw new TypeError("offline");
     return new Response(`${abs(r)}\n${net.html}`);
   };
-  new Function("self", "caches", "fetch", "setTimeout", readFileSync("public/sw.js", "utf8"))(self, caches, fetch, (f: () => void) => timers.push(f));
+  new Function("self", "caches", "fetch", "setTimeout", "Date", readFileSync("public/sw.js", "utf8"))(self, caches, fetch, (f: () => void, ms: number) => (timers.push([f, ms]), delays.push(ms)), { now: () => net.now });
 
   const lifecycle = async (type: string, extra = {}) => {
     let done: Promise<unknown> = Promise.resolve();
@@ -41,7 +42,7 @@ function load() {
       await new Promise((r) => setTimeout(r)); // let the worker start waiting
       // each time limit runs out in turn
       for (let i = 0; i < 3; i++) {
-        timers.splice(0).forEach((f) => f());
+        timers.splice(0).forEach(([f]) => f());
         await new Promise((r) => setTimeout(r));
       }
     }
@@ -50,7 +51,7 @@ function load() {
     return res;
   };
   const cached = () => [...stores.values()].flatMap((s) => [...s.keys()]).map((u) => u.replace(ORIGIN, "")).sort();
-  return { net, stores, request, lifecycle, cached };
+  return { net, stores, request, lifecycle, cached, delays };
 }
 
 describe("service worker", () => {
@@ -121,6 +122,39 @@ describe("service worker", () => {
     await sw.lifecycle("install");
     sw.net.hang = true;
     expect(await (await sw.request(path, { mode: "navigate" }))!.text()).toContain(`${ORIGIN}/offline`);
+  });
+
+  describe("after a stalled in-app navigation", () => {
+    const stalled = async () => {
+      const sw = load();
+      await sw.lifecycle("install");
+      sw.net.hang = true;
+      await sw.request("/map?_rsc=1");
+      sw.delays.length = 0;
+      return sw;
+    };
+
+    it("serves saved pages and data at once", async () => {
+      const sw = await stalled();
+      for (const [path, mode] of [["/map", "navigate"], ["/api/network?include=all", "cors"]]) expect((await sw.request(path, { mode }))?.ok).toBe(true);
+      expect(sw.delays).toEqual([0, 0]);
+    });
+
+    it("gives a page it does not have only 3 s", async () => {
+      const sw = await stalled();
+      expect(await (await sw.request("/nearest?from=me", { mode: "navigate" }))!.text()).toContain(`${ORIGIN}/offline`);
+      expect(sw.delays).toEqual([3000]);
+    });
+
+    it.each([["a request succeeds", (sw: ReturnType<typeof load>) => sw.request("/about?_rsc=2")], ["30 s pass", async (sw: ReturnType<typeof load>) => void (sw.net.now += 30_000)]])("goes back to the normal limits once %s", async (_name, recover) => {
+      const sw = await stalled();
+      sw.net.hang = false;
+      await recover(sw);
+      sw.net.hang = true;
+      sw.delays.length = 0;
+      await sw.request("/nearest?from=me", { mode: "navigate" });
+      expect(sw.delays).toEqual([8000]);
+    });
   });
 
   it("serves a hashed asset from the cache without asking again", async () => {

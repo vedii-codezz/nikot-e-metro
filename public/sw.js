@@ -5,6 +5,8 @@ const PAGES = ["/", "/map", "/about", "/privacy", "/offline"];
 const DATA = ["/api/network", "/api/network?include=all"];
 const WAIT_MS = 3000; // signal but no data: requests hang instead of failing, so the saved copy steps in
 const GIVE_UP_MS = 8000; // nothing saved: stop waiting and fall back
+const STALL_MEMORY_MS = 30_000; // after a time-out, saved copies are served at once and unsaved ones get less time
+const STALLED_GIVE_UP_MS = 3000;
 const MAX_ASSETS = 200; // shortcut: old deploys' chunks are dropped oldest first; a build-time precache list would be exact
 
 const isAsset = (path) => path.startsWith("/_next/static/") || path.startsWith("/maplibre/");
@@ -23,20 +25,39 @@ async function save(key, response) {
 const saved = async (key) => (await caches.open(CACHE)).match(key, { ignoreVary: true });
 
 async function fetchAndSave(key) {
-  const response = await fetch(key);
+  const response = await fetchLive(key);
   await save(key, response);
   return response;
 }
 
-const within = (promise, ms) => Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))]);
+let stalledUntil = 0;
+const stalled = () => Date.now() < stalledUntil;
+
+const within = (promise, ms) =>
+  Promise.race([
+    promise,
+    new Promise((_, reject) =>
+      setTimeout(() => {
+        stalledUntil = Date.now() + STALL_MEMORY_MS;
+        reject(new Error("timeout"));
+      }, ms),
+    ),
+  ]);
+
+async function fetchLive(request) {
+  const response = await fetch(request);
+  stalledUntil = 0; // the network answers again
+  return response;
+}
 
 async function networkFirst(event, fallback) {
   const { request } = event;
   const network = fetchAndSave(request);
   event.waitUntil(network.catch(() => {})); // a late answer still refreshes the cache
-  const late = new Promise((resolve) => setTimeout(resolve, WAIT_MS)).then(() => saved(request));
+  const giveUpMs = stalled() ? STALLED_GIVE_UP_MS : GIVE_UP_MS - WAIT_MS;
+  const late = new Promise((resolve) => setTimeout(resolve, stalled() ? 0 : WAIT_MS)).then(() => saved(request));
   try {
-    return (await Promise.race([network, late])) ?? (await (fallback ? within(network, GIVE_UP_MS - WAIT_MS) : network));
+    return (await Promise.race([network, late])) ?? (await (fallback ? within(network, giveUpMs) : network));
   } catch (error) {
     const hit = (await saved(request)) ?? (fallback && (await saved(absolute(fallback))));
     if (hit) return hit;
@@ -89,8 +110,8 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(networkFirst(event));
   } else if (url.searchParams.has("_rsc")) {
     // In-app navigation. When it fails, Next loads the page instead, which lands in the branch below.
-    event.respondWith(within(fetch(request), GIVE_UP_MS).catch(() => Response.error()));
+    event.respondWith(within(fetchLive(request), GIVE_UP_MS).catch(() => Response.error()));
   } else if (request.mode === "navigate") {
-    event.respondWith(isPage(url) ? networkFirst(event, "/offline") : within(fetch(request), GIVE_UP_MS).catch(async (error) => (await saved(absolute("/offline"))) ?? Promise.reject(error)));
+    event.respondWith(isPage(url) ? networkFirst(event, "/offline") : within(fetchLive(request), stalled() ? STALLED_GIVE_UP_MS : GIVE_UP_MS).catch(async (error) => (await saved(absolute("/offline"))) ?? Promise.reject(error)));
   }
 });
