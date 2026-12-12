@@ -38,7 +38,7 @@ const matches = (r: Relation, line: Line) =>
   ["subway", "light_rail"].includes(r.tags?.route ?? "") &&
   (r.tags?.ref?.toLowerCase() === line.code.toLowerCase() || (r.tags?.name ?? "").toLowerCase().startsWith(line.name_en.toLowerCase()));
 
-export function lineGeometries(relations: Relation[], lines: Line[], verifiedAt: string) {
+export function lineGeometries(relations: Relation[], lines: Line[], verifiedAt: string | null) {
   const lineLengthM = (c: Coord[]) => c.slice(1).reduce((sum, b, i) => sum + haversineM({ lon: c[i][0], lat: c[i][1] }, { lon: b[0], lat: b[1] }), 0);
   const length = (parts: Part[]) => parts.reduce((sum, p) => sum + lineLengthM(p.coordinates), 0);
   const chosen = lines.map((line) => {
@@ -57,7 +57,7 @@ export function lineGeometries(relations: Relation[], lines: Line[], verifiedAt:
       coordinates: JSON.stringify(p.coordinates),
       osm_ref: `relation/${best.r.id}: ${p.ways.map((w) => `way/${w}`).join(" ")}`,
       status: line.status,
-      verified: true,
+      verified: verifiedAt !== null,
       source_url: `https://www.openstreetmap.org/relation/${best.r.id}`,
       verified_at: verifiedAt,
     })),

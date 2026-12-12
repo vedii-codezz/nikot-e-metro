@@ -10,6 +10,7 @@ Raw inputs for `scripts/generate-seed.ts`, kept so the seed is reproducible.
 
 `osm/landmark-candidates.csv` (from `scripts/fetch-landmarks.ts`): Landmark candidates (name + wikidata tag only) for the owner to mark in the `pick` column.
 
-Refresh OSM with `node scripts/fetch-osm.ts`; it overwrites `osm/` and records the fetch time.
+Refresh OSM with `node scripts/fetch-osm.ts`; it overwrites `osm/` and records the fetch time. Name a query (e.g.
+`lineGeometry`) to refresh only that file.
 Refresh MRK facts with `node scripts/fetch-mrk.ts` (fare chart + Line timetable pages on the MRK site; codes and
 line order from the fare matrices, names from the code legends).

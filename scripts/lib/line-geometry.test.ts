@@ -14,6 +14,10 @@ describe("lineGeometries", () => {
       { line_id: "x", part: 0, coordinates: JSON.stringify([[88.3, 22.5], [88.3, 22.51], [88.3, 22.52], [88.3, 22.53]]), osm_ref: "relation/1: way/10 way/11 way/12", status: "operational", verified: true, source_url: "https://www.openstreetmap.org/relation/1", verified_at: "2026-01-01" },
     ]);
   });
+  it("verifies nothing before the owner approves", () => {
+    const { rows } = lineGeometries([relation(1, { ref: "X" }, [way(10, 22.5, 22.51)])], lines, null);
+    expect(rows.map((r) => [r.verified, r.verified_at])).toEqual([[false, null]]);
+  });
   it("starts a new part at a gap", () => {
     const { rows } = run(relation(1, { ref: "X" }, [way(10, 22.5, 22.51), way(11, 22.52, 22.53)]));
     expect(rows.map((r) => [r.part, r.osm_ref])).toEqual([[0, "relation/1: way/10"], [1, "relation/1: way/11"]]);

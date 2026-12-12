@@ -43,7 +43,7 @@ const osm: Osm = { stations: els("stations"), entrances: els("entrances"), route
 const mrk = LINES.map((l) => json<MrkLine>(`data/sources/mrk/${l}.json`));
 
 const out = generateSeed(osm, mrk, COLOURS, approvedArg, DECIDED);
-const geometry = lineGeometries(json<{ elements: Relation[] }>("data/sources/osm/lineGeometry.json").elements, out.lines as Parameters<typeof lineGeometries>[1], GEOMETRY_VERIFIED_AT);
+const geometry = lineGeometries(json<{ elements: Relation[] }>("data/sources/osm/lineGeometry.json").elements, out.lines as Parameters<typeof lineGeometries>[1], approvedArg && GEOMETRY_VERIFIED_AT);
 for (const id of geometry.unmatched.lines) out.review.push({ kind: "geometry", subject: id, detail: "no OSM route relation matches this Line; no LineGeometry" });
 for (const id of geometry.unmatched.relations) out.review.push({ kind: "geometry", subject: `relation/${id}`, detail: "matches no seeded Line; left out" });
 const tables: Record<string, Row[]> = { ...out, line_geometries: geometry.rows } as unknown as Record<string, Row[]>;
@@ -65,7 +65,7 @@ const generated = [
   START,
   `## Generated summary`,
   "",
-  `Sources: OSM snapshot ${json<{ fetchedAt: string }>("data/sources/osm/meta.json").fetchedAt}, MRK facts ${mrk[0].source.fetchedAt}. ` +
+  `Sources: OSM snapshot ${json<{ fetchedAt: string }>("data/sources/osm/meta.json").fetchedAt}, MRK facts ${mrk[0].source.fetchedAt}, OSM Line geometry ${json<{ results: { lineGeometry: { fetchedAt: string } } }>("data/sources/osm/meta.json").results.lineGeometry.fetchedAt}. ` +
     `Approval: ${approvedArg ?? "not yet: every row has verified = false"}.`,
   "",
   "| Table | Rows | Candidates (MRK and OSM agree; entrances: within 300 m of their Station) |",

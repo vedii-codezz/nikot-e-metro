@@ -18,7 +18,9 @@ other rows stay unverified.
 | `line_geometries.csv` | `line_geometries` (M10; table not created yet, so `scripts/seed.ts` does not load it) |
 
 Rows are `verified = true` only when MRK and OpenStreetMap agree **and** the owner approved the set
-(`verified_at` = approval date). Disagreements and gaps are listed in `docs/DATA_REVIEW.md`.
+(`verified_at` = approval date). Entrances and Line geometry come from OSM alone, under the owner's rules of
+2026-12-12: a `railway=subway_entrance` within 300 m of its Station, and a `route=subway`/`light_rail` relation whose
+`ref` or name matches the Line. Disagreements and gaps are listed in `docs/DATA_REVIEW.md`.
 
 ## Conventions
 

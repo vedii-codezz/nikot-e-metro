@@ -92,7 +92,7 @@ date, re-run the integrity tests and continue with task 10.
 <!-- generated:start (scripts/generate-seed.ts; do not edit by hand) -->
 ## Generated summary
 
-Sources: OSM snapshot 2026-12-10T21:05:22.409Z, MRK facts 2026-12-10. Approval: 2026-12-11.
+Sources: OSM snapshot 2026-12-10T21:05:22.409Z, MRK facts 2026-12-10, OSM Line geometry 2026-12-12T14:52:43.578Z. Approval: 2026-12-11.
 
 | Table | Rows | Candidates (MRK and OSM agree; entrances: within 300 m of their Station) |
 |---|---|---|

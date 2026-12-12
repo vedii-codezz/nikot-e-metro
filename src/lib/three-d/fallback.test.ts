@@ -15,7 +15,7 @@ describe("decideView", () => {
   });
   it("lets the user switch to 3D anyway, without camera motion under reduced motion", () => {
     expect(decideView({ ...fine, manual: true, reducedMotion: true })).toEqual({ view: "3d", autoCamera: false, reason: null });
-    expect(decideView({ ...fine, manual: true, tooSlow: true }).view).toBe("3d");
+    expect(decideView({ ...fine, manual: true, tooSlow: true })).toEqual({ view: "3d", autoCamera: false, reason: null });
   });
   it("never shows 3D without WebGL, even by hand", () => {
     expect(decideView({ ...fine, manual: true, webgl: false })).toMatchObject({ view: "2d", reason: "no_webgl" });

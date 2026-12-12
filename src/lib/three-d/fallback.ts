@@ -16,7 +16,7 @@ export function decideView({ wants3d, manual, webgl, reducedMotion, tooSlow }: I
   if (!wants3d) return flat(null);
   if (!manual && reducedMotion) return flat("reduced_motion");
   if (!manual && tooSlow) return flat("slow");
-  return { view: "3d", autoCamera: !reducedMotion, reason: null };
+  return { view: "3d", autoCamera: !reducedMotion && !tooSlow, reason: null }; // either one here means a manual switch: no camera motion (TD10)
 }
 
 /** Feed one frame-rate sample; `tooSlow` once every sample for 2 s has been below 30 fps. */
