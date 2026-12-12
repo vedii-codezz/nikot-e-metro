@@ -15,6 +15,7 @@ vi.mock("./network-map-lazy", () => ({ NetworkMapLazy: () => <div role="region" 
 vi.mock("./mini-map", () => ({ MiniMap: () => null }));
 
 const { MapScreen } = await import("./map-screen");
+const { PrivacyScreen } = await import("./privacy-screen");
 const { NearestScreen } = await import("./nearest-screen");
 const { StationDetails } = await import("./station-details");
 
@@ -42,6 +43,11 @@ describe.each(["en", "bn"] as const)("axe: %s", (lang) => {
     shell(lang, <HomeScreen />);
     await userEvent.type(screen.getAllByRole("combobox")[0], "st");
     await screen.findAllByRole("option");
+    expect(await violations()).toEqual([]);
+  });
+
+  it("privacy note", async () => {
+    shell(lang, <PrivacyScreen />);
     expect(await violations()).toEqual([]);
   });
 

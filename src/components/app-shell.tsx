@@ -34,6 +34,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link href="/about" className="inline-flex min-h-11 items-center text-primary underline">{t.footer.about}</Link>
         </p>
         <p>
+          <Link href="/privacy" className="inline-flex min-h-11 items-center text-primary underline">{t.footer.privacy}</Link>
+        </p>
+        <p>
           <a href={ISSUES_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-primary underline">
             {t.footer.contact}
           </a>

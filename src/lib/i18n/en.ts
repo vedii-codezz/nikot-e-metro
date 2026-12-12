@@ -130,6 +130,35 @@ export const en = {
     approxPath: "Approximate path",
   },
   sheet: { close: "Close", fullDetails: "Full details", label: "Station details" },
+  privacy: {
+    title: "Privacy",
+    sections: [
+      {
+        heading: "Your location",
+        items: [
+          "Your location is asked for only when you use it. It is sent to our server inside the request, never in a web address.",
+          "To draw a walking route, the start and end points are sent to the routing service run by FOSSGIS.",
+          "The server keeps recent walking routes, with points rounded to about 11 metres, in memory to reuse for up to an hour. They are never written to a database or a file, and our code never logs them.",
+        ],
+      },
+      {
+        heading: "Other services",
+        items: [
+          "Vercel hosts the app. Like any web host, it receives your IP address and the addresses you request, including what you type into search.",
+          "Map tiles load directly from OpenFreeMap, which sees your IP address and the area of the map you view.",
+          "To limit misuse, the server keeps a scrambled form of your IP address in memory for a short time.",
+        ],
+      },
+      {
+        heading: "What stays on your device",
+        items: [
+          "One cookie remembers your language.",
+          "There are no accounts, no adverts and no analytics trackers.",
+          "A shared journey link holds the places you chose, never your location.",
+        ],
+      },
+    ],
+  },
   about: {
     title: "About",
     whatTitle: "What this is",
@@ -164,6 +193,7 @@ export const en = {
   },
   footer: {
     about: "About and credits",
+    privacy: "Privacy",
     contact: "Questions or problems? Contact us on GitHub",
     attribution: "Map data © OpenStreetMap contributors (ODbL). Line and station names follow Metro Railway Kolkata. Walking routes by FOSSGIS.",
   },

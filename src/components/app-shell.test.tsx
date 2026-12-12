@@ -104,6 +104,11 @@ describe("footer", () => {
     expect(within(screen.getByRole("contentinfo")).getByRole("link", { name: "About and credits" }).getAttribute("href")).toBe("/about");
   });
 
+  it("links to the privacy note", () => {
+    shell();
+    expect(within(screen.getByRole("contentinfo")).getByRole("link", { name: "Privacy" }).getAttribute("href")).toBe("/privacy");
+  });
+
   it("is available in Bengali too", () => {
     shell("bn");
     const footer = screen.getByRole("contentinfo");
