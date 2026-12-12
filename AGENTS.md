@@ -13,7 +13,7 @@ Read this first. Then read the doc for the area you are touching.
 
 ## Stack (fixed, do not change without the owner's approval)
 
-Next.js · React · TypeScript (strict) · Tailwind CSS · Framer Motion · MapLibre GL JS · OpenStreetMap · OpenFreeMap tiles · Next.js Route Handlers · Neon PostgreSQL · Drizzle ORM · Zod · OSRM via FOSSGIS routed-foot (self-host later) · Vitest · Vercel.
+Next.js · React · TypeScript (strict) · Tailwind CSS · MapLibre GL JS · OpenStreetMap · OpenFreeMap tiles · Next.js Route Handlers · Neon PostgreSQL · Drizzle ORM · Zod · OSRM via FOSSGIS routed-foot (self-host later) · Vitest · Vercel.
 
 Later (M10–M11, approved; sizes confirmed in first M10 task): `three`, `@react-three/fiber`, `@react-three/drei`, dev-only `@gltf-transform/cli`. Code-split, loaded only when the 3D Metro View or Avatar Builder is opened.
 

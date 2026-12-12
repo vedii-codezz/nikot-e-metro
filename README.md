@@ -23,7 +23,7 @@ Definitions: [docs/SPEC.md](docs/SPEC.md).
 
 ## Stack
 
-Next.js + React + TypeScript · Tailwind CSS · Framer Motion · MapLibre GL JS + OpenStreetMap · Next.js Route Handlers · Neon PostgreSQL + Drizzle ORM · Zod · OSRM via FOSSGIS routed-foot (walking; self-host later) · OpenFreeMap tiles · Vitest · Vercel.
+Next.js + React + TypeScript · Tailwind CSS · MapLibre GL JS + OpenStreetMap · Next.js Route Handlers · Neon PostgreSQL + Drizzle ORM · Zod · OSRM via FOSSGIS routed-foot (walking; self-host later) · OpenFreeMap tiles · Vitest · Vercel.
 
 Navigation is fully deterministic (Haversine, Dijkstra, A*, Multi-Label Pareto Dijkstra). No LLM, no chatbot, no accounts, no live train tracking.
 
