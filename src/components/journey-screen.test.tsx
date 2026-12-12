@@ -14,6 +14,7 @@ const names = {
 };
 const stationEnd = (id: string) => ({ type: "station", id });
 const journey = (over: { walkMode?: "routed" | "estimated"; rideQuality?: "verified" | "approximate"; walkQuality?: "verified" | "approximate"; walkDistanceM?: number | null } = {}) => ({
+  best: [] as string[],
   summary: { stops: 6, interchanges: 1, walkingM: 520, walkingMode: over.walkMode ?? "estimated", rideTimeS: 720, rideTimeQuality: over.rideQuality ?? "approximate" },
   legs: [
     { kind: "walk", from: { type: "point", lat: 22.5, lon: 88.3 }, to: stationEnd("a"), mode: over.walkMode ?? "estimated", distanceM: 210, durationS: 168, geometry: { coordinates: [[88.3, 22.5], [88.31, 22.51]] } },
@@ -228,7 +229,7 @@ describe("JourneyScreen", () => {
 
     it.each([
       ["en", "Other options", "Fewer changes · Less walking", "Balanced"],
-      ["bn", "অন্যান্য বিকল্প", "কম বদল · কম হাঁটা", "ভারসাম্যপূর্ণ"],
+      ["bn", "অন্যান্য বিকল্প", "কম লাইন বদল · কম হাঁটা", "ভারসাম্যপূর্ণ"],
     ] as const)("names an option that wins nothing by how it differs, never by number (%s)", async (lang, heading, differs, balanced) => {
       reply(200, { ...ok(), journeys: [{ ...journey(), best: [] }, { ...altJourney(), best: [] }] });
       setup("me", encodePlace(dest), lang);
@@ -236,6 +237,19 @@ describe("JourneyScreen", () => {
       expect(within(group).getByText(balanced)).toBeTruthy();
       expect(within(group).getByText(differs)).toBeTruthy();
       expect(group.textContent).not.toMatch(/Option [0-9]|বিকল্প [০-৯]/);
+    });
+
+    it.each([
+      ["en", "Other options", "Balanced", "More stops · More walking"],
+      ["bn", "অন্যান্য বিকল্প", "ভারসাম্যপূর্ণ", "বেশি স্টেশন · বেশি লাইন বদল"],
+    ] as const)("never calls two options Balanced: the second is named by its difference (%s)", async (lang, heading, balanced, second) => {
+      const first = { ...altJourney(), best: [] };
+      const summary = lang === "en" ? { ...first.summary, stops: 10, walkingM: 500 } : { ...first.summary, stops: 10, interchanges: 1 };
+      reply(200, { ...ok(), journeys: [first, { ...altJourney(), summary, best: [] }] });
+      setup("me", encodePlace(dest), lang);
+      const group = await screen.findByRole("group", { name: heading });
+      expect(within(group).getAllByText(balanced)).toHaveLength(1);
+      expect(within(group).getByText(second)).toBeTruthy();
     });
 
     it("is in Bengali", async () => {

@@ -84,6 +84,7 @@ export const en = {
       heading: "Other options",
       best: { fewest_stops: "Fewest stops", fewest_interchanges: "Fewest changes", least_walking: "Least walking", fastest: "Fastest" },
       better: { fewest_stops: "Fewer stops", fewest_interchanges: "Fewer changes", least_walking: "Less walking", fastest: "Faster" },
+      worse: { fewest_stops: "More stops", fewest_interchanges: "More changes", least_walking: "More walking", fastest: "Slower" },
       balanced: "Balanced",
     },
     noPlace: "Choose where to start and where to go on the home screen.",

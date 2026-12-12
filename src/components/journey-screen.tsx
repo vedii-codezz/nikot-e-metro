@@ -68,14 +68,25 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
   const { summary } = journey;
   // The shown option uses the upgraded totals so its card and the summary agree.
   const optionSummary = (i: number) => (i === index ? summary : journeys[i].summary);
-  // An option that wins nothing is named by what it improves on the first one, else "Balanced". Server numbers, so a routed upgrade never renames it.
-  const differs = (i: number) => {
-    const [a, b] = [journeys[i].summary, journeys[0].summary];
-    return ([["fewest_stops", a.stops < b.stops], ["fewest_interchanges", a.interchanges < b.interchanges], ["least_walking", a.walkingM < b.walkingM], ["fastest", a.rideTimeS < b.rideTimeS]] as const).filter(([, better]) => better).map(([k]) => k);
+  // An option that wins nothing is named by what it improves on the first one, else "Balanced". A second "Balanced" would be ambiguous,
+  // so it is named by how it differs from the first one so called. Server numbers, so a routed upgrade never renames an option.
+  const compare = (i: number, ref: number) => {
+    const [a, b] = [journeys[i].summary, journeys[ref].summary];
+    return ([["fewest_stops", a.stops - b.stops], ["fewest_interchanges", a.interchanges - b.interchanges], ["least_walking", a.walkingM - b.walkingM], ["fastest", a.rideTimeS - b.rideTimeS]] as const).filter(([, d]) => d !== 0);
   };
-  const optionName = (i: number) => {
-    if (journeys[i].best.length > 0) return journeys[i].best.map((b) => t.journey.options.best[b]).join(" · ");
-    return differs(i).map((d) => t.journey.options.better[d]).join(" · ") || t.journey.options.balanced;
+  const improves = (i: number) => compare(i, 0).filter(([, d]) => d < 0).map(([k]) => k);
+  const balancedAt = journeys.findIndex((j, i) => j.best.length === 0 && improves(i).length === 0);
+  // `timed`: the name makes a ride-time claim, so the card must say when that time is approximate.
+  const optionName = (i: number): { text: string; timed: boolean } => {
+    const { best } = journeys[i];
+    if (best.length > 0) return { text: best.map((k) => t.journey.options.best[k]).join(" · "), timed: best.includes("fastest") };
+    const better = improves(i);
+    if (better.length > 0) return { text: better.map((k) => t.journey.options.better[k]).join(" · "), timed: better.includes("fastest") };
+    if (i === balancedAt) return { text: t.journey.options.balanced, timed: false };
+    const all = compare(i, balancedAt);
+    const counts = all.filter(([k]) => k !== "fastest"); // ride time names it only when nothing else differs
+    const main = counts.length > 0 ? counts : all;
+    return { text: main.map(([k, d]) => t.journey.options[d < 0 ? "better" : "worse"][k]).join(" · "), timed: main.some(([k]) => k === "fastest") };
   };
 
   return (
@@ -102,12 +113,13 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
           <div className="grid gap-2">
             {journeys.map((_, i) => {
               const o = optionSummary(i);
+              const name = optionName(i);
               return (
                 <label key={i} className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border p-3 ${i === index ? "border-primary bg-surface" : "border-border"}`}>
                   <input type="radio" name="journey-option" className="mt-1" checked={i === index} onChange={() => setPick({ key: reqKey, index: i })} />
                   <span>
-                    <span className="block font-medium">{optionName(i)}</span>
-                    {(journeys[i].best.includes("fastest") || (journeys[i].best.length === 0 && differs(i).includes("fastest"))) && o.rideTimeQuality === "approximate" && <span className="block"><ApproximateLabel /></span>}
+                    <span className="block font-medium">{name.text}</span>
+                    {name.timed && o.rideTimeQuality === "approximate" && <span className="block"><ApproximateLabel /></span>}
                     <span className="numeric block text-sm text-muted">
                       {t.journey.summary(formatMinutes(lang, o.rideTimeS), t.journey.stops(o.stops, formatCount(lang, o.stops)), t.journey.changes(o.interchanges, formatCount(lang, o.interchanges)))}
                       {o.walkingM > 0 && ` · ${t.journey.walkingTotal(formatDistance(lang, o.walkingM))}`}
