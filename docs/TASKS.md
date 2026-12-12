@@ -183,7 +183,7 @@ UI:
 ## Backlog (later, needs verified data first)
 
 - [ ] Collect verified `stations.structure` (MRK / OSM tags)
-- [ ] Underground / elevated / at-grade Station Model variants (within the 1.5 MB budget)
+- [ ] Underground / elevated / at-grade Station Model variants (procedural; the 3D chunk stays under 250 KB)
 - [ ] Walking routes to the nearest verified StationEntrance instead of the main entrance (routing + tests)
 
 ## Decisions log (resolved questions)
@@ -208,7 +208,7 @@ UI:
 | Q16 | ~50 Landmarks; 5 categories (enum) | DATA_MODEL §3 |
 | Q17 | < 2 s on 4G; Lighthouse accessibility ≥ 95 | SPEC §7 |
 | Q18 | Noto Sans Bengali | DESIGN §3 |
-| Q19 | Asset budgets = models/textures only (avatar ~300 KB, 3D view ~1.5 MB); separate 3D JS chunk target < ~250 KB gz | SPEC AV9, ARCHITECTURE §5a |
+| Q19 | Asset budgets = models/textures only (avatar ~300 KB, 3D view ~1.5 MB); separate 3D JS chunk target < ~250 KB gz; 3D view asset budget superseded 2026-12-12 (Q37) | SPEC AV9, ARCHITECTURE §5a |
 | Q20 | Self-made Blender parts; CC0 Kenney/Quaternius as starting point; licence per asset | SPEC AV10, DATA_MODEL §6 |
 | Q21 | 4 per part, 6 skin tones, 8 outfit colours; hex TODO | SPEC AV1, DESIGN §5 |
 | Q22 | Sprite < 30 fps / 2 s; pin < 20 fps, no WebGL, or reduced motion | SPEC AV8 |
@@ -219,17 +219,18 @@ UI:
 | – | Agreed: 75 m/min for both modes; penalty affects route choice only; dark-mode light outline; own line colours | SPEC §8–9, DESIGN §2 |
 | – | New 3D deps approved; sizes confirmed in first M10 task | AGENTS, TASKS M10 |
 | Q27 | 3D Metro View defined: Station Models, Station Card, Journey Preview, 2D default/fallback | SPEC §11 TD1–TD14 |
-| Q28 | Separate budgets: 3D Metro View ~1.5 MB + avatar ~300 KB (≤ ~1.8 MB), both lazy | SPEC TD12, ARCHITECTURE §5a |
+| Q28 | Separate budgets: 3D Metro View ~1.5 MB + avatar ~300 KB (≤ ~1.8 MB), both lazy; 3D view asset budget superseded 2026-12-12 (Q37) | SPEC TD12, ARCHITECTURE §5a |
 | Q29 | Generic Station Model + Interchange Model; structure variants in Backlog | SPEC TD3, TASKS Backlog |
 | Q30 | Preview scaled to route length, ≤ ~20 s, one scale for walk + train | SPEC §8, TD9 |
 | Q31 | Moving 2D pin on `routed` walks before M11; no animation on `estimated` | SPEC TD7 |
 | Q32 | Nearest-entrance walking: later, after entrance data verified | TASKS Backlog |
 | Q33 | 3D from zoom 15; pitch default 50°, range 45–60° | SPEC §8, TD2 |
 | Q34 | BN label approved; render check in browser with Noto Sans Bengali | SPEC TD8, TASKS M10 |
-| Q36 | Line geometry snap distance 50 m; preview 1.5 s per km, clamped to 6–20 s | SPEC §8 |
 | Q35 | Reference: ~₹8–10k Android, 4 GB RAM; DevTools 4× CPU + Fast 4G | SPEC §8 |
+| Q36 | Line geometry snap distance 50 m; preview 1.5 s per km, clamped to 6–20 s | SPEC §8 |
+| Q37 | 3D Metro View uses procedural meshes and no model files; its only budget is a 3D JS chunk < 250 KB gzipped; `@gltf-transform/cli` skipped for M10 | SPEC TD12–TD13, ARCHITECTURE §5a |
 | – | Building heights: check in M10; skip extrusions if missing, no new data source | SPEC TD6 |
 
 ## Open questions (single list for the project)
 
-None open. New questions get the next number (Q36).
+None open. New questions get the next number (Q38).
