@@ -17,3 +17,10 @@ export const WALK_ONLY_THRESHOLD_M = 1000;
 
 /** Service area; the check itself lives in src/lib/validation (M4). */
 export const SERVICE_AREA_BBOX = { minLat: 22.4, maxLat: 22.75, minLon: 88.2, maxLon: 88.55 } as const;
+
+/** Journey Preview: longest playback, however long the route (SPEC §8). */
+export const PREVIEW_MAX_S = 20;
+
+/** 3D views fall back to 2D after this long below this frame rate (SPEC TD10). */
+export const MIN_3D_FPS = 30;
+export const SLOW_3D_AFTER_MS = 2000;
