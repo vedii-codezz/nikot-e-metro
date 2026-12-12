@@ -94,7 +94,7 @@ date, re-run the integrity tests and continue with task 10.
 
 Sources: OSM snapshot 2026-12-10T21:05:22.409Z, MRK facts 2026-12-10. Approval: 2026-12-11.
 
-| Table | Rows | Candidates (MRK and OSM agree; entrances: OSM stop_area link) |
+| Table | Rows | Candidates (MRK and OSM agree; entrances: within 300 m of their Station) |
 |---|---|---|
 | lines | 5 | 5 |
 | stations | 56 | 52 |
@@ -102,7 +102,7 @@ Sources: OSM snapshot 2026-12-10T21:05:22.409Z, MRK facts 2026-12-10. Approval: 
 | connections | 53 | 50 |
 | interchanges | 2 | 2 |
 | line_geometries | 5 | – |
-| station_entrances | 203 | 199 |
+| station_entrances | 203 | 203 |
 
 ## Conflicts and gaps (36)
 
@@ -176,7 +176,7 @@ Sources: OSM snapshot 2026-12-10T21:05:22.409Z, MRK facts 2026-12-10. Approval: 
 
 | Subject | Detail |
 |---|---|
-| OSM entrances | 6 not linked to a seeded station; skipped |
+| OSM entrances | 6 not linked to a seeded station within 300 m; skipped: node/4069785195, node/5298778218, node/5298778488, node/13759097379, node/14383454008, node/14383454086 |
 | OSM entrances | 4 joined to a station by distance (no stop_area): node/13748847573, node/13748847576, node/13748847577, node/13748847585 |
 
 ### coords (2)

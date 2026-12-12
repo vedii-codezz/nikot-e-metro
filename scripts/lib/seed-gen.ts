@@ -31,10 +31,12 @@ export type Decisions = {
   bnSingleSource: boolean;
   lineNamesBn: Record<string, string>; // Line id → Bengali name (owner-supplied)
   ownerConfirmed: Record<string, string>; // MRK station code → date: owner verified it though the sources disagree
+  entranceRuleAt?: string; // date of the 300 m entrance rule: verified_at for entrances only distance links to a Station
 };
 export type Row = Record<string, string | number | boolean | null>;
 
 const NEAR_M = 400; // fallback join radius when OSM has no stop_area link; every such join is reported
+const ENTRANCE_MAX_M = 300; // owner rule (2026-12-12): a subway_entrance farther than this from its Station is left out
 export const osmUrl = (key: string) => `https://www.openstreetmap.org/${key}`;
 const key = (e: { type: string; id?: number; ref?: number }) => `${e.type}/${e.id ?? e.ref}`;
 const point = (e: OsmEl) => (e.lat !== undefined ? { lat: e.lat, lon: e.lon! } : e.center ? { ...e.center } : null);
@@ -242,7 +244,7 @@ export function generateSeed(osm: Osm, mrk: MrkLine[], colours: Record<string, s
   const stationByOsm = new Map([...byCode.values()].map((s) => [s.osmKey, s]));
   const entrancesBy = new Map<string, OsmEl[]>();
   const viaDistance = new Set<string>();
-  let orphanEntrances = 0;
+  const orphanEntrances: string[] = [];
   for (const e of osm.entrances) {
     const k = key(e);
     if (!point(e)) {
@@ -258,13 +260,14 @@ export function generateSeed(osm: Osm, mrk: MrkLine[], colours: Record<string, s
       }
     }
     const station = st && stationByOsm.get(st);
-    if (!station) {
-      orphanEntrances++;
+    const stationAt = st && point(stationEls.get(st)!);
+    if (!station || !stationAt || haversineM(point(e)!, stationAt) > ENTRANCE_MAX_M) {
+      orphanEntrances.push(k);
       continue;
     }
     entrancesBy.set(station.code, [...(entrancesBy.get(station.code) ?? []), e]);
   }
-  if (orphanEntrances) note("entrance", "OSM entrances", `${orphanEntrances} not linked to a seeded station; skipped`);
+  if (orphanEntrances.length) note("entrance", "OSM entrances", `${orphanEntrances.length} not linked to a seeded station within ${ENTRANCE_MAX_M} m; skipped: ${orphanEntrances.join(", ")}`);
   if (viaDistance.size) note("entrance", "OSM entrances", `${viaDistance.size} joined to a station by distance (no stop_area): ${[...viaDistance].join(", ")}`);
 
   const stationRows: Row[] = [];
@@ -310,7 +313,8 @@ export function generateSeed(osm: Osm, mrk: MrkLine[], colours: Record<string, s
         lat: e.lat!,
         lon: e.lon!,
         osm_id: key(e),
-        ...prov(!viaDistance.has(key(e)), osmUrl(key(e))),
+        ...prov(true, osmUrl(key(e))),
+        ...(viaDistance.has(key(e)) && approvedOn !== null && decided.entranceRuleAt && { verified_at: decided.entranceRuleAt }),
       });
   }
   if (noEntrance.length) note("coords", "No OSM entrance", `lat/lon = station node: ${noEntrance.join(", ")}`);

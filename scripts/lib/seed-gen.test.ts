@@ -79,6 +79,22 @@ describe("generateSeed", () => {
     expect(out.station_entrances.find((e) => e.osm_id === "node/31")).toMatchObject({ is_main: true, verified: true });
   });
 
+  describe("entrances within 300 m of their Station (owner rule)", () => {
+    const north = (m: number) => m / 111_195; // metres → degrees of latitude
+    const at = (id: number, lat: number): OsmEl => ({ ...ent(id, lat), lon: 88.3 });
+    // 41 and 42 have no stop_area and are near Delta (22.53); 43 is in Delta's stop_area.
+    const far: Osm = { ...osm, entrances: [at(41, 22.53 + north(299)), at(42, 22.53 + north(301)), at(43, 22.53 - north(350))], stopAreas: [...osm.stopAreas.filter((a) => a.id !== 904), area(904, [4, 14, 43])] };
+    const r = generateSeed(far, mrk, colours, "2026-12-12", { ...none, entranceRuleAt: "2027-01-01" });
+
+    it("keeps and verifies one at 299 m, dated by the rule when no stop_area links it", () => {
+      expect(r.station_entrances).toMatchObject([{ osm_id: "node/41", station_id: "delta", verified: true, verified_at: "2027-01-01" }]);
+    });
+    it("leaves out anything farther, whether or not a stop_area links it", () => {
+      expect(r.station_entrances.map((e) => e.osm_id)).toEqual(["node/41"]);
+      expect(r.review.some((x) => x.kind === "entrance" && x.detail.includes("2 not linked"))).toBe(true);
+    });
+  });
+
   it("verifies nothing before the owner approves", () => {
     const pending = generateSeed(osm, mrk, colours, null, none);
     const rows = [...pending.lines, ...pending.stations, ...pending.connections, ...pending.interchanges, ...pending.station_entrances];

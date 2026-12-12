@@ -26,8 +26,8 @@ No row may be added from memory or by an AI agent without a source. Unknown valu
 | Connection travel times | Verified per-segment source only; otherwise `NULL` → routing uses the 120 s `approximate` default (SPEC §8) | `NULL` |
 | Interchanges | MRK official site / maps, each verified individually | TODO: collect |
 | Landmarks | OpenStreetMap (cite node/way id) | TODO: ~50 to start, categories below |
-| LineGeometry | OpenStreetMap railway ways for each Line (cite way ids / relation id) | TODO: M10 |
-| StationEntrances | OpenStreetMap `railway=subway_entrance` nodes (cite node id); `is_main` from OSM tags | M3 (moved from M10) |
+| LineGeometry | OpenStreetMap `route=subway`/`light_rail` relations whose `ref` or name matches the Line (cite relation and way ids); one direction per Line. `data/seed/line_geometries.csv` | M10 |
+| StationEntrances | OpenStreetMap `railway=subway_entrance` nodes within 300 m of their Station (cite node id); `is_main` from OSM tags | M3 (moved from M10) |
 | Station `structure` | MRK or OSM (`layer`, `tunnel`, `bridge` tags) | Later (Backlog); not collected in M10 |
 
 ## 2. Relationships

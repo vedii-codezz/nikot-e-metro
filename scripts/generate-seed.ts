@@ -17,6 +17,7 @@ const DECIDED: Decisions = {
   lineNamesBn: { blue: "নীল লাইন", green: "সবুজ লাইন", purple: "বেগুনি লাইন", orange: "কমলা লাইন", yellow: "হলুদ লাইন" },
   // MRK and OSM disagree on spelling and code only; position and Line order agree (owner, 2026-12-11).
   ownerConfirmed: { KSHO: "2026-12-11", KJHD: "2026-12-11", KMJH: "2026-12-11" },
+  entranceRuleAt: "2026-12-12",
 };
 const GEOMETRY_VERIFIED_AT = "2026-12-12"; // owner's matching rule for LineGeometry, decided on this date
 const PROV = ["status", "verified", "source_url", "verified_at"];
@@ -67,7 +68,7 @@ const generated = [
   `Sources: OSM snapshot ${json<{ fetchedAt: string }>("data/sources/osm/meta.json").fetchedAt}, MRK facts ${mrk[0].source.fetchedAt}. ` +
     `Approval: ${approvedArg ?? "not yet: every row has verified = false"}.`,
   "",
-  "| Table | Rows | Candidates (MRK and OSM agree; entrances: OSM stop_area link) |",
+  "| Table | Rows | Candidates (MRK and OSM agree; entrances: within 300 m of their Station) |",
   "|---|---|---|",
   counts,
   "",

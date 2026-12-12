@@ -1,5 +1,11 @@
 # PROGRESS (resume notes)
 
+## M10 (branch `m10`, not merged; 2026-12-12)
+Done: shorter offline fallback (tap resolves in 8.5–11.2 s against a server that never answers); `three` added (map-layer chunk about 135 KB gzipped); `bearing.ts`, `slice-line.ts`, `three-d/timeline.ts`, `three-d/fallback.ts`; LineGeometry for all 5 Lines; entrances limited to 300 m (203, all verified). Stopped after task 4 (owner).
+Owner decisions: no external models (procedural meshes; task 11 checks the JS chunk size); no `@gltf-transform`.
+Not loaded anywhere yet: `line_geometries` needs task 2 (table + migration) and a seed run; the 4 newly verified entrances need a seed run.
+Open: preview playback rate (seconds per km) and `sliceLine` snap distance are parameters with no value; `@types/three` needed when mesh code starts; AGENTS.md "Later" stack line still names `@gltf-transform/cli`.
+
 ## M9 (merged to main 2026-12-12)
 Done: BN "সবচেয়ে কম লাইন বদল"; Share button (query params only, the selected option is not in the link); `/privacy` note; CSS transitions under `motion-safe:` (Framer Motion skipped); PWA (`public/sw.js`, see ARCHITECTURE "Offline"). M10/M11 "Accessibility pass" unticked (ticked by mistake in `33695bd`). Skipped by the owner: self-hosted walking router, fares.
 Checked: offline in headless Chromium against a local production build with the server stopped (map, station sheet, unvisited station page, offline page, language switch; cache listed, no location-bearing entries). Local database host did not resolve, so `/api/network` was served from production's public response. Not checked: a real phone, install prompt.
