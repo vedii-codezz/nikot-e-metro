@@ -1,15 +1,15 @@
 // Journey Preview (M10): a Journey as segments on a 0..1 timeline. Illustrative only (SPEC TD9): durations come from drawn
 // length alone, never from ride or walking times, and nothing here knows a clock or a train.
 import { lineLengthM, pointAlong, type Coord } from "../routing/bearing";
-import { PREVIEW_MAX_S } from "../routing/config";
+import { PREVIEW_MAX_S, PREVIEW_MIN_S, PREVIEW_S_PER_KM } from "../routing/config";
 import type { WalkMode } from "../routing/types";
 
 export type PreviewLeg = { kind: "walk"; mode: WalkMode; coordinates: Coord[] } | { kind: "metro"; lineId: string; coordinates: Coord[] } | { kind: "interchange" };
 export type Segment = { legIndex: number; kind: "walk" | "metro"; lineId?: string; coordinates: Coord[]; startT: number; endT: number };
 export type Timeline = { durationS: number; segments: Segment[]; interchanges: { legIndex: number; t: number; position: Coord }[] };
 
-/** `secondsPerKm` is one playback rate for walking and train. `estimated` walks never move (TD7); an Interchange is a marker, not a pause. */
-export function buildTimeline(legs: PreviewLeg[], secondsPerKm: number): Timeline {
+/** One playback rate for walking and train. `estimated` walks never move (TD7); an Interchange is a marker, not a pause. */
+export function buildTimeline(legs: PreviewLeg[]): Timeline {
   const moving = legs.flatMap((leg, legIndex) => {
     if (leg.kind === "interchange" || (leg.kind === "walk" && leg.mode === "estimated")) return [];
     const lengthM = lineLengthM(leg.coordinates);
@@ -22,7 +22,8 @@ export function buildTimeline(legs: PreviewLeg[], secondsPerKm: number): Timelin
     const before = leg.kind === "interchange" ? segments.findLast((s) => s.legIndex < legIndex) : undefined;
     return before ? [{ legIndex, t: before.endT, position: before.coordinates[before.coordinates.length - 1] }] : [];
   });
-  return { durationS: Math.min(PREVIEW_MAX_S, (totalM / 1000) * secondsPerKm), segments, interchanges };
+  const durationS = totalM && Math.min(PREVIEW_MAX_S, Math.max(PREVIEW_MIN_S, (totalM / 1000) * PREVIEW_S_PER_KM));
+  return { durationS, segments, interchanges };
 }
 
 /** Where the preview is at `t` (clamped to 0..1); null when the Journey has nothing to animate. */

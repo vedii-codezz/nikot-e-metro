@@ -117,7 +117,8 @@ Later (post-MVP, not out of scope forever): Alternative Journeys (M8) · fares �
 | Walking speed | 4.5 km/h = 75 m/min, for both `estimated` and `routed` durations |
 | Reference low-end device | ~₹8–10k Android, 4 GB RAM (Redmi A-series / Galaxy M-series class); lab check: Chrome DevTools 4× CPU throttle + Fast 4G |
 | 3D view | From zoom 15; default pitch 50°, allowed 45–60° |
-| Journey Preview length | Scaled to route length, capped at ~20 s total; walk and train share one playback scale |
+| Journey Preview length | 1.5 s per km of animated route, at least 6 s and at most 20 s; walk and train share one playback scale |
+| Line geometry snap distance | 50 m; a Station farther than this from its Line's track is drawn with straight segments |
 | Estimated detour factor | 1.3 × Haversine distance for `estimated` Walking Legs |
 | Walk-only suggestion | Straight-line origin → destination < 1 km |
 

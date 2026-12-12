@@ -134,9 +134,9 @@ Logic and tests first:
 - [x] Collect LineGeometry from OSM per Line, cite refs: `data/seed/line_geometries.csv` (all 5 Lines; loading it needs the `line_geometries` table)
 - [x] Collect StationEntrances (optional, verified only): `subway_entrance` within 300 m, OSM ids recorded (203 kept)
 - [x] `src/lib/routing/bearing.ts`: `bearingDeg`, `pointAlong` + tests
-- [x] `src/lib/routing/slice-line.ts` + tests (forward, reverse, branch, missing geometry → straight); the snap distance is a parameter, TODO owner
+- [x] `src/lib/routing/slice-line.ts` + tests (forward, reverse, branch, missing geometry → straight); snap distance 50 m
 - [ ] API: Metro Leg `geometry` + `geometrySource`; Station Details `entrances[]`; network geometry + tests
-- [x] `src/lib/three-d/timeline.ts`: Journey → preview segments, `t` → position/heading + tests (Interchanges, scrub to any `t`, capped at 20 s, one scale for walk + train, `estimated` legs skipped); the playback rate is a parameter, TODO owner
+- [x] `src/lib/three-d/timeline.ts`: Journey → preview segments, `t` → position/heading + tests (Interchanges, scrub to any `t`, capped at 20 s, one scale for walk + train, `estimated` legs skipped); 1.5 s per km, 6–20 s
 - [x] `src/lib/three-d/fallback.ts`: WebGL / fps / reduced-motion decision + tests
 
 Assets:
@@ -226,6 +226,7 @@ UI:
 | Q32 | Nearest-entrance walking: later, after entrance data verified | TASKS Backlog |
 | Q33 | 3D from zoom 15; pitch default 50°, range 45–60° | SPEC §8, TD2 |
 | Q34 | BN label approved; render check in browser with Noto Sans Bengali | SPEC TD8, TASKS M10 |
+| Q36 | Line geometry snap distance 50 m; preview 1.5 s per km, clamped to 6–20 s | SPEC §8 |
 | Q35 | Reference: ~₹8–10k Android, 4 GB RAM; DevTools 4× CPU + Fast 4G | SPEC §8 |
 | – | Building heights: check in M10; skip extrusions if missing, no new data source | SPEC TD6 |
 

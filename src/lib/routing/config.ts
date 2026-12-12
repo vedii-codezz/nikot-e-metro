@@ -18,8 +18,13 @@ export const WALK_ONLY_THRESHOLD_M = 1000;
 /** Service area; the check itself lives in src/lib/validation (M4). */
 export const SERVICE_AREA_BBOX = { minLat: 22.4, maxLat: 22.75, minLon: 88.2, maxLon: 88.55 } as const;
 
-/** Journey Preview: longest playback, however long the route (SPEC §8). */
+/** Journey Preview playback: seconds per km, kept within these bounds (SPEC §8, owner 2026-12-12). */
+export const PREVIEW_S_PER_KM = 1.5;
+export const PREVIEW_MIN_S = 6;
 export const PREVIEW_MAX_S = 20;
+
+/** A Station farther than this from its Line's geometry is not sliced: straight segments instead (SPEC §8, owner 2026-12-12). */
+export const SLICE_SNAP_M = 50;
 
 /** 3D views fall back to 2D after this long below this frame rate (SPEC TD10). */
 export const MIN_3D_FPS = 30;
