@@ -257,6 +257,7 @@ describe("JourneyScreen", () => {
       setup("me", encodePlace(dest), "bn");
       const group = await screen.findByRole("group", { name: "অন্যান্য বিকল্প" });
       expect(within(group).getByText("সবচেয়ে কম স্টেশন")).toBeTruthy();
+      expect(within(group).getByText("সবচেয়ে কম লাইন বদল · সবচেয়ে কম হাঁটা")).toBeTruthy();
     });
   });
 

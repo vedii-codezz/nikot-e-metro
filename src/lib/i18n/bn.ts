@@ -84,7 +84,7 @@ export const bn: typeof en = {
     rideTimeNote: "যেখানে মাপা সময় জানা নেই, সেখানে প্রতি স্টেশনে ২ মিনিট ধরা হয়েছে।",
     options: {
       heading: "অন্যান্য বিকল্প",
-      best: { fewest_stops: "সবচেয়ে কম স্টেশন", fewest_interchanges: "সবচেয়ে কম বদল", least_walking: "সবচেয়ে কম হাঁটা", fastest: "সবচেয়ে দ্রুত" },
+      best: { fewest_stops: "সবচেয়ে কম স্টেশন", fewest_interchanges: "সবচেয়ে কম লাইন বদল", least_walking: "সবচেয়ে কম হাঁটা", fastest: "সবচেয়ে দ্রুত" },
       better: { fewest_stops: "কম স্টেশন", fewest_interchanges: "কম লাইন বদল", least_walking: "কম হাঁটা", fastest: "দ্রুত" },
       worse: { fewest_stops: "বেশি স্টেশন", fewest_interchanges: "বেশি লাইন বদল", least_walking: "বেশি হাঁটা", fastest: "ধীর" },
       balanced: "ভারসাম্যপূর্ণ",
