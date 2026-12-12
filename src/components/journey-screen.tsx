@@ -68,7 +68,15 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
   const { summary } = journey;
   // The shown option uses the upgraded totals so its card and the summary agree.
   const optionSummary = (i: number) => (i === index ? summary : journeys[i].summary);
-  const optionName = (i: number) => (journeys[i].best.length > 0 ? journeys[i].best.map((b) => t.journey.options.best[b]).join(" · ") : t.journey.options.option(i + 1, formatCount(lang, i + 1)));
+  // An option that wins nothing is named by what it improves on the first one, else "Balanced". Server numbers, so a routed upgrade never renames it.
+  const differs = (i: number) => {
+    const [a, b] = [journeys[i].summary, journeys[0].summary];
+    return ([["fewest_stops", a.stops < b.stops], ["fewest_interchanges", a.interchanges < b.interchanges], ["least_walking", a.walkingM < b.walkingM], ["fastest", a.rideTimeS < b.rideTimeS]] as const).filter(([, better]) => better).map(([k]) => k);
+  };
+  const optionName = (i: number) => {
+    if (journeys[i].best.length > 0) return journeys[i].best.map((b) => t.journey.options.best[b]).join(" · ");
+    return differs(i).map((d) => t.journey.options.better[d]).join(" · ") || t.journey.options.balanced;
+  };
 
   return (
     <Wrap title={t.journey.fromTo(label(origin), label(destination))}>
@@ -99,7 +107,7 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
                   <input type="radio" name="journey-option" className="mt-1" checked={i === index} onChange={() => setPick({ key: reqKey, index: i })} />
                   <span>
                     <span className="block font-medium">{optionName(i)}</span>
-                    {journeys[i].best.includes("fastest") && o.rideTimeQuality === "approximate" && <span className="block"><ApproximateLabel /></span>}
+                    {(journeys[i].best.includes("fastest") || (journeys[i].best.length === 0 && differs(i).includes("fastest"))) && o.rideTimeQuality === "approximate" && <span className="block"><ApproximateLabel /></span>}
                     <span className="numeric block text-sm text-muted">
                       {t.journey.summary(formatMinutes(lang, o.rideTimeS), t.journey.stops(o.stops, formatCount(lang, o.stops)), t.journey.changes(o.interchanges, formatCount(lang, o.interchanges)))}
                       {o.walkingM > 0 && ` · ${t.journey.walkingTotal(formatDistance(lang, o.walkingM))}`}

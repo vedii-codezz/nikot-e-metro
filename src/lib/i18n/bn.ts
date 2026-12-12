@@ -85,7 +85,8 @@ export const bn: typeof en = {
     options: {
       heading: "অন্যান্য বিকল্প",
       best: { fewest_stops: "সবচেয়ে কম স্টেশন", fewest_interchanges: "সবচেয়ে কম বদল", least_walking: "সবচেয়ে কম হাঁটা", fastest: "সবচেয়ে দ্রুত" },
-      option: (_n, formatted) => `বিকল্প ${formatted}`,
+      better: { fewest_stops: "কম স্টেশন", fewest_interchanges: "কম বদল", least_walking: "কম হাঁটা", fastest: "দ্রুততর" },
+      balanced: "ভারসাম্যপূর্ণ",
     },
     noPlace: "হোম স্ক্রিনে কোথা থেকে শুরু ও কোথায় যাবেন বাছুন।",
   },

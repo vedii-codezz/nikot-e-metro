@@ -226,6 +226,18 @@ describe("JourneyScreen", () => {
       expect(within(group).getAllByText("Approximate")).toHaveLength(1); // only the Fastest card
     });
 
+    it.each([
+      ["en", "Other options", "Fewer changes · Less walking", "Balanced"],
+      ["bn", "অন্যান্য বিকল্প", "কম বদল · কম হাঁটা", "ভারসাম্যপূর্ণ"],
+    ] as const)("names an option that wins nothing by how it differs, never by number (%s)", async (lang, heading, differs, balanced) => {
+      reply(200, { ...ok(), journeys: [{ ...journey(), best: [] }, { ...altJourney(), best: [] }] });
+      setup("me", encodePlace(dest), lang);
+      const group = await screen.findByRole("group", { name: heading });
+      expect(within(group).getByText(balanced)).toBeTruthy();
+      expect(within(group).getByText(differs)).toBeTruthy();
+      expect(group.textContent).not.toMatch(/Option [0-9]|বিকল্প [০-৯]/);
+    });
+
     it("is in Bengali", async () => {
       reply(200, withOptions());
       setup("me", encodePlace(dest), "bn");

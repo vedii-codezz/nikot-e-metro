@@ -83,7 +83,8 @@ export const en = {
     options: {
       heading: "Other options",
       best: { fewest_stops: "Fewest stops", fewest_interchanges: "Fewest changes", least_walking: "Least walking", fastest: "Fastest" },
-      option: (_n: number, formatted: string) => `Option ${formatted}`,
+      better: { fewest_stops: "Fewer stops", fewest_interchanges: "Fewer changes", least_walking: "Less walking", fastest: "Faster" },
+      balanced: "Balanced",
     },
     noPlace: "Choose where to start and where to go on the home screen.",
   },
