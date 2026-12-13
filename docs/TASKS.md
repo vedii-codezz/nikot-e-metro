@@ -244,5 +244,6 @@ UI:
 
 | # | Question |
 |---|---|
+| Q46 | A corrupt saved avatar is reported on every load until it is replaced. DATA_MODEL says the user is told once: may the Avatar Builder task delete the bad value after telling them? |
 
-New questions get the next number (Q46).
+New questions get the next number (Q47).

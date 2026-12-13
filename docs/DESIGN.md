@@ -355,7 +355,7 @@ Same card in 2D and 3D. Empty sections are hidden, not shown as "unknown".
 
 - Default (nothing chosen yet): `medium`, `tone-3`, `short` `black` hair, `teal` outfit, `none`.
 - Outfit contrast is against the map background colours: `liberty` `#f8f4f0`, `dark` `#0c0c0c` (ratios cut, not rounded up).
-- Outfits differ in lightness as well as hue (owner): dark red (L* 40), mid mustard (L* 47), light orange (L* 58). Passing 3:1 on both maps limits L* to about 40–59. Under simulated deuteranopia, protanopia and tritanopia the closest pair of outfits is ΔE00 9 apart.
+- Outfits differ in lightness as well as hue (owner), in three steps: red and violet dark (L* 40–41), mustard and grey mid (46–47), teal, blue, orange and pink light (58). Inside a step only hue separates them: passing 3:1 on both maps limits L* to about 40–59, which leaves room for about three steps. Under simulated deuteranopia, protanopia and tritanopia the closest pair of outfits is ΔE00 9 apart.
 
 ## 6. Map
 
