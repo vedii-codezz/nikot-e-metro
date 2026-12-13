@@ -5,17 +5,20 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { NetworkFC } from "@/lib/map/network-data";
 import { LanguageProvider } from "./language-provider";
 
+vi.mock("@/lib/map/webgl", () => ({ webglAvailable: vi.fn(() => true) }));
 // The real map needs WebGL; this stand-in shows what it was given and lets a test "tap" a Station.
 vi.mock("./network-map-lazy", () => ({
-  NetworkMapLazy: ({ data, showPlanned, onSelectStation }: { data: NetworkFC; showPlanned: boolean; onSelectStation: (id: string) => void }) => (
-    <div data-testid="map" data-planned={String(showPlanned)} data-features={data.features.length}>
+  NetworkMapLazy: ({ data, showPlanned, onSelectStation, threeD, on3dError }: { data: NetworkFC; showPlanned: boolean; onSelectStation: (id: string) => void; threeD: boolean; on3dError: () => void }) => (
+    <div data-testid="map" data-3d={String(threeD)} data-planned={String(showPlanned)} data-features={data.features.length}>
       <button onClick={() => onSelectStation("a")}>tap Station A</button>
+      <button onClick={on3dError}>break 3D</button>
     </div>
   ),
 }));
 vi.mock("./station-sheet", () => ({ StationSheet: ({ id, onClose }: { id: string; onClose: () => void }) => <div role="dialog">sheet {id}<button onClick={onClose}>Close</button></div> }));
 
 const { MapScreen } = await import("./map-screen");
+const { webglAvailable } = await import("@/lib/map/webgl");
 
 const st = (id: string, nameEn: string, lineIds: string[], status = "operational") => ({
   type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [88.3, 22.5] as [number, number] },
@@ -93,6 +96,30 @@ describe("MapScreen", () => {
     setup();
     expect((await screen.findByRole("alert")).textContent).toContain("Something went wrong");
     expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
+  });
+
+  it("switches between 2D and 3D, probing WebGL once, and hides the toggle in list view", async () => {
+    vi.mocked(webglAvailable).mockClear();
+    setup();
+    const map = await screen.findByTestId("map");
+    const two = screen.getByRole("button", { name: "2D" });
+    const three = screen.getByRole("button", { name: "3D" });
+    expect([two.getAttribute("aria-pressed"), three.getAttribute("aria-pressed"), map.getAttribute("data-3d")]).toEqual(["true", "false", "false"]);
+    await userEvent.click(three);
+    expect([two.getAttribute("aria-pressed"), three.getAttribute("aria-pressed"), map.getAttribute("data-3d")]).toEqual(["false", "true", "true"]);
+    expect(screen.getByText(/They are not walking routes/)).toBeTruthy();
+    expect(webglAvailable).toHaveBeenCalledTimes(1);
+    await userEvent.click(screen.getByRole("button", { name: "List view" }));
+    expect(screen.queryByRole("button", { name: "3D" })).toBeNull();
+  });
+
+  it("goes back to 2D with a notice when the 3D view cannot load", async () => {
+    setup();
+    await screen.findByTestId("map");
+    await userEvent.click(screen.getByRole("button", { name: "3D" }));
+    await userEvent.click(screen.getByRole("button", { name: "break 3D" }));
+    expect(screen.getByTestId("map").getAttribute("data-3d")).toBe("false");
+    expect(screen.getByRole("status").textContent).toContain("3D view could not be loaded");
   });
 
   it("is in Bengali", async () => {

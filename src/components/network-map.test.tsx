@@ -5,7 +5,7 @@ import type { NetworkFC } from "@/lib/map/network-data";
 import { LanguageProvider } from "./language-provider";
 
 // MapLibre needs WebGL, which jsdom lacks, so the library is replaced by a recorder.
-const state = vi.hoisted(() => ({ maps: [] as FakeMap[], fail: false }));
+const state = vi.hoisted(() => ({ maps: [] as FakeMap[], fail: false, fail3d: false }));
 class FakeMap {
   handlers: Record<string, (e?: unknown) => void> = {};
   layerHandlers: Record<string, (e: unknown) => void> = {};
@@ -29,10 +29,21 @@ class FakeMap {
   isSourceLoaded(id: string) { return this.sources.has(id); }
   setStyle(s: unknown) { this.style = s; this.sources.clear(); this.layers = []; }
   fitBounds = vi.fn();
+  once = vi.fn();
+  easeTo = vi.fn();
+  setMinPitch = vi.fn();
+  removeLayer(id: string) { this.layers = this.layers.filter((l) => l !== id); }
+  removeSource(id: string) { this.sources.delete(id); }
   getCanvas() { return { style: {} as CSSStyleDeclaration }; }
   queryRenderedFeatures = vi.fn(() => [{ properties: { id: "stn-a" } }]);
   remove = vi.fn();
 }
+vi.mock("./three-d/three-d-layer", () => ({
+  createThreeDLayer: () => {
+    if (state.fail3d) throw new Error("no 3D");
+    return { layer: { id: "three-d" }, pick: () => null };
+  },
+}));
 vi.mock("maplibre-gl", () => ({ Map: FakeMap, NavigationControl: class {}, GeoJSONSource: class {}, setWorkerUrl: vi.fn() }));
 vi.mock("maplibre-gl/dist/maplibre-gl.css", () => ({}));
 vi.mock("@/lib/map/webgl", () => ({ webglAvailable: () => !state.fail }));
@@ -49,7 +60,7 @@ const data: NetworkFC = {
 const setup = (props: Partial<React.ComponentProps<typeof NetworkMap>> = {}) =>
   render(<LanguageProvider initialLang="en"><NetworkMap data={data} showPlanned={false} {...props} /></LanguageProvider>);
 
-beforeEach(() => { state.maps.length = 0; state.fail = false; });
+beforeEach(() => { state.maps.length = 0; state.fail = false; state.fail3d = false; });
 
 describe("NetworkMap", () => {
   it("creates one map with a visible OpenStreetMap attribution and labels the region", () => {
@@ -65,6 +76,29 @@ describe("NetworkMap", () => {
     state.maps[0].handlers["style.load"]();
     await waitFor(() => expect(state.maps[0].layers).toEqual(["line-casing", "line-open", "line-notopen", "stations", "overlay-solid", "overlay-dashed", "overlay-you"]));
     expect([...state.maps[0].sources.keys()].sort()).toEqual(["net-lines", "net-stations", "overlay"]);
+  });
+
+  it("3D adds the entrance connectors and the model layer and tilts; 2D removes them and flattens", async () => {
+    const view = (threeD: boolean) => <LanguageProvider initialLang="en"><NetworkMap data={data} showPlanned={false} threeD={threeD} /></LanguageProvider>;
+    const { rerender } = render(view(true));
+    const m = state.maps[0];
+    act(() => m.handlers["style.load"]());
+    await waitFor(() => expect(m.layers).toEqual(expect.arrayContaining(["entrance-links", "entrance-ends", "three-d"])));
+    expect(m.easeTo).toHaveBeenLastCalledWith(expect.objectContaining({ pitch: 50 }));
+    rerender(view(false));
+    expect(m.layers).not.toContain("three-d");
+    expect(m.layers).not.toContain("entrance-links");
+    expect(m.sources.has("entrances")).toBe(false);
+    expect(m.setMinPitch).toHaveBeenLastCalledWith(0);
+    expect(m.easeTo).toHaveBeenLastCalledWith(expect.objectContaining({ pitch: 0 }));
+  });
+
+  it("reports a 3D view that cannot start", async () => {
+    state.fail3d = true;
+    const onError = vi.fn();
+    setup({ threeD: true, on3dError: onError });
+    act(() => state.maps[0].handlers["style.load"]());
+    await waitFor(() => expect(onError).toHaveBeenCalled());
   });
 
   it("reports a tapped Station", () => {

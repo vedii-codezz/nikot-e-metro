@@ -144,11 +144,10 @@ Assets:
 - [x] Size test: 3D JS chunk < ~250 KB gzipped (fails CI): 142 KB; repoint its entry at `three-d-layer.ts` when written
 
 UI:
-- [x] Station Card component (2D first, from Station Details data): it is the existing `StationSheet` + `StationDetails`, the same card in 2D and 3D (Q38)
-- [x] Entrance-to-platform dashed connectors: `entranceLinks` in `/api/network`, drawn in the 3D view (owner, 2026-12-13)
-- [ ] 2D/3D ViewToggle + map pitch, lazy-load 3D chunk
-- [ ] `three-d-layer` custom layer with instanced Station Models + LOD, zoom ≥ 15, pitch 50° (45–60°)
-- [ ] Tap picking → Station Card; keyboard Station list
+- [x] Station Card component (2D first, from Station Details data): it is the existing `StationSheet` + `StationDetails`, the same card in 2D and 3D (see Q38)
+- [x] 2D/3D ViewToggle + map pitch, lazy-load 3D chunk
+- [x] `three-d-layer` custom layer with instanced Station Models + LOD, zoom ≥ 15, pitch 50° (45–60°); detail level by zoom; Line-colour bands on the models (DESIGN §6) not built yet
+- [x] Tap picking → Station Card; keyboard Station list (the existing List view)
 - [ ] Line highlight (`feature-state`) + camera fly-to / jump
 - [ ] Check OpenFreeMap tiles for building heights; if present, `fill-extrusion` in 3D view, else skip
 - [ ] Journey Preview: Preview Train, play/pause/scrub, "not live" banner, step text
@@ -157,6 +156,7 @@ UI:
 - [ ] EN/BN strings; check "যাত্রার প্রিভিউ – লাইভ নয়" renders correctly in Noto Sans Bengali in the browser (not the terminal)
 - [ ] Accessibility pass (keyboard, screen reader, reduced motion, dark mode)
 - [ ] Performance pass on the reference device class (SPEC §8): DevTools 4× CPU + Fast 4G, and a real ~₹8–10k Android if available
+- [x] Entrance-to-platform dashed connectors: `entranceLinks` in `/api/network`, drawn in the 3D view (owner, 2026-12-13)
 
 ## M11 · Avatar Builder (after M10)
 
@@ -230,9 +230,15 @@ UI:
 | Q35 | Reference: ~₹8–10k Android, 4 GB RAM; DevTools 4× CPU + Fast 4G | SPEC §8 |
 | Q36 | Line geometry snap distance 50 m; preview 1.5 s per km, clamped to 6–20 s | SPEC §8 |
 | Q37 | 3D Metro View uses procedural meshes and no model files; its only budget is a 3D JS chunk < 250 KB gzipped; `@gltf-transform/cli` skipped for M10 | SPEC TD12–TD13, ARCHITECTURE §5a |
-| Q38 | The Station Card is `StationSheet` + `StationDetails` in `src/components/`; no `three-d/StationCard.tsx`, which would put a card the 2D map needs behind the lazy 3D chunk | TASKS M10 |
 | – | Building heights: check in M10; skip extrusions if missing, no new data source | SPEC TD6 |
 
 ## Open questions (single list for the project)
 
-None open. New questions get the next number (Q38).
+| # | Question |
+|---|---|
+| Q38 | ARCHITECTURE listed `three-d/StationCard.tsx`. The existing `StationSheet` + `StationDetails` is used instead (and the file removed from that list), so the 2D map does not depend on the lazy 3D chunk. OK? |
+| Q39 | Station Model detail level is picked by map zoom (15 / 16 / 17), not `THREE.LOD`, which needs a camera distance MapLibre does not give. OK, including the thresholds? |
+| Q40 | Models sit at the Station's `lat`/`lon` (SPEC TD2), which at Sealdah, Howrah and Baranagar is an entrance 104–170 m from the platform point. Move models to the platform point? |
+| Q41 | BN toggle labels are "২D" / "৩D" to satisfy the Bengali-script test. Keep, use "২ডি" / "৩ডি", or Latin "2D" / "3D" with a test exemption? The other new BN strings (`map.hint3d`, `map.entranceNote`, `map.failed3d`, `map.viewMode`) also need the owner's review |
+
+New questions get the next number (Q42).

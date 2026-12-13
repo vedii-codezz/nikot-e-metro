@@ -131,6 +131,12 @@ export const en = {
     stationsOn: (line: string) => `Stations on ${line}`,
     miniLabel: "Map of the route",
     approxPath: "Approximate path",
+    viewMode: "Map view type",
+    view2d: "2D",
+    view3d: "3D",
+    hint3d: "Zoom in to see the station models. Tap a station for details, or use the list view.",
+    entranceNote: "Dashed lines join station entrances to the platforms. They are not walking routes.",
+    failed3d: "The 3D view could not be loaded. Showing the 2D map.",
   },
   sheet: { close: "Close", fullDetails: "Full details", label: "Station details" },
   offline: {

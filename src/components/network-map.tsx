@@ -4,11 +4,13 @@ import { GeoJSONSource, Map as MapLibreMap, NavigationControl, setWorkerUrl } fr
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SERVICE_AREA_BBOX as B } from "@/lib/routing/config";
-import { networkLayers, overlayCollection, overlayLayers, prepareNetwork, type NetworkFC, type Overlay } from "@/lib/map/network-data";
+import { entranceLayers, networkLayers, overlayCollection, overlayLayers, prepareNetwork, type NetworkFC, type Overlay } from "@/lib/map/network-data";
+import { VIEW_3D_PITCH } from "@/lib/routing/config";
 import { blankStyle, mapStyleUrl, type Scheme } from "@/lib/map/style";
 import { webglAvailable } from "@/lib/map/webgl";
 import { useLanguage } from "./language-provider";
 import { StateMessage } from "./ui-pieces";
+import type { createThreeDLayer, ModelStation } from "./three-d/three-d-layer"; // types only: the code is imported on demand
 
 // process.env.NEXT_PUBLIC_* must be written out in full for Next to inline it into the browser bundle.
 const env = { NEXT_PUBLIC_MAP_STYLE_LIGHT_URL: process.env.NEXT_PUBLIC_MAP_STYLE_LIGHT_URL, NEXT_PUBLIC_MAP_STYLE_DARK_URL: process.env.NEXT_PUBLIC_MAP_STYLE_DARK_URL };
@@ -20,20 +22,52 @@ const currentStyle = () => (navigator.onLine ? mapStyleUrl(currentScheme(), env)
 // The worker files are copied to /public/maplibre by scripts/copy-maplibre-worker.mjs (runs before dev and build).
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
-type Props = { overlay?: Overlay; data: NetworkFC; showPlanned: boolean; onSelectStation?: (id: string) => void; className?: string; interactive?: boolean };
+type Props = { overlay?: Overlay; data: NetworkFC; showPlanned: boolean; onSelectStation?: (id: string) => void; className?: string; interactive?: boolean; threeD?: boolean; on3dError?: () => void };
+
+const ENTRANCE_LAYERS = ["entrance-links", "entrance-ends"];
 
 /** MapLibre network map. Client-only; load it through network-map-lazy so the library stays out of other screens. */
-export function NetworkMap({ overlay, data, showPlanned, onSelectStation, className = "h-80", interactive = true }: Props) {
+export function NetworkMap({ overlay, data, showPlanned, onSelectStation, className = "h-80", interactive = true, threeD = false, on3dError }: Props) {
   const { t } = useLanguage();
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [supported] = useState(webglAvailable); // SSR is off for this component, so the browser check is safe
   const prepared = useMemo(() => prepareNetwork(data, showPlanned), [data, showPlanned]);
-  const latest = useRef({ prepared, onSelectStation, overlay });
+  const three = useRef<ReturnType<typeof createThreeDLayer> | null>(null);
+  const tilted = useRef(false);
+  const latest = useRef({ prepared, onSelectStation, overlay, threeD, on3dError });
   useEffect(() => {
-    latest.current = { prepared, onSelectStation, overlay };
+    latest.current = { prepared, onSelectStation, overlay, threeD, on3dError };
   });
+
+  /** Loads the 3D code on first use, then adds the entrance connectors and Station Models. */
+  async function add3d(m: MapLibreMap) {
+    try {
+      const { createThreeDLayer } = await import("./three-d/three-d-layer");
+      // Meanwhile the user may have gone back to 2D, or the style may be reloading (style.load calls this again).
+      if (map.current !== m || !latest.current.threeD || !m.getSource("net-lines") || m.getSource("entrances")) return;
+      const p = latest.current.prepared;
+      const stations: ModelStation[] = p.stations.features.flatMap((f) =>
+        f.geometry.type === "Point" && f.properties.group === "open"
+          ? [{ id: f.properties.id as string, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], interchange: Boolean(f.properties.interchange) }]
+          : [],
+      );
+      m.addSource("entrances", { type: "geojson", data: p.entrances as never });
+      for (const layer of entranceLayers(currentScheme())) m.addLayer(layer);
+      three.current = createThreeDLayer(m, currentScheme(), stations);
+      m.addLayer(three.current.layer);
+    } catch {
+      latest.current.on3dError?.(); // chunk not cached offline, or three could not start
+    }
+  }
+
+  function remove3d(m: MapLibreMap) {
+    if (!m.getSource("entrances")) return;
+    for (const id of [...ENTRANCE_LAYERS, "three-d"]) if (m.getLayer(id)) m.removeLayer(id);
+    m.removeSource("entrances");
+    three.current = null;
+  }
 
   useEffect(() => {
     if (!box.current || !supported) return;
@@ -57,8 +91,9 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
       const coords = overlayCoords.length ? overlayCoords : p.stations.features.flatMap((f) => (f.geometry.type === "Point" ? [f.geometry.coordinates] : []));
       if (coords.length) {
         const [lons, lats] = [coords.map((c) => c[0]), coords.map((c) => c[1])];
-        m.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: 32, duration: 0 });
+        m.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]], { padding: 32, duration: 0, ...(latest.current.threeD && { pitch: VIEW_3D_PITCH.default }) });
       }
+      if (latest.current.threeD) void add3d(m); // a style reload dropped the 3D layer
     };
     let styled = false;
     let fellBack = !navigator.onLine; // already on the plain background
@@ -100,6 +135,11 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
         const id = m.queryRenderedFeatures(e.point as never, { layers: ["stations"] })[0]?.properties?.id;
         if (typeof id === "string") latest.current.onSelectStation?.(id);
       });
+      // Registered after the circle handler, so a tapped model wins over a circle behind it.
+      m.on("click", (e) => {
+        const id = latest.current.threeD ? three.current?.pick(e.point) : null;
+        if (id) latest.current.onSelectStation?.(id);
+      });
     }
     const dark = matchMedia("(prefers-color-scheme: dark)");
     // diff:false forces a full reload, so style.load fires again and draw() re-adds our layers (a diffed update would silently drop them)
@@ -116,8 +156,26 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
       window.removeEventListener("online", restyle);
       m.remove();
       map.current = null;
+      tilted.current = false; // the next map has not been tilted
     };
   }, [interactive, supported]);
+
+  useEffect(() => {
+    const m = map.current;
+    if (!m || threeD === tilted.current) return; // a map that was never tilted is left alone
+    tilted.current = threeD;
+    const duration = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500;
+    if (threeD) {
+      // The limit is set after the move: setting it first would jump there.
+      m.once("moveend", () => tilted.current && m.setMinPitch(VIEW_3D_PITCH.min));
+      m.easeTo({ pitch: VIEW_3D_PITCH.default, duration });
+      void add3d(m);
+    } else {
+      m.setMinPitch(0);
+      m.easeTo({ pitch: 0, duration });
+      remove3d(m);
+    }
+  }, [threeD]);
 
   useEffect(() => {
     const m = map.current;

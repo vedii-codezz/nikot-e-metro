@@ -8,8 +8,10 @@ Done: tasks 1–11 of the M10 list (all "logic and tests first" and "assets"). S
 - Assets: procedural Station, Interchange and Preview Train meshes; 3D chunk 142 KB gzipped, checked in CI.
 - Offline fallback fix is also on `main` (cherry-picked, deployed).
 
-**Pending (owner): `npm run db:migrate`, then `node scripts/seed.ts`.** This machine cannot resolve the database host. Until the migration runs, `/api/*` fails for any m10 build using that database, so run it before merging.
-Next: UI tasks, starting with the Station Card.
+2026-12-13: owner ran migrate and seed; Gitanjali and Masterda Surya Sen entrances and `/api/network` geometry checked (53/53 Connections follow the track).
+Done since: entrance connectors, tasks 12–15 (Station Card, ViewToggle, `three-d-layer`, picking). Checked in desktop Chromium, not on a phone.
+Gaps: no Line-colour bands on Station Models (DESIGN §6); OpenFreeMap `liberty` already draws 3D buildings once pitched (look at this in the building-heights task).
+Next: Line highlight + camera fly-to.
 
 ## M9 (merged to main 2026-12-12)
 Done: BN "সবচেয়ে কম লাইন বদল"; Share button (query params only, the selected option is not in the link); `/privacy` note; CSS transitions under `motion-safe:` (Framer Motion skipped); PWA (`public/sw.js`, see ARCHITECTURE "Offline"). M10/M11 "Accessibility pass" unticked (ticked by mistake in `33695bd`). Skipped by the owner: self-hosted walking router, fares.

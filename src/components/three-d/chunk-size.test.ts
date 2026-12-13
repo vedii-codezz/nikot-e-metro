@@ -6,15 +6,9 @@ import { expect, it } from "vitest";
 
 const BUDGET = 250_000;
 
-// shortcut: the map layer does not exist yet, so the classes it will need are listed here; point the entry at
-// three-d-layer.ts once that is written.
 const HERE = import.meta.dirname;
 const ID = `${HERE}/chunk-entry.virtual.js`; // exists only inside this build
-const ENTRY = `
-export * from "${HERE}/station-models.ts";
-export * from "${HERE}/preview-train.ts";
-export { WebGLRenderer, Scene, Camera, Matrix4, InstancedMesh, LOD, Raycaster, AmbientLight, DirectionalLight } from "three";
-`;
+const ENTRY = `export * from "${HERE}/three-d-layer.ts"; export * from "${HERE}/preview-train.ts";`; // the Preview Train joins the layer with Journey Preview
 
 it("keeps the 3D chunk under 250 KB gzipped", { timeout: 60_000 }, async () => {
   const result = await build({

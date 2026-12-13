@@ -58,6 +58,13 @@ describe("prepareNetwork", () => {
     expect(by("y").lightCasing).toBe(false);
   });
 
+  it("keeps entrance connectors for open Stations only, and copes with a saved network that has none", () => {
+    const link = (stationId: string) => ({ stationId, coordinates: [[88.3, 22.5], [88.301, 22.501]] as [number, number][] });
+    const n = prepareNetwork({ ...fc, entranceLinks: [link("a"), link("p")] }, true);
+    expect(n.entrances.features).toHaveLength(1);
+    expect(prepareNetwork(fc, true).entrances.features).toEqual([]);
+  });
+
   it("lists legend Lines: open ones always, others only with Show planned", () => {
     expect(prepareNetwork(fc, false).lines.map((l) => l.id)).toEqual(["x", "y"]);
     expect(prepareNetwork(fc, true).lines.map((l) => [l.id, l.group])).toEqual([["x", "open"], ["y", "open"], ["z", "planned"]]);

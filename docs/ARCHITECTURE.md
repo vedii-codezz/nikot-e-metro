@@ -108,7 +108,7 @@ Both features share the libraries below, one WebGL context, and the lazy-loading
 |---|---|
 | Avatar assets (models + textures, compressed) | ≤ ~300 KB |
 | 3D Metro View assets | none: meshes are built in code (owner, 2026-12-12) |
-| 3D JS chunk (gzipped) | < 250 KB, checked in CI by `src/components/three-d/chunk-size.test.ts` (Vite build of the meshes plus the `three` classes the map layer needs): 142 KB on 2026-12-12 with `three` 0.187.0. R3F and drei (M11) not measured |
+| 3D JS chunk (gzipped) | < 250 KB, checked in CI by `src/components/three-d/chunk-size.test.ts` (Vite build of the meshes plus the `three` classes the map layer needs): 143 KB on 2026-12-13 (entry: `three-d-layer.ts` and the Preview Train) with `three` 0.187.0. R3F and drei (M11) not measured |
 | 2D MVP bundle | unchanged: 3D code never imported by 2D routes |
 
 ### Libraries
@@ -127,7 +127,7 @@ Both features share the libraries below, one WebGL context, and the lazy-loading
 | Concern | Approach |
 |---|---|
 | One WebGL context | A single MapLibre `CustomLayerInterface` (`three-d-layer`) owns one `THREE.WebGLRenderer` on the map's GL context; Station Models, Preview Train and avatar are objects in that one scene |
-| Station Models | Procedural meshes, `InstancedMesh` per model type (generic, Interchange; structure variants later); `THREE.LOD` with 3 levels; hidden below zoom 15; pitch default 50°, clamped 45–60° in 3D |
+| Station Models | Procedural meshes, `InstancedMesh` per model type (generic, Interchange; structure variants later); 3 detail levels picked by map zoom (15, 16, 17), since MapLibre gives the layer only a projection matrix and `THREE.LOD` needs a camera distance; hidden below zoom 15; pitch default 50°, clamped 45–60° in 3D |
 | Picking | Raycast on tap/click → Station Card; same Station also selectable from a keyboard list |
 | Line highlight | MapLibre `feature-state` on the Line layer (2D layer, no three.js) |
 | Camera | `map.flyTo` with pitch; `map.jumpTo` when reduced motion is on |
