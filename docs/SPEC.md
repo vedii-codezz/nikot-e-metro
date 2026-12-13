@@ -156,7 +156,7 @@ See the list at the end of TASKS.md (single list, kept in one place).
 | TD9 | Journey Preview shows no clock times, no train frequencies and no positions of real trains; duration is illustrative: scaled to route length, capped at ~20 s, same scale for walking and train so proportions stay honest |
 | TD10 | Auto-fallback to 2D when WebGL is unavailable, 3D < 30 fps for 2 s, or `prefers-reduced-motion` is on; the user may still switch to 3D manually (no auto camera motion then) |
 | TD11 | Everything in the 3D view is reachable without 3D: Station Card = Station Details page, Journey steps list, keyboard Station list |
-| TD12 | 3D Metro View meshes are built in code, so it downloads no model files; its JS chunk is under 250 KB gzipped, lazy-loaded only in 3D view (the avatar keeps its own ~300 KB of assets); instancing + LOD for Station Models |
+| TD12 | 3D Metro View meshes are built in code, so it downloads no model files; its JS chunk is under 250 KB gzipped, lazy-loaded only in 3D view; instancing + LOD for Station Models |
 | TD13 | No external models in the 3D Metro View. Any model file added later is CC0 or self-made, licence recorded per asset |
 | TD14 | If a Line has no verified LineGeometry, the Preview Train follows straight segments between Stations and the leg is marked "approximate path" |
 
@@ -182,8 +182,8 @@ See the list at the end of TASKS.md (single list, kept in one place).
 | AV6 | Avatar Marker replaces the "You are here" pin on all maps |
 | AV7 | Avatar Walker animates along the first and last **`routed`** Walking Legs on Journey Result; facing follows the route heading; duration scaled to distance, capped at ~6 s per leg; plays once, with pause and replay controls. `estimated` legs: dashed straight line, no walker |
 | AV8 | Degrade: 3D → sprite if < 30 fps for 2 s; → Pin Fallback if still < 20 fps, WebGL unavailable, `prefers-reduced-motion` on, or the user picks "Use simple pin" |
-| AV9 | Budgets: avatar model/texture assets ≤ ~300 KB compressed; 3D JS chunk target < ~250 KB gzipped (TODO: measure in M10). 3D code is code-split and loaded only when the 3D Metro View or Avatar Builder is opened; 2D MVP bundle unaffected |
-| AV10 | Parts self-made in Blender; CC0 packs (e.g. Kenney, Quaternius) allowed as a starting point; licence recorded per asset |
+| AV9 | Budgets: 3D JS chunk < ~250 KB gzipped, avatar meshes included; no avatar model or texture files. 3D code is code-split and loaded only when the 3D Metro View or Avatar Builder is opened; 2D MVP bundle unaffected |
+| AV10 | Parts are built in code with three.js, like the Station Models: no model files, no Blender. Plain three.js; other 3D libraries only if something needs them |
 | AV11 | Builder fully keyboard-usable; avatar has EN/BN alt text generated from AvatarConfig |
 | AV12 | All builder strings in EN and BN; skin tones labelled neutrally ("Tone 1…n"), not by ethnicity |
 | AV13 | Offered in Settings and once as a dismissible card after the first Journey Result |

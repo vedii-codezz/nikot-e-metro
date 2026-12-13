@@ -29,7 +29,7 @@ One Next.js app on Vercel. No other backend, queue, cache service, auth or LLM.
 | `src/lib/avatar` (M11) | AvatarConfig schema, storage, Avatar Code, alt text | `zod`, `i18n` (no React, no three) |
 | `src/lib/three-d` (M10) | Preview timeline, camera/fallback decisions (plain data) | `routing` (no React, no three) |
 | `src/components/three-d` (M10) | 3D Metro View: shared MapLibre custom layer, Station Models, Preview Train, 2D/3D toggle | `three`, `maplibre-gl`, `lib/three-d`, `lib/routing` |
-| `src/components/avatar` (M11) | Avatar Builder UI, 3D preview, map layer, Pin Fallback | `three`, `@react-three/fiber`, `@react-three/drei`, `maplibre-gl`, `lib/avatar`, `lib/routing` |
+| `src/components/avatar` (M11) | Avatar Builder UI, 3D preview, map layer, Pin Fallback | `three`, `maplibre-gl`, `lib/avatar`, `lib/routing` |
 | `src/app/api/*` | Route Handlers: validate → call libs → JSON | all `lib` |
 | `src/app/*` pages, `src/components` | UI | `validation`, `i18n`, API via fetch |
 
@@ -106,9 +106,9 @@ Both features share the libraries below, one WebGL context, and the lazy-loading
 
 | Budget | Limit |
 |---|---|
-| Avatar assets (models + textures, compressed) | ≤ ~300 KB |
+| Avatar assets | none: parts are meshes built in code (Q44) |
 | 3D Metro View assets | none: meshes are built in code (owner, 2026-12-12) |
-| 3D JS chunk (gzipped) | < 250 KB, checked in CI by `src/components/three-d/chunk-size.test.ts` (Vite build of the meshes plus the `three` classes the map layer needs): 145 KB on 2026-12-13 (entry: `three-d-layer.ts` and the Preview Train) with `three` 0.187.0. R3F and drei (M11) not measured |
+| 3D JS chunk (gzipped) | < 250 KB, checked in CI by `src/components/three-d/chunk-size.test.ts` (Vite build of the meshes plus the `three` classes the map layer needs): 145 KB on 2026-12-13 (entry: `three-d-layer.ts` and the Preview Train) with `three` 0.187.0. Avatar meshes (M11) count here |
 | 2D MVP bundle | unchanged: 3D code never imported by 2D routes |
 
 ### Libraries
@@ -116,11 +116,8 @@ Both features share the libraries below, one WebGL context, and the lazy-loading
 | Library | Why |
 |---|---|
 | `three` | 3D engine; draws Station Models, Preview Train and avatar inside MapLibre's own WebGL context via one custom layer |
-| `three` `GLTFLoader` + `MeshoptDecoder` (part of three) | Loads compressed `.glb` avatar parts (M11). The 3D Metro View loads no model files: its meshes are built in code |
-| `@react-three/fiber` | Avatar Builder preview as React components (not used inside the map layer, which stays imperative three.js for control over the shared GL context) |
-| `@react-three/drei` | Ready-made glTF loading and camera controls for the Avatar Builder preview |
+| `@react-three/fiber`, `@react-three/drei` | Not installed: the Avatar Builder preview uses plain `three` unless something needs them (Q44) |
 | MapLibre `fill-extrusion` (already installed) | Building context from tile data; no 3D library needed |
-| `@gltf-transform/cli` (dev only, not installed) | Would compress `.glb` files. Not needed for M10 (owner, 2026-12-12); decide again for M11 |
 
 ### 3D Metro View on the map (M10)
 
@@ -148,7 +145,7 @@ Both features share the libraries below, one WebGL context, and the lazy-loading
 - The avatar 3D mode reuses `three-d-layer`; no second WebGL context.
 - All 3D code is loaded with `next/dynamic` (`ssr: false`) only when the 3D Metro View, `/avatar`, or a map with an Avatar Marker is opened; three.js is never in 2D routes' initial bundle.
 - Avatar Walker runs only on `routed` Walking Legs; duration ∝ distance (rate TODO), capped at ~6 s, plays once.
-- No network calls: AvatarConfig stays in `localStorage`; `.glb` parts are static files.
+- No network calls: AvatarConfig stays in `localStorage`.
 
 ## 6. Folder structure (planned)
 
@@ -160,7 +157,6 @@ nikot-e-metro/
 ├── drizzle/                   generated migrations
 ├── scripts/seed.ts
 ├── public/
-│   └── avatar/                (M11) parts/*.glb  LICENSES.md
 └── src/
     ├── app/
     │   ├── layout.tsx  page.tsx              Home / Search
@@ -177,7 +173,7 @@ nikot-e-metro/
     │       └── network/route.ts
     ├── components/                           UI components
     │   ├── three-d/                          (M10) three-d-layer.ts meshes.ts station-models.ts preview-train.ts journey-preview.tsx
-    │   └── avatar/                           (M11) AvatarBuilder.tsx AvatarPreview.tsx avatar-layer.ts avatar-sprite.ts PinFallback.tsx
+    │   └── avatar/                           (M11) AvatarBuilder.tsx AvatarPreview.tsx avatar-meshes.ts avatar-layer.ts avatar-sprite.ts PinFallback.tsx
     └── lib/
         ├── routing/                          PURE (+ *.test.ts)
         ├── walking/

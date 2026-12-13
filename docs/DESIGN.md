@@ -319,14 +319,14 @@ Same card in 2D and 3D. Empty sections are hidden, not shown as "unknown".
 
 #### Avatar presets
 
-**Proposed, awaiting the owner (2026-12-13). Do not use in code until approved.** Ids are what AvatarConfig and the Avatar Code store.
+**Approved (owner, 2026-12-13).** Ids are what AvatarConfig and the Avatar Code store.
 
 | Part | Id | EN | BN | Hex | On light map | On dark map |
 |---|---|---|---|---|---|---|
 | Body shape | `narrow` | Narrow | সরু | | | |
 | Body shape | `medium` | Medium | মাঝারি | | | |
 | Body shape | `broad` | Broad | চওড়া | | | |
-| Body shape | `tall` | Tall | লম্বা | | | |
+| Body shape | `tall` | Tall | উঁচু | | | |
 | Skin tone | `tone-1` | Tone 1 | রং ১ | `#F5D7C0` | | |
 | Skin tone | `tone-2` | Tone 2 | রং ২ | `#E2B392` | | |
 | Skin tone | `tone-3` | Tone 3 | রং ৩ | `#C68E6A` | | |
@@ -341,20 +341,21 @@ Same card in 2D and 3D. Empty sections are hidden, not shown as "unknown".
 | Hair colour | `dark-brown` | Dark brown | গাঢ় বাদামি | `#3F2A1D` | | |
 | Hair colour | `brown` | Brown | বাদামি | `#7A4E2D` | | |
 | Hair colour | `grey` | Grey | ধূসর | `#A7A7A7` | | |
-| Outfit colour | `teal` | Teal | টিল | `#0F8579` | 4.1:1 | 4.3:1 |
-| Outfit colour | `blue` | Blue | নীল | `#3577D4` | 4.1:1 | 4.4:1 |
-| Outfit colour | `red` | Red | লাল | `#D93A45` | 4.1:1 | 4.3:1 |
-| Outfit colour | `orange` | Orange | কমলা | `#C75A0E` | 3.9:1 | 4.6:1 |
-| Outfit colour | `mustard` | Mustard | সর্ষে হলুদ | `#96760A` | 3.9:1 | 4.6:1 |
-| Outfit colour | `violet` | Violet | বেগুনি | `#8A63D2` | 4.0:1 | 4.5:1 |
-| Outfit colour | `pink` | Pink | গোলাপি | `#CE4585` | 4.0:1 | 4.5:1 |
-| Outfit colour | `grey` | Grey | ধূসর | `#6E7A86` | 4.0:1 | 4.5:1 |
+| Outfit colour | `teal` | Teal | সবুজ-নীল | `#019D9A` | 3.0:1 | 5.9:1 |
+| Outfit colour | `blue` | Blue | নীল | `#7486DC` | 3.1:1 | 5.8:1 |
+| Outfit colour | `red` | Red | লাল | `#A43B40` | 5.9:1 | 3.0:1 |
+| Outfit colour | `orange` | Orange | কমলা | `#CE771F` | 3.0:1 | 5.9:1 |
+| Outfit colour | `mustard` | Mustard | সর্ষে হলুদ | `#926920` | 4.5:1 | 4.0:1 |
+| Outfit colour | `violet` | Violet | বেগুনি | `#8D39B2` | 5.7:1 | 3.1:1 |
+| Outfit colour | `pink` | Pink | গোলাপি | `#F94293` | 3.1:1 | 5.8:1 |
+| Outfit colour | `grey` | Grey | ধূসর | `#6C6C6C` | 4.8:1 | 3.7:1 |
 | Accessory | `none` | None | কিছু নয় | | | |
 | Accessory | `bag` | Bag | ব্যাগ | | | |
 | Accessory | `umbrella` | Umbrella | ছাতা | | | |
 
 - Default (nothing chosen yet): `medium`, `tone-3`, `short` `black` hair, `teal` outfit, `none`.
-- Outfit contrast is against the map background colours: `liberty` `#f8f4f0`, `dark` `#0c0c0c`.
+- Outfit contrast is against the map background colours: `liberty` `#f8f4f0`, `dark` `#0c0c0c` (ratios cut, not rounded up).
+- Outfits differ in lightness as well as hue (owner): dark red (L* 40), mid mustard (L* 47), light orange (L* 58). Passing 3:1 on both maps limits L* to about 40–59. Under simulated deuteranopia, protanopia and tritanopia the closest pair of outfits is ΔE00 9 apart.
 
 ## 6. Map
 

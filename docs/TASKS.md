@@ -160,7 +160,7 @@ UI:
 
 ## M11 · Avatar Builder (after M10)
 
-- [ ] Fill avatar preset hex values and names in DESIGN (skin tones, outfits, hair)
+- [x] Fill avatar preset hex values and names in DESIGN (skin tones, outfits, hair); approved (Q45)
 - [ ] `src/lib/avatar/config.ts`: AvatarConfig Zod schema, preset id lists, defaults + tests
 - [ ] `storage.ts`: load/save/delete, corrupt data → null + tests
 - [ ] `code.ts`: Avatar Code export/import + tests (round-trip, tampered, oversize, unknown version)
@@ -209,9 +209,9 @@ UI:
 | Q16 | ~50 Landmarks; 5 categories (enum) | DATA_MODEL §3 |
 | Q17 | < 2 s on 4G; Lighthouse accessibility ≥ 95 | SPEC §7 |
 | Q18 | Noto Sans Bengali | DESIGN §3 |
-| Q19 | Asset budgets = models/textures only (avatar ~300 KB, 3D view ~1.5 MB); separate 3D JS chunk target < ~250 KB gz; 3D view asset budget superseded 2026-12-12 (Q37) | SPEC AV9, ARCHITECTURE §5a |
-| Q20 | Self-made Blender parts; CC0 Kenney/Quaternius as starting point; licence per asset | SPEC AV10, DATA_MODEL §6 |
-| Q21 | 4 per part, 6 skin tones, 8 outfit colours; hex TODO | SPEC AV1, DESIGN §5 |
+| Q19 | Asset budgets = models/textures only (avatar ~300 KB, 3D view ~1.5 MB); separate 3D JS chunk target < ~250 KB gz; 3D view asset budget superseded 2026-12-12 (Q37) | SPEC AV9, ARCHITECTURE §5a; avatar asset budget superseded (Q44) |
+| Q20 | Self-made Blender parts; CC0 Kenney/Quaternius as starting point; licence per asset | SPEC AV10, DATA_MODEL §6; superseded (Q44) |
+| Q21 | 4 per part, 6 skin tones, 8 outfit colours; hex chosen (Q45) | SPEC AV1, DESIGN §5 |
 | Q22 | Sprite < 30 fps / 2 s; pin < 20 fps, no WebGL, or reduced motion | SPEC AV8 |
 | Q23 | Distance-scaled, capped ~6 s, plays once, replay button | SPEC AV7, DESIGN §6 |
 | Q24 | Order: M8 → M9 → M10 3D Metro View → M11 Avatar Builder | TASKS |
@@ -220,7 +220,7 @@ UI:
 | – | Agreed: 75 m/min for both modes; penalty affects route choice only; dark-mode light outline; own line colours | SPEC §8–9, DESIGN §2 |
 | – | New 3D deps approved; sizes confirmed in first M10 task | AGENTS, TASKS M10 |
 | Q27 | 3D Metro View defined: Station Models, Station Card, Journey Preview, 2D default/fallback | SPEC §11 TD1–TD14 |
-| Q28 | Separate budgets: 3D Metro View ~1.5 MB + avatar ~300 KB (≤ ~1.8 MB), both lazy; 3D view asset budget superseded 2026-12-12 (Q37) | SPEC TD12, ARCHITECTURE §5a |
+| Q28 | Separate budgets: 3D Metro View ~1.5 MB + avatar ~300 KB (≤ ~1.8 MB), both lazy; 3D view asset budget superseded 2026-12-12 (Q37) | SPEC TD12, ARCHITECTURE §5a; avatar asset budget superseded (Q44) |
 | Q29 | Generic Station Model + Interchange Model; structure variants in Backlog | SPEC TD3, TASKS Backlog |
 | Q30 | Preview scaled to route length, ≤ ~20 s, one scale for walk + train | SPEC §8, TD9 |
 | Q31 | Moving 2D pin on `routed` walks before M11; no animation on `estimated` | SPEC TD7 |
@@ -237,6 +237,7 @@ UI:
 | Q42 | Keep the dark-style building layer; 3D building opacity 60 % in light and dark (owner, 2026-12-13) | DESIGN §6, TASKS M10 |
 | Q43 | Pressing 3D is a manual switch: with reduced motion it opens without camera motion and falls back at most once if slow; screens that open 3D by themselves start in 2D under reduced motion (owner, 2026-12-13) | TASKS M10 |
 | Q44 | Avatar parts are built in code with three.js (no Blender, no `.glb`); plain three.js rather than R3F/drei unless something needs them; supersedes Q20 (owner, 2026-12-13) | TASKS M11 |
+| Q45 | Avatar presets approved: outfits differ in lightness and hue; BN Teal সবুজ-নীল, Tall উঁচু (owner, 2026-12-13) | DESIGN §5 |
 | – | Building heights: check in M10; skip extrusions if missing, no new data source | SPEC TD6 |
 
 ## Open questions (single list for the project)
@@ -244,4 +245,4 @@ UI:
 | # | Question |
 |---|---|
 
-New questions get the next number (Q45).
+New questions get the next number (Q46).
