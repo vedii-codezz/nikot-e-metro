@@ -186,6 +186,39 @@ describe("NetworkMap", () => {
       expect(halo).toHaveBeenLastCalledWith(expect.objectContaining({ features: [] }));
     });
 
+    it("flies once per choice: not again after a style reload, nor on returning to 3D", async () => {
+      const focus = { id: "stn-a" };
+      const { m, rerender } = await start({ focus });
+      await waitFor(() => expect(m.flyTo).toHaveBeenCalledTimes(1));
+      m.sources.clear();
+      m.layers = [];
+      act(() => m.handlers["style.load"]());
+      await waitFor(() => expect(m.layers).toContain("three-d"));
+      rerender(view({ focus, threeD: false }));
+      rerender(view({ focus }));
+      await waitFor(() => expect(m.layers).toContain("three-d"));
+      expect(m.flyTo).toHaveBeenCalledTimes(1);
+    });
+
+    it("waits for the map to be drawn, or the network fit would undo the flight", async () => {
+      render(view({ focus: { id: "stn-a" } })); // back from the list view
+      const m = state.maps[0];
+      expect(m.flyTo).not.toHaveBeenCalled();
+      act(() => m.handlers["style.load"]());
+      await waitFor(() => expect(m.flyTo).toHaveBeenCalledTimes(1));
+    });
+
+    it("does not fly later to a Station chosen on the 2D map", async () => {
+      const focus = { id: "stn-a" };
+      const { rerender } = render(view({ threeD: false }));
+      const m = state.maps[0];
+      act(() => m.handlers["style.load"]());
+      rerender(view({ threeD: false, focus }));
+      rerender(view({ focus }));
+      await waitFor(() => expect(m.layers).toContain("three-d"));
+      expect(m.flyTo).not.toHaveBeenCalled();
+    });
+
     it("jumps instead when the camera must not move", async () => {
       const { m, rerender } = await start({ autoCamera: false });
       rerender(view({ autoCamera: false, focus: { id: "stn-a" } }));

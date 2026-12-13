@@ -44,6 +44,7 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
   const prepared = useMemo(() => prepareNetwork(data, showPlanned), [data, showPlanned]);
   const three = useRef<ReturnType<typeof createThreeDLayer> | null>(null);
   const tilted = useRef(false);
+  const flown = useRef<object | null>(null); // the choice already acted on: add3d also runs after style reloads
   const latest = useRef({ prepared, onSelectStation, overlay, threeD, on3dError, autoCamera, onSlow, highlightLine, onSelectLine, selectedStation, focus });
   const hovered = useRef<string | null>(null);
   const preview = useRef<PreviewPoint | null>(initialPreview);
@@ -106,8 +107,14 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
 
   function flyTo(m: MapLibreMap) {
     const { threeD: tilted3d, focus: to, autoCamera: fly } = latest.current;
+    if (to === flown.current || !m.getSource("net-lines")) return; // not drawn yet: draw() would refit over the flight
+    if (!tilted3d) {
+      flown.current = to; // chosen on the 2D map: no flight later
+      return;
+    }
     const center = tilted3d && to ? platformOf(to.id) : undefined;
     if (!center) return;
+    flown.current = to;
     // The Station sheet covers the lower part of the screen: bring the map to the top and aim at its upper quarter.
     m.getContainer().scrollIntoView?.({ block: "start", behavior: fly ? "smooth" : "auto" });
     const camera = { center, zoom: FOCUS_ZOOM, offset: [0, -m.getContainer().clientHeight / 4] as [number, number] };
@@ -253,6 +260,7 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
       marker.current = null;
       m.remove();
       map.current = null;
+      flown.current = null;
       tilted.current = false; // the next map has not been tilted
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the helpers read refs only
