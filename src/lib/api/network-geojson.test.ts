@@ -63,4 +63,17 @@ describe("networkGeoJson", () => {
     const all = networkGeoJson(snap, "all").lines[0].stationIds;
     expect(all).toEqual(["a", "b", "c", "d"]); // a-b open, b-c closed, c-d unverified: separate runs, still in source order
   });
+
+  it("links each verified entrance of a shown Station to its platform point", () => {
+    const at = (stationId: string, extra = {}) => ({ stationId, lat: 22.501, lon: 88.301, ...prov, ...extra });
+    const withEntrances = buildSnapshot({
+      ...snap.data,
+      stations: snap.data.stations.map((s) => (s.id === "a" ? { ...s, platformLat: 22.5002, platformLon: 88.3002 } : s)),
+      entrances: [at("a"), at("b"), at("b", { verified: false }), at("d")],
+    });
+    expect(networkGeoJson(withEntrances, "operational").entranceLinks).toEqual([
+      { stationId: "a", coordinates: [[88.301, 22.501], [88.3002, 22.5002]] },
+      { stationId: "b", coordinates: [[88.301, 22.501], [88.3, 22.51]] },
+    ]);
+  });
 });

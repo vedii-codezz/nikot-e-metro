@@ -1,5 +1,6 @@
 // Pure: the /api/network FeatureCollection -> what the map draws (DESIGN §2 and §6). No maplibre import at runtime.
 import type { LayerSpecification } from "maplibre-gl";
+import { VIEW_3D_MIN_ZOOM } from "../routing/config";
 import { needsLightCasing } from "../ui/line-color";
 import type { Scheme } from "./style";
 
@@ -7,7 +8,9 @@ export type StatusGroup = "open" | "under_construction" | "planned" | "closed" |
 export type NetLine = { id: string; nameEn: string; nameBn: string; colorHex: string; status: string; verified: boolean; stationIds: string[] };
 type Geometry = { type: "Point"; coordinates: [number, number] } | { type: "LineString"; coordinates: [number, number][] };
 type Raw = { type: "Feature"; geometry: Geometry; properties: Record<string, unknown> & { kind: "station" | "connection"; status: string; verified: boolean } };
-export type NetworkFC = { type: "FeatureCollection"; features: Raw[]; lines: NetLine[] };
+export type EntranceLink = { stationId: string; coordinates: [number, number][] };
+// entranceLinks is optional: a network saved for offline use before M10 has none.
+export type NetworkFC = { type: "FeatureCollection"; features: Raw[]; lines: NetLine[]; entranceLinks?: EntranceLink[] };
 
 export const statusGroup = (status: string, verified: boolean): StatusGroup =>
   status === "under_construction" || status === "planned" || status === "closed" ? status : verified ? "open" : "unverified";
@@ -34,7 +37,11 @@ export function prepareNetwork(data: NetworkFC, showPlanned: boolean) {
     }
   }
   const lines = data.lines.map((l) => ({ ...l, group: statusGroup(l.status, l.verified) })).filter((l) => showPlanned || l.group === "open");
-  return { stations: fc(stations), connections: fc(connections), lines, groupsPresent: [...present] };
+  const open = new Set(stations.filter((s) => s.properties.group === "open").map((s) => s.properties.id));
+  const entrances = (data.entranceLinks ?? [])
+    .filter((e) => open.has(e.stationId))
+    .map((e): Out => ({ type: "Feature", geometry: { type: "LineString", coordinates: e.coordinates }, properties: {} }));
+  return { stations: fc(stations), connections: fc(connections), entrances: fc(entrances), lines, groupsPresent: [...present] };
 }
 
 const OPEN = ["==", ["get", "group"], "open"] as const;
@@ -59,6 +66,16 @@ export function networkLayers(scheme: Scheme): LayerSpecification[] {
         "circle-stroke-opacity": ["case", OPEN as never, 1, 0.5],
       },
     },
+  ];
+}
+
+/** StationEntrance to platform, over source "entrances": 3D Metro View only. Thin, neutral and dashed, so it never reads as a Line or a walking route. */
+export function entranceLayers(scheme: Scheme): LayerSpecification[] {
+  const color = scheme === "dark" ? "#a8b5ae" : "#5b6b62";
+  return [
+    { id: "entrance-links", type: "line", source: "entrances", minzoom: VIEW_3D_MIN_ZOOM, paint: { "line-color": color, "line-width": 1.5, "line-dasharray": [2, 2] } },
+    // circles on a line source sit on both ends: the entrance and the platform point
+    { id: "entrance-ends", type: "circle", source: "entrances", minzoom: VIEW_3D_MIN_ZOOM, paint: { "circle-radius": 3, "circle-color": color, "circle-stroke-width": 1, "circle-stroke-color": "#ffffff" } },
   ];
 }
 

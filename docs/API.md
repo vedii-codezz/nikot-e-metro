@@ -170,6 +170,7 @@ Query: `z.object({ include: z.enum(['operational', 'all']).default('operational'
 
 - `Point` features for Stations: `{ kind: 'station', id, nameEn, nameBn, lineIds, status, verified }`
 - Top-level `lines[]` (GeoJSON foreign member): `{ id, nameEn, nameBn, colorHex, status, verified, stationIds }` per Line, for the legend and the list view (added in M7). `stationIds` are the Line's included Stations in running order, found by walking its included Connections from a terminus.
+- Top-level `entranceLinks[]` (foreign member, M10): `{ stationId, coordinates: [[entrance], [platform]] }` per verified operational StationEntrance of an included Station. Schematic (a straight segment, not a walking route); the 3D Metro View draws it dashed. Not used for routing.
 - `LineString` features per Connection: `{ kind: 'connection', lineId, colorHex, status, geometrySource }`, geometry sliced from verified LineGeometry (`geometrySource: "line"`), else straight
 
 Cacheable: `Cache-Control: public, s-maxage=86400, stale-while-revalidate=604800` (data changes only on seed/deploy).

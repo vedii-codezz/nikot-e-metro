@@ -357,6 +357,7 @@ Same card in 2D and 3D. Empty sections are hidden, not shown as "unknown".
 | Station Model | One generic low-poly model (structure variants later), neutral `surface` body with a band in each served Line colour; never a replica of the real building |
 | Interchange Model | Taller, `text` (dark: `dark-text`) ring + one band per Line |
 | Line highlight | Selected Line at full opacity and +2 px width; other Lines 30 % opacity |
+| Entrance connectors | Thin (1.5 px) neutral dashed line from each StationEntrance to the platform point, dot at both ends; 3D view, zoom ≥ 15. Schematic, never a walking route (the screen says so) |
 | Selected Station | White halo, camera flies to zoom 16 (instant with reduced motion) |
 | Buildings | `fill-extrusion`, neutral grey ~60 % opacity (light), ~40 % (dark), so Lines stay readable; omitted if tiles lack heights |
 | Walking in preview | Moving 2D pin on `routed` legs (Avatar Walker from M11); `estimated` legs dashed, no motion |

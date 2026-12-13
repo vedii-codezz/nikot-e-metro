@@ -34,5 +34,12 @@ export function networkGeoJson(net: Snapshot, include: "operational" | "all") {
     const links = net.data.connections.filter((c) => c.lineId === l.id && shown(include, c)).map((c): [string, string] => [c.fromStationId, c.toStationId]);
     return { id: l.id, nameEn: l.nameEn, nameBn: l.nameBn, colorHex: l.colorHex, status: l.status, verified: l.verified, stationIds: orderAlongLine(ids, links, rank) };
   });
-  return { type: "FeatureCollection" as const, features, lines };
+  // Another foreign member: one schematic segment from each verified StationEntrance to its Station's platform point. Display only.
+  const entranceLinks = (net.data.entrances ?? []).flatMap((e) => {
+    const s = net.stations.get(e.stationId);
+    if (!s || !visible.has(s.id) || e.status !== "operational" || !e.verified) return [];
+    const p = net.platform(s);
+    return [{ stationId: s.id, coordinates: [[e.lon, e.lat], [p.lon, p.lat]] as [number, number][] }];
+  });
+  return { type: "FeatureCollection" as const, features, lines, entranceLinks };
 }

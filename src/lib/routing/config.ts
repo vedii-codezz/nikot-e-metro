@@ -29,3 +29,7 @@ export const SLICE_SNAP_M = 50;
 /** 3D views fall back to 2D after this long below this frame rate (SPEC TD10). */
 export const MIN_3D_FPS = 30;
 export const SLOW_3D_AFTER_MS = 2000;
+
+/** 3D Metro View (SPEC §8): Station Models and entrance connectors from this zoom. */
+export const VIEW_3D_MIN_ZOOM = 15;
+export const VIEW_3D_PITCH = { default: 50, min: 45, max: 60 };

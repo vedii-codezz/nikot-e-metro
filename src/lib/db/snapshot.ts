@@ -11,6 +11,7 @@ type Prov = { status: StationInput["status"]; verified: boolean };
 export type LineRow = Prov & { id: string; code: string; nameEn: string; nameBn: string; colorHex: string };
 export type StationRow = StationInput & { nameEn: string; nameBn: string; aliases: string[]; platformLat?: number | null; platformLon?: number | null };
 export type GeometryRow = Prov & { lineId: string; part: number; coordinates: Coord[] };
+export type EntranceInput = Prov & { stationId: string; lat: number; lon: number };
 export type InterchangeRow = InterchangeInput & { walkDistanceM: number | null; notesEn: string | null; notesBn: string | null };
 export type NetworkData = {
   lines: LineRow[];
@@ -19,6 +20,7 @@ export type NetworkData = {
   connections: ConnectionInput[];
   interchanges: InterchangeRow[];
   lineGeometries?: GeometryRow[];
+  entrances?: EntranceInput[];
 };
 
 export function buildSnapshot(data: NetworkData) {
@@ -36,6 +38,7 @@ export function buildSnapshot(data: NetworkData) {
     data,
     graph,
     stations,
+    platform,
     /** The Line's track between two Stations, or null when it must be drawn straight. */
     track(lineId: string, fromStationId: string, toStationId: string): Coord[] | null {
       const [from, to] = [stations.get(fromStationId), stations.get(toStationId)];
