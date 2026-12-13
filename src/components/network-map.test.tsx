@@ -35,7 +35,14 @@ class FakeMap {
   removeLayer(id: string) { this.layers = this.layers.filter((l) => l !== id); }
   removeSource(id: string) { this.sources.delete(id); }
   getCanvas() { return { style: {} as CSSStyleDeclaration }; }
-  queryRenderedFeatures = vi.fn(() => [{ properties: { id: "stn-a" } }]);
+  // what a query finds, per layer
+  found: Record<string, Record<string, unknown>[]> = { stations: [{ id: "stn-a" }] };
+  queryRenderedFeatures = vi.fn((_at: unknown, o: { layers: string[] }) => o.layers.flatMap((l) => (this.found[l] ?? []).map((properties) => ({ properties }))));
+  state: Record<string, Record<string, unknown>> = {};
+  setFeatureState({ source, id }: { source: string; id: string }, s: object) { this.state[`${source}/${id}`] = { ...this.state[`${source}/${id}`], ...s }; }
+  removeFeatureState({ source }: { source: string }) { for (const k of Object.keys(this.state)) if (k.startsWith(`${source}/`)) delete this.state[k]; }
+  flyTo = vi.fn();
+  getContainer() { return { clientHeight: 400, scrollIntoView: vi.fn() } as unknown as HTMLElement; }
   remove = vi.fn();
 }
 vi.mock("./three-d/three-d-layer", () => ({
@@ -111,6 +118,71 @@ describe("NetworkMap", () => {
     }
     expect(onSlow).toHaveBeenCalledTimes(1);
     vi.unstubAllGlobals();
+  });
+
+  describe("in 3D: Line highlight and Station camera", () => {
+    const view = (props: Partial<React.ComponentProps<typeof NetworkMap>>) => <LanguageProvider initialLang="en"><NetworkMap data={data} showPlanned={false} threeD {...props} /></LanguageProvider>;
+    const start = async (props: Partial<React.ComponentProps<typeof NetworkMap>> = {}) => {
+      const r = render(view(props));
+      const m = state.maps[0];
+      act(() => m.handlers["style.load"]());
+      await waitFor(() => expect(m.layers).toContain("three-d")); // the 3D code is imported on demand
+      return { ...r, m };
+    };
+
+    it("highlights the chosen Line through feature-state, again after a style reload, and clears it", async () => {
+      const { m, rerender } = await start({ highlightLine: "x" });
+      expect(m.state["net-lines/x"]).toEqual({ highlight: true, dim: false });
+      m.state = {};
+      m.sources.clear();
+      m.layers = [];
+      act(() => m.handlers["style.load"]());
+      await waitFor(() => expect(m.state["net-lines/x"]).toEqual({ highlight: true, dim: false }));
+      rerender(view({ highlightLine: "other" }));
+      expect(m.state["net-lines/x"]).toEqual({ highlight: false, dim: true });
+      rerender(view({ highlightLine: null }));
+      expect(m.state["net-lines/x"]).toEqual({ highlight: false, dim: false });
+    });
+
+    it("highlights on hover, and returns to the chosen Line on leaving", async () => {
+      const { m } = await start();
+      m.layerHandlers["mousemove:line-open"]({ features: [{ properties: { lineId: "x" } }] });
+      expect(m.state["net-lines/x"]).toMatchObject({ highlight: true });
+      m.layerHandlers["mouseleave:line-open"]({});
+      expect(m.state["net-lines/x"]).toMatchObject({ highlight: false });
+    });
+
+    it("toggles a Line on tap, leaving a tapped Station to its own handler", async () => {
+      const onSelectLine = vi.fn();
+      const { m, rerender } = await start({ onSelectLine });
+      m.found = { "line-open": [{ lineId: "x" }] };
+      m.handlers["click"]({ point: { x: 5, y: 5 } });
+      expect(onSelectLine).toHaveBeenLastCalledWith("x");
+      rerender(view({ onSelectLine, highlightLine: "x" }));
+      m.handlers["click"]({ point: { x: 5, y: 5 } });
+      expect(onSelectLine).toHaveBeenLastCalledWith(null);
+      onSelectLine.mockClear();
+      m.found = { stations: [{ id: "stn-a" }], "line-open": [{ lineId: "x" }] };
+      m.handlers["click"]({ point: { x: 5, y: 5 } });
+      expect(onSelectLine).not.toHaveBeenCalled();
+    });
+
+    it("flies to a chosen Station's platform, above the sheet, and marks it", async () => {
+      const { m, rerender } = await start();
+      rerender(view({ focus: { id: "stn-a" }, selectedStation: "stn-a" }));
+      expect(m.flyTo).toHaveBeenLastCalledWith({ center: [88.3001, 22.5001], zoom: 16, offset: [0, -100] });
+      const halo = m.sources.get("halo")!.setData;
+      expect(halo).toHaveBeenLastCalledWith(expect.objectContaining({ features: [expect.objectContaining({ geometry: { type: "Point", coordinates: [88.3001, 22.5001] } })] }));
+      rerender(view({ focus: { id: "stn-a" }, selectedStation: null }));
+      expect(halo).toHaveBeenLastCalledWith(expect.objectContaining({ features: [] }));
+    });
+
+    it("jumps instead when the camera must not move", async () => {
+      const { m, rerender } = await start({ autoCamera: false });
+      rerender(view({ autoCamera: false, focus: { id: "stn-a" } }));
+      expect(m.flyTo).not.toHaveBeenCalled();
+      expect(m.easeTo).toHaveBeenLastCalledWith({ center: [88.3001, 22.5001], zoom: 16, offset: [0, -100], duration: 0 });
+    });
   });
 
   it("reports a 3D view that cannot start", async () => {

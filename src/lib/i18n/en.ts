@@ -134,7 +134,7 @@ export const en = {
     viewMode: "Map view type",
     view2d: "2D",
     view3d: "3D",
-    hint3d: "Zoom in to see the station models. Tap a station for details, or use the list view.",
+    hint3d: "Zoom in to see the station models. Tap a station for details or a line to highlight it, or use the list view.",
     entranceNote: "Dashed lines join station entrances to the platforms. They are not walking routes.",
     failed3d: "The 3D view could not be loaded. Showing the 2D map.",
     slow3d: "3D was running slowly, so the 2D map is shown. You can switch back to 3D.",

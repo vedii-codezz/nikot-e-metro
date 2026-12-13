@@ -51,6 +51,14 @@ describe("prepareNetwork", () => {
     expect(b.properties).toMatchObject({ interchange: true });
   });
 
+  it("keeps zoom at the top of each width, with the highlight inside each stop", () => {
+    for (const layer of networkLayers("light").filter((l) => l.type === "line")) {
+      const width = (layer.paint as { "line-width": unknown[] })["line-width"];
+      expect(width.slice(0, 3)).toEqual(["interpolate", ["linear"], ["zoom"]]);
+      expect(JSON.stringify(width[4])).toContain("highlight");
+    }
+  });
+
   it("flags light-mode casing only for colours that fail 3:1 on the page (Yellow)", () => {
     const n = prepareNetwork(fc, true);
     const by = (id: string) => n.connections.features.find((f) => f.properties.lineId === id)!.properties;
@@ -85,9 +93,10 @@ describe("networkLayers", () => {
     expect(order.indexOf("line-casing")).toBeLessThan(order.indexOf("line-open"));
     expect(order.indexOf("line-open")).toBeLessThan(order.indexOf("stations"));
   });
-  it("draws not-open Lines dashed at 50% opacity", () => {
+  it("draws not-open Lines dashed at 50% opacity unless highlighted or dimmed", () => {
     const l = networkLayers("light").find((x) => x.id === "line-notopen")!;
-    expect(l.paint).toMatchObject({ "line-dasharray": [2, 2], "line-opacity": 0.5 });
+    expect(l.paint).toMatchObject({ "line-dasharray": [2, 2] });
+    expect((l.paint as { "line-opacity": unknown[] })["line-opacity"].at(-1)).toBe(0.5);
   });
   it("casing: Yellow-like only in light mode, every Line in dark mode (DESIGN §2)", () => {
     const light = networkLayers("light").find((x) => x.id === "line-casing")!;

@@ -50,16 +50,20 @@ export function prepareNetwork(data: NetworkFC, showPlanned: boolean) {
 }
 
 const OPEN = ["==", ["get", "group"], "open"] as const;
-const width = (extra: number) => ["interpolate", ["linear"], ["zoom"], 10, 4 + extra, 14, 6 + extra] as never; // 4 px, 6 px from zoom 14
+// Line highlight (3D view, DESIGN §6): the map sets `highlight` on the chosen Line and `dim` on the others.
+const on = (key: "highlight" | "dim") => ["boolean", ["feature-state", key], false];
+const at = (px: number) => ["case", on("highlight"), px + 2, px];
+const width = (extra: number) => ["interpolate", ["linear"], ["zoom"], 10, at(4 + extra), 14, at(6 + extra)] as never; // 4 px, 6 px from zoom 14
+const dimmed = ["case", on("dim"), 0.3, 1] as never;
 
 /** Layers over sources "net-lines" and "net-stations". Casing: Yellow-like only in light mode, every Line in dark mode. */
 export function networkLayers(scheme: Scheme): LayerSpecification[] {
   const casingColor = scheme === "dark" ? "#e6ece8" : (["case", ["get", "lightCasing"], "#162019", "rgba(0,0,0,0)"] as never);
   const round = { "line-cap": "round", "line-join": "round" } as const;
   return [
-    { id: "line-casing", type: "line", source: "net-lines", filter: OPEN as never, layout: round, paint: { "line-color": casingColor, "line-width": width(2) } },
-    { id: "line-open", type: "line", source: "net-lines", filter: OPEN as never, layout: round, paint: { "line-color": ["get", "colorHex"], "line-width": width(0) } },
-    { id: "line-notopen", type: "line", source: "net-lines", filter: ["!=", ["get", "group"], "open"], layout: { "line-join": "round" }, paint: { "line-color": ["get", "colorHex"], "line-width": width(0), "line-dasharray": [2, 2], "line-opacity": 0.5 } },
+    { id: "line-casing", type: "line", source: "net-lines", filter: OPEN as never, layout: round, paint: { "line-color": casingColor, "line-width": width(2), "line-opacity": dimmed } },
+    { id: "line-open", type: "line", source: "net-lines", filter: OPEN as never, layout: round, paint: { "line-color": ["get", "colorHex"], "line-width": width(0), "line-opacity": dimmed } },
+    { id: "line-notopen", type: "line", source: "net-lines", filter: ["!=", ["get", "group"], "open"], layout: { "line-join": "round" }, paint: { "line-color": ["get", "colorHex"], "line-width": width(0), "line-dasharray": [2, 2], "line-opacity": ["case", on("highlight"), 1, on("dim"), 0.3, 0.5] as never } },
     {
       id: "stations", type: "circle", source: "net-stations",
       paint: {
@@ -83,6 +87,12 @@ export function entranceLayers(scheme: Scheme): LayerSpecification[] {
     { id: "entrance-ends", type: "circle", source: "entrances", minzoom: VIEW_3D_MIN_ZOOM, paint: { "circle-radius": 3, "circle-color": color, "circle-stroke-width": 1, "circle-stroke-color": "#ffffff" } },
   ];
 }
+
+/** White halo under the selected Station's model (3D view), over source "halo". The dark rim keeps it visible on a light map. */
+export const haloLayer = (scheme: Scheme): LayerSpecification => ({
+  id: "station-halo", type: "circle", source: "halo",
+  paint: { "circle-radius": 18, "circle-color": "#ffffff", "circle-opacity": 0.85, "circle-stroke-width": 2, "circle-stroke-color": scheme === "dark" ? "#6fb3a0" : "#162019" },
+});
 
 /** Route and "you are here" drawn over the network (mini maps). `dashed` marks estimated or approximate paths. */
 export type Overlay = {

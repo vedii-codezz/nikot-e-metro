@@ -8,8 +8,8 @@ import { LanguageProvider } from "./language-provider";
 vi.mock("@/lib/map/webgl", () => ({ webglAvailable: vi.fn(() => true) }));
 // The real map needs WebGL; this stand-in shows what it was given and lets a test "tap" a Station.
 vi.mock("./network-map-lazy", () => ({
-  NetworkMapLazy: ({ data, showPlanned, onSelectStation, threeD, on3dError, onSlow, autoCamera }: { data: NetworkFC; showPlanned: boolean; onSelectStation: (id: string) => void; threeD: boolean; on3dError: () => void; onSlow?: () => void; autoCamera: boolean }) => (
-    <div data-testid="map" data-3d={String(threeD)} data-camera={String(autoCamera)} data-watched={String(Boolean(onSlow))} data-planned={String(showPlanned)} data-features={data.features.length}>
+  NetworkMapLazy: ({ data, showPlanned, onSelectStation, threeD, on3dError, onSlow, autoCamera, highlightLine, selectedStation, focus }: { highlightLine: string | null; selectedStation: string | null; focus: { id: string } | null; data: NetworkFC; showPlanned: boolean; onSelectStation: (id: string) => void; threeD: boolean; on3dError: () => void; onSlow?: () => void; autoCamera: boolean }) => (
+    <div data-testid="map" data-3d={String(threeD)} data-camera={String(autoCamera)} data-watched={String(Boolean(onSlow))} data-line={highlightLine ?? ""} data-selected={selectedStation ?? ""} data-focus={focus?.id ?? ""} data-planned={String(showPlanned)} data-features={data.features.length}>
       <button onClick={() => onSelectStation("a")}>tap Station A</button>
       <button onClick={on3dError}>break 3D</button>
       <button onClick={onSlow}>be slow</button>
@@ -143,6 +143,23 @@ describe("MapScreen", () => {
     const map = await screen.findByTestId("map");
     await userEvent.click(screen.getByRole("button", { name: "3D" }));
     expect([map.getAttribute("data-3d"), map.getAttribute("data-camera")]).toEqual(["true", "false"]);
+  });
+
+  it("in 3D, the legend Lines are toggle buttons that highlight, and a chosen Station is flown to", async () => {
+    setup();
+    const map = await screen.findByTestId("map");
+    const legend = screen.getByRole("region", { name: "Legend" });
+    expect(within(legend).queryByRole("button")).toBeNull(); // nothing to highlight in 2D
+    await userEvent.click(screen.getByRole("button", { name: "3D" }));
+    const x = within(legend).getByRole("button", { name: "X Line" });
+    await userEvent.click(x);
+    expect([x.getAttribute("aria-pressed"), map.getAttribute("data-line")]).toEqual(["true", "x"]);
+    await userEvent.click(x);
+    expect([x.getAttribute("aria-pressed"), map.getAttribute("data-line")]).toEqual(["false", ""]);
+    await userEvent.click(screen.getByRole("button", { name: "tap Station A" }));
+    expect([map.getAttribute("data-selected"), map.getAttribute("data-focus")]).toEqual(["a", "a"]);
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect([map.getAttribute("data-selected"), map.getAttribute("data-focus")]).toEqual(["", "a"]);
   });
 
   it("is in Bengali", async () => {

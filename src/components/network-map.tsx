@@ -4,7 +4,7 @@ import { GeoJSONSource, Map as MapLibreMap, NavigationControl, setWorkerUrl } fr
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SERVICE_AREA_BBOX as B } from "@/lib/routing/config";
-import { entranceLayers, networkLayers, overlayCollection, overlayLayers, prepareNetwork, type NetworkFC, type Overlay } from "@/lib/map/network-data";
+import { entranceLayers, haloLayer, networkLayers, overlayCollection, overlayLayers, prepareNetwork, type NetworkFC, type Overlay } from "@/lib/map/network-data";
 import { VIEW_3D_PITCH } from "@/lib/routing/config";
 import { watchFrames } from "@/lib/three-d/fallback";
 import { blankStyle, mapStyleUrl, type Scheme } from "@/lib/map/style";
@@ -23,12 +23,16 @@ const currentStyle = () => (navigator.onLine ? mapStyleUrl(currentScheme(), env)
 // The worker files are copied to /public/maplibre by scripts/copy-maplibre-worker.mjs (runs before dev and build).
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
-type Props = { overlay?: Overlay; data: NetworkFC; showPlanned: boolean; onSelectStation?: (id: string) => void; className?: string; interactive?: boolean; threeD?: boolean; on3dError?: () => void; autoCamera?: boolean; onSlow?: () => void };
+type Props = { overlay?: Overlay; data: NetworkFC; showPlanned: boolean; onSelectStation?: (id: string) => void; className?: string; interactive?: boolean; threeD?: boolean; on3dError?: () => void; autoCamera?: boolean; onSlow?: () => void;
+  // 3D view only: the Line to highlight, the Station with a halo, and the Station to fly to (a new object flies again)
+  highlightLine?: string | null; onSelectLine?: (id: string | null) => void; selectedStation?: string | null; focus?: { id: string } | null };
 
-const ENTRANCE_LAYERS = ["entrance-links", "entrance-ends"];
+const FOCUS_ZOOM = 16; // DESIGN §6
+const LAYERS_3D = ["entrance-links", "entrance-ends", "station-halo", "three-d"];
+const LINE_LAYERS = ["line-open", "line-notopen"];
 
 /** MapLibre network map. Client-only; load it through network-map-lazy so the library stays out of other screens. */
-export function NetworkMap({ overlay, data, showPlanned, onSelectStation, className = "h-80", interactive = true, threeD = false, on3dError, autoCamera = true, onSlow }: Props) {
+export function NetworkMap({ overlay, data, showPlanned, onSelectStation, className = "h-80", interactive = true, threeD = false, on3dError, autoCamera = true, onSlow, highlightLine = null, onSelectLine, selectedStation = null, focus = null }: Props) {
   const { t } = useLanguage();
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
@@ -37,10 +41,11 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
   const prepared = useMemo(() => prepareNetwork(data, showPlanned), [data, showPlanned]);
   const three = useRef<ReturnType<typeof createThreeDLayer> | null>(null);
   const tilted = useRef(false);
-  const latest = useRef({ prepared, onSelectStation, overlay, threeD, on3dError, autoCamera, onSlow });
+  const latest = useRef({ prepared, onSelectStation, overlay, threeD, on3dError, autoCamera, onSlow, highlightLine, onSelectLine, selectedStation, focus });
+  const hovered = useRef<string | null>(null);
   const stopWatching = useRef<() => void>(() => {});
   useEffect(() => {
-    latest.current = { prepared, onSelectStation, overlay, threeD, on3dError, autoCamera, onSlow };
+    latest.current = { prepared, onSelectStation, overlay, threeD, on3dError, autoCamera, onSlow, highlightLine, onSelectLine, selectedStation, focus };
   });
 
   /** Loads the 3D code on first use, then adds the entrance connectors and Station Models. */
@@ -57,7 +62,8 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
           return { id, lon: platform[0], lat: platform[1], interchange, bearingDeg, lineColors };
         });
       m.addSource("entrances", { type: "geojson", data: p.entrances as never });
-      for (const layer of entranceLayers(currentScheme())) m.addLayer(layer);
+      m.addSource("halo", { type: "geojson", data: overlayCollection(undefined) as never });
+      for (const layer of [...entranceLayers(currentScheme()), haloLayer(currentScheme())]) m.addLayer(layer);
       const layer = createThreeDLayer(m, currentScheme(), stations);
       three.current = layer;
       m.addLayer(layer.layer);
@@ -66,16 +72,47 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
         { raf: (frame) => requestAnimationFrame(frame), caf: (id) => cancelAnimationFrame(id), idle: () => document.hidden || !layer.hasRendered() },
         () => latest.current.onSlow?.(),
       );
+      applyHighlight(m);
+      markSelected(m);
+      flyTo(m);
     } catch {
       latest.current.on3dError?.(); // chunk not cached offline, or three could not start
     }
   }
 
+  /** The hovered Line, else the chosen one, at full opacity and wider; the others fade. Nothing is highlighted in 2D. */
+  function applyHighlight(m: MapLibreMap) {
+    if (!m.getSource("net-lines")) return;
+    const id = latest.current.threeD ? (hovered.current ?? latest.current.highlightLine) : null;
+    for (const line of latest.current.prepared.lines) m.setFeatureState({ source: "net-lines", id: line.id }, { highlight: id === line.id, dim: id !== null && id !== line.id });
+  }
+
+  const platformOf = (id: string) => latest.current.prepared.stations.features.find((f) => f.properties.id === id)?.properties.platform as [number, number] | undefined;
+
+  function markSelected(m: MapLibreMap) {
+    const source = m.getSource("halo") as GeoJSONSource | undefined;
+    if (!source) return;
+    const at = latest.current.selectedStation ? platformOf(latest.current.selectedStation) : undefined;
+    source.setData({ type: "FeatureCollection", features: at ? [{ type: "Feature", geometry: { type: "Point", coordinates: at }, properties: {} }] : [] });
+  }
+
+  function flyTo(m: MapLibreMap) {
+    const { threeD: tilted3d, focus: to, autoCamera: fly } = latest.current;
+    const center = tilted3d && to ? platformOf(to.id) : undefined;
+    if (!center) return;
+    // The Station sheet covers the lower part of the screen: bring the map to the top and aim at its upper quarter.
+    m.getContainer().scrollIntoView?.({ block: "start", behavior: fly ? "smooth" : "auto" });
+    const camera = { center, zoom: FOCUS_ZOOM, offset: [0, -m.getContainer().clientHeight / 4] as [number, number] };
+    if (fly) m.flyTo(camera);
+    else m.easeTo({ ...camera, duration: 0 });
+  }
+
   function remove3d(m: MapLibreMap) {
     stopWatching.current();
     if (!m.getSource("entrances")) return;
-    for (const id of [...ENTRANCE_LAYERS, "three-d"]) if (m.getLayer(id)) m.removeLayer(id);
+    for (const id of LAYERS_3D) if (m.getLayer(id)) m.removeLayer(id);
     m.removeSource("entrances");
+    m.removeSource("halo");
     three.current = null;
   }
 
@@ -92,7 +129,7 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
     const draw = () => {
       const { prepared: p } = latest.current;
       const scheme = currentScheme();
-      m.addSource("net-lines", { type: "geojson", data: p.connections as never });
+      m.addSource("net-lines", { type: "geojson", data: p.connections as never, promoteId: "lineId" }); // one feature-state per Line
       m.addSource("net-stations", { type: "geojson", data: p.stations as never });
       m.addSource("overlay", { type: "geojson", data: overlayCollection(latest.current.overlay) as never });
       for (const layer of [...networkLayers(scheme), ...overlayLayers(scheme)]) m.addLayer(layer);
@@ -147,9 +184,25 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
       });
       // Registered after the circle handler, so a tapped model wins over a circle behind it.
       m.on("click", (e) => {
-        const id = latest.current.threeD ? three.current?.pick(e.point) : null;
-        if (id) latest.current.onSelectStation?.(id);
+        if (!latest.current.threeD) return;
+        const id = three.current?.pick(e.point);
+        if (id) return latest.current.onSelectStation?.(id);
+        if (m.queryRenderedFeatures(e.point, { layers: ["stations"] }).length) return; // the circle handler has it
+        const { x, y } = e.point;
+        const line = m.queryRenderedFeatures([[x - 6, y - 6], [x + 6, y + 6]], { layers: LINE_LAYERS })[0]?.properties?.lineId; // finger-sized
+        latest.current.onSelectLine?.(typeof line === "string" && line !== latest.current.highlightLine ? line : null);
       });
+      for (const layer of LINE_LAYERS) {
+        m.on("mousemove", layer, (e: { features?: { properties?: Record<string, unknown> }[] }) => {
+          const line = e.features?.[0]?.properties?.lineId;
+          hovered.current = typeof line === "string" ? line : null;
+          applyHighlight(m);
+        });
+        m.on("mouseleave", layer, () => {
+          hovered.current = null;
+          applyHighlight(m);
+        });
+      }
     }
     const dark = matchMedia("(prefers-color-scheme: dark)");
     // diff:false forces a full reload, so style.load fires again and draw() re-adds our layers (a diffed update would silently drop them)
@@ -169,6 +222,7 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
       map.current = null;
       tilted.current = false; // the next map has not been tilted
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the helpers read refs only
   }, [interactive, supported]);
 
   useEffect(() => {
@@ -185,8 +239,23 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
       m.setMinPitch(0);
       m.easeTo({ pitch: 0, duration });
       remove3d(m);
+      applyHighlight(m);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the helpers read refs only
   }, [threeD]);
+
+  // One effect each, so choosing a Line never moves the camera.
+  useEffect(() => {
+    if (map.current) applyHighlight(map.current);
+  }, [highlightLine]);
+  useEffect(() => {
+    if (map.current) markSelected(map.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the helpers read refs only
+  }, [selectedStation]);
+  useEffect(() => {
+    if (map.current) flyTo(map.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the helpers read refs only
+  }, [focus]);
 
   useEffect(() => {
     const m = map.current;

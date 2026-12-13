@@ -17,6 +17,12 @@ export function MapScreen() {
   const [showPlanned, setShowPlanned] = useState(false);
   const [list, setList] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
+  const [focus, setFocus] = useState<{ id: string } | null>(null); // kept after the sheet closes, so the list view can lead back to it
+  const [line, setLine] = useState<string | null>(null);
+  const select = (id: string) => {
+    setSelected(id);
+    setFocus({ id });
+  };
   const mode = useViewMode();
   const { threeD } = mode;
   const prepared = useMemo(() => (api.data ? prepareNetwork(api.data, showPlanned) : null), [api.data, showPlanned]);
@@ -69,7 +75,7 @@ export function MapScreen() {
                 <ol>
                   {stations.map((s) => (
                     <li key={s.id}>
-                      <button type="button" lang={s.name.lang} onClick={() => setSelected(s.id)} className="inline-flex min-h-11 w-full items-center text-left text-primary underline">
+                      <button type="button" lang={s.name.lang} onClick={() => select(s.id)} className="inline-flex min-h-11 w-full items-center text-left text-primary underline">
                         {s.name.text}
                       </button>
                     </li>
@@ -85,7 +91,11 @@ export function MapScreen() {
             <NetworkMapLazy
               data={data}
               showPlanned={showPlanned}
-              onSelectStation={setSelected}
+              onSelectStation={select}
+              highlightLine={line}
+              onSelectLine={setLine}
+              selectedStation={selected}
+              focus={focus}
               className="h-full"
               threeD={threeD}
               autoCamera={mode.autoCamera}
@@ -104,7 +114,13 @@ export function MapScreen() {
         <ul className="flex flex-col gap-2">
           {prepared!.lines.map((l) => (
             <li key={l.id} className="flex flex-wrap items-center gap-2">
-              <LineChip line={l} />
+              {threeD && !list ? (
+                <button type="button" aria-pressed={line === l.id} onClick={() => setLine(line === l.id ? null : l.id)} className={`inline-flex min-h-11 items-center rounded-lg border px-2 ${line === l.id ? "border-primary" : "border-transparent"}`}>
+                  <LineChip line={l} />
+                </button>
+              ) : (
+                <LineChip line={l} />
+              )}
               {l.group !== "open" && <span className="text-sm text-muted">{groupText[l.group]}</span>}
             </li>
           ))}
