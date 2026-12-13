@@ -72,3 +72,4 @@ Stopped before 8 (performance pass, owner).
 - 2026-12-13: preset ids, EN/BN names and colours proposed in DESIGN §5; awaiting the owner. Tasks 2–5 start after approval. Q44: parts built in code, plain three.js.
 - 1 approved (Q45): final outfit colours and BN names in DESIGN §5; SPEC, DATA_MODEL, ARCHITECTURE and AGENTS updated to Q44.
 - 2 done: `lib/avatar/config.ts` (preset ids, strict schema, default).
+- 3 done: `lib/avatar/storage.ts` (load reports corrupt data; save, delete, skip flag; never throws).
