@@ -17,6 +17,8 @@ Gaps: OpenFreeMap `liberty` already draws 3D buildings once pitched (look at thi
 - 1 done: tap/hover or legend button highlights a Line; choosing a Station flies to its platform at zoom 16 (jumps without camera motion) with a halo.
 - 2 done: light style already extrudes buildings; added a 40 % extrusion for the dark style only (3D view).
 - 3 done: "Preview in 3D" on the Journey screen (`three-d/journey-preview.tsx`); train enlarged when zoomed out; Interchange ring. The Bengali banner was not yet checked in a browser (task 6).
+- 4 done: walking pin (Pin Fallback style) on `routed` walks in 2D and 3D; `estimated` walks never move.
+Stopped here (owner): 6–8 not started.
 
 ## M9 (merged to main 2026-12-12)
 Done: BN "সবচেয়ে কম লাইন বদল"; Share button (query params only, the selected option is not in the link); `/privacy` note; CSS transitions under `motion-safe:` (Framer Motion skipped); PWA (`public/sw.js`, see ARCHITECTURE "Offline"). M10/M11 "Accessibility pass" unticked (ticked by mistake in `33695bd`). Skipped by the owner: self-hosted walking router, fares.

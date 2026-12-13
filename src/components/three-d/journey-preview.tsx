@@ -24,8 +24,8 @@ export function JourneyPreview({ legs, overlay }: { legs: PreviewStep[]; overlay
   const pointAt = useCallback(
     (at: number): PreviewPoint | null => {
       const s = sampleTimeline(timeline, at);
-      // Walking legs show nothing here yet.
-      return s?.kind === "metro" ? { kind: s.kind, position: s.position, bearingDeg: s.bearingDeg, colorHex: legs[s.legIndex].colorHex } : null;
+      // The timeline holds no `estimated` walk, so nothing ever moves along one.
+      return s ? { kind: s.kind, position: s.position, bearingDeg: s.bearingDeg, colorHex: legs[s.legIndex].colorHex } : null;
     },
     [legs, timeline],
   );

@@ -115,22 +115,26 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
     else m.easeTo({ ...camera, duration: 0 });
   }
 
-  /** The preview position: the Preview Train in 3D, else a dot in the Line colour. */
+  /** The preview position: a walking pin on a walk; on a ride the Preview Train in 3D, else a dot in the Line colour. */
   function drawPreview(m: MapLibreMap) {
     const p = preview.current;
     const layer = latest.current.threeD ? three.current : null;
-    layer?.setTrain(p ? { lon: p.position[0], lat: p.position[1], bearingDeg: p.bearingDeg, colorHex: p.colorHex ?? "#162019" } : null);
-    if (!p || layer) {
+    const walking = p?.kind === "walk";
+    layer?.setTrain(p && !walking ? { lon: p.position[0], lat: p.position[1], bearingDeg: p.bearingDeg, colorHex: p.colorHex ?? "#162019" } : null);
+    if (!p || (layer && !walking)) {
       marker.current?.pin.remove();
       return;
     }
     if (!marker.current) {
       const dot = document.createElement("div");
       dot.setAttribute("aria-hidden", "true"); // the step text says where the preview is
-      dot.style.cssText = "width:20px;height:20px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #162019";
+      dot.style.cssText = "border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #162019";
       marker.current = { dot, pin: new Marker({ element: dot }) };
     }
-    marker.current.dot.style.backgroundColor = p.colorHex ?? "#162019";
+    // The walking pin looks like the Pin Fallback (DESIGN §6); the Avatar Walker takes its place in M11.
+    const { style } = marker.current.dot;
+    style.width = style.height = walking ? "24px" : "20px";
+    style.backgroundColor = walking ? "var(--accent)" : (p.colorHex ?? "#162019");
     marker.current.pin.setLngLat(p.position).addTo(m);
   }
 

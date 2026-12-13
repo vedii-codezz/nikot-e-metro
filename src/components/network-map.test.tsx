@@ -222,6 +222,20 @@ describe("NetworkMap", () => {
       expect(state.markers[0].on).toBe(false);
     });
 
+    it.each([false, true])("is a walking pin on a walk, with no train (3D: %s)", async (threeD) => {
+      render(view(threeD));
+      act(() => state.maps[0].handlers["style.load"]());
+      if (threeD) await waitFor(() => expect(state.maps[0].layers).toContain("three-d"));
+      act(() => previewRef.current!({ ...ride, kind: "walk" as never, colorHex: undefined as never }));
+      const pin = state.markers.filter((m) => m.on);
+      expect(pin).toHaveLength(1);
+      expect([pin[0].el.style.width, pin[0].el.style.backgroundColor, pin[0].el.getAttribute("aria-hidden")]).toEqual(["24px", "var(--accent)", "true"]);
+      if (threeD) expect(state.trains.at(-1)).toBeNull();
+      // back on a ride, the marker is the small Line-colour dot again (2D) or gone (3D, where the train takes over)
+      act(() => previewRef.current!(ride));
+      expect(state.markers.filter((m) => m.on).map((m) => m.el.style.width)).toEqual(threeD ? [] : ["20px"]);
+    });
+
     it("is the Preview Train in 3D", async () => {
       render(view(true));
       act(() => state.maps[0].handlers["style.load"]());

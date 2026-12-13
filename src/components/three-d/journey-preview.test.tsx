@@ -60,12 +60,13 @@ describe("JourneyPreview", () => {
     expect(screen.getByRole("button", { name: "Play" })).toBeTruthy();
   });
 
-  it("plays, pauses and restarts; the train shows only while riding, in the Line colour", async () => {
+  it("plays, pauses and restarts; a walking pin on the routed walk, then the train in the Line colour", async () => {
     await setup();
     await userEvent.click(screen.getByRole("button", { name: "Play" }));
     tick(1000); // first frame: the clock starts
     tick(2000); // 1 s in: still walking
-    expect(shown.at(-1)).toBeNull();
+    expect(shown.at(-1)).toMatchObject({ kind: "walk", bearingDeg: 0 });
+    expect(shown.at(-1)!.position[1]).toBeCloseTo(22.505, 3); // half way along the walk
     expect(screen.getByTestId("step").textContent).toBe("Walk to Station A");
     tick(4500); // past a third of 5 s (3.3 km at 1.5 s per km is under the 6 s floor)
     expect(shown.at(-1)).toMatchObject({ kind: "metro", colorHex: "#1D4ED8", bearingDeg: 0 });
@@ -76,6 +77,13 @@ describe("JourneyPreview", () => {
     expect(Number(slider().value)).toBeGreaterThan(300);
     await userEvent.click(screen.getByRole("button", { name: "Restart" }));
     expect(slider().value).toBe("0");
+  });
+
+  it("never moves anything along an estimated walk", async () => {
+    await setup([{ ...legs[0], mode: "estimated" as never }, legs[1]]);
+    await userEvent.click(screen.getByRole("button", { name: "Play" }));
+    for (let ms = 1000; ms <= 8000; ms += 500) tick(ms);
+    expect(shown.filter((p) => p?.kind === "walk")).toEqual([]);
   });
 
   it("stops at the end, and Play starts over", async () => {
