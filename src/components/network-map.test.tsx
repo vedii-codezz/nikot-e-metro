@@ -1,9 +1,11 @@
 // @vitest-environment jsdom
 import { act, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { NetworkFC } from "@/lib/map/network-data";
 import type { PreviewPoint } from "@/lib/three-d/timeline";
 import { LanguageProvider } from "./language-provider";
+import { LanguageToggle } from "./language-toggle";
 
 // MapLibre needs WebGL, which jsdom lacks, so the library is replaced by a recorder.
 const state = vi.hoisted(() => ({ maps: [] as FakeMap[], fail: false, fail3d: false, models: [] as unknown[], trains: [] as unknown[], markers: [] as { at?: unknown; on: boolean; el: HTMLElement }[] }));
@@ -80,6 +82,22 @@ const setup = (props: Partial<React.ComponentProps<typeof NetworkMap>> = {}) =>
   render(<LanguageProvider initialLang="en"><NetworkMap data={data} showPlanned={false} {...props} /></LanguageProvider>);
 
 beforeEach(() => { state.maps.length = 0; state.fail = false; state.fail3d = false; state.trains.length = 0; state.markers.length = 0; });
+
+it("names MapLibre's own controls in the app's language", () => {
+  render(<LanguageProvider initialLang="bn"><NetworkMap data={data} showPlanned={false} /></LanguageProvider>);
+  expect(state.maps.at(-1)!.opts.locale).toEqual({ "Map.Title": "ম্যাপ", "NavigationControl.ZoomIn": "বড় করুন", "NavigationControl.ZoomOut": "ছোট করুন" });
+});
+
+it("renames them when the language changes, without making a new map", async () => {
+  render(<LanguageProvider initialLang="en"><LanguageToggle /><NetworkMap data={data} showPlanned={false} /></LanguageProvider>);
+  const box = state.maps.at(-1)!.opts.container as HTMLElement;
+  box.innerHTML = '<canvas class="maplibregl-canvas"></canvas><button class="maplibregl-ctrl-zoom-in"></button><button class="maplibregl-ctrl-zoom-out"></button>';
+  const made = state.maps.length;
+  await userEvent.click(screen.getByRole("button", { name: /বাংলা/ }));
+  expect([...box.children].map((e) => e.getAttribute("aria-label"))).toEqual(["ম্যাপ", "বড় করুন", "ছোট করুন"]);
+  expect(box.children[1].getAttribute("title")).toBe("বড় করুন");
+  expect(state.maps).toHaveLength(made);
+});
 
 it("gives the style's own 3D buildings the design's 60 % opacity, on every style load", () => {
   render(<LanguageProvider initialLang="en"><NetworkMap data={data} showPlanned={false} /></LanguageProvider>);

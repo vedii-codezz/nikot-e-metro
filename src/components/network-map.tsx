@@ -5,6 +5,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { SERVICE_AREA_BBOX as B } from "@/lib/routing/config";
 import { BUILDING_OPACITY, buildingExtrusion, entranceLayers, haloLayer, networkLayers, overlayCollection, overlayLayers, prepareNetwork, type NetworkFC, type Overlay } from "@/lib/map/network-data";
+import type { Dictionary } from "@/lib/i18n";
 import { VIEW_3D_PITCH } from "@/lib/routing/config";
 import { watchFrames } from "@/lib/three-d/fallback";
 import type { PreviewPoint } from "@/lib/three-d/timeline";
@@ -34,6 +35,9 @@ const FOCUS_ZOOM = 16; // DESIGN §6
 const LAYERS_3D = ["buildings-3d", "entrance-links", "entrance-ends", "station-halo", "three-d"];
 const LINE_LAYERS = ["line-open", "line-notopen"];
 
+/** MapLibre's own control names (screen readers read them), from our dictionary. */
+const controlLabels = (t: Dictionary) => ({ "Map.Title": t.map.canvas, "NavigationControl.ZoomIn": t.map.zoomIn, "NavigationControl.ZoomOut": t.map.zoomOut });
+
 /** MapLibre network map. Client-only; load it through network-map-lazy so the library stays out of other screens. */
 export function NetworkMap({ overlay, data, showPlanned, onSelectStation, className = "h-80", interactive = true, threeD = false, on3dError, autoCamera = true, onSlow, highlightLine = null, onSelectLine, selectedStation = null, focus = null, previewRef, initialPreview = null }: Props) {
   const { t } = useLanguage();
@@ -45,13 +49,13 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
   const three = useRef<ReturnType<typeof createThreeDLayer> | null>(null);
   const tilted = useRef(false);
   const flown = useRef<object | null>(null); // the choice already acted on: add3d also runs after style reloads
-  const latest = useRef({ prepared, onSelectStation, overlay, threeD, on3dError, autoCamera, onSlow, highlightLine, onSelectLine, selectedStation, focus });
+  const latest = useRef({ prepared, onSelectStation, overlay, threeD, on3dError, autoCamera, onSlow, highlightLine, onSelectLine, selectedStation, focus, t });
   const hovered = useRef<string | null>(null);
   const preview = useRef<PreviewPoint | null>(initialPreview);
   const marker = useRef<{ pin: Marker; dot: HTMLElement } | null>(null);
   const stopWatching = useRef<() => void>(() => {});
   useEffect(() => {
-    latest.current = { prepared, onSelectStation, overlay, threeD, on3dError, autoCamera, onSlow, highlightLine, onSelectLine, selectedStation, focus };
+    latest.current = { prepared, onSelectStation, overlay, threeD, on3dError, autoCamera, onSlow, highlightLine, onSelectLine, selectedStation, focus, t };
   });
 
   /** Loads the 3D code on first use, then adds the entrance connectors and Station Models. */
@@ -161,6 +165,7 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
         style: currentStyle(),
         bounds: [[B.minLon, B.minLat], [B.maxLon, B.maxLat]],
         interactive,
+        locale: controlLabels(latest.current.t),
         attributionControl: { compact: false, customAttribution: "© OpenStreetMap contributors" },
       });
     map.current = m;
@@ -299,6 +304,16 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
       previewRef.current = null;
     };
   }, [previewRef]);
+
+  // `locale` only reaches new maps; after a language switch rename the controls in place, keeping the camera.
+  useEffect(() => {
+    const labels = controlLabels(t);
+    for (const [selector, label] of [[".maplibregl-canvas", labels["Map.Title"]], [".maplibregl-ctrl-zoom-in", labels["NavigationControl.ZoomIn"]], [".maplibregl-ctrl-zoom-out", labels["NavigationControl.ZoomOut"]]]) {
+      const el = box.current?.querySelector(selector);
+      el?.setAttribute("aria-label", label);
+      if (el?.tagName === "BUTTON") el.setAttribute("title", label);
+    }
+  }, [t]);
 
   // One effect each, so choosing a Line never moves the camera.
   useEffect(() => {

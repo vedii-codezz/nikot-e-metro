@@ -14,7 +14,7 @@ import { ViewToggle } from "../view-toggle";
 
 export type PreviewStep = PreviewLeg & { step?: string; colorHex?: string };
 const SLIDER = 1000;
-const REDRAW = 200; // React re-renders at most this many times per playback; the map moves every frame
+const REDRAW = 100; // one slider step each // React re-renders at most this many times per playback; the map moves every frame
 
 export function JourneyPreview({ legs, overlay }: { legs: PreviewStep[]; overlay: Overlay }) {
   const { t } = useLanguage();
