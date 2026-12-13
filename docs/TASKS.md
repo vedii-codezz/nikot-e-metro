@@ -130,7 +130,7 @@ Plan (owner approved the milestone; order matters):
 
 Logic and tests first:
 - [x] Install `three` (R3F/drei wait for M11; `@gltf-transform/cli` skipped, owner 2026-12-12); 3D chunk 142 KB gzipped vs < ~250 KB target
-- [ ] Drizzle: `line_geometries` + migration (`drizzle/0002`; `station_entrances` exists since M3). Code done; owner still to run `db:migrate` and the seed
+- [x] Drizzle: `line_geometries` + migration (`drizzle/0002`; `station_entrances` exists since M3); owner ran `db:migrate` and the seed (2026-12-13)
 - [x] Collect LineGeometry from OSM per Line, cite refs: `data/seed/line_geometries.csv` (all 5 Lines; loading it needs the `line_geometries` table)
 - [x] Collect StationEntrances (optional, verified only): `subway_entrance` within 300 m, OSM ids recorded (203 kept)
 - [x] `src/lib/routing/bearing.ts`: `bearingDeg`, `pointAlong` + tests
@@ -144,7 +144,8 @@ Assets:
 - [x] Size test: 3D JS chunk < ~250 KB gzipped (fails CI): 142 KB; repoint its entry at `three-d-layer.ts` when written
 
 UI:
-- [ ] Station Card component (2D first, from Station Details data)
+- [x] Station Card component (2D first, from Station Details data): it is the existing `StationSheet` + `StationDetails`, the same card in 2D and 3D (Q38)
+- [x] Entrance-to-platform dashed connectors: `entranceLinks` in `/api/network`, drawn in the 3D view (owner, 2026-12-13)
 - [ ] 2D/3D ViewToggle + map pitch, lazy-load 3D chunk
 - [ ] `three-d-layer` custom layer with instanced Station Models + LOD, zoom ≥ 15, pitch 50° (45–60°)
 - [ ] Tap picking → Station Card; keyboard Station list
@@ -229,6 +230,7 @@ UI:
 | Q35 | Reference: ~₹8–10k Android, 4 GB RAM; DevTools 4× CPU + Fast 4G | SPEC §8 |
 | Q36 | Line geometry snap distance 50 m; preview 1.5 s per km, clamped to 6–20 s | SPEC §8 |
 | Q37 | 3D Metro View uses procedural meshes and no model files; its only budget is a 3D JS chunk < 250 KB gzipped; `@gltf-transform/cli` skipped for M10 | SPEC TD12–TD13, ARCHITECTURE §5a |
+| Q38 | The Station Card is `StationSheet` + `StationDetails` in `src/components/`; no `three-d/StationCard.tsx`, which would put a card the 2D map needs behind the lazy 3D chunk | TASKS M10 |
 | – | Building heights: check in M10; skip extrusions if missing, no new data source | SPEC TD6 |
 
 ## Open questions (single list for the project)

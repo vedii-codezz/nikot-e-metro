@@ -28,7 +28,7 @@ One Next.js app on Vercel. No other backend, queue, cache service, auth or LLM.
 | `src/lib/i18n` | EN/BN string dictionaries, name picker | Nothing |
 | `src/lib/avatar` (M11) | AvatarConfig schema, storage, Avatar Code, alt text | `zod`, `i18n` (no React, no three) |
 | `src/lib/three-d` (M10) | Preview timeline, camera/fallback decisions (plain data) | `routing` (no React, no three) |
-| `src/components/three-d` (M10) | 3D Metro View: shared MapLibre custom layer, Station Models, Preview Train, Station Card, 2D/3D toggle | `three`, `maplibre-gl`, `lib/three-d`, `lib/routing` |
+| `src/components/three-d` (M10) | 3D Metro View: shared MapLibre custom layer, Station Models, Preview Train, 2D/3D toggle | `three`, `maplibre-gl`, `lib/three-d`, `lib/routing` |
 | `src/components/avatar` (M11) | Avatar Builder UI, 3D preview, map layer, Pin Fallback | `three`, `@react-three/fiber`, `@react-three/drei`, `maplibre-gl`, `lib/avatar`, `lib/routing` |
 | `src/app/api/*` | Route Handlers: validate → call libs → JSON | all `lib` |
 | `src/app/*` pages, `src/components` | UI | `validation`, `i18n`, API via fetch |
@@ -176,7 +176,7 @@ nikot-e-metro/
     │       ├── journey/route.ts
     │       └── network/route.ts
     ├── components/                           UI components
-    │   ├── three-d/                          (M10) three-d-layer.ts meshes.ts station-models.ts preview-train.ts StationCard.tsx ViewToggle.tsx JourneyPreviewControls.tsx
+    │   ├── three-d/                          (M10) three-d-layer.ts meshes.ts station-models.ts preview-train.ts ViewToggle.tsx JourneyPreviewControls.tsx
     │   └── avatar/                           (M11) AvatarBuilder.tsx AvatarPreview.tsx avatar-layer.ts avatar-sprite.ts PinFallback.tsx
     └── lib/
         ├── routing/                          PURE (+ *.test.ts)
