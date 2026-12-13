@@ -63,3 +63,4 @@ Nothing queued. Waiting on the owner: MRK terms review, TalkBack run, mini-map c
 - Mini map on the owner's phone: owner will report.
 - Q42, Q43 answered: 3D buildings 60 % opacity in both styles (the style's own layer too, so also on the flat map).
 - 6 done: BN banner checked in Chromium, light and dark: exact text, conjuncts correct, drawn with Noto Sans Bengali (no system fallback). "আবার শুরু" (owner).
+- `/journey` no longer raises the URL-data insight (`instant = false`); `/nearest` has the same one and is unchanged.
