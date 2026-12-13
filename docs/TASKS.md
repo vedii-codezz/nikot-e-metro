@@ -164,7 +164,7 @@ UI:
 - [x] `src/lib/avatar/config.ts`: AvatarConfig Zod schema, preset id lists, defaults + tests
 - [x] `storage.ts`: load/save/delete, corrupt data → null + tests
 - [x] `code.ts`: Avatar Code export/import + tests (round-trip, tampered, oversize, unknown version)
-- [ ] `alt-text.ts`: EN/BN description from AvatarConfig + tests
+- [x] `alt-text.ts`: EN/BN description from AvatarConfig + tests
 - [ ] Plain three.js; install `@react-three/fiber` / `@react-three/drei` only if something needs them (Q44)
 - [ ] Avatar parts built in code with three.js, like the Station Models: no Blender, no `.glb` (Q44)
 - [ ] Size test: no avatar asset files, so the avatar meshes count in the 3D JS chunk test (Q44)

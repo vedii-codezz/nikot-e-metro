@@ -143,6 +143,21 @@ export const en = {
     slow3d: "3D was running slowly, so the 2D map is shown. You can switch back to 3D.",
     motion3d: "Motion is reduced on this device, so the 2D map is shown. You can switch to 3D.",
   },
+  avatar: {
+    bodyShape: { narrow: "Narrow", medium: "Medium", broad: "Broad", tall: "Tall" },
+    skinTone: { "tone-1": "Tone 1", "tone-2": "Tone 2", "tone-3": "Tone 3", "tone-4": "Tone 4", "tone-5": "Tone 5", "tone-6": "Tone 6" },
+    hair: {
+      short: (colour: string) => `short ${colour.toLowerCase()} hair`,
+      shoulder: (colour: string) => `shoulder-length ${colour.toLowerCase()} hair`,
+      long: (colour: string) => `long ${colour.toLowerCase()} hair`,
+      bun: (colour: string) => `${colour.toLowerCase()} hair in a bun`,
+    },
+    hairColour: { black: "Black", "dark-brown": "Dark brown", brown: "Brown", grey: "Grey" },
+    outfitColour: { teal: "Teal", blue: "Blue", red: "Red", orange: "Orange", mustard: "Mustard", violet: "Violet", pink: "Pink", grey: "Grey" },
+    accessory: { none: "None", bag: "Bag", umbrella: "Umbrella" },
+    alt: (a: { body: string; tone: string; hair: string; outfit: string; accessory: string | null }) =>
+      `Avatar: ${a.body.toLowerCase()} build, ${a.tone.toLowerCase()}, ${a.hair}, ${a.outfit.toLowerCase()} outfit${a.accessory ? `, ${a.accessory.toLowerCase()}` : ""}`,
+  },
   preview: {
     open: "Preview in 3D",
     close: "Close preview",

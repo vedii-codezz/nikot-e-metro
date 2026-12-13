@@ -145,6 +145,21 @@ export const bn: typeof en = {
     slow3d: "3D ধীরে চলছিল, তাই 2D ম্যাপ দেখানো হচ্ছে। আপনি আবার 3D-তে ফিরতে পারেন।",
     motion3d: "এই ডিভাইসে অ্যানিমেশন কমানো আছে, তাই 2D ম্যাপ দেখানো হচ্ছে। আপনি 3D-তে যেতে পারেন।",
   },
+  avatar: {
+    bodyShape: { narrow: "সরু", medium: "মাঝারি", broad: "চওড়া", tall: "উঁচু" },
+    skinTone: { "tone-1": "রং ১", "tone-2": "রং ২", "tone-3": "রং ৩", "tone-4": "রং ৪", "tone-5": "রং ৫", "tone-6": "রং ৬" },
+    hair: {
+      short: (colour: string) => `ছোট ${colour} চুল`,
+      shoulder: (colour: string) => `কাঁধ পর্যন্ত ${colour} চুল`,
+      long: (colour: string) => `লম্বা ${colour} চুল`,
+      bun: (colour: string) => `খোঁপা করা ${colour} চুল`,
+    },
+    hairColour: { black: "কালো", "dark-brown": "গাঢ় বাদামি", brown: "বাদামি", grey: "ধূসর" },
+    outfitColour: { teal: "সবুজ-নীল", blue: "নীল", red: "লাল", orange: "কমলা", mustard: "সর্ষে হলুদ", violet: "বেগুনি", pink: "গোলাপি", grey: "ধূসর" },
+    accessory: { none: "কিছু নয়", bag: "ব্যাগ", umbrella: "ছাতা" },
+    alt: (a: { body: string; tone: string; hair: string; outfit: string; accessory: string | null }) =>
+      `অবতার: ${a.body} গড়ন, ত্বকের ${a.tone}, ${a.hair}, ${a.outfit} পোশাক${a.accessory ? `, ${a.accessory}` : ""}`,
+  },
   preview: {
     open: "3D-তে প্রিভিউ দেখুন",
     close: "প্রিভিউ বন্ধ করুন",

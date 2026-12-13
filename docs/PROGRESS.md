@@ -74,3 +74,5 @@ Stopped before 8 (performance pass, owner).
 - 2 done: `lib/avatar/config.ts` (preset ids, strict schema, default).
 - 3 done: `lib/avatar/storage.ts` (load reports corrupt data; save, delete, skip flag; never throws).
 - 4 done: `lib/avatar/code.ts`; longest valid code 224 characters, limit 300 (DATA_MODEL).
+- 5 done: `lib/avatar/alt-text.ts`, words in `en.ts`/`bn.ts`; BN template words (অবতার, গড়ন, পোশাক, চুল, ত্বকের, খোঁপা করা) await the owner.
+Stopped after task 5 (owner).
