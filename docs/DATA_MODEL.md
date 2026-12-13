@@ -203,11 +203,11 @@ export const stationEntrances = pgTable('station_entrances', {
 Lives only in the browser. **No DB table, no API endpoint, never sent to the server.** Planned file: `src/lib/avatar/config.ts`.
 
 ```ts
-export const AvatarConfig = z.object({
+export const AvatarConfig = z.strictObject({ // unknown keys are rejected, not dropped
   v: z.literal(1),                                   // schema version, bump on breaking change
   bodyShape: z.enum(BODY_SHAPE_IDS),                  // 4 presets
   skinTone: z.enum(SKIN_TONE_IDS),                    // 'tone-1'…'tone-6', hex in DESIGN §5
-  hair: z.object({ style: z.enum(HAIR_STYLE_IDS), colour: z.enum(HAIR_COLOUR_IDS) }), // 4 + 4 presets
+  hair: z.strictObject({ style: z.enum(HAIR_STYLE_IDS), colour: z.enum(HAIR_COLOUR_IDS) }), // 4 + 4 presets
   outfitColour: z.enum(OUTFIT_COLOUR_IDS),           // 8 presets, ids not free hex
   accessory: z.enum(['none', 'bag', 'umbrella']),
   marker: z.enum(['avatar', 'pin']).default('avatar'), // user's "Use simple pin" choice
