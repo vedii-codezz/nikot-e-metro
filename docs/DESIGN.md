@@ -99,7 +99,7 @@ Non-operational Lines/Stations on the Network Map: 50 % opacity + dashed stroke 
 
 - Text ≥ 4.5:1, large text and UI/graphics ≥ 3:1.
 - Touch targets ≥ 44×44 px.
-- Full keyboard path; visible focus ring (`primary` / `dark-primary`, 2 px, offset 2 px; ≥ 6.4:1).
+- Full keyboard path; visible focus ring (`primary` / `dark-primary`, 2 px, offset 2 px; ≥ 6.4:1). Exception: the map's zoom buttons stay white in both schemes, so their ring sits inside the button (offset −2 px) in the light `primary` (owner, 2026-12-13).
 - Map is never the only way: every map view has a list equivalent (Stations list, Journey steps).
 - Geolocation denied → clear message + Landmark Search fallback, never a dead end.
 - Live region (`aria-live="polite"`) announces search results count and Journey ready.
