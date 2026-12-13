@@ -43,7 +43,9 @@ class FakeMap {
   setFeatureState({ source, id }: { source: string; id: string }, s: object) { this.state[`${source}/${id}`] = { ...this.state[`${source}/${id}`], ...s }; }
   removeFeatureState({ source }: { source: string }) { for (const k of Object.keys(this.state)) if (k.startsWith(`${source}/`)) delete this.state[k]; }
   flyTo = vi.fn();
-  getStyle = () => ({ layers: [{ id: "building", type: "fill", source: "tiles", "source-layer": "building" }] });
+  styleLayers = [{ id: "building", type: "fill", source: "tiles", "source-layer": "building" }];
+  getStyle = () => ({ layers: this.styleLayers });
+  setPaintProperty = vi.fn();
   getContainer() { return { clientHeight: 400, scrollIntoView: vi.fn() } as unknown as HTMLElement; }
   remove = vi.fn();
 }
@@ -78,6 +80,17 @@ const setup = (props: Partial<React.ComponentProps<typeof NetworkMap>> = {}) =>
   render(<LanguageProvider initialLang="en"><NetworkMap data={data} showPlanned={false} {...props} /></LanguageProvider>);
 
 beforeEach(() => { state.maps.length = 0; state.fail = false; state.fail3d = false; state.trains.length = 0; state.markers.length = 0; });
+
+it("gives the style's own 3D buildings the design's 60 % opacity, on every style load", () => {
+  render(<LanguageProvider initialLang="en"><NetworkMap data={data} showPlanned={false} /></LanguageProvider>);
+  const m = state.maps.at(-1)!;
+  m.styleLayers = [{ id: "building-3d", type: "fill-extrusion", source: "tiles", "source-layer": "building" }];
+  act(() => m.handlers["style.load"]());
+  m.sources.clear();
+  m.layers = [];
+  act(() => m.handlers["style.load"]());
+  expect(m.setPaintProperty.mock.calls).toEqual(Array(2).fill(["building-3d", "fill-extrusion-opacity", 0.6]));
+});
 
 describe("NetworkMap", () => {
   it("creates one map with a visible OpenStreetMap attribution and labels the region", () => {

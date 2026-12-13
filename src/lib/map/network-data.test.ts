@@ -128,7 +128,7 @@ describe("buildingExtrusion", () => {
   const flat = { id: "building", type: "fill", source: "tiles", "source-layer": "building" } as const;
 
   it("extrudes the tiles' buildings by their own heights when the style only draws them flat (OpenFreeMap dark)", () => {
-    expect(buildingExtrusion([flat])).toMatchObject({ type: "fill-extrusion", source: "tiles", "source-layer": "building", minzoom: 14, paint: { "fill-extrusion-height": ["get", "render_height"], "fill-extrusion-opacity": 0.4 } });
+    expect(buildingExtrusion([flat])).toMatchObject({ type: "fill-extrusion", source: "tiles", "source-layer": "building", minzoom: 14, paint: { "fill-extrusion-height": ["get", "render_height"], "fill-extrusion-opacity": 0.6 } });
   });
   it("adds nothing when the style already extrudes (liberty), or has no buildings (offline background)", () => {
     expect(buildingExtrusion([flat, { ...flat, id: "building-3d", type: "fill-extrusion" }])).toBeNull();

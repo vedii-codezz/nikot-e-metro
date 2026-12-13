@@ -149,10 +149,10 @@ UI:
 - [x] `three-d-layer` custom layer with instanced Station Models + LOD, zoom ≥ 15, pitch 50° (45–60°); detail level by zoom; Line-colour bands, platform position and track bearing added 2026-12-13 (the Interchange Model's text ring followed with Journey Preview)
 - [x] Tap picking → Station Card; keyboard Station list (the existing List view)
 - [x] Line highlight (`feature-state`) + camera fly-to / jump (legend Lines are the keyboard path)
-- [x] Check OpenFreeMap tiles for building heights; if present, `fill-extrusion` in 3D view, else skip: tiles have `render_height`; `liberty` already extrudes it (0.8 opacity, DESIGN says ~60 %, left as is), `dark` did not, so the 3D view adds that layer
+- [x] Check OpenFreeMap tiles for building heights; if present, `fill-extrusion` in 3D view, else skip: tiles have `render_height`; `liberty` already extrudes it, `dark` did not, so the 3D view adds that layer; both at 60 % (Q42)
 - [x] Journey Preview: Preview Train, play/pause/scrub, "not live" banner, step text; Interchange Model text ring
 - [x] Moving 2D pin on `routed` walking legs in preview (Avatar Walker hook in M11)
-- [x] Auto-fallback to 2D + notice; manual 3D toggle (see Q43)
+- [x] Auto-fallback to 2D + notice; manual 3D toggle (Q43)
 - [ ] EN/BN strings; check "যাত্রার প্রিভিউ – লাইভ নয়" renders correctly in Noto Sans Bengali in the browser (not the terminal)
 - [ ] Accessibility pass (keyboard, screen reader, reduced motion, dark mode)
 - [ ] Performance pass on the reference device class (SPEC §8): DevTools 4× CPU + Fast 4G, and a real ~₹8–10k Android if available
@@ -234,13 +234,13 @@ UI:
 | Q39 | Station Model detail level by map zoom 15 / 16 / 17, not `THREE.LOD` (owner, 2026-12-13) | ARCHITECTURE §5a |
 | Q40 | Station Models stand at the platform point; the 2D circle stays at `lat`/`lon` (owner, 2026-12-13) | SPEC TD2 |
 | Q41 | Toggle labels are "2D" / "3D" in both languages (owner, 2026-12-13) | i18n test |
+| Q42 | Keep the dark-style building layer; 3D building opacity 60 % in light and dark (owner, 2026-12-13) | DESIGN §6, TASKS M10 |
+| Q43 | Pressing 3D is a manual switch: with reduced motion it opens without camera motion and falls back at most once if slow; screens that open 3D by themselves start in 2D under reduced motion (owner, 2026-12-13) | TASKS M10 |
 | – | Building heights: check in M10; skip extrusions if missing, no new data source | SPEC TD6 |
 
 ## Open questions (single list for the project)
 
 | # | Question |
 |---|---|
-| Q42 | Buildings: (a) keep the 40 % extrusion added for the dark style only? (b) `liberty`'s own `building-3d` is 0.8 opacity (DESIGN §6 says ~60 %) and also drawn on the 2D map (SPEC TD6 means the 3D view). Hide it in 2D, change the opacity, or accept? |
-| Q43 | On the map, pressing 3D counts as a manual switch: with reduced motion it opens 3D without camera motion; if 3D then runs slowly it falls back once, and pressing 3D again keeps it. Screens that open 3D by themselves (Journey Preview) fall back to 2D under reduced motion. OK? |
 
 New questions get the next number (Q44).

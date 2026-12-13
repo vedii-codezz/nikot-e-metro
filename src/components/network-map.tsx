@@ -4,7 +4,7 @@ import { GeoJSONSource, Map as MapLibreMap, Marker, NavigationControl, setWorker
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { SERVICE_AREA_BBOX as B } from "@/lib/routing/config";
-import { buildingExtrusion, entranceLayers, haloLayer, networkLayers, overlayCollection, overlayLayers, prepareNetwork, type NetworkFC, type Overlay } from "@/lib/map/network-data";
+import { BUILDING_OPACITY, buildingExtrusion, entranceLayers, haloLayer, networkLayers, overlayCollection, overlayLayers, prepareNetwork, type NetworkFC, type Overlay } from "@/lib/map/network-data";
 import { VIEW_3D_PITCH } from "@/lib/routing/config";
 import { watchFrames } from "@/lib/three-d/fallback";
 import type { PreviewPoint } from "@/lib/three-d/timeline";
@@ -171,6 +171,8 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
       m.addSource("net-stations", { type: "geojson", data: p.stations as never });
       m.addSource("overlay", { type: "geojson", data: overlayCollection(latest.current.overlay) as never });
       for (const layer of [...networkLayers(scheme), ...overlayLayers(scheme)]) m.addLayer(layer);
+      // Again after every style reload: the style brings its own opacity back.
+      for (const l of m.getStyle().layers) if (l.type === "fill-extrusion") m.setPaintProperty(l.id, "fill-extrusion-opacity", BUILDING_OPACITY);
       // With a route, frame the route; otherwise the whole network.
       const overlayCoords = overlayCollection(latest.current.overlay).features.flatMap((f) => (f.geometry.type === "Point" ? [f.geometry.coordinates] : f.geometry.coordinates));
       const coords = overlayCoords.length ? overlayCoords : p.stations.features.flatMap((f) => (f.geometry.type === "Point" ? [f.geometry.coordinates] : []));
