@@ -5,7 +5,7 @@ import type { NetworkFC } from "@/lib/map/network-data";
 import { LanguageProvider } from "./language-provider";
 
 // MapLibre needs WebGL, which jsdom lacks, so the library is replaced by a recorder.
-const state = vi.hoisted(() => ({ maps: [] as FakeMap[], fail: false, fail3d: false }));
+const state = vi.hoisted(() => ({ maps: [] as FakeMap[], fail: false, fail3d: false, models: [] as unknown[] }));
 class FakeMap {
   handlers: Record<string, (e?: unknown) => void> = {};
   layerHandlers: Record<string, (e: unknown) => void> = {};
@@ -39,7 +39,8 @@ class FakeMap {
   remove = vi.fn();
 }
 vi.mock("./three-d/three-d-layer", () => ({
-  createThreeDLayer: () => {
+  createThreeDLayer: (_map: unknown, _scheme: unknown, stations: unknown[]) => {
+    state.models = stations;
     if (state.fail3d) throw new Error("no 3D");
     return { layer: { id: "three-d" }, pick: () => null };
   },
@@ -52,7 +53,7 @@ const { NetworkMap } = await import("./network-map");
 const data: NetworkFC = {
   type: "FeatureCollection",
   features: [
-    { type: "Feature", geometry: { type: "Point", coordinates: [88.3, 22.5] }, properties: { kind: "station", id: "stn-a", nameEn: "A", nameBn: "এ", lineIds: ["x"], status: "operational", verified: true } },
+    { type: "Feature", geometry: { type: "Point", coordinates: [88.3, 22.5] }, properties: { kind: "station", id: "stn-a", nameEn: "A", nameBn: "এ", lineIds: ["x"], platform: [88.3001, 22.5001], bearingDeg: 45, status: "operational", verified: true } },
     { type: "Feature", geometry: { type: "LineString", coordinates: [[88.3, 22.5], [88.31, 22.51]] }, properties: { kind: "connection", lineId: "x", colorHex: "#1D4ED8", status: "operational", verified: true, geometrySource: "straight" } },
   ],
   lines: [{ id: "x", nameEn: "X", nameBn: "এক্স", colorHex: "#1D4ED8", status: "operational", verified: true, stationIds: ["stn-a"] }],
@@ -85,6 +86,7 @@ describe("NetworkMap", () => {
     act(() => m.handlers["style.load"]());
     await waitFor(() => expect(m.layers).toEqual(expect.arrayContaining(["entrance-links", "entrance-ends", "three-d"])));
     expect(m.easeTo).toHaveBeenLastCalledWith(expect.objectContaining({ pitch: 50 }));
+    expect(state.models).toEqual([{ id: "stn-a", lon: 88.3001, lat: 22.5001, interchange: false, bearingDeg: 45, lineColors: ["#1D4ED8"] }]);
     rerender(view(false));
     expect(m.layers).not.toContain("three-d");
     expect(m.layers).not.toContain("entrance-links");

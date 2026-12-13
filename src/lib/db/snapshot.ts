@@ -1,9 +1,9 @@
 // Network data → routing graph + lookups, cached per server instance (DATA_MODEL "Routing graph": read once, invalidated
 // on deploy). `buildSnapshot` and `cachedLoader` are pure so tests use fictional rows; only `loadSnapshot` touches the DB.
-import type { Coord } from "../routing/bearing";
+import { bearingDeg, type Coord } from "../routing/bearing";
 import { SLICE_SNAP_M } from "../routing/config";
 import { buildGraph } from "../routing/graph";
-import { sliceLine } from "../routing/slice-line";
+import { sliceLine, trackBearingAt } from "../routing/slice-line";
 import type { ConnectionInput, InterchangeInput, StationInput, StationLineInput } from "../routing/types";
 import { fetchNetworkData } from "./network-data";
 
@@ -39,6 +39,20 @@ export function buildSnapshot(data: NetworkData) {
     graph,
     stations,
     platform,
+    /** The way the track runs at a Station: its Line's geometry, else towards a neighbouring Station, else north. */
+    bearingAt(stationId: string): number {
+      const s = stations.get(stationId);
+      if (!s) return 0;
+      for (const lineId of lineIds.get(stationId) ?? []) {
+        const found = trackBearingAt(parts.get(lineId) ?? [], platform(s), SLICE_SNAP_M);
+        if (found !== null) return found;
+      }
+      const link = data.connections.find((c) => c.fromStationId === stationId || c.toStationId === stationId);
+      const next = link && stations.get(link.fromStationId === stationId ? link.toStationId : link.fromStationId);
+      if (!next) return 0;
+      const [a, b] = [platform(s), platform(next)];
+      return bearingDeg([a.lon, a.lat], [b.lon, b.lat]);
+    },
     /** The Line's track between two Stations, or null when it must be drawn straight. */
     track(lineId: string, fromStationId: string, toStationId: string): Coord[] | null {
       const [from, to] = [stations.get(fromStationId), stations.get(toStationId)];

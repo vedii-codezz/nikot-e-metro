@@ -48,11 +48,12 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
       // Meanwhile the user may have gone back to 2D, or the style may be reloading (style.load calls this again).
       if (map.current !== m || !latest.current.threeD || !m.getSource("net-lines") || m.getSource("entrances")) return;
       const p = latest.current.prepared;
-      const stations: ModelStation[] = p.stations.features.flatMap((f) =>
-        f.geometry.type === "Point" && f.properties.group === "open"
-          ? [{ id: f.properties.id as string, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], interchange: Boolean(f.properties.interchange) }]
-          : [],
-      );
+      const stations: ModelStation[] = p.stations.features
+        .filter((f) => f.properties.group === "open")
+        .map((f) => {
+          const { id, platform, interchange, bearingDeg, lineColors } = f.properties as Omit<ModelStation, "lon" | "lat"> & { platform: [number, number] };
+          return { id, lon: platform[0], lat: platform[1], interchange, bearingDeg, lineColors };
+        });
       m.addSource("entrances", { type: "geojson", data: p.entrances as never });
       for (const layer of entranceLayers(currentScheme())) m.addLayer(layer);
       three.current = createThreeDLayer(m, currentScheme(), stations);

@@ -38,7 +38,7 @@ describe("networkGeoJson", () => {
   it("writes Station Points as [lon, lat] with names and Line ids", () => {
     const a = kinds(networkGeoJson(snap, "all"), "station")[0];
     expect(a.geometry).toEqual({ type: "Point", coordinates: [88.3, 22.5] });
-    expect(a.properties).toEqual({ kind: "station", id: "a", nameEn: "A", nameBn: "a-bn", lineIds: ["x"], status: "operational", verified: true });
+    expect(a.properties).toEqual({ kind: "station", id: "a", nameEn: "A", nameBn: "a-bn", lineIds: ["x"], platform: [88.3, 22.5], bearingDeg: 0, status: "operational", verified: true });
   });
 
   it("draws Connections straight between their Stations, in the Line colour, labelled straight", () => {
@@ -62,6 +62,20 @@ describe("networkGeoJson", () => {
   it("orders each Line's Stations along its Connections, and with 'all' keeps runs split by a closed Connection", () => {
     const all = networkGeoJson(snap, "all").lines[0].stationIds;
     expect(all).toEqual(["a", "b", "c", "d"]); // a-b open, b-c closed, c-d unverified: separate runs, still in source order
+  });
+
+  it("gives each Station its platform point and the track bearing there", () => {
+    const eastWest: [number, number][] = [[88.29, 22.5002], [88.31, 22.5002]];
+    const tracked = buildSnapshot({
+      ...snap.data,
+      stations: snap.data.stations.map((s) => (s.id === "a" ? { ...s, platformLat: 22.5002, platformLon: 88.3002 } : s)),
+      lineGeometries: [{ lineId: "x", part: 0, coordinates: eastWest, ...prov }],
+    });
+    const [a, b] = kinds(networkGeoJson(tracked, "operational"), "station");
+    expect(a.properties.platform).toEqual([88.3002, 22.5002]);
+    expect(a.properties.bearingDeg).toBe(90);
+    expect(a.geometry).toEqual({ type: "Point", coordinates: [88.3, 22.5] }); // the 2D circle does not move
+    expect(b.properties.bearingDeg).toBeCloseTo(178.9, 1); // about 1 km off that track: straight towards its neighbour, A, to the south
   });
 
   it("links each verified entrance of a shown Station to its platform point", () => {

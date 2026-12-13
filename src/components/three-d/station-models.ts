@@ -20,6 +20,14 @@ export function stationModel(scheme: Scheme): BufferGeometry[] {
   ];
 }
 
+/** A band in a Line's colour (DESIGN §6): 1 m high, just outside the walls. White, so the instance colour shows as it is. */
+export function bandModel(interchange: boolean): BufferGeometry[] {
+  const ring = (w: number, d: number) => box("#ffffff", [w, d, 1], [0, 0, 0]);
+  return interchange
+    ? [merge(ring(14.8, 36.8), ring(36.8, 14.8)), merge(ring(14.8, 36.8), ring(36.8, 14.8)), merge(ring(36.8, 36.8))]
+    : [merge(ring(16.8, 30.8)), merge(ring(16.8, 30.8)), merge(ring(18.8, 32.8))];
+}
+
 /** Two crossing halls under a taller centre: reads as "Lines meet here" from any side. */
 export function interchangeModel(scheme: Scheme): BufferGeometry[] {
   const c = PALETTE[scheme];

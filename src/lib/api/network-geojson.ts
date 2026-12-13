@@ -4,18 +4,21 @@ import { orderAlongLine } from "./line-order";
 
 type Point = { type: "Point"; coordinates: [number, number] };
 type Line = { type: "LineString"; coordinates: [number, number][] };
-type Feature = { type: "Feature"; geometry: Point | Line; properties: Record<string, string | boolean | string[]> & { kind: "station" | "connection" } };
+type Feature = { type: "Feature"; geometry: Point | Line; properties: Record<string, string | boolean | number | string[] | number[]> & { kind: "station" | "connection" } };
 
 const shown = (include: "operational" | "all", row: { status: string; verified: boolean }) => include === "all" || (row.status === "operational" && row.verified);
 
 export function networkGeoJson(net: Snapshot, include: "operational" | "all") {
   const stations = net.data.stations.filter((s) => shown(include, s));
   const visible = new Set(stations.map((s) => s.id));
-  const features: Feature[] = stations.map((s) => ({
-    type: "Feature",
-    geometry: { type: "Point", coordinates: [s.lon, s.lat] },
-    properties: { kind: "station", id: s.id, nameEn: s.nameEn, nameBn: s.nameBn, lineIds: net.lineIdsOf(s.id), status: s.status, verified: s.verified },
-  }));
+  const features: Feature[] = stations.map((s) => {
+    const p = net.platform(s); // where the 3D Station Model stands; the 2D circle stays at lat/lon
+    return {
+      type: "Feature",
+      geometry: { type: "Point", coordinates: [s.lon, s.lat] },
+      properties: { kind: "station", id: s.id, nameEn: s.nameEn, nameBn: s.nameBn, lineIds: net.lineIdsOf(s.id), platform: [p.lon, p.lat], bearingDeg: Math.round(net.bearingAt(s.id) * 10) / 10, status: s.status, verified: s.verified },
+    };
+  });
   for (const c of net.data.connections) {
     const [a, b] = [net.stations.get(c.fromStationId), net.stations.get(c.toStationId)];
     if (!a || !b || !shown(include, c) || !visible.has(a.id) || !visible.has(b.id)) continue;

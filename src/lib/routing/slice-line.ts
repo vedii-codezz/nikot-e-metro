@@ -1,5 +1,5 @@
 // The piece of a Line's geometry between two Stations (DATA_MODEL "LineGeometry slicing"). Display only: routing uses Connections.
-import { toPoint, type Coord } from "./bearing";
+import { bearingDeg, toPoint, type Coord } from "./bearing";
 import { haversineM } from "./haversine";
 import type { Point } from "./types";
 
@@ -20,6 +20,19 @@ function project(line: Coord[], p: Point): Projection | null {
     if (!best || offsetM < best.offsetM) best = { coordinate, at: i + u, offsetM };
   }
   return best;
+}
+
+/** Heading of the track segment nearest `p`, over every part; null when none passes within `maxOffsetM`. */
+export function trackBearingAt(parts: Coord[][], p: Point, maxOffsetM: number): number | null {
+  const [best] = parts
+    .flatMap((line) => {
+      const near = project(line, p);
+      return near && near.offsetM <= maxOffsetM ? [{ line, near }] : [];
+    })
+    .sort((x, y) => x.near.offsetM - y.near.offsetM);
+  if (!best) return null;
+  const i = Math.min(Math.floor(best.near.at), best.line.length - 2); // the last vertex belongs to the last segment
+  return bearingDeg(best.line[i], best.line[i + 1]);
 }
 
 /**

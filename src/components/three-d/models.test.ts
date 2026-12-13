@@ -1,7 +1,7 @@
 import { Box3, Vector3, type BufferGeometry } from "three";
 import { describe, expect, it } from "vitest";
 import { previewTrain } from "./preview-train";
-import { interchangeModel, stationModel } from "./station-models";
+import { bandModel, interchangeModel, stationModel } from "./station-models";
 
 const triangles = (g: BufferGeometry) => g.index!.count / 3;
 const bounds = (g: BufferGeometry) => new Box3().setFromBufferAttribute(g.getAttribute("position") as never);
@@ -46,4 +46,17 @@ it("gives the Preview Train the Line colour it is handed, pointing north", () =>
   const train = previewTrain("#123456");
   expect(train.material.vertexColors).toBe(true);
   expect(size(train.levels[0]).y).toBeGreaterThan(size(train.levels[0]).x * 3);
+});
+
+it.each([[false, stationModel], [true, interchangeModel]] as const)("has a white band a little wider than the walls at each detail level (interchange: %s)", (interchange, model) => {
+  const bands = bandModel(interchange);
+  expect(bands).toHaveLength(3);
+  for (const [level, band] of bands.entries()) {
+    expect(Array.from(band.getAttribute("color").array).every((c) => c === 1)).toBe(true); // takes the Line colour as it is
+    expect(bounds(band).min.z).toBeCloseTo(0, 5);
+    expect(size(band).z).toBeCloseTo(1, 5);
+    const walls = level === 2 ? size(model("light")[2]).x : interchange ? 36 : 16;
+    expect(size(band).x).toBeGreaterThan(walls);
+    expect(size(band).x).toBeLessThan(walls + 1.5);
+  }
 });

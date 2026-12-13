@@ -58,6 +58,13 @@ describe("prepareNetwork", () => {
     expect(by("y").lightCasing).toBe(false);
   });
 
+  it("passes each Station's platform point, bearing and open Line colours to the 3D view", () => {
+    const n = prepareNetwork({ ...fc, features: fc.features.map((f) => (f.properties.id === "b" ? { ...f, properties: { ...f.properties, lineIds: ["x", "z"], platform: [88.301, 22.501], bearingDeg: 45 } } : f)) }, false);
+    const [a, b] = n.stations.features;
+    expect(b.properties).toMatchObject({ platform: [88.301, 22.501], bearingDeg: 45, lineColors: ["#FACC15"] }); // z is not open
+    expect(a.properties).toMatchObject({ platform: [88.3, 22.5], bearingDeg: 0 }); // a network saved before M10 has neither
+  });
+
   it("keeps entrance connectors for open Stations only, and copes with a saved network that has none", () => {
     const link = (stationId: string) => ({ stationId, coordinates: [[88.3, 22.5], [88.301, 22.501]] as [number, number][] });
     const n = prepareNetwork({ ...fc, entranceLinks: [link("a"), link("p")] }, true);

@@ -1,13 +1,18 @@
 // The one MapLibre custom layer of the 3D Metro View (ARCHITECTURE §5a): instanced Station Models in the map's own GL context.
 // Scene units are metres from ORIGIN: x east, y north, z up.
-import { AmbientLight, Camera, DirectionalLight, InstancedMesh, Matrix4, MeshLambertMaterial, Raycaster, Scene, Vector3, WebGLRenderer } from "three";
+import { AmbientLight, Camera, Color, DirectionalLight, InstancedMesh, Matrix4, MeshLambertMaterial, Raycaster, Scene, Vector3, WebGLRenderer } from "three";
+import type { BufferGeometry } from "three";
 import type { CustomLayerInterface, Map as MapLibreMap } from "maplibre-gl";
 import { VIEW_3D_MIN_ZOOM } from "../../lib/routing/config";
 import { mercator, mercatorPerMetre } from "../../lib/three-d/mercator";
-import { interchangeModel, stationModel, type Scheme } from "./station-models";
+import { bandModel, interchangeModel, stationModel, type Scheme } from "./station-models";
 
 export const THREE_D_LAYER = "three-d";
-export type ModelStation = { id: string; lon: number; lat: number; interchange: boolean };
+/** `lon`/`lat`: the platform point. `bearingDeg`: the way the track runs there. */
+export type ModelStation = { id: string; lon: number; lat: number; interchange: boolean; bearingDeg: number; lineColors: string[] };
+
+const BAND_Z = 2; // first band, metres above ground
+const BAND_STEP = 1.3;
 
 const ORIGIN = mercator(88.36, 22.57); // central Kolkata: keeps the numbers small for the GPU
 const UNIT = mercatorPerMetre(22.57); // under 0.2 % off anywhere in the service area
@@ -24,22 +29,37 @@ export function createThreeDLayer(map: MapLibreMap, scheme: Scheme, stations: Mo
   scene.add(new AmbientLight("#ffffff", 1.6), sun);
   const camera = new Camera();
   const material = new MeshLambertMaterial({ vertexColors: true, flatShading: true });
-  const geometries = [stationModel(scheme), interchangeModel(scheme)];
-  // One InstancedMesh per model type and detail level.
-  const meshes = geometries.flatMap((levels, type) => {
-    const here = stations.filter((s) => s.interchange === (type === 1));
-    if (!here.length) return [];
-    return levels.map((geometry, level) => {
-      const mesh = new InstancedMesh(geometry, material, here.length);
-      here.forEach((s, i) => {
-        const p = mercator(s.lon, s.lat);
-        mesh.setMatrixAt(i, new Matrix4().makeTranslation((p.x - ORIGIN.x) / UNIT, (ORIGIN.y - p.y) / UNIT, 0));
-      });
-      mesh.computeBoundingSphere(); // picking misses without it
-      mesh.frustumCulled = false; // three cannot derive a frustum from MapLibre's matrix reliably
-      scene.add(mesh);
-      return { mesh, level, ids: here.map((s) => s.id) };
+  const bandMaterial = new MeshLambertMaterial({ vertexColors: true, flatShading: true });
+  const geometries: BufferGeometry[] = [];
+  // Meshes are built facing north; a bearing turns clockwise, three's z rotation the other way.
+  const place = (s: ModelStation, height: number) => {
+    const p = mercator(s.lon, s.lat);
+    return new Matrix4().makeTranslation((p.x - ORIGIN.x) / UNIT, (ORIGIN.y - p.y) / UNIT, height).multiply(new Matrix4().makeRotationZ((-s.bearingDeg * Math.PI) / 180));
+  };
+  const instanced = (geometry: BufferGeometry, mat: MeshLambertMaterial, level: number, items: { station: ModelStation; height: number; color?: string }[]) => {
+    const mesh = new InstancedMesh(geometry, mat, items.length);
+    items.forEach(({ station, height, color }, i) => {
+      mesh.setMatrixAt(i, place(station, height));
+      if (color) mesh.setColorAt(i, new Color(color));
     });
+    if (mat === bandMaterial) mesh.name = "band";
+    mesh.computeBoundingSphere(); // picking misses without it
+    mesh.frustumCulled = false; // three cannot derive a frustum from MapLibre's matrix reliably
+    scene.add(mesh);
+    return { mesh, level, ids: items.map((i) => i.station.id) };
+  };
+  // Per model type and detail level: one InstancedMesh for the models, one for their Line-colour bands.
+  const meshes = [false, true].flatMap((interchange) => {
+    const here = stations.filter((s) => s.interchange === interchange);
+    if (!here.length) return [];
+    const models = (interchange ? interchangeModel : stationModel)(scheme);
+    const bands = bandModel(interchange);
+    geometries.push(...models, ...bands);
+    const served = here.flatMap((station) => station.lineColors.map((color, i) => ({ station, color, height: BAND_Z + i * BAND_STEP })));
+    return [
+      ...models.map((g, level) => instanced(g, material, level, here.map((station) => ({ station, height: 0 })))),
+      ...(served.length ? bands.map((g, level) => instanced(g, bandMaterial, level, served)) : []),
+    ];
   });
   const show = () => {
     const level = levelForZoom(map.getZoom());
@@ -61,12 +81,14 @@ export function createThreeDLayer(map: MapLibreMap, scheme: Scheme, stations: Mo
       camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
       if (!show() || !renderer) return;
       renderer.resetState();
+      renderer.clearDepth(); // stations sit inside extruded buildings, which would hide their walls and bands
       renderer.render(scene, camera);
     },
     onRemove() {
       for (const m of meshes) m.mesh.dispose();
-      geometries.flat().forEach((g) => g.dispose());
+      geometries.forEach((g) => g.dispose());
       material.dispose();
+      bandMaterial.dispose();
       renderer?.dispose();
       renderer = null;
     },
@@ -84,5 +106,5 @@ export function createThreeDLayer(map: MapLibreMap, scheme: Scheme, stations: Mo
     return meshes.find((m) => m.mesh === hit.object)!.ids[hit.instanceId!];
   }
 
-  return { layer, pick };
+  return { layer, pick, scene };
 }

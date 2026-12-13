@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Coord } from "./bearing";
-import { sliceLine } from "./slice-line";
+import { trackBearingAt, sliceLine } from "./slice-line";
 
 // Fictional Line running north, with a branch going east from 22.52.
 const trunk: Coord[] = [[88.3, 22.5], [88.3, 22.51], [88.3, 22.52], [88.3, 22.53]];
@@ -38,5 +38,24 @@ describe("sliceLine", () => {
     ["the ends are on different parts", [trunk.slice(0, 2), branch], at(88.3, 22.5), at(88.32, 22.52)],
   ])("falls back to a straight segment when %s", (_why, parts, from, to) => {
     expect(slice(parts, from, to)).toEqual({ source: "straight", coordinates: [[from.lon, from.lat], [to.lon, to.lat]] });
+  });
+});
+
+describe("trackBearingAt", () => {
+  // Fictional track: north up the 88.3 meridian, then due east.
+  const bend: [number, number][] = [[88.3, 22.5], [88.3, 22.51], [88.31, 22.51]];
+
+  it("gives the heading of the segment nearest the point, including at both ends", () => {
+    expect(trackBearingAt([bend], { lat: 22.505, lon: 88.3001 }, 50)).toBeCloseTo(0, 1);
+    expect(trackBearingAt([bend], { lat: 22.5101, lon: 88.305 }, 50)).toBeCloseTo(90, 1);
+    expect(trackBearingAt([bend], { lat: 22.51, lon: 88.31 }, 50)).toBeCloseTo(90, 1);
+    expect(trackBearingAt([bend], { lat: 22.5, lon: 88.3 }, 50)).toBeCloseTo(0, 1);
+  });
+
+  it("takes the nearest part, and is null when no track is close enough", () => {
+    const far: [number, number][] = [[88.4, 22.5], [88.41, 22.5]];
+    expect(trackBearingAt([far, bend], { lat: 22.505, lon: 88.3 }, 50)).toBeCloseTo(0, 1);
+    expect(trackBearingAt([bend], { lat: 22.505, lon: 88.302 }, 50)).toBeNull();
+    expect(trackBearingAt([], { lat: 22.5, lon: 88.3 }, 50)).toBeNull();
   });
 });

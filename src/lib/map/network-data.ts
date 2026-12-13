@@ -22,6 +22,7 @@ export function prepareNetwork(data: NetworkFC, showPlanned: boolean) {
   const groupOf = (f: Raw) => statusGroup(f.properties.status, f.properties.verified);
   const keep = (f: Raw) => showPlanned || groupOf(f) === "open";
   const colorOf = new Map(data.lines.map((l) => [l.id, l.colorHex]));
+  const openLines = new Set(data.lines.filter((l) => statusGroup(l.status, l.verified) === "open").map((l) => l.id));
   const present = new Set<StatusGroup>();
   const stations: Out[] = [];
   const connections: Out[] = [];
@@ -30,7 +31,11 @@ export function prepareNetwork(data: NetworkFC, showPlanned: boolean) {
     if (group !== "open") present.add(group);
     if (f.properties.kind === "station") {
       const lineIds = f.properties.lineIds as string[];
-      stations.push({ ...f, properties: { id: f.properties.id, nameEn: f.properties.nameEn, nameBn: f.properties.nameBn, group, interchange: lineIds.length > 1, ringColor: colorOf.get(lineIds[0]) ?? "#162019" } });
+      stations.push({ ...f, properties: { id: f.properties.id, nameEn: f.properties.nameEn, nameBn: f.properties.nameBn, group, interchange: lineIds.length > 1, ringColor: colorOf.get(lineIds[0]) ?? "#162019",
+        // For the 3D view. A network saved for offline use before M10 has no platform or bearing.
+        platform: f.properties.platform ?? f.geometry.coordinates, bearingDeg: f.properties.bearingDeg ?? 0,
+        lineColors: lineIds.filter((id) => openLines.has(id)).map((id) => colorOf.get(id)!),
+      } });
     } else {
       const colorHex = String(f.properties.colorHex);
       connections.push({ ...f, properties: { lineId: f.properties.lineId, colorHex, group, lightCasing: needsLightCasing(colorHex) } });
