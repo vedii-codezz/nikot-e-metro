@@ -16,7 +16,9 @@ describe("dictionaries", () => {
   it("have no empty strings, and every BN string is Bengali text (no English left in as a placeholder)", () => {
     for (const [key, v] of leaves(bn)) if (typeof v === "string") {
       expect(v.trim(), key).not.toBe("");
-      expect(v, key).toMatch(/[ঀ-৿]/);
+      // "2D" / "3D" are written the same way in Bengali (owner, 2026-12-13, Q41).
+      if (key !== "map.view2d" && key !== "map.view3d") expect(v, key).toMatch(/[ঀ-৿]/);
+      else expect(v, key).toMatch(/^[23]D$/);
     }
     for (const [key, v] of leaves(en)) if (typeof v === "string") expect(v.trim(), key).not.toBe("");
   });
