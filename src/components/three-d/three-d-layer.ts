@@ -67,6 +67,7 @@ export function createThreeDLayer(map: MapLibreMap, scheme: Scheme, stations: Mo
     return level !== null;
   };
   let renderer: WebGLRenderer | null = null;
+  let rendered = false; // the first frame carries the shader compile
 
   const layer: CustomLayerInterface = {
     id: THREE_D_LAYER,
@@ -83,6 +84,7 @@ export function createThreeDLayer(map: MapLibreMap, scheme: Scheme, stations: Mo
       renderer.resetState();
       renderer.clearDepth(); // stations sit inside extruded buildings, which would hide their walls and bands
       renderer.render(scene, camera);
+      rendered = true;
     },
     onRemove() {
       for (const m of meshes) m.mesh.dispose();
@@ -106,5 +108,5 @@ export function createThreeDLayer(map: MapLibreMap, scheme: Scheme, stations: Mo
     return meshes.find((m) => m.mesh === hit.object)!.ids[hit.instanceId!];
   }
 
-  return { layer, pick, scene };
+  return { layer, pick, scene, hasRendered: () => rendered };
 }

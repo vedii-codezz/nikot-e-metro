@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { SERVICE_AREA_BBOX as B } from "@/lib/routing/config";
 import { entranceLayers, networkLayers, overlayCollection, overlayLayers, prepareNetwork, type NetworkFC, type Overlay } from "@/lib/map/network-data";
 import { VIEW_3D_PITCH } from "@/lib/routing/config";
+import { watchFrames } from "@/lib/three-d/fallback";
 import { blankStyle, mapStyleUrl, type Scheme } from "@/lib/map/style";
 import { webglAvailable } from "@/lib/map/webgl";
 import { useLanguage } from "./language-provider";
@@ -22,12 +23,12 @@ const currentStyle = () => (navigator.onLine ? mapStyleUrl(currentScheme(), env)
 // The worker files are copied to /public/maplibre by scripts/copy-maplibre-worker.mjs (runs before dev and build).
 setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
-type Props = { overlay?: Overlay; data: NetworkFC; showPlanned: boolean; onSelectStation?: (id: string) => void; className?: string; interactive?: boolean; threeD?: boolean; on3dError?: () => void };
+type Props = { overlay?: Overlay; data: NetworkFC; showPlanned: boolean; onSelectStation?: (id: string) => void; className?: string; interactive?: boolean; threeD?: boolean; on3dError?: () => void; autoCamera?: boolean; onSlow?: () => void };
 
 const ENTRANCE_LAYERS = ["entrance-links", "entrance-ends"];
 
 /** MapLibre network map. Client-only; load it through network-map-lazy so the library stays out of other screens. */
-export function NetworkMap({ overlay, data, showPlanned, onSelectStation, className = "h-80", interactive = true, threeD = false, on3dError }: Props) {
+export function NetworkMap({ overlay, data, showPlanned, onSelectStation, className = "h-80", interactive = true, threeD = false, on3dError, autoCamera = true, onSlow }: Props) {
   const { t } = useLanguage();
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
@@ -36,9 +37,10 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
   const prepared = useMemo(() => prepareNetwork(data, showPlanned), [data, showPlanned]);
   const three = useRef<ReturnType<typeof createThreeDLayer> | null>(null);
   const tilted = useRef(false);
-  const latest = useRef({ prepared, onSelectStation, overlay, threeD, on3dError });
+  const latest = useRef({ prepared, onSelectStation, overlay, threeD, on3dError, autoCamera, onSlow });
+  const stopWatching = useRef<() => void>(() => {});
   useEffect(() => {
-    latest.current = { prepared, onSelectStation, overlay, threeD, on3dError };
+    latest.current = { prepared, onSelectStation, overlay, threeD, on3dError, autoCamera, onSlow };
   });
 
   /** Loads the 3D code on first use, then adds the entrance connectors and Station Models. */
@@ -56,14 +58,21 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
         });
       m.addSource("entrances", { type: "geojson", data: p.entrances as never });
       for (const layer of entranceLayers(currentScheme())) m.addLayer(layer);
-      three.current = createThreeDLayer(m, currentScheme(), stations);
-      m.addLayer(three.current.layer);
+      const layer = createThreeDLayer(m, currentScheme(), stations);
+      three.current = layer;
+      m.addLayer(layer.layer);
+      stopWatching.current();
+      stopWatching.current = watchFrames(
+        { raf: (frame) => requestAnimationFrame(frame), caf: (id) => cancelAnimationFrame(id), idle: () => document.hidden || !layer.hasRendered() },
+        () => latest.current.onSlow?.(),
+      );
     } catch {
       latest.current.on3dError?.(); // chunk not cached offline, or three could not start
     }
   }
 
   function remove3d(m: MapLibreMap) {
+    stopWatching.current();
     if (!m.getSource("entrances")) return;
     for (const id of [...ENTRANCE_LAYERS, "three-d"]) if (m.getLayer(id)) m.removeLayer(id);
     m.removeSource("entrances");
@@ -155,6 +164,7 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
       window.clearTimeout(styleTimer);
       dark.removeEventListener("change", restyle);
       window.removeEventListener("online", restyle);
+      stopWatching.current();
       m.remove();
       map.current = null;
       tilted.current = false; // the next map has not been tilted
@@ -165,7 +175,7 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
     const m = map.current;
     if (!m || threeD === tilted.current) return; // a map that was never tilted is left alone
     tilted.current = threeD;
-    const duration = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500;
+    const duration = latest.current.autoCamera ? 500 : 0;
     if (threeD) {
       // The limit is set after the move: setting it first would jump there.
       m.once("moveend", () => tilted.current && m.setMinPitch(VIEW_3D_PITCH.min));

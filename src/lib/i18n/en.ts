@@ -137,6 +137,8 @@ export const en = {
     hint3d: "Zoom in to see the station models. Tap a station for details, or use the list view.",
     entranceNote: "Dashed lines join station entrances to the platforms. They are not walking routes.",
     failed3d: "The 3D view could not be loaded. Showing the 2D map.",
+    slow3d: "3D was running slowly, so the 2D map is shown. You can switch back to 3D.",
+    motion3d: "Motion is reduced on this device, so the 2D map is shown. You can switch to 3D.",
   },
   sheet: { close: "Close", fullDetails: "Full details", label: "Station details" },
   offline: {

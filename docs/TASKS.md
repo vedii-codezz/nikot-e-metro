@@ -152,7 +152,7 @@ UI:
 - [ ] Check OpenFreeMap tiles for building heights; if present, `fill-extrusion` in 3D view, else skip
 - [ ] Journey Preview: Preview Train, play/pause/scrub, "not live" banner, step text
 - [ ] Moving 2D pin on `routed` walking legs in preview (Avatar Walker hook in M11)
-- [ ] Auto-fallback to 2D + notice; manual 3D toggle
+- [x] Auto-fallback to 2D + notice; manual 3D toggle (see Q43)
 - [ ] EN/BN strings; check "যাত্রার প্রিভিউ – লাইভ নয়" renders correctly in Noto Sans Bengali in the browser (not the terminal)
 - [ ] Accessibility pass (keyboard, screen reader, reduced motion, dark mode)
 - [ ] Performance pass on the reference device class (SPEC §8): DevTools 4× CPU + Fast 4G, and a real ~₹8–10k Android if available
@@ -238,4 +238,8 @@ UI:
 
 ## Open questions (single list for the project)
 
-None open. New questions get the next number (Q42).
+| # | Question |
+|---|---|
+| Q43 | On the map, pressing 3D counts as a manual switch: with reduced motion it opens 3D without camera motion; if 3D then runs slowly it falls back once, and pressing 3D again keeps it. Screens that open 3D by themselves (Journey Preview) fall back to 2D under reduced motion. OK? |
+
+Q42 is reserved for the dark-mode buildings question. New questions get the next number (Q44).

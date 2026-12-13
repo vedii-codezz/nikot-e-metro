@@ -8,10 +8,11 @@ import { LanguageProvider } from "./language-provider";
 vi.mock("@/lib/map/webgl", () => ({ webglAvailable: vi.fn(() => true) }));
 // The real map needs WebGL; this stand-in shows what it was given and lets a test "tap" a Station.
 vi.mock("./network-map-lazy", () => ({
-  NetworkMapLazy: ({ data, showPlanned, onSelectStation, threeD, on3dError }: { data: NetworkFC; showPlanned: boolean; onSelectStation: (id: string) => void; threeD: boolean; on3dError: () => void }) => (
-    <div data-testid="map" data-3d={String(threeD)} data-planned={String(showPlanned)} data-features={data.features.length}>
+  NetworkMapLazy: ({ data, showPlanned, onSelectStation, threeD, on3dError, onSlow, autoCamera }: { data: NetworkFC; showPlanned: boolean; onSelectStation: (id: string) => void; threeD: boolean; on3dError: () => void; onSlow?: () => void; autoCamera: boolean }) => (
+    <div data-testid="map" data-3d={String(threeD)} data-camera={String(autoCamera)} data-watched={String(Boolean(onSlow))} data-planned={String(showPlanned)} data-features={data.features.length}>
       <button onClick={() => onSelectStation("a")}>tap Station A</button>
       <button onClick={on3dError}>break 3D</button>
+      <button onClick={onSlow}>be slow</button>
     </div>
   ),
 }));
@@ -120,6 +121,28 @@ describe("MapScreen", () => {
     await userEvent.click(screen.getByRole("button", { name: "break 3D" }));
     expect(screen.getByTestId("map").getAttribute("data-3d")).toBe("false");
     expect(screen.getByRole("status").textContent).toContain("3D view could not be loaded");
+  });
+
+  it("falls back to 2D with a notice when 3D is slow, and stays in 3D if switched back by hand", async () => {
+    setup();
+    const map = await screen.findByTestId("map");
+    const three = screen.getByRole("button", { name: "3D" });
+    await userEvent.click(three);
+    expect([map.getAttribute("data-camera"), map.getAttribute("data-watched")]).toEqual(["true", "true"]);
+    await userEvent.click(screen.getByRole("button", { name: "be slow" }));
+    expect([three.getAttribute("aria-pressed"), map.getAttribute("data-3d")]).toEqual(["false", "false"]);
+    expect(screen.getByRole("status").textContent).toContain("running slowly");
+    await userEvent.click(three);
+    expect([map.getAttribute("data-3d"), map.getAttribute("data-camera"), map.getAttribute("data-watched")]).toEqual(["true", "false", "false"]);
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it("opens 3D by hand under reduced motion, without camera motion", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("reduced-motion"), addEventListener: () => {}, removeEventListener: () => {} }));
+    setup();
+    const map = await screen.findByTestId("map");
+    await userEvent.click(screen.getByRole("button", { name: "3D" }));
+    expect([map.getAttribute("data-3d"), map.getAttribute("data-camera")]).toEqual(["true", "false"]);
   });
 
   it("is in Bengali", async () => {

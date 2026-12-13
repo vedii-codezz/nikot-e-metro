@@ -42,7 +42,7 @@ vi.mock("./three-d/three-d-layer", () => ({
   createThreeDLayer: (_map: unknown, _scheme: unknown, stations: unknown[]) => {
     state.models = stations;
     if (state.fail3d) throw new Error("no 3D");
-    return { layer: { id: "three-d" }, pick: () => null };
+    return { layer: { id: "three-d" }, pick: () => null, hasRendered: () => true };
   },
 }));
 vi.mock("maplibre-gl", () => ({ Map: FakeMap, NavigationControl: class {}, GeoJSONSource: class {}, setWorkerUrl: vi.fn() }));
@@ -93,6 +93,24 @@ describe("NetworkMap", () => {
     expect(m.sources.has("entrances")).toBe(false);
     expect(m.setMinPitch).toHaveBeenLastCalledWith(0);
     expect(m.easeTo).toHaveBeenLastCalledWith(expect.objectContaining({ pitch: 0 }));
+  });
+
+  it("moves the camera only when allowed, and reports sustained slow frames while in 3D", async () => {
+    let frame: ((ms: number) => void) | null = null;
+    vi.stubGlobal("requestAnimationFrame", (cb: (ms: number) => void) => ((frame = cb), 1));
+    vi.stubGlobal("cancelAnimationFrame", () => (frame = null));
+    const onSlow = vi.fn();
+    setup({ threeD: true, autoCamera: false, onSlow });
+    act(() => state.maps[0].handlers["style.load"]());
+    await waitFor(() => expect(frame).not.toBeNull());
+    expect(state.maps[0].easeTo).toHaveBeenLastCalledWith(expect.objectContaining({ duration: 0 }));
+    for (let now = 0; now <= 2500 && frame; now += 100) {
+      const cb = frame as (ms: number) => void;
+      frame = null;
+      cb(now);
+    }
+    expect(onSlow).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
   });
 
   it("reports a 3D view that cannot start", async () => {

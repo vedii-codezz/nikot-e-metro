@@ -3,13 +3,13 @@
 import { useMemo, useState } from "react";
 import { callApi, errorMessageKey } from "@/lib/api-client";
 import { localizedName } from "@/lib/i18n/names";
-import { webglAvailable } from "@/lib/map/webgl";
 import { prepareNetwork, type NetworkFC, type StatusGroup } from "@/lib/map/network-data";
 import { useApiRequest } from "@/lib/use-api-request";
 import { useLanguage } from "./language-provider";
 import { NetworkMapLazy } from "./network-map-lazy";
 import { StationSheet } from "./station-sheet";
 import { LineChip, StateMessage } from "./ui-pieces";
+import { useViewMode } from "./use-view-mode";
 
 export function MapScreen() {
   const { lang, t } = useLanguage();
@@ -17,9 +17,8 @@ export function MapScreen() {
   const [showPlanned, setShowPlanned] = useState(false);
   const [list, setList] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
-  const [threeD, setThreeD] = useState(false);
-  const [failed3d, setFailed3d] = useState(false);
-  const [webgl] = useState(() => typeof document !== "undefined" && webglAvailable()); // once: every probe creates a WebGL context
+  const mode = useViewMode();
+  const { threeD } = mode;
   const prepared = useMemo(() => (api.data ? prepareNetwork(api.data, showPlanned) : null), [api.data, showPlanned]);
 
   if (api.status === "loading") return <StateMessage kind="loading" text={t.states.loading} />;
@@ -38,17 +37,14 @@ export function MapScreen() {
         <button type="button" onClick={() => setList((v) => !v)} className="inline-flex min-h-11 items-center rounded-lg border border-primary px-4 text-primary hover:bg-bg">
           {list ? t.map.mapView : t.map.listView}
         </button>
-        {!list && webgl && (
+        {!list && mode.webgl && (
           <div role="group" aria-label={t.map.viewMode} className="inline-flex overflow-hidden rounded-lg border border-primary">
             {[false, true].map((is3d) => (
               <button
                 key={String(is3d)}
                 type="button"
                 aria-pressed={threeD === is3d}
-                onClick={() => {
-                  setThreeD(is3d);
-                  setFailed3d(false);
-                }}
+                onClick={() => mode.choose(is3d)}
                 className={`min-h-11 min-w-11 px-3 ${threeD === is3d ? "bg-primary font-bold text-on-primary" : "text-primary hover:bg-bg"}`}
               >
                 {is3d ? t.map.view3d : t.map.view2d}
@@ -92,15 +88,14 @@ export function MapScreen() {
               onSelectStation={setSelected}
               className="h-full"
               threeD={threeD}
-              on3dError={() => {
-                setThreeD(false);
-                setFailed3d(true);
-              }}
+              autoCamera={mode.autoCamera}
+              onSlow={mode.onSlow}
+              on3dError={mode.onFail}
             />
           </div>
           {threeD && <p className="mt-2 text-sm text-muted">{t.map.hint3d}</p>}
           {threeD && <p className="mt-1 text-sm text-muted">{t.map.entranceNote}</p>}
-          {failed3d && <p role="status" className="mt-2 text-sm text-warn">{t.map.failed3d}</p>}
+          {mode.notice && <p role="status" className="mt-2 text-sm text-warn">{t.map[mode.notice]}</p>}
         </>
       )}
 

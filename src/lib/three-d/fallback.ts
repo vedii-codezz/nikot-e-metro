@@ -24,3 +24,27 @@ export function trackFps(slowSinceMs: number | null, fps: number, nowMs: number)
   const since = fps < MIN_3D_FPS ? (slowSinceMs ?? nowMs) : null;
   return { slowSinceMs: since, tooSlow: since !== null && nowMs - since >= SLOW_3D_AFTER_MS };
 }
+
+type Frames = { raf: (frame: (ms: number) => void) => number; caf: (id: number) => void; idle: () => boolean };
+
+/**
+ * Watches the page's frame rate, which a slow 3D layer drags down, and calls `onSlow` once after 2 s under 30 fps.
+ * `idle` frames (hidden tab, nothing drawn yet) and gaps over a second say nothing about speed.
+ */
+export function watchFrames({ raf, caf, idle }: Frames, onSlow: () => void): () => void {
+  let last: number | null = null;
+  let since: number | null = null;
+  const frame = (now: number) => {
+    const gap = last === null ? null : now - last;
+    last = idle() ? null : now;
+    if (last === null || (gap !== null && gap > 1000)) since = null;
+    else if (gap) {
+      const next = trackFps(since, Math.round(1000 / gap), now); // rounded: a steady 30 Hz screen is not "below 30"
+      since = next.slowSinceMs;
+      if (next.tooSlow) return onSlow();
+    }
+    id = raf(frame);
+  };
+  let id = raf(frame);
+  return () => caf(id);
+}
