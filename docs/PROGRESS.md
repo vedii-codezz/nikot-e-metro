@@ -73,3 +73,4 @@ Stopped before 8 (performance pass, owner).
 - 1 approved (Q45): final outfit colours and BN names in DESIGN §5; SPEC, DATA_MODEL, ARCHITECTURE and AGENTS updated to Q44.
 - 2 done: `lib/avatar/config.ts` (preset ids, strict schema, default).
 - 3 done: `lib/avatar/storage.ts` (load reports corrupt data; save, delete, skip flag; never throws).
+- 4 done: `lib/avatar/code.ts`; longest valid code 224 characters, limit 300 (DATA_MODEL).

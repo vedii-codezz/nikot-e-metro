@@ -163,7 +163,7 @@ UI:
 - [x] Fill avatar preset hex values and names in DESIGN (skin tones, outfits, hair); approved (Q45)
 - [x] `src/lib/avatar/config.ts`: AvatarConfig Zod schema, preset id lists, defaults + tests
 - [x] `storage.ts`: load/save/delete, corrupt data → null + tests
-- [ ] `code.ts`: Avatar Code export/import + tests (round-trip, tampered, oversize, unknown version)
+- [x] `code.ts`: Avatar Code export/import + tests (round-trip, tampered, oversize, unknown version)
 - [ ] `alt-text.ts`: EN/BN description from AvatarConfig + tests
 - [ ] Plain three.js; install `@react-three/fiber` / `@react-three/drei` only if something needs them (Q44)
 - [ ] Avatar parts built in code with three.js, like the Station Models: no Blender, no `.glb` (Q44)
