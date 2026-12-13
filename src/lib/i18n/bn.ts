@@ -149,7 +149,7 @@ export const bn: typeof en = {
     notLive: "যাত্রার প্রিভিউ – লাইভ নয়",
     play: "চালান",
     pause: "থামান",
-    restart: "শুরু থেকে",
+    restart: "আবার শুরু",
     position: "প্রিভিউয়ের অবস্থান",
     walkTo: (place: string) => `${place} পর্যন্ত হাঁটুন`,
     ride: (line: string, from: string, to: string) => `${line}: ${from} → ${to}`,

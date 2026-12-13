@@ -61,3 +61,5 @@ Nothing queued. Waiting on the owner: MRK terms review, TalkBack run, mini-map c
 - Resolved: fresh routed Nearest was ~4.5 s; now the estimated list shows at once and walks upgrade one by one (owner's decision, 2026-12-12). Not measured on production yet.
 - MRK terms review is still the owner's (docs/MRK-TERMS-NOTES.md). The About page keeps the "independent project, not run by Metro Railway Kolkata" sentence (owner confirmed).
 - Mini map on the owner's phone: owner will report.
+- Q42, Q43 answered: 3D buildings 60 % opacity in both styles (the style's own layer too, so also on the flat map).
+- 6 done: BN banner checked in Chromium, light and dark: exact text, conjuncts correct, drawn with Noto Sans Bengali (no system fallback). "আবার শুরু" (owner).

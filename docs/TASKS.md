@@ -153,7 +153,7 @@ UI:
 - [x] Journey Preview: Preview Train, play/pause/scrub, "not live" banner, step text; Interchange Model text ring
 - [x] Moving 2D pin on `routed` walking legs in preview (Avatar Walker hook in M11)
 - [x] Auto-fallback to 2D + notice; manual 3D toggle (Q43)
-- [ ] EN/BN strings; check "যাত্রার প্রিভিউ – লাইভ নয়" renders correctly in Noto Sans Bengali in the browser (not the terminal)
+- [x] EN/BN strings; check "যাত্রার প্রিভিউ – লাইভ নয়" renders correctly in Noto Sans Bengali in the browser (not the terminal)
 - [ ] Accessibility pass (keyboard, screen reader, reduced motion, dark mode)
 - [ ] Performance pass on the reference device class (SPEC §8): DevTools 4× CPU + Fast 4G, and a real ~₹8–10k Android if available
 - [x] Entrance-to-platform dashed connectors: `entranceLinks` in `/api/network`, drawn in the 3D view (owner, 2026-12-13)
