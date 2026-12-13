@@ -8,7 +8,7 @@ const BUDGET = 250_000;
 
 const HERE = import.meta.dirname;
 const ID = `${HERE}/chunk-entry.virtual.js`; // exists only inside this build
-const ENTRY = `export * from "${HERE}/three-d-layer.ts"; export * from "${HERE}/preview-train.ts";`; // the Preview Train joins the layer with Journey Preview
+const ENTRY = `export * from "${HERE}/three-d-layer.ts";`;
 
 it("keeps the 3D chunk under 250 KB gzipped", { timeout: 60_000 }, async () => {
   const result = await build({

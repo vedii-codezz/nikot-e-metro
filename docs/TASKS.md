@@ -146,11 +146,11 @@ Assets:
 UI:
 - [x] Station Card component (2D first, from Station Details data): it is the existing `StationSheet` + `StationDetails`, the same card in 2D and 3D (see Q38)
 - [x] 2D/3D ViewToggle + map pitch, lazy-load 3D chunk
-- [x] `three-d-layer` custom layer with instanced Station Models + LOD, zoom ≥ 15, pitch 50° (45–60°); detail level by zoom; Line-colour bands, platform position and track bearing added 2026-12-13 (the Interchange Model's text ring from DESIGN §6 is not built)
+- [x] `three-d-layer` custom layer with instanced Station Models + LOD, zoom ≥ 15, pitch 50° (45–60°); detail level by zoom; Line-colour bands, platform position and track bearing added 2026-12-13 (the Interchange Model's text ring followed with Journey Preview)
 - [x] Tap picking → Station Card; keyboard Station list (the existing List view)
 - [x] Line highlight (`feature-state`) + camera fly-to / jump (legend Lines are the keyboard path)
 - [x] Check OpenFreeMap tiles for building heights; if present, `fill-extrusion` in 3D view, else skip: tiles have `render_height`; `liberty` already extrudes it (0.8 opacity, DESIGN says ~60 %, left as is), `dark` did not, so the 3D view adds that layer
-- [ ] Journey Preview: Preview Train, play/pause/scrub, "not live" banner, step text
+- [x] Journey Preview: Preview Train, play/pause/scrub, "not live" banner, step text; Interchange Model text ring
 - [ ] Moving 2D pin on `routed` walking legs in preview (Avatar Walker hook in M11)
 - [x] Auto-fallback to 2D + notice; manual 3D toggle (see Q43)
 - [ ] EN/BN strings; check "যাত্রার প্রিভিউ – লাইভ নয়" renders correctly in Noto Sans Bengali in the browser (not the terminal)

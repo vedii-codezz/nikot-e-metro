@@ -1,10 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import { errorMessageKey, postJson } from "@/lib/api-client";
 import { useGeolocation } from "@/lib/geo/use-geolocation";
 import { formatCount, formatDistance, formatMinutes } from "@/lib/i18n/format";
 import { localizedName } from "@/lib/i18n/names";
+import { webglAvailable } from "@/lib/map/webgl";
 import { decodePlace, toApiPlace, type PlaceRef } from "@/lib/places";
 import { useApiRequest } from "@/lib/use-api-request";
 import { useWalkUpgrades } from "@/lib/use-walk-upgrades";
@@ -13,6 +15,9 @@ import { GeoProblem } from "./geo-problem";
 import { MiniMap } from "./mini-map";
 import { useLanguage } from "./language-provider";
 import { ApproximateLabel, LineChip, StateMessage, WalkModeLabel } from "./ui-pieces";
+
+// Loaded only when asked for.
+const JourneyPreview = dynamic(() => import("./three-d/journey-preview").then((m) => m.JourneyPreview), { ssr: false });
 
 type Named = { nameEn: string; nameBn: string };
 type LineInfo = Named & { colorHex: string };
@@ -48,6 +53,8 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
     postJson("/api/journey", { origin: toApiPlace(origin!, here), destination: toApiPlace(destination!), alternatives: true, walk: "estimated" }),
   );
   const [pick, setPick] = useState({ key: "", index: 0 });
+  const [previewing, setPreviewing] = useState(false);
+  const [webgl] = useState(() => typeof document !== "undefined" && webglAvailable()); // the preview needs a map
   const index = pick.key === reqKey ? pick.index : 0; // a new search starts on the first option
   // shortcut: the Station pair was chosen on estimated walking distances, so a routed walk can make another pair slightly better; upgrade to re-planning if that shows up in practice.
   // Only the shown option's walks are routed (one at a time); switching options starts that option's walks, which the server may have cached.
@@ -66,6 +73,10 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
   const station = (id: string) => (names.stations[id] ? localizedName(lang, names.stations[id]).text : id);
   const placeName = (end: { type: string; id?: string }) => (end.type === "station" ? station(end.id!) : label(destination));
   const { summary } = journey;
+  const overlay = {
+    lines: journey.legs.flatMap((l) => (l.kind === "interchange" ? [] : [{ coordinates: l.geometry.coordinates, dashed: l.kind === "walk" ? l.mode === "estimated" : l.geometrySource === "straight" }])),
+    you: origin.kind === "me" && here ? here : undefined,
+  };
   // The shown option uses the upgraded totals so its card and the summary agree.
   const optionSummary = (i: number) => (i === index ? summary : journeys[i].summary);
   // An option that wins nothing is named by what it improves on the first one, else "Balanced". A second "Balanced" would be ambiguous,
@@ -132,14 +143,26 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
           </div>
         </fieldset>
       )}
+      {webgl && (
+        <button type="button" onClick={() => setPreviewing(!previewing)} className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-primary px-4 text-primary hover:bg-bg">
+          {previewing ? t.preview.close : t.preview.open}
+        </button>
+      )}
       <div className="mt-3">
-        <MiniMap
-          approximatePath={journey.legs.some((l) => l.kind === "metro" && l.geometrySource === "straight")}
-          overlay={{
-            lines: journey.legs.flatMap((l) => (l.kind === "interchange" ? [] : [{ coordinates: l.geometry.coordinates, dashed: l.kind === "walk" ? l.mode === "estimated" : l.geometrySource === "straight" }])),
-            you: origin.kind === "me" && here ? here : undefined,
-          }}
-        />
+        {previewing ? (
+          <JourneyPreview
+            legs={journey.legs.map((leg) =>
+              leg.kind === "walk"
+                ? { kind: "walk", mode: leg.mode, coordinates: leg.geometry.coordinates, step: t.preview.walkTo(placeName(leg.to)) }
+                : leg.kind === "metro"
+                  ? { kind: "metro", lineId: leg.lineId, colorHex: names.lines[leg.lineId]?.colorHex, coordinates: leg.geometry.coordinates, step: t.preview.ride(names.lines[leg.lineId] ? localizedName(lang, names.lines[leg.lineId]).text : leg.lineId, station(leg.fromStationId), station(leg.toStationId)) }
+                  : { kind: "interchange" },
+            )}
+            overlay={overlay}
+          />
+        ) : (
+          <MiniMap approximatePath={journey.legs.some((l) => l.kind === "metro" && l.geometrySource === "straight")} overlay={overlay} />
+        )}
       </div>
       {(api.data!.walkingFallback || upgrades.fellBack) && <p className="mt-3 text-warn">{t.journey.fallback}</p>}
       {/* Announces a routed walk when it replaces its estimate; visually hidden, so nothing moves on screen. */}

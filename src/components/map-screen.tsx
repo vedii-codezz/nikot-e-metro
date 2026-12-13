@@ -10,6 +10,7 @@ import { NetworkMapLazy } from "./network-map-lazy";
 import { StationSheet } from "./station-sheet";
 import { LineChip, StateMessage } from "./ui-pieces";
 import { useViewMode } from "./use-view-mode";
+import { ViewToggle } from "./view-toggle";
 
 export function MapScreen() {
   const { lang, t } = useLanguage();
@@ -44,19 +45,7 @@ export function MapScreen() {
           {list ? t.map.mapView : t.map.listView}
         </button>
         {!list && mode.webgl && (
-          <div role="group" aria-label={t.map.viewMode} className="inline-flex overflow-hidden rounded-lg border border-primary">
-            {[false, true].map((is3d) => (
-              <button
-                key={String(is3d)}
-                type="button"
-                aria-pressed={threeD === is3d}
-                onClick={() => mode.choose(is3d)}
-                className={`min-h-11 min-w-11 px-3 ${threeD === is3d ? "bg-primary font-bold text-on-primary" : "text-primary hover:bg-bg"}`}
-              >
-                {is3d ? t.map.view3d : t.map.view2d}
-              </button>
-            ))}
-          </div>
+          <ViewToggle threeD={threeD} choose={mode.choose} />
         )}
       </div>
 

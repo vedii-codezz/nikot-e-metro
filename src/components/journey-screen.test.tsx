@@ -6,6 +6,8 @@ import { encodePlace, type PlaceRef } from "@/lib/places";
 import { JourneyScreen } from "./journey-screen";
 import { LanguageProvider } from "./language-provider";
 
+vi.mock("@/lib/map/webgl", () => ({ webglAvailable: () => true }));
+vi.mock("./three-d/journey-preview", () => ({ JourneyPreview: (p: { legs: unknown[] }) => <div data-testid="preview" data-legs={JSON.stringify(p.legs)} /> }));
 // Fictional fixture: walk to A, ride X (A→C via B), change at C to Y, ride to E, walk to the destination.
 vi.mock("./mini-map", () => ({ MiniMap: (p: { overlay: unknown; approximatePath: boolean }) => <div data-testid="mini" data-approx={String(p.approximatePath)} data-overlay={JSON.stringify(p.overlay)} /> }));
 const names = {
@@ -342,5 +344,27 @@ describe("JourneyScreen", () => {
     expect(summary.textContent).toContain("৬টি স্টেশন");
     expect(screen.getAllByText("এক্স লাইন").length).toBeGreaterThan(0);
     expect(screen.getByText(/স্টেশন সি অভিমুখে/)).toBeTruthy();
+  });
+});
+
+describe("JourneyScreen preview", () => {
+  it("opens the preview from the result, with a step for each moving leg, and closes it", async () => {
+    reply(200, ok());
+    setup();
+    await screen.findByRole("heading", { name: /My location/ });
+    expect(screen.queryByTestId("preview")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Preview in 3D" }));
+    const legs = JSON.parse((await screen.findByTestId("preview")).getAttribute("data-legs")!);
+    expect(legs.map((l: { kind: string; step?: string }) => [l.kind, l.step])).toEqual([
+      ["walk", "Walk to Station A"],
+      ["metro", "X Line: Station A → Station C"],
+      ["interchange", undefined],
+      ["metro", "Y Line: Station C → Station E"],
+      ["walk", "Walk to Landmark L"],
+    ]);
+    expect(legs[1].colorHex).toBe("#1D4ED8");
+    expect(screen.queryByTestId("mini")).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Close preview" }));
+    expect(screen.queryByTestId("preview")).toBeNull();
   });
 });

@@ -1,12 +1,13 @@
 "use client";
 
-import { GeoJSONSource, Map as MapLibreMap, NavigationControl, setWorkerUrl } from "maplibre-gl";
+import { GeoJSONSource, Map as MapLibreMap, Marker, NavigationControl, setWorkerUrl } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { SERVICE_AREA_BBOX as B } from "@/lib/routing/config";
 import { buildingExtrusion, entranceLayers, haloLayer, networkLayers, overlayCollection, overlayLayers, prepareNetwork, type NetworkFC, type Overlay } from "@/lib/map/network-data";
 import { VIEW_3D_PITCH } from "@/lib/routing/config";
 import { watchFrames } from "@/lib/three-d/fallback";
+import type { PreviewPoint } from "@/lib/three-d/timeline";
 import { blankStyle, mapStyleUrl, type Scheme } from "@/lib/map/style";
 import { webglAvailable } from "@/lib/map/webgl";
 import { useLanguage } from "./language-provider";
@@ -25,14 +26,16 @@ setWorkerUrl("/maplibre/maplibre-gl-worker.mjs");
 
 type Props = { overlay?: Overlay; data: NetworkFC; showPlanned: boolean; onSelectStation?: (id: string) => void; className?: string; interactive?: boolean; threeD?: boolean; on3dError?: () => void; autoCamera?: boolean; onSlow?: () => void;
   // 3D view only: the Line to highlight, the Station with a halo, and the Station to fly to (a new object flies again)
-  highlightLine?: string | null; onSelectLine?: (id: string | null) => void; selectedStation?: string | null; focus?: { id: string } | null };
+  highlightLine?: string | null; onSelectLine?: (id: string | null) => void; selectedStation?: string | null; focus?: { id: string } | null;
+  // Journey Preview: the map fills `previewRef` with the way to move the train; `initialPreview` covers the time before that
+  previewRef?: RefObject<((p: PreviewPoint | null) => void) | null>; initialPreview?: PreviewPoint | null };
 
 const FOCUS_ZOOM = 16; // DESIGN §6
 const LAYERS_3D = ["buildings-3d", "entrance-links", "entrance-ends", "station-halo", "three-d"];
 const LINE_LAYERS = ["line-open", "line-notopen"];
 
 /** MapLibre network map. Client-only; load it through network-map-lazy so the library stays out of other screens. */
-export function NetworkMap({ overlay, data, showPlanned, onSelectStation, className = "h-80", interactive = true, threeD = false, on3dError, autoCamera = true, onSlow, highlightLine = null, onSelectLine, selectedStation = null, focus = null }: Props) {
+export function NetworkMap({ overlay, data, showPlanned, onSelectStation, className = "h-80", interactive = true, threeD = false, on3dError, autoCamera = true, onSlow, highlightLine = null, onSelectLine, selectedStation = null, focus = null, previewRef, initialPreview = null }: Props) {
   const { t } = useLanguage();
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
@@ -43,6 +46,8 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
   const tilted = useRef(false);
   const latest = useRef({ prepared, onSelectStation, overlay, threeD, on3dError, autoCamera, onSlow, highlightLine, onSelectLine, selectedStation, focus });
   const hovered = useRef<string | null>(null);
+  const preview = useRef<PreviewPoint | null>(initialPreview);
+  const marker = useRef<{ pin: Marker; dot: HTMLElement } | null>(null);
   const stopWatching = useRef<() => void>(() => {});
   useEffect(() => {
     latest.current = { prepared, onSelectStation, overlay, threeD, on3dError, autoCamera, onSlow, highlightLine, onSelectLine, selectedStation, focus };
@@ -77,6 +82,7 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
       applyHighlight(m);
       markSelected(m);
       flyTo(m);
+      drawPreview(m);
     } catch {
       latest.current.on3dError?.(); // chunk not cached offline, or three could not start
     }
@@ -107,6 +113,25 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
     const camera = { center, zoom: FOCUS_ZOOM, offset: [0, -m.getContainer().clientHeight / 4] as [number, number] };
     if (fly) m.flyTo(camera);
     else m.easeTo({ ...camera, duration: 0 });
+  }
+
+  /** The preview position: the Preview Train in 3D, else a dot in the Line colour. */
+  function drawPreview(m: MapLibreMap) {
+    const p = preview.current;
+    const layer = latest.current.threeD ? three.current : null;
+    layer?.setTrain(p ? { lon: p.position[0], lat: p.position[1], bearingDeg: p.bearingDeg, colorHex: p.colorHex ?? "#162019" } : null);
+    if (!p || layer) {
+      marker.current?.pin.remove();
+      return;
+    }
+    if (!marker.current) {
+      const dot = document.createElement("div");
+      dot.setAttribute("aria-hidden", "true"); // the step text says where the preview is
+      dot.style.cssText = "width:20px;height:20px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #162019";
+      marker.current = { dot, pin: new Marker({ element: dot }) };
+    }
+    marker.current.dot.style.backgroundColor = p.colorHex ?? "#162019";
+    marker.current.pin.setLngLat(p.position).addTo(m);
   }
 
   function remove3d(m: MapLibreMap) {
@@ -220,6 +245,8 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
       dark.removeEventListener("change", restyle);
       window.removeEventListener("online", restyle);
       stopWatching.current();
+      marker.current?.pin.remove();
+      marker.current = null;
       m.remove();
       map.current = null;
       tilted.current = false; // the next map has not been tilted
@@ -242,9 +269,22 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
       m.easeTo({ pitch: 0, duration });
       remove3d(m);
       applyHighlight(m);
+      drawPreview(m);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the helpers read refs only
   }, [threeD]);
+
+  useEffect(() => {
+    if (!previewRef) return;
+    previewRef.current = (p) => {
+      preview.current = p;
+      if (map.current) drawPreview(map.current);
+    };
+    if (map.current) drawPreview(map.current);
+    return () => {
+      previewRef.current = null;
+    };
+  }, [previewRef]);
 
   // One effect each, so choosing a Line never moves the camera.
   useEffect(() => {

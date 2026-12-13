@@ -5,6 +5,8 @@ import { PREVIEW_MAX_S, PREVIEW_MIN_S, PREVIEW_S_PER_KM } from "../routing/confi
 import type { WalkMode } from "../routing/types";
 
 export type PreviewLeg = { kind: "walk"; mode: WalkMode; coordinates: Coord[] } | { kind: "metro"; lineId: string; coordinates: Coord[] } | { kind: "interchange" };
+/** What the preview shows at one moment: where, which way, and in which Line's colour. */
+export type PreviewPoint = { kind: "walk" | "metro"; position: Coord; bearingDeg: number; colorHex?: string };
 export type Segment = { legIndex: number; kind: "walk" | "metro"; lineId?: string; coordinates: Coord[]; startT: number; endT: number };
 export type Timeline = { durationS: number; segments: Segment[]; interchanges: { legIndex: number; t: number; position: Coord }[] };
 

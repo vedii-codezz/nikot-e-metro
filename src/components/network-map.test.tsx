@@ -2,10 +2,11 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { NetworkFC } from "@/lib/map/network-data";
+import type { PreviewPoint } from "@/lib/three-d/timeline";
 import { LanguageProvider } from "./language-provider";
 
 // MapLibre needs WebGL, which jsdom lacks, so the library is replaced by a recorder.
-const state = vi.hoisted(() => ({ maps: [] as FakeMap[], fail: false, fail3d: false, models: [] as unknown[] }));
+const state = vi.hoisted(() => ({ maps: [] as FakeMap[], fail: false, fail3d: false, models: [] as unknown[], trains: [] as unknown[], markers: [] as { at?: unknown; on: boolean; el: HTMLElement }[] }));
 class FakeMap {
   handlers: Record<string, (e?: unknown) => void> = {};
   layerHandlers: Record<string, (e: unknown) => void> = {};
@@ -50,10 +51,17 @@ vi.mock("./three-d/three-d-layer", () => ({
   createThreeDLayer: (_map: unknown, _scheme: unknown, stations: unknown[]) => {
     state.models = stations;
     if (state.fail3d) throw new Error("no 3D");
-    return { layer: { id: "three-d" }, pick: () => null, hasRendered: () => true };
+    return { layer: { id: "three-d" }, pick: () => null, hasRendered: () => true, setTrain: (p: unknown) => state.trains.push(p) };
   },
 }));
-vi.mock("maplibre-gl", () => ({ Map: FakeMap, NavigationControl: class {}, GeoJSONSource: class {}, setWorkerUrl: vi.fn() }));
+class FakeMarker {
+  me: { at?: unknown; on: boolean; el: HTMLElement };
+  constructor(o: { element: HTMLElement }) { this.me = { el: o.element, on: false }; state.markers.push(this.me); }
+  setLngLat(at: unknown) { this.me.at = at; return this; }
+  addTo() { this.me.on = true; return this; }
+  remove() { this.me.on = false; return this; }
+}
+vi.mock("maplibre-gl", () => ({ Marker: FakeMarker, Map: FakeMap, NavigationControl: class {}, GeoJSONSource: class {}, setWorkerUrl: vi.fn() }));
 vi.mock("maplibre-gl/dist/maplibre-gl.css", () => ({}));
 vi.mock("@/lib/map/webgl", () => ({ webglAvailable: () => !state.fail }));
 
@@ -69,7 +77,7 @@ const data: NetworkFC = {
 const setup = (props: Partial<React.ComponentProps<typeof NetworkMap>> = {}) =>
   render(<LanguageProvider initialLang="en"><NetworkMap data={data} showPlanned={false} {...props} /></LanguageProvider>);
 
-beforeEach(() => { state.maps.length = 0; state.fail = false; state.fail3d = false; });
+beforeEach(() => { state.maps.length = 0; state.fail = false; state.fail3d = false; state.trains.length = 0; state.markers.length = 0; });
 
 describe("NetworkMap", () => {
   it("creates one map with a visible OpenStreetMap attribution and labels the region", () => {
@@ -196,6 +204,32 @@ describe("NetworkMap", () => {
     expect(m.layers).toContain("buildings-3d");
     rerender(view(false));
     expect(m.layers).not.toContain("buildings-3d");
+  });
+
+  describe("Journey Preview position", () => {
+    const ride = { kind: "metro" as "metro" | "walk", position: [88.3, 22.5] as [number, number], bearingDeg: 90, colorHex: "#1D4ED8" };
+    const previewRef = { current: null as null | ((p: PreviewPoint | null) => void) };
+    const view = (threeD: boolean) => <LanguageProvider initialLang="en"><NetworkMap data={data} showPlanned={false} threeD={threeD} previewRef={previewRef} /></LanguageProvider>;
+
+    it("is a dot in the Line colour on the 2D map, gone when there is no train", () => {
+      render(view(false));
+      act(() => previewRef.current!(ride));
+      expect(state.markers).toHaveLength(1);
+      expect(state.markers[0]).toMatchObject({ on: true, at: [88.3, 22.5] });
+      expect(state.markers[0].el.style.backgroundColor).toBe("rgb(29, 78, 216)");
+      expect(state.markers[0].el.getAttribute("aria-hidden")).toBe("true");
+      act(() => previewRef.current!(null));
+      expect(state.markers[0].on).toBe(false);
+    });
+
+    it("is the Preview Train in 3D", async () => {
+      render(view(true));
+      act(() => state.maps[0].handlers["style.load"]());
+      await waitFor(() => expect(state.maps[0].layers).toContain("three-d"));
+      act(() => previewRef.current!(ride));
+      expect(state.trains.at(-1)).toEqual({ lon: 88.3, lat: 22.5, bearingDeg: 90, colorHex: "#1D4ED8" });
+      expect(state.markers.filter((m) => m.on)).toHaveLength(0);
+    });
   });
 
   it("reports a 3D view that cannot start", async () => {

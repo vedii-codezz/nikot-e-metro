@@ -1,4 +1,4 @@
-import { Box3, Vector3, type BufferGeometry } from "three";
+import { Box3, Color, Vector3, type BufferGeometry } from "three";
 import { describe, expect, it } from "vitest";
 import { previewTrain } from "./preview-train";
 import { bandModel, interchangeModel, stationModel } from "./station-models";
@@ -58,5 +58,14 @@ it.each([[false, stationModel], [true, interchangeModel]] as const)("has a white
     const walls = level === 2 ? size(model("light")[2]).x : interchange ? 36 : 16;
     expect(size(band).x).toBeGreaterThan(walls);
     expect(size(band).x).toBeLessThan(walls + 1.5);
+  }
+});
+
+it.each([["light", "#162019"], ["dark", "#e6ece8"]] as const)("rings the Interchange Model in the text colour (%s)", (scheme, hex) => {
+  const want = new Color(hex);
+  for (const g of interchangeModel(scheme)) {
+    const c = g.getAttribute("color").array;
+    const found = Array.from({ length: c.length / 3 }, (_, i) => [c[i * 3], c[i * 3 + 1], c[i * 3 + 2]]).some(([r, gr, b]) => Math.abs(r - want.r) + Math.abs(gr - want.g) + Math.abs(b - want.b) < 1e-4);
+    expect(found).toBe(true);
   }
 });

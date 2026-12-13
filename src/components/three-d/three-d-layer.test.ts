@@ -91,3 +91,37 @@ it("draws the models in front of the basemap's buildings", () => {
   layer.render({} as never, { defaultProjectionData: { mainMatrix: topDown(88.36, 22.5) } } as never);
   expect(calls).toEqual(["resetState", "clearDepth", "render"]);
 });
+
+describe("three-d-layer Preview Train", () => {
+  const train = { lon: 88.36, lat: 22.5, bearingDeg: 90, colorHex: "#1d4ed8" };
+  const draw = (zoom: number) => {
+    const map = { getZoom: () => zoom, getCanvas: () => ({ clientWidth: 200, clientHeight: 200 }), triggerRepaint: vi.fn() };
+    const three = createThreeDLayer(map as never, "light", []);
+    const render = () => three.layer.render({} as never, { defaultProjectionData: { mainMatrix: topDown(88.36, 22.5) } } as never);
+    const trains = () => three.scene.children.filter((o) => o.name === "train" && o.visible);
+    return { map, three, render, trains };
+  };
+
+  it("puts one train on the track, turned to its heading, and takes it away", () => {
+    const { map, three, render, trains } = draw(17);
+    three.setTrain(train);
+    render();
+    expect(map.triggerRepaint).toHaveBeenCalled();
+    expect(trains()).toHaveLength(1);
+    expect(trains()[0].rotation.z).toBeCloseTo(-Math.PI / 2);
+    expect(trains()[0].scale.x).toBe(1); // true size close in
+    three.setTrain(null);
+    render();
+    expect(trains()).toHaveLength(0);
+  });
+
+  it("stays visible at the zoom that fits a whole route, where Station Models are hidden", () => {
+    const { three, render, trains } = draw(12);
+    three.setTrain(train);
+    render();
+    const metresPerPixel = (78271.517 * Math.cos((22.5 * Math.PI) / 180)) / 2 ** 12;
+    const { x, y } = trains()[0].scale;
+    expect((56 * y) / metresPerPixel).toBeCloseTo(40, 0);
+    expect((9 * x) / metresPerPixel).toBeCloseTo(13, 0); // twice as wide as true proportions, to stand off the Line under it
+  });
+});

@@ -108,7 +108,7 @@ Both features share the libraries below, one WebGL context, and the lazy-loading
 |---|---|
 | Avatar assets (models + textures, compressed) | ≤ ~300 KB |
 | 3D Metro View assets | none: meshes are built in code (owner, 2026-12-12) |
-| 3D JS chunk (gzipped) | < 250 KB, checked in CI by `src/components/three-d/chunk-size.test.ts` (Vite build of the meshes plus the `three` classes the map layer needs): 143 KB on 2026-12-13 (entry: `three-d-layer.ts` and the Preview Train) with `three` 0.187.0. R3F and drei (M11) not measured |
+| 3D JS chunk (gzipped) | < 250 KB, checked in CI by `src/components/three-d/chunk-size.test.ts` (Vite build of the meshes plus the `three` classes the map layer needs): 145 KB on 2026-12-13 (entry: `three-d-layer.ts` and the Preview Train) with `three` 0.187.0. R3F and drei (M11) not measured |
 | 2D MVP bundle | unchanged: 3D code never imported by 2D routes |
 
 ### Libraries
@@ -176,7 +176,7 @@ nikot-e-metro/
     │       ├── journey/route.ts
     │       └── network/route.ts
     ├── components/                           UI components
-    │   ├── three-d/                          (M10) three-d-layer.ts meshes.ts station-models.ts preview-train.ts ViewToggle.tsx JourneyPreviewControls.tsx
+    │   ├── three-d/                          (M10) three-d-layer.ts meshes.ts station-models.ts preview-train.ts journey-preview.tsx
     │   └── avatar/                           (M11) AvatarBuilder.tsx AvatarPreview.tsx avatar-layer.ts avatar-sprite.ts PinFallback.tsx
     └── lib/
         ├── routing/                          PURE (+ *.test.ts)

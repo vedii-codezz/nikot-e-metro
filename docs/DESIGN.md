@@ -361,7 +361,7 @@ Same card in 2D and 3D. Empty sections are hidden, not shown as "unknown".
 | Selected Station | White halo, camera flies to zoom 16 (instant with reduced motion) |
 | Buildings | `fill-extrusion`, neutral grey ~60 % opacity (light), ~40 % (dark), so Lines stay readable; omitted if tiles lack heights |
 | Walking in preview | Moving 2D pin on `routed` legs (Avatar Walker from M11); `estimated` legs dashed, no motion |
-| Preview Train | Stylised 2–3 car train in the Line colour, 1 px white outline (3:1 against map), no headlights or real livery |
+| Preview Train | Stylised 2–3 car train in the Line colour, 1 px white outline (3:1 against map), no headlights or real livery; at least 40 px long and drawn fatter when zoomed out; a 20 px dot in the Line colour on the 2D map |
 | "Journey preview – not live" banner | `warn` text on `surface`, always visible during preview, also announced once by screen readers |
 | Not-live cues | No clocks, ETAs, platform numbers or countdowns anywhere in the preview |
 
