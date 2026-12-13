@@ -131,7 +131,7 @@ Both features share the libraries below, one WebGL context, and the lazy-loading
 | Picking | Raycast on tap/click → Station Card; same Station also selectable from a keyboard list |
 | Line highlight | MapLibre `feature-state` on the Line layer (2D layer, no three.js) |
 | Camera | `map.flyTo` with pitch; `map.jumpTo` when reduced motion is on |
-| Buildings | MapLibre `fill-extrusion` from the tile `building` layer, only in 3D view; skipped if the tiles have no height data |
+| Buildings | The `liberty` style extrudes the tile `building` layer itself (also visible in 2D when tilted); for a style that only draws it flat (`dark`) the 3D view adds a `fill-extrusion` |
 | Journey Preview | Pure timeline in `src/lib/three-d/timeline.ts`: ordered segments (walk / metro / Interchange) with geometry + illustrative duration; `t ∈ [0,1]` → position + heading via `pointAlong`/`bearingDeg`. Scrubbing sets `t` |
 | Loading | The 3D JS chunk is loaded only when 3D view is first opened; no model files |
 | Fallback | WebGL missing, < 30 fps for 2 s, or reduced motion → 2D map with a short notice; manual 3D toggle stays available |

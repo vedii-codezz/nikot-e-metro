@@ -22,7 +22,7 @@ class FakeMap {
   addControl = vi.fn();
   addSource(id: string) { this.sources.set(id, { setData: vi.fn() }); }
   getSource(id: string) { return this.sources.get(id); }
-  addLayer(l: { id: string }) { this.layers.push(l.id); }
+  addLayer(l: { id: string }, before?: string) { this.layers.splice(before ? this.layers.indexOf(before) : this.layers.length, 0, l.id); }
   getLayer(id: string) { return this.layers.includes(id) ? {} : undefined; }
   isStyleLoaded() { return true; }
   loaded() { return false; }
@@ -42,6 +42,7 @@ class FakeMap {
   setFeatureState({ source, id }: { source: string; id: string }, s: object) { this.state[`${source}/${id}`] = { ...this.state[`${source}/${id}`], ...s }; }
   removeFeatureState({ source }: { source: string }) { for (const k of Object.keys(this.state)) if (k.startsWith(`${source}/`)) delete this.state[k]; }
   flyTo = vi.fn();
+  getStyle = () => ({ layers: [{ id: "building", type: "fill", source: "tiles", "source-layer": "building" }] });
   getContainer() { return { clientHeight: 400, scrollIntoView: vi.fn() } as unknown as HTMLElement; }
   remove = vi.fn();
 }
@@ -183,6 +184,18 @@ describe("NetworkMap", () => {
       expect(m.flyTo).not.toHaveBeenCalled();
       expect(m.easeTo).toHaveBeenLastCalledWith({ center: [88.3001, 22.5001], zoom: 16, offset: [0, -100], duration: 0 });
     });
+  });
+
+  it("in 3D, adds buildings under the Lines to a style that has none, and takes them out in 2D", async () => {
+    const view = (threeD: boolean) => <LanguageProvider initialLang="en"><NetworkMap data={data} showPlanned={false} threeD={threeD} /></LanguageProvider>;
+    const { rerender } = render(view(true));
+    const m = state.maps[0];
+    act(() => m.handlers["style.load"]());
+    await waitFor(() => expect(m.layers).toContain("three-d"));
+    expect(m.layers.indexOf("buildings-3d")).toBeLessThan(m.layers.indexOf("line-casing"));
+    expect(m.layers).toContain("buildings-3d");
+    rerender(view(false));
+    expect(m.layers).not.toContain("buildings-3d");
   });
 
   it("reports a 3D view that cannot start", async () => {

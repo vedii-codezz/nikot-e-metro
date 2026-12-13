@@ -15,6 +15,7 @@ Gaps: no text ring on the Interchange Model (DESIGN §6); OpenFreeMap `liberty` 
 2026-12-13 (later): task order 5, 1, 2, 3, 4, then stop before 6–8 (owner). Models stay drawn in front of buildings for now.
 - 5 done: frame-rate watch and `use-view-mode` (slow → 2D once, with notice; see Q43).
 - 1 done: tap/hover or legend button highlights a Line; choosing a Station flies to its platform at zoom 16 (jumps without camera motion) with a halo.
+- 2 done: light style already extrudes buildings; added a 40 % extrusion for the dark style only (3D view).
 
 ## M9 (merged to main 2026-12-12)
 Done: BN "সবচেয়ে কম লাইন বদল"; Share button (query params only, the selected option is not in the link); `/privacy` note; CSS transitions under `motion-safe:` (Framer Motion skipped); PWA (`public/sw.js`, see ARCHITECTURE "Offline"). M10/M11 "Accessibility pass" unticked (ticked by mistake in `33695bd`). Skipped by the owner: self-hosted walking router, fares.

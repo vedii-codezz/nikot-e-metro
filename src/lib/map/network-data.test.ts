@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { networkLayers, overlayCollection, overlayLayers, prepareNetwork, statusGroup, type NetworkFC } from "./network-data";
+import { buildingExtrusion, networkLayers, overlayCollection, overlayLayers, prepareNetwork, statusGroup, type NetworkFC } from "./network-data";
 
 // Fictional fixture. x: a-b-c (open, Yellow-like colour). y: b-d, d is under construction. z: planned.
 const st = (id: string, lineIds: string[], status = "operational", verified = true) => ({
@@ -121,5 +121,17 @@ describe("overlay", () => {
     expect(l.find((x) => x.id === "overlay-dashed")!.paint).toMatchObject({ "line-dasharray": [2, 2] });
     expect(l.find((x) => x.id === "overlay-you")!.paint).toMatchObject({ "circle-radius": 12, "circle-color": "#dd6c4e", "circle-stroke-width": 3 });
     expect(overlayLayers("dark").find((x) => x.id === "overlay-you")!.paint).toMatchObject({ "circle-color": "#f0957d" });
+  });
+});
+
+describe("buildingExtrusion", () => {
+  const flat = { id: "building", type: "fill", source: "tiles", "source-layer": "building" } as const;
+
+  it("extrudes the tiles' buildings by their own heights when the style only draws them flat (OpenFreeMap dark)", () => {
+    expect(buildingExtrusion([flat])).toMatchObject({ type: "fill-extrusion", source: "tiles", "source-layer": "building", minzoom: 14, paint: { "fill-extrusion-height": ["get", "render_height"], "fill-extrusion-opacity": 0.4 } });
+  });
+  it("adds nothing when the style already extrudes (liberty), or has no buildings (offline background)", () => {
+    expect(buildingExtrusion([flat, { ...flat, id: "building-3d", type: "fill-extrusion" }])).toBeNull();
+    expect(buildingExtrusion([{ id: "background", type: "background" }])).toBeNull();
   });
 });

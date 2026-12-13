@@ -149,7 +149,7 @@ UI:
 - [x] `three-d-layer` custom layer with instanced Station Models + LOD, zoom ≥ 15, pitch 50° (45–60°); detail level by zoom; Line-colour bands, platform position and track bearing added 2026-12-13 (the Interchange Model's text ring from DESIGN §6 is not built)
 - [x] Tap picking → Station Card; keyboard Station list (the existing List view)
 - [x] Line highlight (`feature-state`) + camera fly-to / jump (legend Lines are the keyboard path)
-- [ ] Check OpenFreeMap tiles for building heights; if present, `fill-extrusion` in 3D view, else skip
+- [x] Check OpenFreeMap tiles for building heights; if present, `fill-extrusion` in 3D view, else skip: tiles have `render_height`; `liberty` already extrudes it (0.8 opacity, DESIGN says ~60 %, left as is), `dark` did not, so the 3D view adds that layer
 - [ ] Journey Preview: Preview Train, play/pause/scrub, "not live" banner, step text
 - [ ] Moving 2D pin on `routed` walking legs in preview (Avatar Walker hook in M11)
 - [x] Auto-fallback to 2D + notice; manual 3D toggle (see Q43)

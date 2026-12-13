@@ -4,7 +4,7 @@ import { GeoJSONSource, Map as MapLibreMap, NavigationControl, setWorkerUrl } fr
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SERVICE_AREA_BBOX as B } from "@/lib/routing/config";
-import { entranceLayers, haloLayer, networkLayers, overlayCollection, overlayLayers, prepareNetwork, type NetworkFC, type Overlay } from "@/lib/map/network-data";
+import { buildingExtrusion, entranceLayers, haloLayer, networkLayers, overlayCollection, overlayLayers, prepareNetwork, type NetworkFC, type Overlay } from "@/lib/map/network-data";
 import { VIEW_3D_PITCH } from "@/lib/routing/config";
 import { watchFrames } from "@/lib/three-d/fallback";
 import { blankStyle, mapStyleUrl, type Scheme } from "@/lib/map/style";
@@ -28,7 +28,7 @@ type Props = { overlay?: Overlay; data: NetworkFC; showPlanned: boolean; onSelec
   highlightLine?: string | null; onSelectLine?: (id: string | null) => void; selectedStation?: string | null; focus?: { id: string } | null };
 
 const FOCUS_ZOOM = 16; // DESIGN §6
-const LAYERS_3D = ["entrance-links", "entrance-ends", "station-halo", "three-d"];
+const LAYERS_3D = ["buildings-3d", "entrance-links", "entrance-ends", "station-halo", "three-d"];
 const LINE_LAYERS = ["line-open", "line-notopen"];
 
 /** MapLibre network map. Client-only; load it through network-map-lazy so the library stays out of other screens. */
@@ -61,6 +61,8 @@ export function NetworkMap({ overlay, data, showPlanned, onSelectStation, classN
           const { id, platform, interchange, bearingDeg, lineColors } = f.properties as Omit<ModelStation, "lon" | "lat"> & { platform: [number, number] };
           return { id, lon: platform[0], lat: platform[1], interchange, bearingDeg, lineColors };
         });
+      const buildings = buildingExtrusion(m.getStyle().layers as never);
+      if (buildings) m.addLayer(buildings, "line-casing"); // under our Lines
       m.addSource("entrances", { type: "geojson", data: p.entrances as never });
       m.addSource("halo", { type: "geojson", data: overlayCollection(undefined) as never });
       for (const layer of [...entranceLayers(currentScheme()), haloLayer(currentScheme())]) m.addLayer(layer);

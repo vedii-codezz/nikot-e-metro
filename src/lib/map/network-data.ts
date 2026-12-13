@@ -94,6 +94,16 @@ export const haloLayer = (scheme: Scheme): LayerSpecification => ({
   paint: { "circle-radius": 18, "circle-color": "#ffffff", "circle-opacity": 0.85, "circle-stroke-width": 2, "circle-stroke-color": scheme === "dark" ? "#6fb3a0" : "#162019" },
 });
 
+/** DESIGN §6 buildings for a style that has them only flat (OpenFreeMap `dark`); `liberty` extrudes them itself. 3D view only. */
+export function buildingExtrusion(styleLayers: { id: string; type: string; source?: unknown; "source-layer"?: string }[]): LayerSpecification | null {
+  const buildings = styleLayers.filter((l) => l["source-layer"] === "building");
+  if (!buildings.length || buildings.some((l) => l.type === "fill-extrusion")) return null;
+  return {
+    id: "buildings-3d", type: "fill-extrusion", source: buildings[0].source as string, "source-layer": "building", minzoom: 14,
+    paint: { "fill-extrusion-color": "#5b6b62", "fill-extrusion-height": ["get", "render_height"], "fill-extrusion-base": ["get", "render_min_height"], "fill-extrusion-opacity": 0.4 },
+  };
+}
+
 /** Route and "you are here" drawn over the network (mini maps). `dashed` marks estimated or approximate paths. */
 export type Overlay = {
   lines: { coordinates: [number, number][]; dashed: boolean }[];
