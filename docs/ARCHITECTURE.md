@@ -127,7 +127,7 @@ Both features share the libraries below, one WebGL context, and the lazy-loading
 | Concern | Approach |
 |---|---|
 | One WebGL context | A single MapLibre `CustomLayerInterface` (`three-d-layer`) owns one `THREE.WebGLRenderer` on the map's GL context; Station Models, Preview Train and avatar are objects in that one scene |
-| Station Models | Procedural meshes, `InstancedMesh` per model type (generic, Interchange; structure variants later); 3 detail levels picked by map zoom (15, 16, 17), since MapLibre gives the layer only a projection matrix and `THREE.LOD` needs a camera distance; hidden below zoom 15; pitch default 50°, clamped 45–60° in 3D |
+| Station Models | Procedural meshes, `InstancedMesh` per model type (generic, Interchange; structure variants later) plus one for its Line-colour bands; at the platform point, turned to the track bearing; depth cleared first so basemap buildings cannot hide them; 3 detail levels picked by map zoom (15, 16, 17), since MapLibre gives the layer only a projection matrix and `THREE.LOD` needs a camera distance; hidden below zoom 15; pitch default 50°, clamped 45–60° in 3D |
 | Picking | Raycast on tap/click → Station Card; same Station also selectable from a keyboard list |
 | Line highlight | MapLibre `feature-state` on the Line layer (2D layer, no three.js) |
 | Camera | `map.flyTo` with pitch; `map.jumpTo` when reduced motion is on |

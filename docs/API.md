@@ -168,7 +168,7 @@ Query: `z.object({ include: z.enum(['operational', 'all']).default('operational'
 
 200: one GeoJSON `FeatureCollection`:
 
-- `Point` features for Stations: `{ kind: 'station', id, nameEn, nameBn, lineIds, status, verified }`
+- `Point` features for Stations: `{ kind: 'station', id, nameEn, nameBn, lineIds, platform, bearingDeg, status, verified }`. `platform` is `[lon, lat]` of the platform centre (else the Station's own point); `bearingDeg` (0 = north, clockwise) is the way the track runs there, else towards a neighbouring Station, else 0. Both are for the 3D Station Models
 - Top-level `lines[]` (GeoJSON foreign member): `{ id, nameEn, nameBn, colorHex, status, verified, stationIds }` per Line, for the legend and the list view (added in M7). `stationIds` are the Line's included Stations in running order, found by walking its included Connections from a terminus.
 - Top-level `entranceLinks[]` (foreign member, M10): `{ stationId, coordinates: [[entrance], [platform]] }` per verified operational StationEntrance of an included Station. Schematic (a straight segment, not a walking route); the 3D Metro View draws it dashed. Not used for routing.
 - `LineString` features per Connection: `{ kind: 'connection', lineId, colorHex, status, geometrySource }`, geometry sliced from verified LineGeometry (`geometrySource: "line"`), else straight

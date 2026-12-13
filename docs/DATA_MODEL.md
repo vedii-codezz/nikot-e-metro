@@ -79,7 +79,7 @@ export const stations = pgTable('stations', {
   aliases: text('aliases').array().notNull().default(sql`'{}'`), // old names, spellings (EN+BN)
   lat: doublePrecision('lat').notNull(),          // main entrance
   lon: doublePrecision('lon').notNull(),
-  platformLat: doublePrecision('platform_lat'),   // optional platform centre, later use
+  platformLat: doublePrecision('platform_lat'),   // optional platform centre; 3D Station Models and track slicing use it
   platformLon: doublePrecision('platform_lon'),
   structure: stationStructure('structure'),       // later (Backlog): model variants; NULL → generic
   osmId: text('osm_id'),                          // e.g. 'node/123' (entrance)

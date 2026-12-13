@@ -146,7 +146,7 @@ See the list at the end of TASKS.md (single list, kept in one place).
 | ID | Requirement |
 |---|---|
 | TD1 | 2D Network Map stays the default and the fallback; a visible 2D/3D toggle switches views |
-| TD2 | Station Models at each Station's coordinates, shown from zoom 15 with map pitch (default 50°, range 45–60°); one generic Station Model plus an Interchange Model |
+| TD2 | Station Models at each Station's platform point (else its coordinates), turned to the track bearing there and drawn in front of basemap buildings, shown from zoom 15 with map pitch (default 50°, range 45–60°); one generic Station Model plus an Interchange Model |
 | TD3 | Models are generic and stylised, not replicas of real stations. Underground / elevated / at-grade variants are later (Backlog), only once verified `structure` data exists |
 | TD4 | Tap/click a Station → Station Card: EN/BN name, Lines served, Interchange info, StationEntrances, nearby Landmarks, "Plan from here" / "Plan to here" |
 | TD5 | Tap/hover a Line highlights it; selecting a Station flies the camera to it (instant jump with reduced motion) |

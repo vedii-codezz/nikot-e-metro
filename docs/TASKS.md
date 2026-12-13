@@ -146,7 +146,7 @@ Assets:
 UI:
 - [x] Station Card component (2D first, from Station Details data): it is the existing `StationSheet` + `StationDetails`, the same card in 2D and 3D (see Q38)
 - [x] 2D/3D ViewToggle + map pitch, lazy-load 3D chunk
-- [x] `three-d-layer` custom layer with instanced Station Models + LOD, zoom ≥ 15, pitch 50° (45–60°); detail level by zoom; Line-colour bands on the models (DESIGN §6) not built yet
+- [x] `three-d-layer` custom layer with instanced Station Models + LOD, zoom ≥ 15, pitch 50° (45–60°); detail level by zoom; Line-colour bands, platform position and track bearing added 2026-12-13 (the Interchange Model's text ring from DESIGN §6 is not built)
 - [x] Tap picking → Station Card; keyboard Station list (the existing List view)
 - [ ] Line highlight (`feature-state`) + camera fly-to / jump
 - [ ] Check OpenFreeMap tiles for building heights; if present, `fill-extrusion` in 3D view, else skip
@@ -230,15 +230,12 @@ UI:
 | Q35 | Reference: ~₹8–10k Android, 4 GB RAM; DevTools 4× CPU + Fast 4G | SPEC §8 |
 | Q36 | Line geometry snap distance 50 m; preview 1.5 s per km, clamped to 6–20 s | SPEC §8 |
 | Q37 | 3D Metro View uses procedural meshes and no model files; its only budget is a 3D JS chunk < 250 KB gzipped; `@gltf-transform/cli` skipped for M10 | SPEC TD12–TD13, ARCHITECTURE §5a |
+| Q38 | The Station Card is the existing `StationSheet` + `StationDetails`; no `three-d/StationCard.tsx` (owner, 2026-12-13) | TASKS M10 |
+| Q39 | Station Model detail level by map zoom 15 / 16 / 17, not `THREE.LOD` (owner, 2026-12-13) | ARCHITECTURE §5a |
+| Q40 | Station Models stand at the platform point; the 2D circle stays at `lat`/`lon` (owner, 2026-12-13) | SPEC TD2 |
+| Q41 | Toggle labels are "2D" / "3D" in both languages (owner, 2026-12-13) | i18n test |
 | – | Building heights: check in M10; skip extrusions if missing, no new data source | SPEC TD6 |
 
 ## Open questions (single list for the project)
 
-| # | Question |
-|---|---|
-| Q38 | ARCHITECTURE listed `three-d/StationCard.tsx`. The existing `StationSheet` + `StationDetails` is used instead (and the file removed from that list), so the 2D map does not depend on the lazy 3D chunk. OK? |
-| Q39 | Station Model detail level is picked by map zoom (15 / 16 / 17), not `THREE.LOD`, which needs a camera distance MapLibre does not give. OK, including the thresholds? |
-| Q40 | Models sit at the Station's `lat`/`lon` (SPEC TD2), which at Sealdah, Howrah and Baranagar is an entrance 104–170 m from the platform point. Move models to the platform point? |
-| Q41 | BN toggle labels are "২D" / "৩D" to satisfy the Bengali-script test. Keep, use "২ডি" / "৩ডি", or Latin "2D" / "3D" with a test exemption? The other new BN strings (`map.hint3d`, `map.entranceNote`, `map.failed3d`, `map.viewMode`) also need the owner's review |
-
-New questions get the next number (Q42).
+None open. New questions get the next number (Q42).

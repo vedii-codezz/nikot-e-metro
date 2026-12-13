@@ -354,7 +354,7 @@ Same card in 2D and 3D. Empty sections are hidden, not shown as "unknown".
 
 | Element | Style |
 |---|---|
-| Station Model | One generic low-poly model (structure variants later), neutral `surface` body with a band in each served Line colour; never a replica of the real building |
+| Station Model | One generic low-poly model (structure variants later), neutral `surface` body with a band in each open served Line's colour; never a replica of the real building |
 | Interchange Model | Taller, `text` (dark: `dark-text`) ring + one band per Line |
 | Line highlight | Selected Line at full opacity and +2 px width; other Lines 30 % opacity |
 | Entrance connectors | Thin (1.5 px) neutral dashed line from each StationEntrance to the platform point, dot at both ends; 3D view, zoom ≥ 15. Schematic, never a walking route (the screen says so) |

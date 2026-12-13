@@ -253,3 +253,9 @@ Sources: OSM snapshot 2026-12-10T21:05:22.409Z, MRK facts 2026-12-10, OSM Line g
 | South City Mall | mall_market | TODO | TODO |
 | Saint Paul's Anglican Cathedral | tourist_sight | সেন্ট পলের অ্যাংলিকান ক্যাথিড্রাল | osm name:bn; no wikidata |
 <!-- landmarks:end -->
+
+## Track check (2026-12-13)
+
+Blue Line between Shahid Khudiram and Kavi Subhash (closed, display only): the track is 1603 m against 958 m straight,
+because it hooks about 300 m east and comes back north-west into the station. The basemap's railway (also OSM) makes
+the same curve and the geometry lies on it, with no reversal or gap: real track, not trimmed.

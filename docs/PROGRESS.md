@@ -10,7 +10,8 @@ Done: tasks 1–11 of the M10 list (all "logic and tests first" and "assets"). S
 
 2026-12-13: owner ran migrate and seed; Gitanjali and Masterda Surya Sen entrances and `/api/network` geometry checked (53/53 Connections follow the track).
 Done since: entrance connectors, tasks 12–15 (Station Card, ViewToggle, `three-d-layer`, picking). Checked in desktop Chromium, not on a phone.
-Gaps: no Line-colour bands on Station Models (DESIGN §6); OpenFreeMap `liberty` already draws 3D buildings once pitched (look at this in the building-heights task).
+Then: models at the platform point, turned to the track, with Line-colour bands, drawn in front of basemap buildings; "2D / 3D" in both languages; Blue southern curve checked (real track, DATA_REVIEW).
+Gaps: no text ring on the Interchange Model (DESIGN §6); OpenFreeMap `liberty` already draws 3D buildings once pitched (look at this in the building-heights task).
 Next: Line highlight + camera fly-to.
 
 ## M9 (merged to main 2026-12-12)
