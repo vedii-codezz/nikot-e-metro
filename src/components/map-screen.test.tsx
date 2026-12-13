@@ -128,13 +128,16 @@ describe("MapScreen", () => {
     const map = await screen.findByTestId("map");
     const three = screen.getByRole("button", { name: "3D" });
     await userEvent.click(three);
+    const region = screen.getByRole("status");
+    expect(region.textContent).toBe("");
     expect([map.getAttribute("data-camera"), map.getAttribute("data-watched")]).toEqual(["true", "true"]);
     await userEvent.click(screen.getByRole("button", { name: "be slow" }));
     expect([three.getAttribute("aria-pressed"), map.getAttribute("data-3d")]).toEqual(["false", "false"]);
-    expect(screen.getByRole("status").textContent).toContain("running slowly");
+    expect(screen.getByRole("status")).toBe(region); // the same element: a region that arrives with its text is often not read
+    expect(region.textContent).toContain("running slowly");
     await userEvent.click(three);
     expect([map.getAttribute("data-3d"), map.getAttribute("data-camera"), map.getAttribute("data-watched")]).toEqual(["true", "false", "false"]);
-    expect(screen.queryByRole("status")).toBeNull();
+    expect(region.textContent).toBe("");
   });
 
   it("opens 3D by hand under reduced motion, without camera motion", async () => {

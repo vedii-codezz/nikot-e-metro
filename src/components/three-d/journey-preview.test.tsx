@@ -7,11 +7,13 @@ import { LanguageProvider } from "../language-provider";
 
 // The map is replaced by a recorder of what the preview tells it to show.
 const shown = vi.hoisted(() => [] as (PreviewPoint | null)[]);
+const map = vi.hoisted(() => ({ onSlow: undefined as (() => void) | undefined }));
 vi.mock("@/lib/map/webgl", () => ({ webglAvailable: () => true }));
 vi.mock("../network-map-lazy", async () => {
   const { useEffect } = await import("react");
   return {
-    NetworkMapLazy: ({ previewRef, threeD }: { previewRef: { current: ((p: PreviewPoint | null) => void) | null }; threeD: boolean }) => {
+    NetworkMapLazy: ({ previewRef, threeD, onSlow }: { previewRef: { current: ((p: PreviewPoint | null) => void) | null }; threeD: boolean; onSlow?: () => void }) => {
+      map.onSlow = onSlow;
       useEffect(() => {
         previewRef.current = (p) => shown.push(p);
       });
@@ -49,7 +51,20 @@ describe("JourneyPreview", () => {
   it.each([["en", "Journey preview – not live"], ["bn", "যাত্রার প্রিভিউ – লাইভ নয়"]] as const)("always says it is not live (%s)", async (lang, text) => {
     await setup(legs, lang);
     expect(screen.getByTestId("not-live").textContent).toBe(text);
-    expect(screen.getByRole("status", { name: "" }).textContent).toBe(text); // announced once, from a region that was already there
+    expect(screen.getAllByRole("status").filter((e) => e.textContent === text)).toHaveLength(1); // announced once
+  });
+
+  it("announces a fallback from a region that was already there", async () => {
+    await setup();
+    const regions = screen.getAllByRole("status");
+    expect(regions.map((e) => e.textContent)).toEqual(["Journey preview – not live", ""]);
+    act(() => map.onSlow!());
+    expect(regions[1].textContent).toContain("running slowly");
+  });
+
+  it("steps the slider by 1 % from the keyboard", async () => {
+    await setup();
+    expect(slider().step).toBe("10");
   });
 
   it("opens in 3D and never plays by itself", async () => {

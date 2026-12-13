@@ -8,7 +8,7 @@ import { buildTimeline, sampleTimeline, type PreviewLeg, type PreviewPoint } fro
 import { useApiRequest } from "@/lib/use-api-request";
 import { useLanguage } from "../language-provider";
 import { NetworkMapLazy } from "../network-map-lazy";
-import { StateMessage } from "../ui-pieces";
+import { Announced, StateMessage } from "../ui-pieces";
 import { useViewMode } from "../use-view-mode";
 import { ViewToggle } from "../view-toggle";
 
@@ -68,12 +68,6 @@ export function JourneyPreview({ legs, overlay }: { legs: PreviewStep[]; overlay
     return () => cancelAnimationFrame(id);
   }, [playing, pointAt, timeline]);
 
-  // Filled after mounting: a live region that appears with its text already in it is often not read.
-  const announce = useRef<HTMLParagraphElement>(null);
-  useEffect(() => {
-    if (announce.current) announce.current.textContent = t.preview.notLive;
-  }, [t]);
-
   const movable = timeline.segments.length > 0;
   const now = sampleTimeline(timeline, shownT);
   const step = (now && legs[now.legIndex].step) || "";
@@ -86,7 +80,7 @@ export function JourneyPreview({ legs, overlay }: { legs: PreviewStep[]; overlay
         {mode.webgl && <ViewToggle threeD={mode.threeD} choose={mode.choose} />}
       </div>
       <p data-testid="not-live" className="mt-2 rounded-lg bg-surface p-3 font-medium text-warn">{t.preview.notLive}</p>
-      <p ref={announce} role="status" className="sr-only" />
+      <Announced text={t.preview.notLive} className="sr-only" />
       <div className="mt-2 h-72">
         {api.status === "done" && (
           <NetworkMapLazy
@@ -105,7 +99,7 @@ export function JourneyPreview({ legs, overlay }: { legs: PreviewStep[]; overlay
         {api.status === "loading" && <StateMessage kind="loading" text={t.states.loading} />}
         {api.status === "error" && <StateMessage kind="error" text={t.errors[errorMessageKey(api.code!)]} action={{ label: t.states.retry, onClick: api.retry }} />}
       </div>
-      {mode.notice && <p className="mt-2 text-sm text-warn">{t.map[mode.notice]}</p>}
+      <Announced text={mode.notice ? t.map[mode.notice] : ""} className="mt-2 text-sm text-warn" />
       {!movable && <p className="mt-2 text-sm text-muted">{t.preview.nothing}</p>}
       <p data-testid="step" aria-live="polite" className="mt-2 min-h-6">{step}</p>
       <div className="mt-2 flex gap-2">
@@ -118,6 +112,7 @@ export function JourneyPreview({ legs, overlay }: { legs: PreviewStep[]; overlay
         type="range"
         min={0}
         max={SLIDER}
+        step={SLIDER / 100}
         value={Math.round(shownT * SLIDER)}
         disabled={!movable}
         aria-label={t.preview.position}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { localizedName } from "@/lib/i18n/names";
 import { chipTextColor, needsLightCasing } from "@/lib/ui/line-color";
@@ -66,4 +67,13 @@ export function StateMessage({ kind, text, action }: { kind: "loading" | "empty"
       )}
     </div>
   );
+}
+
+/** A status line that screen readers hear: the region is there first and the text arrives after, or many of them stay silent. */
+export function Announced({ text, className }: { text: string; className: string }) {
+  const region = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (region.current) region.current.textContent = text;
+  }, [text]);
+  return <p ref={region} role="status" className={text ? className : undefined} />;
 }

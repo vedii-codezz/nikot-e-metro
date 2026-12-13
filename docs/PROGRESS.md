@@ -64,3 +64,5 @@ Nothing queued. Waiting on the owner: MRK terms review, TalkBack run, mini-map c
 - Q42, Q43 answered: 3D buildings 60 % opacity in both styles (the style's own layer too, so also on the flat map).
 - 6 done: BN banner checked in Chromium, light and dark: exact text, conjuncts correct, drawn with Noto Sans Bengali (no system fallback). "আবার শুরু" (owner).
 - `/journey` no longer raises the URL-data insight (`instant = false`); `/nearest` has the same one and is unchanged.
+- 7 done: fallback notices announced on both screens; slider steps 1 %; MapLibre zoom buttons 44 px with our focus ring, attribution readable in dark mode; axe tests for the 3D map and the preview; Lighthouse 100 on the five screens, EN and BN. Not done: no run with a real screen reader; MapLibre's own labels ("Map", "Zoom in", "Zoom out") are English in Bengali too.
+Stopped before 8 (performance pass, owner).

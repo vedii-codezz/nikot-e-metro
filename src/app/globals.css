@@ -90,6 +90,24 @@ html[lang="bn"] body {
   outline-offset: 2px;
 }
 
+/* MapLibre's own controls, to the same rules as ours: 44 px targets, our focus ring, and text that stays readable on a dark map. */
+.maplibregl-map .maplibregl-ctrl-group button {
+  width: 44px;
+  height: 44px;
+}
+.maplibregl-map .maplibregl-ctrl-group button:focus:focus-visible {
+  outline: 2px solid #2f5d50; /* the light primary in both schemes: these buttons stay white */
+  outline-offset: -2px;
+  box-shadow: none;
+}
+.maplibregl-map .maplibregl-ctrl.maplibregl-ctrl-attrib {
+  background: var(--surface);
+  color: var(--text);
+}
+.maplibregl-map .maplibregl-ctrl-attrib a {
+  color: var(--text);
+}
+
 /* Line chip casing (DESIGN §2): light mode only Yellow-like colours; dark mode every Line, so strokes hold 3:1. */
 .line-chip {
   border: 1px solid transparent;

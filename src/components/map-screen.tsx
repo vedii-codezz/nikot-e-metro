@@ -8,7 +8,7 @@ import { useApiRequest } from "@/lib/use-api-request";
 import { useLanguage } from "./language-provider";
 import { NetworkMapLazy } from "./network-map-lazy";
 import { StationSheet } from "./station-sheet";
-import { LineChip, StateMessage } from "./ui-pieces";
+import { Announced, LineChip, StateMessage } from "./ui-pieces";
 import { useViewMode } from "./use-view-mode";
 import { ViewToggle } from "./view-toggle";
 
@@ -94,7 +94,7 @@ export function MapScreen() {
           </div>
           {threeD && <p className="mt-2 text-sm text-muted">{t.map.hint3d}</p>}
           {threeD && <p className="mt-1 text-sm text-muted">{t.map.entranceNote}</p>}
-          {mode.notice && <p role="status" className="mt-2 text-sm text-warn">{t.map[mode.notice]}</p>}
+          <Announced text={mode.notice ? t.map[mode.notice] : ""} className="mt-2 text-sm text-warn" />
         </>
       )}
 
