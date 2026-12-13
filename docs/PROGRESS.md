@@ -67,3 +67,6 @@ Nothing queued. Waiting on the owner: MRK terms review, TalkBack run, mini-map c
 - 7 done: fallback notices announced on both screens; slider steps 1 %; MapLibre zoom buttons 44 px with our focus ring, attribution readable in dark mode; axe tests for the 3D map and the preview; Lighthouse 100 on the five screens, EN and BN. Not done: no run with a real screen reader; MapLibre's control names now follow the language (BN wording awaits the owner).
 Stopped before 8 (performance pass, owner).
 - 8 done: owner tested on a real Android phone: 3D view and "Preview in 3D" smooth, no fallback to 2D. One phone only (model and price class not recorded); no DevTools 4× CPU + Fast 4G run, no frame-rate figures.
+
+## M11 · Avatar Builder (branch `m11`)
+- 2026-12-13: preset ids, EN/BN names and colours proposed in DESIGN §6; awaiting the owner. Tasks 2–5 start after approval. Q44: parts built in code, plain three.js.

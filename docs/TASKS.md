@@ -165,12 +165,12 @@ UI:
 - [ ] `storage.ts`: load/save/delete, corrupt data → null + tests
 - [ ] `code.ts`: Avatar Code export/import + tests (round-trip, tampered, oversize, unknown version)
 - [ ] `alt-text.ts`: EN/BN description from AvatarConfig + tests
-- [ ] Install `@react-three/fiber`, `@react-three/drei`
-- [ ] Make low-poly `.glb` parts in Blender (CC0 Kenney/Quaternius as starting point allowed); `public/avatar/LICENSES.md`
-- [ ] Asset size test: avatar parts ≤ ~300 KB compressed (fails CI if over)
+- [ ] Plain three.js; install `@react-three/fiber` / `@react-three/drei` only if something needs them (Q44)
+- [ ] Avatar parts built in code with three.js, like the Station Models: no Blender, no `.glb` (Q44)
+- [ ] Size test: no avatar asset files, so the avatar meshes count in the 3D JS chunk test (Q44)
 - [ ] Capability check hook: 3D → sprite (< 30 fps / 2 s) → Pin Fallback (< 20 fps, no WebGL, reduced motion)
 - [ ] Pin Fallback component (also used in MVP maps if not already)
-- [ ] `/avatar` page: R3F preview (lazy), radiogroups, rotate buttons, Save / Skip / Reset
+- [ ] `/avatar` page: three.js preview (lazy), radiogroups, rotate buttons, Save / Skip / Reset
 - [ ] EN/BN strings for builder, alt text, errors
 - [ ] Export / import code UI with error states
 - [ ] Avatar Marker in the shared `three-d-layer`
@@ -236,6 +236,7 @@ UI:
 | Q41 | Toggle labels are "2D" / "3D" in both languages (owner, 2026-12-13) | i18n test |
 | Q42 | Keep the dark-style building layer; 3D building opacity 60 % in light and dark (owner, 2026-12-13) | DESIGN §6, TASKS M10 |
 | Q43 | Pressing 3D is a manual switch: with reduced motion it opens without camera motion and falls back at most once if slow; screens that open 3D by themselves start in 2D under reduced motion (owner, 2026-12-13) | TASKS M10 |
+| Q44 | Avatar parts are built in code with three.js (no Blender, no `.glb`); plain three.js rather than R3F/drei unless something needs them; supersedes Q20 (owner, 2026-12-13) | TASKS M11 |
 | – | Building heights: check in M10; skip extrusions if missing, no new data source | SPEC TD6 |
 
 ## Open questions (single list for the project)
@@ -243,4 +244,4 @@ UI:
 | # | Question |
 |---|---|
 
-New questions get the next number (Q44).
+New questions get the next number (Q45).
