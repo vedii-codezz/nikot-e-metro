@@ -69,4 +69,4 @@ Stopped before 8 (performance pass, owner).
 - 8 done: owner tested on a real Android phone: 3D view and "Preview in 3D" smooth, no fallback to 2D. One phone only (model and price class not recorded); no DevTools 4× CPU + Fast 4G run, no frame-rate figures.
 
 ## M11 · Avatar Builder (branch `m11`)
-- 2026-12-13: preset ids, EN/BN names and colours proposed in DESIGN §6; awaiting the owner. Tasks 2–5 start after approval. Q44: parts built in code, plain three.js.
+- 2026-12-13: preset ids, EN/BN names and colours proposed in DESIGN §5; awaiting the owner. Tasks 2–5 start after approval. Q44: parts built in code, plain three.js.
