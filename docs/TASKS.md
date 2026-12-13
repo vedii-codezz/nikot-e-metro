@@ -240,6 +240,7 @@ UI:
 
 | # | Question |
 |---|---|
+| Q42 | Buildings: (a) keep the 40 % extrusion added for the dark style only? (b) `liberty`'s own `building-3d` is 0.8 opacity (DESIGN §6 says ~60 %) and also drawn on the 2D map (SPEC TD6 means the 3D view). Hide it in 2D, change the opacity, or accept? |
 | Q43 | On the map, pressing 3D counts as a manual switch: with reduced motion it opens 3D without camera motion; if 3D then runs slowly it falls back once, and pressing 3D again keeps it. Screens that open 3D by themselves (Journey Preview) fall back to 2D under reduced motion. OK? |
 
-Q42 is reserved for the dark-mode buildings question. New questions get the next number (Q44).
+New questions get the next number (Q44).
