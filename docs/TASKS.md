@@ -170,7 +170,7 @@ UI:
 - [x] Size test: no avatar asset files, so the avatar meshes count in the 3D JS chunk test (Q44)
 - [x] Capability check hook: 3D → sprite (< 30 fps / 2 s) → Pin Fallback (< 20 fps, no WebGL, reduced motion)
 - [x] Pin Fallback component (also used in MVP maps if not already): on the maps it is the `overlay-you` circle (now with its accuracy circle); `avatar/pin-fallback.tsx` is the same dot outside a map
-- [ ] `/avatar` page: three.js preview (lazy), radiogroups, rotate buttons, Save / Skip / Reset
+- [x] `/avatar` page: three.js preview (lazy), radiogroups, rotate buttons, Save / Skip / Reset
 - [ ] EN/BN strings for builder, alt text, errors
 - [ ] Export / import code UI with error states
 - [ ] Avatar Marker in the shared `three-d-layer`

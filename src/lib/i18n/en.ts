@@ -157,6 +157,19 @@ export const en = {
     accessory: { none: "None", bag: "Bag", umbrella: "Umbrella" },
     alt: (a: { body: string; tone: string; hair: string; outfit: string; accessory: string | null }) =>
       `Avatar: ${a.body.toLowerCase()} build, ${a.tone.toLowerCase()}, ${a.hair}, ${a.outfit.toLowerCase()} outfit${a.accessory ? `, ${a.accessory.toLowerCase()}` : ""}`,
+    title: "Your avatar",
+    intro: "Optional. It stays on this device.",
+    groups: { bodyShape: "Body", skinTone: "Skin tone", hairStyle: "Hair style", hairColour: "Hair colour", outfitColour: "Outfit colour", accessory: "Carry" },
+    hairStyle: { short: "Short", shoulder: "Shoulder-length", long: "Long", bun: "Bun" },
+    rotateLeft: "Rotate left",
+    rotateRight: "Rotate right",
+    save: "Save avatar",
+    skip: "Skip",
+    reset: "Reset",
+    saved: "Avatar saved on this device.",
+    saveFailed: "Your browser would not save the avatar.",
+    corrupt: "The saved avatar could not be read, so it was removed. You can make a new one.",
+    noPreview: "The 3D preview is not available on this device. Maps show the simple pin.",
   },
   preview: {
     open: "Preview in 3D",
@@ -201,6 +214,7 @@ export const en = {
         heading: "What stays on your device",
         items: [
           "One cookie remembers your language.",
+          "If you save or skip an avatar, your browser keeps that choice. It is never sent anywhere.",
           "For offline use, the app saves its own files and the network map on your device. Nearest stations, journeys and searches are never saved.",
           "There are no accounts, no adverts and no analytics trackers.",
           "A shared journey link holds the places you chose, never your location.",

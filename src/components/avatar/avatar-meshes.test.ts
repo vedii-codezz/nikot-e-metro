@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import { Box3, Vector3, type BufferGeometry } from "three";
 import { describe, expect, it } from "vitest";
 import { ACCESSORY_IDS, BODY_SHAPE_IDS, DEFAULT_CONFIG, HAIR_STYLE_IDS, type AvatarConfig } from "@/lib/avatar/config";
-import { avatarMesh, HAIR_HEX, OUTFIT_HEX, SKIN_HEX } from "./avatar-meshes";
+import { HAIR_HEX, OUTFIT_HEX, SKIN_HEX } from "./avatar-colours";
+import { avatarMesh } from "./avatar-meshes";
 
 const bounds = (g: BufferGeometry) => new Box3().setFromBufferAttribute(g.getAttribute("position") as never);
 const size = (over: Partial<AvatarConfig>) => bounds(avatarMesh({ ...DEFAULT_CONFIG, ...over })).getSize(new Vector3());

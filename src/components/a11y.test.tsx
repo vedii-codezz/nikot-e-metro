@@ -13,6 +13,7 @@ import { LanguageProvider } from "./language-provider";
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), usePathname: () => "/" }));
 vi.mock("./network-map-lazy", () => ({ NetworkMapLazy: () => <div role="region" aria-label="Network map" /> }));
 vi.mock("./mini-map", () => ({ MiniMap: () => null }));
+vi.mock("./avatar/avatar-preview", () => ({ AvatarPreview: () => <div aria-hidden="true" /> }));
 vi.mock("@/lib/map/webgl", () => ({ webglAvailable: () => true })); // so the 3D controls are on the page
 
 const { MapScreen } = await import("./map-screen");
@@ -20,6 +21,7 @@ const { PrivacyScreen } = await import("./privacy-screen");
 const { NearestScreen } = await import("./nearest-screen");
 const { StationDetails } = await import("./station-details");
 const { JourneyPreview } = await import("./three-d/journey-preview");
+const { AvatarBuilder } = await import("./avatar/avatar-builder");
 
 const line = { id: "x", nameEn: "X Line", nameBn: "এক্স লাইন", colorHex: "#1D4ED8" };
 const station = { id: "a", nameEn: "Station A", nameBn: "স্টেশন এ", lat: 22.5, lon: 88.3, lines: [line], straightLineM: 100, walk: { mode: "estimated", distanceM: 190, durationS: 152, geometry: { coordinates: [] } } };
@@ -84,6 +86,11 @@ describe.each(["en", "bn"] as const)("axe: %s", (lang) => {
     shell(lang, <MapScreen />);
     await userEvent.click(await screen.findByRole("button", { name: "3D" }));
     expect(screen.getAllByRole("button", { pressed: false }).length).toBeGreaterThan(1);
+    expect(await violations()).toEqual([]);
+  });
+
+  it("avatar builder", async () => {
+    shell(lang, <AvatarBuilder />);
     expect(await violations()).toEqual([]);
   });
 
