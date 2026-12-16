@@ -76,3 +76,4 @@ Stopped before 8 (performance pass, owner).
 - 4 done: `lib/avatar/code.ts`; longest valid code 224 characters, limit 300 (DATA_MODEL).
 - 5 done: `lib/avatar/alt-text.ts`, words in `en.ts`/`bn.ts`; BN template words (অবতার, গড়ন, পোশাক, চুল, ত্বকের) approved; "খোঁপা করা" → "খোঁপা বাঁধা" (owner, 2026-12-16). Q46: tell once, then delete the corrupt value.
 Stopped after task 5 (owner).
+- 9 done: `lib/avatar/capability.ts` (3d / sprite / pin) and `components/avatar/use-marker-mode.ts`; `watchFrames` takes a frame-rate floor. Nothing draws the avatar on a map yet. Q47: time window of the 20 fps step.

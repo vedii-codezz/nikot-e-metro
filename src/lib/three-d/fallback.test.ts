@@ -70,6 +70,16 @@ describe("watchFrames", () => {
     w.run(100, 100);
     expect(w.slow()).toBe(0);
   });
+  it("takes another floor for the avatar sprite", () => {
+    let next: ((ms: number) => void) | null = null;
+    let slow = 0;
+    watchFrames({ raf: (cb) => ((next = cb), 1), caf: () => {}, idle: () => false }, () => slow++, 20);
+    const run = (dt: number, from: number) => { for (let i = 0; i < 200 && slow === 0; i++) (next as unknown as (ms: number) => void)(from + i * dt); };
+    run(40, 0); // 25 fps
+    expect(slow).toBe(0);
+    run(100, 10_000); // 10 fps
+    expect(slow).toBe(1);
+  });
   it("can be stopped", () => {
     const w = setup();
     w.stop();

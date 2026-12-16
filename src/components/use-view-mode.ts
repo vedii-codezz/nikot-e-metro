@@ -14,9 +14,11 @@ function onMotionChange(changed: () => void) {
   return () => query.removeEventListener("change", changed);
 }
 
+export const useReducedMotion = () => useSyncExternalStore(onMotionChange, reducedMotionNow, () => false);
+
 /** `start` says whether the screen opens in 3D by itself; pressing the toggle is always a manual switch. */
 export function useViewMode(start = false) {
-  const reducedMotion = useSyncExternalStore(onMotionChange, reducedMotionNow, () => false);
+  const reducedMotion = useReducedMotion();
   const [webgl] = useState(() => typeof document !== "undefined" && webglAvailable()); // once: every probe creates a WebGL context
   const [state, setState] = useState({ wants3d: start, manual: false, tooSlow: false, failed: false });
   const { view, reason } = decideView({ ...state, webgl, reducedMotion });

@@ -180,7 +180,7 @@ nikot-e-metro/
         ├── db/                               schema.ts client.ts queries.ts graph.ts
         ├── validation/
         ├── three-d/                          (M10) timeline.ts fallback.ts (+ *.test.ts)
-        ├── avatar/                           (M11) config.ts storage.ts code.ts alt-text.ts (+ *.test.ts)
+        ├── avatar/                           (M11) config.ts storage.ts code.ts alt-text.ts capability.ts (+ *.test.ts)
         └── i18n/                             en.ts bn.ts
 ```
 

@@ -20,18 +20,18 @@ export function decideView({ wants3d, manual, webgl, reducedMotion, tooSlow }: I
 }
 
 /** Feed one frame-rate sample; `tooSlow` once every sample for 2 s has been below 30 fps. */
-export function trackFps(slowSinceMs: number | null, fps: number, nowMs: number): { slowSinceMs: number | null; tooSlow: boolean } {
-  const since = fps < MIN_3D_FPS ? (slowSinceMs ?? nowMs) : null;
+export function trackFps(slowSinceMs: number | null, fps: number, nowMs: number, minFps = MIN_3D_FPS): { slowSinceMs: number | null; tooSlow: boolean } {
+  const since = fps < minFps ? (slowSinceMs ?? nowMs) : null;
   return { slowSinceMs: since, tooSlow: since !== null && nowMs - since >= SLOW_3D_AFTER_MS };
 }
 
 type Frames = { raf: (frame: (ms: number) => void) => number; caf: (id: number) => void; idle: () => boolean };
 
 /**
- * Watches the page's frame rate, which a slow 3D layer drags down, and calls `onSlow` once after 2 s under 30 fps.
+ * Watches the page's frame rate, which a slow 3D layer drags down, and calls `onSlow` once after 2 s under `minFps`.
  * `idle` frames (hidden tab, nothing drawn yet) and gaps over a second say nothing about speed.
  */
-export function watchFrames({ raf, caf, idle }: Frames, onSlow: () => void): () => void {
+export function watchFrames({ raf, caf, idle }: Frames, onSlow: () => void, minFps = MIN_3D_FPS): () => void {
   let last: number | null = null;
   let since: number | null = null;
   const frame = (now: number) => {
@@ -39,7 +39,7 @@ export function watchFrames({ raf, caf, idle }: Frames, onSlow: () => void): () 
     last = idle() ? null : now;
     if (last === null || (gap !== null && gap > 1000)) since = null;
     else if (gap) {
-      const next = trackFps(since, Math.round(1000 / gap), now); // rounded: a steady 30 Hz screen is not "below 30"
+      const next = trackFps(since, Math.round(1000 / gap), now, minFps); // rounded: a steady 30 Hz screen is not "below 30"
       since = next.slowSinceMs;
       if (next.tooSlow) return onSlow();
     }

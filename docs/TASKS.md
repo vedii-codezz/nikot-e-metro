@@ -168,7 +168,7 @@ UI:
 - [ ] Plain three.js; install `@react-three/fiber` / `@react-three/drei` only if something needs them (Q44)
 - [ ] Avatar parts built in code with three.js, like the Station Models: no Blender, no `.glb` (Q44)
 - [ ] Size test: no avatar asset files, so the avatar meshes count in the 3D JS chunk test (Q44)
-- [ ] Capability check hook: 3D → sprite (< 30 fps / 2 s) → Pin Fallback (< 20 fps, no WebGL, reduced motion)
+- [x] Capability check hook: 3D → sprite (< 30 fps / 2 s) → Pin Fallback (< 20 fps, no WebGL, reduced motion)
 - [ ] Pin Fallback component (also used in MVP maps if not already)
 - [ ] `/avatar` page: three.js preview (lazy), radiogroups, rotate buttons, Save / Skip / Reset
 - [ ] EN/BN strings for builder, alt text, errors
@@ -245,6 +245,6 @@ UI:
 
 | # | Question |
 |---|---|
-| – | None open |
+| Q47 | SPEC AV8 gives no time window for "< 20 fps" (sprite → Pin Fallback). The code reuses the 2 s of the 30 fps step: keep? |
 
-New questions get the next number (Q47).
+New questions get the next number (Q48).

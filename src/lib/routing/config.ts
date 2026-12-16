@@ -29,6 +29,8 @@ export const SLICE_SNAP_M = 50;
 /** 3D views fall back to 2D after this long below this frame rate (SPEC TD10). */
 export const MIN_3D_FPS = 30;
 export const SLOW_3D_AFTER_MS = 2000;
+/** Avatar sprite gives way to the Pin Fallback below this (SPEC AV8), measured over the same 2 s: AV8 names no window (Q47). */
+export const MIN_SPRITE_FPS = 20;
 
 /** 3D Metro View (SPEC §8): Station Models and entrance connectors from this zoom. */
 export const VIEW_3D_MIN_ZOOM = 15;
