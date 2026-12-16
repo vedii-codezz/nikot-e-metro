@@ -217,7 +217,7 @@ export type AvatarConfig = z.infer<typeof AvatarConfig>;
 
 | Item | Rule |
 |---|---|
-| Storage | `localStorage['nem.avatar.v1']` = JSON. Missing → no avatar (Pin Fallback). Corrupt / fails Zod → ignored, Pin Fallback, user told once |
+| Storage | `localStorage['nem.avatar.v1']` = JSON. Missing → no avatar (Pin Fallback). Corrupt / fails Zod → ignored, Pin Fallback, user told once, then the bad value is deleted (Q46) |
 | Skip flag | `localStorage['nem.avatar.skipped'] = '1'` → never prompt again |
 | Avatar Code | `NEM1.` + base64url(JSON). Max 300 chars (the longest valid code is 224). Import = decode → `AvatarConfig.parse` (trust boundary); no `eval`, no free-form strings |
 | Preset ids only | Every field is an enum, so an imported code cannot inject arbitrary values |

@@ -40,6 +40,15 @@ export function saveAvatar(config: AvatarConfig, store: Store = browserStore()):
   }
 }
 
+/** Call once the user has been told (Q46). The skip flag stays. */
+export function discardCorruptAvatar(store: Store = browserStore()): void {
+  try {
+    store?.removeItem(AVATAR_KEY);
+  } catch {
+    // it will then be reported again
+  }
+}
+
 export function deleteAvatar(store: Store = browserStore()): void {
   for (const key of [AVATAR_KEY, SKIPPED_KEY])
     try {

@@ -152,7 +152,7 @@ export const bn: typeof en = {
       short: (colour: string) => `ছোট ${colour} চুল`,
       shoulder: (colour: string) => `কাঁধ পর্যন্ত ${colour} চুল`,
       long: (colour: string) => `লম্বা ${colour} চুল`,
-      bun: (colour: string) => `খোঁপা করা ${colour} চুল`,
+      bun: (colour: string) => `খোঁপা বাঁধা ${colour} চুল`,
     },
     hairColour: { black: "কালো", "dark-brown": "গাঢ় বাদামি", brown: "বাদামি", grey: "ধূসর" },
     outfitColour: { teal: "সবুজ-নীল", blue: "নীল", red: "লাল", orange: "কমলা", mustard: "সর্ষে হলুদ", violet: "বেগুনি", pink: "গোলাপি", grey: "ধূসর" },

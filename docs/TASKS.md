@@ -238,12 +238,13 @@ UI:
 | Q43 | Pressing 3D is a manual switch: with reduced motion it opens without camera motion and falls back at most once if slow; screens that open 3D by themselves start in 2D under reduced motion (owner, 2026-12-13) | TASKS M10 |
 | Q44 | Avatar parts are built in code with three.js (no Blender, no `.glb`); plain three.js rather than R3F/drei unless something needs them; supersedes Q20 (owner, 2026-12-13) | TASKS M11 |
 | Q45 | Avatar presets approved: outfits differ in lightness and hue; BN Teal সবুজ-নীল, Tall উঁচু (owner, 2026-12-13) | DESIGN §5 |
+| Q46 | A corrupt saved avatar: tell the user once, then delete it. BN alt text: "খোঁপা বাঁধা" (not "খোঁপা করা"); the other words approved (owner, 2026-12-16) | DATA_MODEL §6 |
 | – | Building heights: check in M10; skip extrusions if missing, no new data source | SPEC TD6 |
 
 ## Open questions (single list for the project)
 
 | # | Question |
 |---|---|
-| Q46 | A corrupt saved avatar is reported on every load until it is replaced. DATA_MODEL says the user is told once: may the Avatar Builder task delete the bad value after telling them? |
+| – | None open |
 
 New questions get the next number (Q47).

@@ -23,6 +23,6 @@ describe("avatarAltText", () => {
   it("words every hair style and colour naturally", () => {
     const hair = (lang: "en" | "bn") => HAIR_STYLE_IDS.flatMap((style) => HAIR_COLOUR_IDS.map((colour) => avatarAltText({ ...DEFAULT_CONFIG, hair: { style, colour } }, lang).split(", ")[2]));
     expect(hair("en")).toEqual(["short", "shoulder-length", "long"].flatMap((s) => ["black", "dark brown", "brown", "grey"].map((c) => `${s} ${c} hair`)).concat(["black", "dark brown", "brown", "grey"].map((c) => `${c} hair in a bun`)));
-    expect(hair("bn")).toEqual(["ছোট", "কাঁধ পর্যন্ত", "লম্বা", "খোঁপা করা"].flatMap((s) => ["কালো", "গাঢ় বাদামি", "বাদামি", "ধূসর"].map((c) => `${s} ${c} চুল`)));
+    expect(hair("bn")).toEqual(["ছোট", "কাঁধ পর্যন্ত", "লম্বা", "খোঁপা বাঁধা"].flatMap((s) => ["কালো", "গাঢ় বাদামি", "বাদামি", "ধূসর"].map((c) => `${s} ${c} চুল`)));
   });
 });

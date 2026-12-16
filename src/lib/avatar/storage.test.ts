@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_CONFIG } from "./config";
-import { AVATAR_KEY, deleteAvatar, isSkipped, loadAvatar, saveAvatar, SKIPPED_KEY, skipAvatar } from "./storage";
+import { AVATAR_KEY, deleteAvatar, discardCorruptAvatar, isSkipped, loadAvatar, saveAvatar, SKIPPED_KEY, skipAvatar } from "./storage";
 
 const fake = () => {
   const m = new Map<string, string>();
@@ -30,6 +30,14 @@ describe("avatar storage", () => {
     expect(loadAvatar(s)).toEqual({ config: null, corrupt: true });
   });
 
+  it("discards only the bad value, so a Skip still holds (Q46)", () => {
+    const s = fake();
+    s.m.set(AVATAR_KEY, "{not json");
+    skipAvatar(s);
+    discardCorruptAvatar(s);
+    expect([loadAvatar(s), isSkipped(s)]).toEqual([{ config: null, corrupt: false }, true]);
+  });
+
   it("deletes the avatar and the skip flag", () => {
     const s = fake();
     saveAvatar(DEFAULT_CONFIG, s);
@@ -42,7 +50,7 @@ describe("avatar storage", () => {
   it.each([["storage refuses", refusing()], ["there is no storage", null]])("never throws when %s", (_, s) => {
     expect(loadAvatar(s)).toEqual({ config: null, corrupt: false });
     expect(saveAvatar(DEFAULT_CONFIG, s)).toBe(false);
-    expect(() => { skipAvatar(s); deleteAvatar(s); }).not.toThrow();
+    expect(() => { skipAvatar(s); discardCorruptAvatar(s); deleteAvatar(s); }).not.toThrow();
     expect(isSkipped(s)).toBe(false);
   });
 
