@@ -1,4 +1,6 @@
 // Every user-facing string, English. bn.ts must have the same keys (enforced by its type and by i18n.test.ts).
+import type { CodeError } from "../avatar/code";
+
 // Said word for word on both the About page and the privacy note.
 const locationNote = "Your location is never saved to disk or logged by our code. Walking routes are kept in server memory for up to 1 hour, so repeat requests are faster.";
 
@@ -170,6 +172,12 @@ export const en = {
     saveFailed: "Your browser would not save the avatar.",
     corrupt: "The saved avatar could not be read, so it was removed. You can make a new one.",
     noPreview: "The 3D preview is not available on this device. Maps show the simple pin.",
+    codeErrors: {
+      format: "This is not an Avatar Code. A code starts with NEM1.",
+      "too-long": "This text is too long to be an Avatar Code.",
+      version: "This Avatar Code is from a different version of the app and cannot be used.",
+      invalid: "This Avatar Code is damaged or incomplete. Copy it again.",
+    } satisfies Record<CodeError, string>,
   },
   preview: {
     open: "Preview in 3D",

@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { decodeAvatarCode, encodeAvatarCode, MAX_CODE_LENGTH } from "./code";
 import { ACCESSORY_IDS, BODY_SHAPE_IDS, DEFAULT_CONFIG, HAIR_COLOUR_IDS, HAIR_STYLE_IDS, OUTFIT_COLOUR_IDS, SKIN_TONE_IDS, type AvatarConfig } from "./config";
+import { bn } from "../i18n/bn";
+import { en } from "../i18n/en";
+import type { CodeError } from "./code";
 
 const b64 = (s: string) => btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const code = (value: unknown) => `NEM1.${b64(JSON.stringify(value))}`;
@@ -44,4 +47,9 @@ describe("Avatar Code", () => {
   ])("rejects with '%s': %s", (error, _, text) => {
     expect(decodeAvatarCode(text)).toEqual({ ok: false, error });
   });
+});
+
+it("has a message for every way a code can be rejected, in EN and BN", () => {
+  const errors = ["format", "too-long", "version", "invalid"] satisfies CodeError[];
+  for (const t of [en, bn]) expect(Object.keys(t.avatar.codeErrors)).toEqual(errors);
 });

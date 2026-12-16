@@ -81,3 +81,5 @@ Stopped after task 5 (owner).
 - 6, 7 done: `components/avatar/avatar-meshes.ts` (one merged mesh per AvatarConfig, colours checked against DESIGN §5); plain `three`, no R3F. Trousers, bag and umbrella colours and the body proportions are not in DESIGN: owner to look at them on `/avatar`.
 - 8 done: the size test builds the avatar meshes into the 3D chunk: 146 KB gzipped (< 250 KB).
 - 11 done: `/avatar` (lazy builder and preview, native radio groups, rotate, Save / Skip / Reset, corrupt-avatar notice, privacy line). Checked in headless Chromium, EN light and BN dark, 360 px; preview has a light backdrop in both schemes. Reached by URL only until the entry-point task. Not on this page yet: export/import, "Use simple pin", Delete avatar. New BN strings await the owner. Not tried on a phone or with a screen reader.
+- 12 done: Avatar Code error messages added (shown by the export / import task); all builder, alt text and error strings are in EN and BN. New BN wording awaits the owner.
+Stopped after task 12 (owner). Not merged.
