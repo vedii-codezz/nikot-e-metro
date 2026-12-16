@@ -2,7 +2,7 @@
 import { BoxGeometry, BufferAttribute, Color, CylinderGeometry, type BufferGeometry } from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 
-function paint(g: BufferGeometry, hex: string) {
+export function paint(g: BufferGeometry, hex: string) {
   g.deleteAttribute("uv"); // untextured
   const colour = new Color(hex);
   const colours = new Float32Array(g.getAttribute("position").count * 3);
