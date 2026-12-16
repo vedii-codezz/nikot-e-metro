@@ -108,7 +108,7 @@ Both features share the libraries below, one WebGL context, and the lazy-loading
 |---|---|
 | Avatar assets | none: parts are meshes built in code (Q44) |
 | 3D Metro View assets | none: meshes are built in code (owner, 2026-12-12) |
-| 3D JS chunk (gzipped) | < 250 KB, checked in CI by `src/components/three-d/chunk-size.test.ts` (Vite build of the meshes plus the `three` classes the map layer needs): 145 KB on 2026-12-13 (entry: `three-d-layer.ts` and the Preview Train) with `three` 0.187.0. Avatar meshes (M11) count here |
+| 3D JS chunk (gzipped) | < 250 KB, checked in CI by `src/components/three-d/chunk-size.test.ts` (Vite build of the meshes plus the `three` classes the map layer needs): 145 KB on 2026-12-13 (entry: `three-d-layer.ts` and the Preview Train) with `three` 0.187.0; 146 KB on 2026-12-16 with the avatar meshes, which count here (M11) |
 | 2D MVP bundle | unchanged: 3D code never imported by 2D routes |
 
 ### Libraries

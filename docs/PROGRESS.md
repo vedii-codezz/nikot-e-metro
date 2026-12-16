@@ -79,3 +79,4 @@ Stopped after task 5 (owner).
 - 9 done: `lib/avatar/capability.ts` (3d / sprite / pin) and `components/avatar/use-marker-mode.ts`; `watchFrames` takes a frame-rate floor. Nothing draws the avatar on a map yet. Q47: time window of the 20 fps step.
 - 10 done: the maps already drew the Pin Fallback; added its 15 % accuracy circle (the fix's accuracy stays in component state, never sent) and `avatar/pin-fallback.tsx`. Not yet seen on a real device.
 - 6, 7 done: `components/avatar/avatar-meshes.ts` (one merged mesh per AvatarConfig, colours checked against DESIGN §5); plain `three`, no R3F. Trousers, bag and umbrella colours and the body proportions are not in DESIGN: owner to look at them on `/avatar`.
+- 8 done: the size test builds the avatar meshes into the 3D chunk: 146 KB gzipped (< 250 KB).

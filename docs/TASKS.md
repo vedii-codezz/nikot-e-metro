@@ -167,7 +167,7 @@ UI:
 - [x] `alt-text.ts`: EN/BN description from AvatarConfig + tests
 - [x] Plain three.js (nothing needed them); install `@react-three/fiber` / `@react-three/drei` only if something needs them (Q44)
 - [x] Avatar parts built in code with three.js, like the Station Models: no Blender, no `.glb` (Q44)
-- [ ] Size test: no avatar asset files, so the avatar meshes count in the 3D JS chunk test (Q44)
+- [x] Size test: no avatar asset files, so the avatar meshes count in the 3D JS chunk test (Q44)
 - [x] Capability check hook: 3D → sprite (< 30 fps / 2 s) → Pin Fallback (< 20 fps, no WebGL, reduced motion)
 - [x] Pin Fallback component (also used in MVP maps if not already): on the maps it is the `overlay-you` circle (now with its accuracy circle); `avatar/pin-fallback.tsx` is the same dot outside a map
 - [ ] `/avatar` page: three.js preview (lazy), radiogroups, rotate buttons, Save / Skip / Reset

@@ -1,5 +1,5 @@
 // @vitest-environment node
-// The 3D Metro View's JS must stay under 250 KB gzipped (SPEC TD12). Builds it the way a browser would get it and weighs it.
+// The 3D JS (3D Metro View and avatar meshes, SPEC AV9) must stay under 250 KB gzipped (SPEC TD12). Builds it the way a browser would get it and weighs it.
 import { gzipSync } from "node:zlib";
 import { build } from "vite";
 import { expect, it } from "vitest";
@@ -8,11 +8,12 @@ const BUDGET = 250_000;
 
 const HERE = import.meta.dirname;
 const ID = `${HERE}/chunk-entry.virtual.js`; // exists only inside this build
-const ENTRY = `export * from "${HERE}/three-d-layer.ts";`;
+const ENTRY = `export * from "${HERE}/three-d-layer.ts"; export * from "${HERE}/../avatar/avatar-meshes.ts";`;
 
 it("keeps the 3D chunk under 250 KB gzipped", { timeout: 60_000 }, async () => {
   const result = await build({
     configFile: false,
+    resolve: { alias: { "@": `${HERE}/../..` } },
     logLevel: "silent",
     define: { "process.env.NODE_ENV": '"production"' },
     plugins: [{ name: "entry", resolveId: (id) => (id === ID ? id : null), load: (id) => (id === ID ? ENTRY : null) }],
