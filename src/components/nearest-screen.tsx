@@ -57,7 +57,7 @@ export function NearestScreen({ from }: { from: string | undefined }) {
         <MiniMap
           overlay={{
             lines: api.data.stations.map((s) => ({ coordinates: walkOf(s).geometry.coordinates, dashed: walkOf(s).mode === "estimated" })),
-            you: place.kind === "me" ? api.data.origin : undefined, // a pin only for the user's own location, never for a chosen place
+            you: place.kind === "me" ? { ...api.data.origin, accuracyM: geo.state.status === "ready" ? geo.state.accuracyM : undefined } : undefined, // a pin only for the user's own location, never for a chosen place
           }}
         />
         {(api.data.walkingFallback || upgrades.fellBack) && <p className="mb-3 text-warn">{t.nearest.fallback}</p>}

@@ -173,7 +173,7 @@ nikot-e-metro/
     │       └── network/route.ts
     ├── components/                           UI components
     │   ├── three-d/                          (M10) three-d-layer.ts meshes.ts station-models.ts preview-train.ts journey-preview.tsx
-    │   └── avatar/                           (M11) AvatarBuilder.tsx AvatarPreview.tsx avatar-meshes.ts avatar-layer.ts avatar-sprite.ts PinFallback.tsx
+    │   └── avatar/                           (M11) avatar-builder.tsx avatar-preview.tsx avatar-meshes.ts avatar-layer.ts avatar-sprite.ts pin-fallback.tsx use-marker-mode.ts
     └── lib/
         ├── routing/                          PURE (+ *.test.ts)
         ├── walking/

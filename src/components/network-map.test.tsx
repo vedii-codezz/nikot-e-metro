@@ -122,7 +122,7 @@ describe("NetworkMap", () => {
   it("adds sources and layers once the style has loaded, and puts the data in them", async () => {
     setup();
     state.maps[0].handlers["style.load"]();
-    await waitFor(() => expect(state.maps[0].layers).toEqual(["line-casing", "line-open", "line-notopen", "stations", "overlay-solid", "overlay-dashed", "overlay-you"]));
+    await waitFor(() => expect(state.maps[0].layers).toEqual(["line-casing", "line-open", "line-notopen", "stations", "overlay-solid", "overlay-dashed", "overlay-accuracy", "overlay-you"]));
     expect([...state.maps[0].sources.keys()].sort()).toEqual(["net-lines", "net-stations", "overlay"]);
   });
 

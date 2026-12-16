@@ -113,11 +113,18 @@ describe("overlay", () => {
     expect(c.features.map((f) => f.properties)).toEqual([{ role: "route", dashed: true }, { role: "you", dashed: false }]);
     expect(c.features[1].geometry).toEqual({ type: "Point", coordinates: [88.3, 22.5] });
   });
+  it("sizes the accuracy circle in pixels at zoom 0, so it doubles with each zoom like the ground does", () => {
+    const [you] = overlayCollection({ lines: [], you: { lat: 0, lon: 88.3, accuracyM: 78271.517 } }).features;
+    expect((you.properties as { r0?: number }).r0).toBeCloseTo(1, 6);
+    expect(overlayCollection({ lines: [], you: { lat: 22.5, lon: 88.3 } }).features[0].properties).not.toHaveProperty("r0");
+  });
   it("is empty without an overlay", () => {
     expect(overlayCollection(undefined).features).toEqual([]);
   });
   it("draws estimated paths dashed, routed solid, and the pin as a 24 px accent circle", () => {
     const l = overlayLayers("light");
+    expect(l.findIndex((x) => x.id === "overlay-accuracy")).toBeLessThan(l.findIndex((x) => x.id === "overlay-you")); // under the pin
+    expect(l.find((x) => x.id === "overlay-accuracy")!.paint).toMatchObject({ "circle-color": "#dd6c4e", "circle-opacity": 0.15, "circle-pitch-alignment": "map" });
     expect(l.find((x) => x.id === "overlay-dashed")!.paint).toMatchObject({ "line-dasharray": [2, 2] });
     expect(l.find((x) => x.id === "overlay-you")!.paint).toMatchObject({ "circle-radius": 12, "circle-color": "#dd6c4e", "circle-stroke-width": 3 });
     expect(overlayLayers("dark").find((x) => x.id === "overlay-you")!.paint).toMatchObject({ "circle-color": "#f0957d" });

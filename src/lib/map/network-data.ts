@@ -109,13 +109,15 @@ export function buildingExtrusion(styleLayers: { id: string; type: string; sourc
 /** Route and "you are here" drawn over the network (mini maps). `dashed` marks estimated or approximate paths. */
 export type Overlay = {
   lines: { coordinates: [number, number][]; dashed: boolean }[];
-  you?: { lat: number; lon: number };
+  you?: { lat: number; lon: number; accuracyM?: number };
 };
+// Metres in one pixel at zoom 0 on the equator (512 px tiles).
+const M_PER_PX_Z0 = 78271.517;
 export const overlayCollection = (o: Overlay | undefined) => ({
   type: "FeatureCollection" as const,
   features: [
     ...(o?.lines ?? []).map((l) => ({ type: "Feature" as const, geometry: { type: "LineString" as const, coordinates: l.coordinates }, properties: { role: "route", dashed: l.dashed } })),
-    ...(o?.you ? [{ type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [o.you.lon, o.you.lat] as [number, number] }, properties: { role: "you", dashed: false } }] : []),
+    ...(o?.you ? [{ type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [o.you.lon, o.you.lat] as [number, number] }, properties: { role: "you", dashed: false, ...(o.you.accuracyM ? { r0: o.you.accuracyM / (M_PER_PX_Z0 * Math.cos((o.you.lat * Math.PI) / 180)) } : {}) } }] : []),
   ],
 });
 
@@ -125,7 +127,8 @@ export function overlayLayers(scheme: Scheme): LayerSpecification[] {
   return [
     { id: "overlay-solid", type: "line", source: "overlay", filter: ["all", ["==", ["get", "role"], "route"], ["==", ["get", "dashed"], false]], layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": primary, "line-width": 5 } },
     { id: "overlay-dashed", type: "line", source: "overlay", filter: ["all", ["==", ["get", "role"], "route"], ["==", ["get", "dashed"], true]], layout: { "line-join": "round" }, paint: { "line-color": primary, "line-width": 4, "line-dasharray": [2, 2] } },
-    // Pin Fallback (DESIGN §6): 24 px accent circle with a 3 px white ring
+    // Pin Fallback (DESIGN §6): accuracy circle, then a 24 px accent circle with a 3 px white ring
+    { id: "overlay-accuracy", type: "circle", source: "overlay", filter: ["has", "r0"], paint: { "circle-radius": ["interpolate", ["exponential", 2], ["zoom"], 0, ["get", "r0"], 24, ["*", ["get", "r0"], 2 ** 24]], "circle-color": accent, "circle-opacity": 0.15, "circle-pitch-alignment": "map" } },
     { id: "overlay-you", type: "circle", source: "overlay", filter: ["==", ["get", "role"], "you"], paint: { "circle-radius": 12, "circle-color": accent, "circle-stroke-width": 3, "circle-stroke-color": "#ffffff" } },
   ];
 }

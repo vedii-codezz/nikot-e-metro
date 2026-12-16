@@ -75,7 +75,7 @@ export function JourneyScreen({ from, to }: { from: string | undefined; to: stri
   const { summary } = journey;
   const overlay = {
     lines: journey.legs.flatMap((l) => (l.kind === "interchange" ? [] : [{ coordinates: l.geometry.coordinates, dashed: l.kind === "walk" ? l.mode === "estimated" : l.geometrySource === "straight" }])),
-    you: origin.kind === "me" && here ? here : undefined,
+    you: origin.kind === "me" && geo.state.status === "ready" ? { ...here!, accuracyM: geo.state.accuracyM } : undefined,
   };
   // The shown option uses the upgraded totals so its card and the summary agree.
   const optionSummary = (i: number) => (i === index ? summary : journeys[i].summary);
